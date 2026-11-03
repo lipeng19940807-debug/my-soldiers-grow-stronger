@@ -1,0 +1,1 @@
+import fs from 'node:fs';fs.mkdirSync('dist',{recursive:true});for(const f of ['index.html','src'])fs.cpSync(f,'dist/'+f,{recursive:true});fs.cpSync('public/assets','dist/assets',{recursive:true});console.log('Built dist — static browser H5, no external runtime dependencies');
