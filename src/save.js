@@ -1,10 +1,79 @@
 import {fresh} from './game.js';
 export function validate(p){const n=(v,max)=>Number.isSafeInteger(v)&&v>=0&&v<=max;return p&&p.schema===1&&n(p.revision,1e9)&&n(p.gold,1e9)&&n(p.xp,1e9)&&Array.isArray(p.upgrades)&&p.upgrades.length>=3&&p.upgrades.length<=5&&p.upgrades.every(v=>n(v,10))&&(p.branch===undefined||['none','cultivation','technology','fusion'].includes(p.branch))&&n(p.tech,10)&&Array.isArray(p.wins)&&p.wins.length===10&&p.wins.every(v=>n(v,1e9))&&Array.isArray(p.cleared)&&p.cleared.length<=10&&p.cleared.every((v,i)=>v===i+1)&&p.items&&['medkit','crate'].every(k=>n(p.items[k],1e6))&&(p.lastBattle===null||typeof p.lastBattle==='string')}
-export class SaveStore{
- constructor(storage,prefix='dadao.save'){this.storage=storage;this.prefix=prefix;this.expected=null;this.status='本地存档';this.protectedKey=null}
+export class SaveStore {
+ constructor(storage,prefix='dadao.save') {
+  this.storage=storage;this.prefix=prefix;this.expected=null;this.expectedRaw=null;
+  this.status='本地存档';this.protectedKey=null;this.blocked=false;
+ }
  read(k){try{return this.storage.getItem(this.prefix+k)}catch{return null}}
- load(){const pointer=this.read('.head');let p;try{p=JSON.parse(this.read('.slot'+pointer));}catch{}if(validate(p)){this.status='已保存 · 设备本地';this.expected=pointer;this.protectedKey='.slot'+pointer;return p}const found=[0,1,2].map(i=>{try{return {i,p:JSON.parse(this.read('.slot'+i))}}catch{return null}}).filter(x=>x&&validate(x.p)).sort((a,b)=>b.p.revision-a.p.revision);this.expected=pointer;if(found.length){this.protectedKey='.slot'+found[0].i;this.status='已从备份恢复';return found[0].p}if([0,1,2].some(i=>this.read('.slot'+i))){this.status='存档损坏：保留原件，请导入备份';this.blocked=true}return fresh()}
- save(p){if(this.blocked){this.status='原存档损坏，需先恢复备份';return false}try{if(this.read('.head')!==this.expected)throw Error('其他页面已更新进度，请导出当前进度后刷新');const candidates=[0,1,2].filter(i=>'.slot'+i!==this.protectedKey&&String(i)!==this.expected);let slot=candidates.find(i=>this.read('.slot'+i)===null)??candidates[0];const next=structuredClone(p);next.revision++;next.updated=Date.now();if(!validate(next))throw Error('存档校验失败');let raw=JSON.stringify(next);this.storage.setItem(this.prefix+'.slot'+slot,raw);if(this.read('.slot'+slot)!==raw)throw Error('存档未写入');this.storage.setItem(this.prefix+'.head',String(slot));if(this.read('.head')!==String(slot))throw Error('提交未成功');Object.assign(p,next);this.expected=String(slot);this.protectedKey='.slot'+slot;this.status='已保存 · 设备本地';return true}catch(e){this.status=e.name==='QuotaExceededError'?'网页存储配额不足，请导出进度':e.name==='SecurityError'?'浏览器不允许保存，请导出进度':e.message;return false}}
+ load() {
+  const pointer=this.read('.head'),raw=this.read('.slot'+pointer);let p;
+  this.expected=pointer;this.expectedRaw=raw;this.blocked=false;this.protectedKey=null;
+  try{p=JSON.parse(raw)}catch{}
+  if(validate(p)){this.status='已保存 · 设备本地';this.protectedKey='.slot'+pointer;return p}
+  const found=[0,1,2].map(i=>{try{return {i,p:JSON.parse(this.read('.slot'+i))}}catch{return null}})
+   .filter(x=>x&&validate(x.p)).sort((a,b)=>b.p.revision-a.p.revision);
+  if(found.length){this.protectedKey='.slot'+found[0].i;this.status='已从备份恢复';return found[0].p}
+  if([0,1,2].some(i=>this.read('.slot'+i))){this.status='存档损坏：保留原件，请导入备份';this.blocked=true}
+  return fresh();
+ }
+ assertCurrent() {
+  // Slot numbers rotate. Comparing the pointer alone misses a stale tab once
+  // a later commit returns to the same slot (the ABA problem).
+  if(this.read('.head')!==this.expected||this.read('.slot'+this.expected)!==this.expectedRaw)
+   throw Error('其他页面已更新进度，请导出当前进度后刷新');
+ }
+ fail(error) {
+  this.status=error.name==='QuotaExceededError'?'网页存储配额不足，请导出进度':
+   error.name==='SecurityError'?'浏览器不允许保存，请导出进度':error.message;
+  return false;
+ }
+ save(p) {
+  if(this.blocked){this.status='原存档损坏，需先恢复备份';return false}
+  try {
+   this.assertCurrent();
+   const candidates=[0,1,2].filter(i=>'.slot'+i!==this.protectedKey&&String(i)!==this.expected);
+   const slot=candidates.find(i=>this.read('.slot'+i)===null)??candidates[0];
+   const next=structuredClone(p);next.revision++;next.updated=Date.now();
+   if(!validate(next))throw Error('存档校验失败');
+   const raw=JSON.stringify(next);
+   this.storage.setItem(this.prefix+'.slot'+slot,raw);
+   if(this.read('.slot'+slot)!==raw)throw Error('存档未写入');
+   this.storage.setItem(this.prefix+'.head',String(slot));
+   if(this.read('.head')!==String(slot))throw Error('提交未成功');
+   Object.assign(p,next);this.expected=String(slot);this.expectedRaw=raw;this.protectedKey='.slot'+slot;
+   this.status='已保存 · 设备本地';return true;
+  }catch(error){return this.fail(error)}
+ }
+ // Call only after the player explicitly confirms importing a valid backup.
+ // A damaged save is preserved byte-for-byte before unblocking writes. Failed
+ // backup, record or commit writes leave recovery protection enabled.
+ restore(p) {
+  if(!validate(p)){this.status='存档格式无效';return false}
+  const wasBlocked=this.blocked;
+  try {
+   this.assertCurrent();
+   const slots=[0,1,2].map(i=>this.read('.slot'+i)),next=structuredClone(p);
+   // Imported backups may be older than this device's journal. Keep revision
+   // ordering monotonic so fallback recovery still chooses the imported save.
+   // Even a damaged record may retain trustworthy, bounded revision metadata.
+   for(const raw of slots){let prior;try{prior=JSON.parse(raw)}catch{}
+    if(prior?.schema===1&&Number.isSafeInteger(prior.revision)&&prior.revision>=0&&prior.revision<=1e9)
+     next.revision=Math.max(next.revision,prior.revision);
+   }
+   const commit=()=>{if(!this.save(next))return false;Object.assign(p,next);return true};
+   if(!wasBlocked)return commit();
+   const snapshot=JSON.stringify({head:this.read('.head'),slots});
+   const stem='.damaged.'+Date.now();let key=stem,n=0;
+   while(this.read(key)!==null)key=stem+'.'+(++n);
+   this.storage.setItem(this.prefix+key,snapshot);
+   if(this.read(key)!==snapshot)throw Error('损坏存档备份未写入，未覆盖原件');
+   this.damagedBackupKey=key;this.blocked=false;
+   if(commit())return true;
+   this.blocked=true;return false;
+  }catch(error){this.blocked=wasBlocked;return this.fail(error)}
+ }
+
 }
 export async function mirror(p){return new Promise((resolve,reject)=>{const r=indexedDB.open('dadao.backups',1);r.onupgradeneeded=()=>r.result.createObjectStore('snapshots',{keyPath:'revision'});r.onerror=()=>reject(r.error);r.onsuccess=()=>{const db=r.result,t=db.transaction('snapshots','readwrite'),s=t.objectStore('snapshots');s.put(structuredClone(p));const keys=s.getAllKeys();keys.onsuccess=()=>keys.result.sort((a,b)=>b-a).slice(3).forEach(k=>s.delete(k));t.oncomplete=()=>{db.close();resolve()};t.onerror=()=>{db.close();reject(t.error)}}})}
 export async function backups(){return new Promise((resolve,reject)=>{const r=indexedDB.open('dadao.backups',1);r.onupgradeneeded=()=>r.result.createObjectStore('snapshots',{keyPath:'revision'});r.onerror=()=>reject(r.error);r.onsuccess=()=>{let db=r.result,q=db.transaction('snapshots').objectStore('snapshots').getAll();q.onsuccess=()=>{db.close();resolve(q.result.filter(validate).sort((a,b)=>b.revision-a.revision))};q.onerror=()=>reject(q.error)}})}
