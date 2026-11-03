@@ -10,6 +10,7 @@ const names=['山口前哨','土路遭遇','穿过麦田','山村守望','机枪
 export const LEVELS=names.map((name,i)=>({id:i+1,name,base:380+i*52,interval:4.7-i*.16,enemyScale:.68+i*.06,pattern:i<2?[0,0,1]:i<5?[0,1,2,0]:[0,2,1,2,0],gold:55+i*13,xp:30+i*8,desc:'击破敌方基地，守住我方阵地'}));
 export function fresh(){return {schema:1,revision:0,gold:160,xp:0,cleared:[],wins:Array(10).fill(0),upgrades:[0,0,0],tech:0,items:{medkit:2,crate:1},lastBattle:null,updated:Date.now()}}
 export function unitAvailable(p,i){if(!Number.isInteger(i)||i<0||i>=UNITS.length)return false;if(i<3)return true;return i===3?(p.branch==='cultivation'||p.branch==='fusion'):(p.branch==='technology'||p.branch==='fusion')}
+export function learnBranch(p,key){if(!['cultivation','technology'].includes(key)||p.gold<100||p.branch===key||p.branch==='fusion')return false;p.gold-=100;p.branch=!p.branch||p.branch==='none'?key:'fusion';return true}
 export function rank(p){return 1+Math.floor((p.xp||0)/120)}
 export function unlocked(p){return Math.min(10,p.cleared.length+1)}
 export function upgradeCost(p,i){return 65+(p.upgrades[i]||0)*45}
