@@ -14,27 +14,54 @@ export function drawBattlefield(c,{camera=0,visible=1800,battle}){
  for(let i=0;i<125;i++){const x=(i*137+23)%1800,y=(i*83+19)%390;if(x<camera-30||x>camera+visible+30)continue;line(c,x,y,x+4+(i%5),y+(i%3)-1);if(i%7===0){c.beginPath();c.ellipse(x+13,y+7,9,2,0,0,Math.PI*2);c.stroke()}}
  for(let i=0;i<20;i++){const x=(i*193+100)%1800,y=35+(i*89)%330;if(x<camera-35||x>camera+visible+35)continue;if(i%3===0)rock(c,x,y,.38);else{c.strokeStyle='#948a7a';c.lineWidth=.8;line(c,x-4,y,x-1,y-4);line(c,x-1,y-4,x+1,y);line(c,x+1,y,x+5,y-3)}}
  tent(c,80,218,0,.82);tent(c,1720,218,1,.82);
- if(battle?.covers)for(const cv of battle.covers){const alive=cv.hp>0;if(cv.x<camera-45||cv.x>camera+visible+45)continue;if(cv.owner==='player'){c.save();c.translate(cv.x,cv.y);c.rotate(cv.angle||0);fence(c,0,0,1,!alive);c.restore()}else if((Math.floor(cv.x/100)+Math.floor(cv.y/50))%2)fence(c,cv.x,cv.y,1,!alive);else rock(c,cv.x,cv.y,1);if(alive){c.fillStyle=INK;c.fillRect(cv.x-19,cv.y-30,38,4);c.fillStyle='#d9ccb0';c.fillRect(cv.x-18,cv.y-29,36*Math.max(0,cv.hp/cv.maxHp),2)}}
+ if(battle?.covers)for(const cv of battle.covers){const alive=cv.hp>0;if(cv.x<camera-45||cv.x>camera+visible+45)continue;c.save();c.translate(cv.x,cv.y);c.rotate((cv.angle||0)+Math.PI/2);fence(c,0,0,1,!alive);c.restore();if(alive){c.fillStyle=INK;c.fillRect(cv.x-19,cv.y-30,38,4);c.fillStyle='#d9ccb0';c.fillRect(cv.x-18,cv.y-29,36*Math.max(0,cv.hp/cv.maxHp),2)}}
  c.restore();
 }
 /** Draw one combatant at u.x,u.y in the currently transformed world space.
  * Uses side, type, hp/maxHp and optional flash; mirrors red team automatically. */
 export function drawUnit(c,u){
- c.save();c.translate(u.x,u.y);c.scale(u.side?-1:1,1);c.lineJoin='round';c.lineCap='round';c.strokeStyle=INK;c.lineWidth=2.1;
+ c.save();c.translate(u.x,u.y);const facing=u.action&&Number.isFinite(u.action.toX)&&Math.abs(u.action.toX-u.x)>2?(u.action.toX<u.x?-1:1):(u.side?-1:1);c.scale(facing,1);if(u.flash>0)c.translate(-Math.min(4,u.flash*30),0);c.lineJoin='round';c.lineCap='round';c.strokeStyle=INK;c.lineWidth=2.1;
  c.fillStyle='rgba(48,44,40,.16)';c.beginPath();c.ellipse(0,13,13,3,0,0,Math.PI*2);c.fill();
  // Legs, body and oversized head evoke the tiny ink figures in the reference.
- line(c,-4,5,-9,12);line(c,4,5,9,12);c.fillStyle=u.flash?'#f7edcf':u.side?RED:BLUE;c.beginPath();c.moveTo(-7,-7);c.lineTo(6,-7);c.lineTo(9,6);c.lineTo(-8,6);c.closePath();c.fill();c.stroke();
+ line(c,-4,5,-9,12);line(c,4,5,9,12);c.fillStyle=u.healFlash?'#b8ddc1':u.flash?'#f7edcf':u.side?RED:BLUE;c.beginPath();c.moveTo(-7,-7);c.lineTo(6,-7);c.lineTo(9,6);c.lineTo(-8,6);c.closePath();c.fill();c.stroke();
  c.fillStyle='#dec7a8';c.beginPath();c.ellipse(0,-14,7.5,8,0,0,Math.PI*2);c.fill();c.stroke();c.fillStyle=INK;c.beginPath();c.moveTo(-8,-15);c.lineTo(-8,-21);c.lineTo(-3,-24);c.lineTo(6,-22);c.lineTo(8,-17);c.lineTo(3,-18);c.lineTo(-1,-16);c.closePath();c.fill();c.fillRect(3,-14,1.5,1.5);
- // Distinguishable silhouettes: sword, bow, shield, orb, firearm, scout, medic, bomber.
- if(u.type===0){line(c,4,-2,14,-8);c.fillStyle='#d7cdbb';c.beginPath();c.moveTo(13,-9);c.lineTo(26,-16);c.lineTo(23,-10);c.lineTo(15,-6);c.closePath();c.fill();c.stroke()}
- else if(u.type===1){line(c,3,-2,13,-11);line(c,13,-11,22,-18);line(c,13,-11,19,-3);c.beginPath();c.arc(22,-18,3,0,Math.PI*2);c.fillStyle='#968979';c.fill();c.stroke()}
- else if(u.type===2){line(c,3,-2,18,-8);c.fillStyle='#b7a588';c.beginPath();c.moveTo(10,-6);c.lineTo(18,-4);c.lineTo(17,8);c.lineTo(12,11);c.lineTo(8,5);c.closePath();c.fill();c.stroke();line(c,13,-3,13,7)}
- else if(u.type===3){line(c,3,-2,18,-9);c.fillStyle='#c5bad3';c.beginPath();c.arc(21,-11,4,0,Math.PI*2);c.fill();c.stroke();line(c,21,-18,21,-20)}
- else if(u.type===4){line(c,3,-2,17,-7);c.fillStyle='#6c6558';c.fillRect(15,-10,17,4);c.strokeRect(15,-10,17,4);line(c,22,-6,19,0)}
- else if(u.type===5){line(c,3,-2,15,-8);line(c,15,-8,23,-12);line(c,-6,-5,-14,-10);c.fillStyle='#d3c7b4';c.beginPath();c.moveTo(21,-13);c.lineTo(28,-15);c.lineTo(23,-10);c.closePath();c.fill();c.stroke()}
- else if(u.type===6){line(c,3,-2,16,-8);c.fillStyle='#e1d3b8';c.fillRect(14,-15,10,10);c.strokeRect(14,-15,10,10);c.strokeStyle='#a45f55';line(c,19,-13,19,-7);line(c,16,-10,22,-10)}
- else{line(c,3,-2,15,-8);c.fillStyle='#655d51';c.beginPath();c.arc(20,-11,6,0,Math.PI*2);c.fill();c.stroke();line(c,20,-17,23,-20)}
+ // One readable pose per real weapon. The action duration comes from the
+ // simulation, so the wind-up, release and recovery track combat timing.
+ const action=u.action;const progress=action?Math.min(1,Math.max(0,action.elapsed/action.duration)):0;
+ const swing=action?Math.sin(progress*Math.PI):0;
+ c.save();c.translate(4,-3);c.rotate((u.type===0?-0.85:u.type===1?-0.6:u.type===2?-0.2:u.type===5?-0.65:u.type===7?-0.55:-0.2)*swing);
+ line(c,0,0,12,-4);
+ if(u.type===0){ // A wooden club, not a blade.
+  c.fillStyle='#8e7258';c.beginPath();c.moveTo(10,-6);c.lineTo(24,-17);c.quadraticCurveTo(30,-20,30,-13);c.lineTo(14,-2);c.closePath();c.fill();c.stroke();line(c,23,-15,26,-12)
+ }else if(u.type===1){ // Sling and the stone it launches.
+  line(c,11,-5,18,-13);line(c,11,-5,19,0);c.fillStyle='#887e70';c.beginPath();c.arc(19,-13,3,0,Math.PI*2);c.fill();c.stroke()
+ }else if(u.type===2){c.fillStyle='#b7a588';c.beginPath();c.moveTo(10,-8);c.lineTo(18,-6);c.lineTo(17,7);c.lineTo(12,10);c.lineTo(7,4);c.closePath();c.fill();c.stroke();line(c,13,-5,13,6)
+ }else if(u.type===3){c.fillStyle='#c5bad3';c.beginPath();c.arc(17,-8,4+2*swing,0,Math.PI*2);c.fill();c.stroke();line(c,17,-15,17,-18)
+ }else if(u.type===4){c.fillStyle='#6c6558';c.fillRect(10-3*swing,-8,17,4);c.strokeRect(10-3*swing,-8,17,4);line(c,17,-4,14,2);if(swing>.65){c.fillStyle='#f5cb7d';c.beginPath();c.arc(29,-6,3,0,Math.PI*2);c.fill()}
+ }else if(u.type===5){line(c,11,-4,20,-9);c.fillStyle='#d3c7b4';c.beginPath();c.moveTo(19,-10);c.lineTo(27,-13);c.lineTo(22,-7);c.closePath();c.fill();c.stroke();line(c,-11,-6,-16,-10)
+ }else if(u.type===6){c.fillStyle='#e1d3b8';c.fillRect(10,-13,10,10);c.strokeRect(10,-13,10,10);c.strokeStyle='#a45f55';line(c,15,-11,15,-5);line(c,12,-8,18,-8)
+ }else{c.fillStyle='#655d51';c.beginPath();c.arc(16,-8,6,0,Math.PI*2);c.fill();c.stroke();line(c,16,-14,19,-17)}
+ c.restore();
  c.restore();if(Number.isFinite(u.hp)&&u.maxHp>0){c.fillStyle=INK;c.fillRect(u.x-13,u.y-31,26,4);c.fillStyle=u.side?'#c7796e':'#89a3cf';c.fillRect(u.x-12,u.y-30,24*Math.max(0,Math.min(1,u.hp/u.maxHp)),2)}
+}
+/** Paint physical projectiles and compact impacts; damage is resolved by the
+ * engine at impact, not by this renderer. All particles are deterministic. */
+export function drawCombatEffects(c,battle,camera=0,visible=1800){
+ c.save();c.lineCap='round';c.lineJoin='round';
+ for(const p of battle.projectiles||[]){if(p.x<camera-40||p.x>camera+visible+40)continue;const x=p.x,y=p.y-(p.z||0)-10;c.save();c.translate(x,y);c.strokeStyle=INK;c.lineWidth=1.4;
+  if(p.kind==='throw'){c.fillStyle='#8f8576';c.rotate((p.progress||0)*5);c.beginPath();c.moveTo(-4,-2);c.lineTo(-2,-5);c.lineTo(3,-4);c.lineTo(5,0);c.lineTo(2,4);c.lineTo(-3,3);c.closePath();c.fill();c.stroke()}
+  else if(p.kind==='bomb'){c.fillStyle='#4e4942';c.beginPath();c.arc(0,0,5,0,Math.PI*2);c.fill();c.stroke();line(c,1,-5,4,-8);c.fillStyle='#f0c581';c.fillRect(4,-9,2,2)}
+  else if(p.kind==='shot'){c.fillStyle='#e7c98c';c.beginPath();c.ellipse(0,0,3,1.6,0,0,Math.PI*2);c.fill();c.stroke()}
+  else if(p.kind==='heal'){c.fillStyle='#c8e0c8';c.beginPath();c.arc(0,0,4,0,Math.PI*2);c.fill();c.stroke();c.strokeStyle='#527d69';line(c,-2,0,2,0);line(c,0,-2,0,2)}
+  else {c.fillStyle='#c5bad3';c.beginPath();c.arc(0,0,4,0,Math.PI*2);c.fill();c.stroke();c.strokeStyle='#e8dbec';line(c,-7,-2,-11,-3)}c.restore()
+ }
+ for(const e of battle.effects||[]){if(e.x<camera-50||e.x>camera+visible+50)continue;if(e.covered&&Number.isFinite(e.coverX)&&Number.isFinite(e.coverY)){c.save();c.strokeStyle=e.broken?'#b35349':'#7598c5';c.lineWidth=2;c.beginPath();c.arc(e.coverX,e.coverY-8,8+(1-e.life/(e.totalLife||.22))*8,0,Math.PI*2);c.stroke();c.restore()}const t=1-Math.max(0,e.life)/(e.totalLife||.22),x=e.x,y=e.y-11;c.save();c.translate(x,y);c.globalAlpha=Math.max(0,1-t);c.lineWidth=1.5;c.strokeStyle=e.kind==='heal'?'#6d9c80':e.kind==='blast'?'#a66a46':'#493b31';
+  if(e.kind==='heal'){c.beginPath();c.arc(0,0,5+t*8,0,Math.PI*2);c.stroke();line(c,-3,-7-t*8,3,-7-t*8);line(c,0,-10-t*8,0,-4-t*8)}
+  else if(e.kind==='miss'){line(c,-4,-4,4,4);line(c,4,-4,-4,4)}
+  else {const radius=(e.kind==='blast'?7:3)+t*(e.kind==='blast'?18:7);c.beginPath();c.arc(0,0,radius,0,Math.PI*2);c.stroke();for(let i=0;i<4;i++){let a=i*Math.PI/2+.4;line(c,Math.cos(a)*(radius+2),Math.sin(a)*(radius+2),Math.cos(a)*(radius+6),Math.sin(a)*(radius+6))}}
+ if(e.damage!==undefined||e.heal!==undefined||e.covered){c.font='bold 10px sans-serif';c.textAlign='center';c.lineWidth=3;c.strokeStyle='#302a26';const text=e.kind==='heal'?'+'+Math.round(e.heal||0):(e.covered?'挡 ':'')+'−'+Math.round(e.damage||0);c.strokeText(text,0,-18-t*14);c.fillStyle=e.kind==='heal'?'#cae9cc':e.covered?'#d9e5fb':'#fff0cb';c.fillText(text,0,-18-t*14)}
+ c.restore()}
+ c.restore();
 }
 /** Draw a camp into a 900 x 350 logical canvas. Caller sizes/scales canvas.
  * branch: none, cultivation, technology, or fusion. */

@@ -34,7 +34,36 @@ export const COVER_REDUCTION=.6;
 // Concentrated tuning values: seconds, world units and multipliers.
 export const TACTICS=Object.freeze({threatRange:260,retreatHp:.65,coverSearch:180,retreatTime:3,retreatCooldown:12,groupRadius:105,formationSeparation:42,rallyTime:1.2,shoutTime:.7,chargeTime:2.4,chargeCooldown:15,chargeSpeed:1.4,chargeDamage:1.2,shieldCounter:.7});
 export const WORLD_WIDTH=1800,WORLD_HEIGHT=400;
+// Animation timings only: unit damage, range, movement and attack rates above
+// are unchanged. Every ranged attack has a visible, bounded flight time.
+export const ATTACK_MOTIONS=Object.freeze([
+ Object.freeze({kind:'club',windup:.10,duration:.34}),
+ Object.freeze({kind:'throw',windup:.12,duration:.42,speed:520,minFlight:.12,maxFlight:.62,arc:62}),
+ Object.freeze({kind:'shield',windup:.10,duration:.36}),
+ Object.freeze({kind:'spirit',windup:.10,duration:.34,speed:720,minFlight:.10,maxFlight:.48,arc:8}),
+ Object.freeze({kind:'shot',windup:.035,duration:.19,speed:1500,minFlight:.07,maxFlight:.25,arc:0}),
+ Object.freeze({kind:'stab',windup:.07,duration:.25}),
+ Object.freeze({kind:'spirit',windup:.12,duration:.44,speed:620,minFlight:.10,maxFlight:.38,arc:18}),
+ Object.freeze({kind:'bomb',windup:.16,duration:.50,speed:440,minFlight:.14,maxFlight:.68,arc:76})
+]);
+export const COVER_GEOMETRY=Object.freeze({halfLength:30,clearance:40,holdOffset:42,holdTime:2});
 const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
+// Angle is the cover normal: zero blocks horizontal fire, PI/2 vertical fire.
+// A hit must cross the finite segment between the shooter and the protected
+// soldier, rather than merely putting both on different projected sides.
+export function coverBlocks(cover,from,to){
+ if(!cover||cover.hp<=0)return false;
+ const nx=Math.cos(cover.angle||0),ny=Math.sin(cover.angle||0),dx=to.x-from.x,dy=to.y-from.y,den=dx*nx+dy*ny;
+ if(Math.abs(den)<1e-7)return false;
+ const t=((cover.x-from.x)*nx+(cover.y-from.y)*ny)/den;
+ if(t<=1e-7||t>=1-1e-7)return false;
+ const x=from.x+dx*t-cover.x,y=from.y+dy*t-cover.y;
+ return Math.abs(-x*ny+y*nx)<=COVER_GEOMETRY.halfLength+1e-7;
+}
+const segmentDistance=(a,b,p)=>{
+ const dx=b.x-a.x,dy=b.y-a.y,length=dx*dx+dy*dy,t=length?clamp(((p.x-a.x)*dx+(p.y-a.y)*dy)/length,0,1):0;
+ return Math.hypot(a.x+dx*t-p.x,a.y+dy*t-p.y);
+};
 const layouts=[
  [[480,100],[620,285],[970,165],[1200,310],[1370,75]],
  [[420,250],[650,90],[850,300],[1120,115],[1370,260]],
@@ -45,7 +74,7 @@ let uid=0;
 export class Battle {
  constructor(level,p,id=globalThis.crypto?.randomUUID?.()||String(Date.now()),options={}){
   this.id=id;this.level=clamp(Math.trunc(level)||1,1,10);this.profile=structuredClone(p);this.time=0;this.supply=100;
-  this.maxBase=[650,LEVELS[this.level-1].base];this.base=[...this.maxBase];this.units=[];this.effects=[];this.events=[];this.cooldowns=UNITS.map(()=>0);
+  this.maxBase=[650,LEVELS[this.level-1].base];this.base=[...this.maxBase];this.units=[];this.effects=[];this.events=[];this.projectiles=[];this.pendingAttacks=[];this.attackId=0;this.cooldowns=UNITS.map(()=>0);
   this.seed=Number.isInteger(options.seed)?options.seed>>>0:Math.floor(Math.random()*4294967296);
   let state=this.seed;const random=()=>{state=(Math.imul(state,1664525)+1013904223)>>>0;return state/4294967296};
   this.covers=layouts[(this.level-1)%layouts.length].map(([x,y],id)=>({x:x+Math.round((random()-.5)*16),y:y+Math.round((random()-.5)*16),id,hp:120,maxHp:120,angle:0,owner:'neutral'}));
@@ -60,7 +89,7 @@ export class Battle {
   if(!side&&!free){this.supply-=c.cost;this.cooldowns[type]=c.cd}
   const upgradeIndex=type<3?type:type===3||type===6?1:type===4||type===7?2:0;
   const scale=side?LEVELS[this.level-1].enemyScale:1+(this.profile.upgrades[upgradeIndex]||0)*.14+(rank(this.profile)-1)*.025;
-  this.units.push({id:uid++,type,side,x:side?1700:100,y:clamp(y,35,365),hp:c.hp*scale,maxHp:c.hp*scale,atk:c.atk*scale,clock:.1,flash:0,walking:true,tactic:'advance',tacticTimer:0,tacticCooldown:0,retreatCooldown:0,waypoint:!side&&!free&&this.rally?{...this.rally}:null});return true;
+  this.units.push({id:uid++,type,side,x:side?1700:100,y:clamp(y,35,365),hp:c.hp*scale,maxHp:c.hp*scale,atk:c.atk*scale,clock:.1,flash:0,walking:true,action:null,attackTimer:0,attackDuration:0,tactic:'advance',tacticTimer:0,tacticCooldown:0,retreatCooldown:0,waypoint:!side&&!free&&this.rally?{...this.rally}:null});return true;
  }
  // Call during deployment so the enemy formation is visible before combat.
  prepareEnemies(){if(this.enemiesPrepared||this.result)return false;this.enemiesPrepared=true;const wasPaused=this.paused;this.paused=false;const l=LEVELS[this.level-1];for(let i=0;i<Math.min(3,1+Math.floor(this.level/4));i++){this.spawn(l.pattern[i],1,[115,285,200][i]);const u=this.units.at(-1);if(u&&u.side===1)u.x=1450+i*80}this.paused=wasPaused;return true}
@@ -85,15 +114,134 @@ export class Battle {
  initial(type,y=200){return this.spawn(type,0,y,true)}
  useItem(type){if(!['medkit','crate'].includes(type)||this.result||this.paused||this.itemCooldown>0||this.profile.items[type]-this.usedItems[type]<=0)return false;this.usedItems[type]++;this.itemCooldown=5;if(type==='medkit'){this.base[0]=Math.min(this.maxBase[0],this.base[0]+140);this.units.filter(u=>!u.side).forEach(u=>u.hp=Math.min(u.maxHp,u.hp+70))}else this.supply=Math.min(160,this.supply+65);return true}
  damage(attacker,target,multiplier=1){
+  if(!target||target.hp<=0)return {damage:0,absorbed:0,broken:false};
   let damage=attacker.atk*multiplier,absorbed=0;let cover=null;
   if(attacker.tactic==='charge'){damage*=TACTICS.chargeDamage;if(target.type===2){damage*=TACTICS.shieldCounter;this.event('counter',target)}}
   if(attacker.type===5&&UNITS[target.type].range>60)damage*=1.35;
   if(target.type===2&&UNITS[attacker.type].range>60)damage*=.75;
-  if(UNITS[attacker.type].range>60){cover=this.covers.find(c=>{const nx=Math.cos(c.angle||0),ny=Math.sin(c.angle||0);return c.hp>0&&Math.hypot(c.x-target.x,c.y-target.y)<50&&((attacker.x-target.x)*nx+(attacker.y-target.y)*ny)*((c.x-target.x)*nx+(c.y-target.y)*ny)>0})}
+  if(UNITS[attacker.type].range>60)cover=this.covers.find(c=>Math.hypot(c.x-target.x,c.y-target.y)<50&&coverBlocks(c,attacker,target));
   if(cover){absorbed=Math.min(cover.hp,damage*COVER_REDUCTION*(attacker.type===3?.5:1));cover.hp-=absorbed;damage-=absorbed}
-  target.hp-=damage;target.flash=.1;this.effects.push({x:attacker.x,y:attacker.y,toX:target.x,toY:target.y,life:.22,side:attacker.side,type:attacker.type,damage:Math.round(damage),covered:absorbed>0});return {damage,absorbed,broken:!!cover&&cover.hp<=0};
+  target.hp-=damage;target.flash=.1;this.impact('impact',attacker,target.x,target.y,{damage:Math.round(damage),covered:absorbed>0,absorbed,broken:!!cover&&cover.hp<=0,coverId:cover?.id??null,coverX:cover?.x,coverY:cover?.y});return {damage,absorbed,broken:!!cover&&cover.hp<=0};
+ }
+ // Render only local feedback here, never a source-to-target beam. Projectile
+ // positions and height are simulation-owned so pause/2x cannot desync a hit.
+ impact(kind,source,x,y,details={}){
+  const totalLife=kind==='blast'?.36:kind==='heal'?.42:.22;
+  this.effects.push({kind,actionKind:kind==='heal'?'heal':ATTACK_MOTIONS[source.type].kind,x,y,toX:x,toY:y,fromX:source.x,fromY:source.y,life:totalLife,totalLife,side:source.side,type:source.type,...details});
+ }
+ startAttack(u,target=null,{heal=false,targetBase=1-u.side}={}){
+  if(this.result||this.paused||u.hp<=0||!this.units.includes(u))return false;
+  if(target){if(target.hp<=0||!this.units.includes(target)||(heal?target.side!==u.side:target.side===u.side))return false}
+  else if(heal||![0,1].includes(targetBase)||targetBase===u.side||this.base[targetBase]<=0)return false;
+  const motion=ATTACK_MOTIONS[u.type],toX=target?target.x:targetBase?1730:70,toY=target?target.y:200;
+  const action={id:this.attackId++,kind:heal?'heal':motion.kind,elapsed:0,duration:motion.duration,windup:motion.windup,phase:'windup',startedAt:this.time,toX,toY,targetId:target?.id??null,targetBase:target?null:targetBase};
+  u.action=action;u.attackTimer=motion.duration;u.attackDuration=motion.duration;
+  // Offensive stats and charge bonuses are locked when the attack starts;
+  // armor, cover and healing deficit are evaluated on the actual impact.
+  this.pendingAttacks.push({id:action.id,kind:action.kind,sourceId:u.id,source:{id:u.id,type:u.type,side:u.side,atk:u.atk,tactic:u.tactic,x:u.x,y:u.y},targetId:action.targetId,targetBase:action.targetBase,heal,healAmount:heal?25*(u.maxHp/UNITS[6].hp):0,releaseAt:this.time+motion.windup,motion});
+  return action;
+ }
+ resolveAttack(attack,target,x,y){
+  const source=attack.source;
+  if(attack.heal){
+   const healed=Math.min(Math.max(0,target.maxHp-target.hp),attack.healAmount);
+   if(healed>0){target.hp+=healed;target.healFlash=.18;this.impact('heal',source,x,y,{heal:Math.round(healed)})}
+  }else if(target){
+   this.damage(source,target);
+   if(source.type===7){
+    this.impact('blast',source,x,y,{radius:65});
+    for(const v of this.units)if(v!==target&&v.side!==source.side&&v.hp>0&&Math.hypot(v.x-x,v.y-y)<=65)this.damage(source,v,.45);
+   }
+  }else{
+   // Base attacks have always used raw attack, without unit/cover bonuses.
+   this.base[attack.targetBase]=Math.max(0,this.base[attack.targetBase]-source.atk);
+   this.impact(source.type===7?'blast':'impact',source,x,y,{damage:Math.round(source.atk),targetBase:attack.targetBase});
+  }
+ }
+ updateCombat(){
+  const live=new Map(this.units.filter(u=>u.hp>0).map(u=>[u.id,u]));
+  const targetFor=a=>a.targetId===null?null:live.get(a.targetId);
+  const valid=(a,target)=>a.targetId===null?this.base[a.targetBase]>0:!!target&&target.hp>0&&(a.heal?target.side===a.source.side:target.side!==a.source.side);
+  for(const u of this.units){
+   const a=u.action;if(!a)continue;
+   a.elapsed=Math.min(a.duration,Math.max(0,this.time-a.startedAt));u.attackTimer=Math.max(0,a.duration-a.elapsed);
+   const target=a.targetId===null?null:live.get(a.targetId);if(target){a.toX=target.x;a.toY=target.y}
+   a.phase=a.elapsed<a.windup?'windup':a.elapsed<a.windup+.07?'release':'recover';
+   if(u.attackTimer<=1e-9){u.action=null;u.attackTimer=0}
+  }
+  const waiting=[];
+  for(const attack of this.pendingAttacks){
+   const source=live.get(attack.sourceId),target=targetFor(attack);
+   if(!source||source.hp<=0||!valid(attack,target))continue;
+   if(this.time+1e-9<attack.releaseAt){waiting.push(attack);continue}
+   const toX=target?target.x:attack.targetBase?1730:70,toY=target?target.y:200;
+   attack.source.x=source.x;attack.source.y=source.y;
+   if(!attack.motion.speed){
+    // A club/shield/dagger cannot strike a unit that escaped during windup.
+    if(Math.hypot(toX-source.x,toY-source.y)<=UNITS[source.type].range+(target?0:30)+.01)this.resolveAttack(attack,target,toX,toY);
+    continue;
+   }
+   const duration=clamp(Math.hypot(toX-source.x,toY-source.y)/attack.motion.speed,attack.motion.minFlight,attack.motion.maxFlight);
+   this.projectiles.push({...attack,type:attack.source.type,side:attack.source.side,fromX:source.x,fromY:source.y,toX,toY,x:source.x,y:source.y,z:0,progress:0,elapsed:0,age:0,duration,arc:attack.motion.arc,start:{x:source.x,y:source.y},end:{x:toX,y:toY},launchedAt:attack.releaseAt});
+  }
+  this.pendingAttacks=waiting;
+  const flying=[];
+  for(const shot of this.projectiles){
+   const target=targetFor(shot);
+   if(!valid(shot,target)){this.impact('miss',shot.source,shot.x,shot.y);continue}
+   // Follow a moving target with a fixed arrival deadline. No endless chase,
+   // retargeting to another unit, or resurrection of a removed target.
+   if(target){shot.toX=target.x;shot.toY=target.y;shot.end.x=target.x;shot.end.y=target.y}
+   shot.elapsed=shot.age=Math.max(0,this.time-shot.launchedAt);shot.progress=clamp(shot.elapsed/shot.duration,0,1);
+   shot.x=shot.fromX+(shot.toX-shot.fromX)*shot.progress;shot.y=shot.fromY+(shot.toY-shot.fromY)*shot.progress;shot.z=4*shot.arc*shot.progress*(1-shot.progress);
+   if(shot.elapsed+1e-9>=shot.duration)this.resolveAttack(shot,target,shot.toX,shot.toY);
+   else flying.push(shot);
+  }
+  this.projectiles=flying;
  }
  event(kind,u){this.events.push({kind,unitId:u.id,side:u.side,x:u.x,y:u.y,life:1.2});if(this.events.length>40)this.events.shift()}
+ findRetreat(u,threat){
+  const rear=u.side?1:-1,currentDistance=Math.hypot(u.x-threat.x,u.y-threat.y),candidates=[];
+  for(const cover of this.covers){
+   if(cover.hp<=0||Math.hypot(cover.x-u.x,cover.y-u.y)>TACTICS.coverSearch||(cover.x-u.x)*rear<=8)continue;
+   const nx=Math.cos(cover.angle||0),ny=Math.sin(cover.angle||0);
+   for(const sign of [-1,1]){
+    const point={x:cover.x+nx*sign*COVER_GEOMETRY.holdOffset,y:cover.y+ny*sign*COVER_GEOMETRY.holdOffset};
+    if(point.x<35||point.x>1765||point.y<35||point.y>365||(point.x-u.x)*rear<=8||Math.hypot(point.x-threat.x,point.y-threat.y)<=currentDistance+8||!coverBlocks(cover,threat,point))continue;
+    if(this.covers.some(c=>c!==cover&&c.hp>0&&Math.hypot(point.x-c.x,point.y-c.y)<COVER_GEOMETRY.clearance))continue;
+    candidates.push({cover,point,distance:Math.hypot(point.x-u.x,point.y-u.y)});
+   }
+  }
+  return candidates.sort((a,b)=>a.distance-b.distance)[0]||null;
+ }
+ leaveCover(u){u.tactic='advance';u.retreatPoint=null;u.coverId=null;u.coverThreatId=null;u.avoidCoverId=null}
+ // All movement modes share this bounded local avoidance. The persistent turn
+ // direction carries a soldier around an obstacle instead of oscillating on
+ // its front edge; swept clearance prevents stepping through it at 2x speed.
+ moveUnit(u,tx,ty,dt,speed,arrival=0){
+  const obstacles=this.covers.filter(c=>c.hp>0),radius=COVER_GEOMETRY.clearance;
+  for(const c of obstacles){const dx=u.x-c.x,dy=u.y-c.y,d=Math.hypot(dx,dy);if(d<radius-.001){const angle=d?Math.atan2(dy,dx):Math.atan2(u.y-ty,u.x-tx);u.x=clamp(c.x+Math.cos(angle)*(radius+.1),35,1765);u.y=clamp(c.y+Math.sin(angle)*(radius+.1),35,365)}}
+  const distance=Math.hypot(tx-u.x,ty-u.y),move=Math.min(speed*dt,Math.max(0,distance-arrival));
+  if(move<=1e-8){u.walking=false;return}
+  const goal={x:tx,y:ty};let waypoint=goal;
+  const blocking=obstacles.filter(c=>segmentDistance(u,goal,c)<radius-.01).sort((a,b)=>Math.hypot(a.x-u.x,a.y-u.y)-Math.hypot(b.x-u.x,b.y-u.y))[0];
+  if(blocking){
+   const c=blocking,dx=u.x-c.x,dy=u.y-c.y,d=Math.hypot(dx,dy),angle=Math.atan2(dy,dx);
+   if(u.avoidCoverId!==c.id){
+    const cross=dx*(ty-c.y)-dy*(tx-c.x);u.avoidCoverId=c.id;u.avoidSide=Math.abs(cross)>1e-7?Math.sign(cross):(u.id%2?1:-1);
+    const trialY=c.y+Math.sin(angle+u.avoidSide*Math.PI/2)*(radius+6);if(trialY<35||trialY>365)u.avoidSide*=-1;
+   }
+   const turn=d>radius+6?Math.acos((radius+4)/d):.36;
+   waypoint={x:c.x+Math.cos(angle+u.avoidSide*turn)*(radius+4),y:c.y+Math.sin(angle+u.avoidSide*turn)*(radius+4)};
+  }else u.avoidCoverId=null;
+  const dx=waypoint.x-u.x,dy=waypoint.y-u.y,d=Math.hypot(dx,dy),step=Math.min(move,d);
+  if(d<1e-8){u.walking=false;return}
+  const next={x:clamp(u.x+dx/d*step,35,1765),y:clamp(u.y+dy/d*step,35,365)};
+  // Clamp an exceptional near-tangent step to the first safe part of its sweep.
+  let fraction=1;
+  for(const c of obstacles)if(segmentDistance(u,next,c)<radius-.001){let lo=0,hi=fraction;for(let i=0;i<10;i++){const mid=(lo+hi)/2,p={x:u.x+(next.x-u.x)*mid,y:u.y+(next.y-u.y)*mid};if(segmentDistance(u,p,c)<radius-.001)hi=mid;else lo=mid}fraction=lo}
+  const moved=Math.hypot(next.x-u.x,next.y-u.y)*fraction;u.x+=(next.x-u.x)*fraction;u.y+=(next.y-u.y)*fraction;u.walking=moved>1e-5;
+ }
  updateTactics(dt){
   for(const e of this.events)e.life-=dt;this.events=this.events.filter(e=>e.life>0);
   const live=this.units.filter(u=>u.hp>0);
@@ -102,13 +250,17 @@ export class Battle {
    if(u.tactic!=='advance')u.tacticTimer-=dt;
    if(u.tactic==='rally'&&u.tacticTimer<=0){const group=live.filter(v=>v.rallyGroup===u.rallyGroup&&(v.tactic==='rally'||v.tactic==='shout')&&Math.hypot(v.x-u.rallyCenter.x,v.y-u.rallyCenter.y)<=TACTICS.groupRadius*1.2);if(group.length>=3){u.tactic='shout';u.tacticTimer=TACTICS.shoutTime;this.event('shout',u)}else{u.tactic='advance';u.rallyPoint=null}}
    else if(u.tactic==='shout'&&u.tacticTimer<=0){u.tactic='charge';u.tacticTimer=TACTICS.chargeTime;this.event('charge',u)}
-   else if((u.tactic==='charge'||u.tactic==='retreat')&&u.tacticTimer<=0){u.tactic='advance';u.retreatPoint=null}
-   if(u.tactic==='retreat'&&u.retreatPoint&&Math.hypot(u.x-u.retreatPoint.x,u.y-u.retreatPoint.y)<12){u.tactic='advance';u.retreatPoint=null}
+   else if((u.tactic==='charge'||u.tactic==='retreat'||u.tactic==='cover')&&u.tacticTimer<=0)this.leaveCover(u);
+   if(u.tactic==='retreat'||u.tactic==='cover'){
+    const cover=this.covers.find(c=>c.id===u.coverId&&c.hp>0),threat=live.find(v=>v.id===u.coverThreatId&&v.hp>0);
+    if(!cover||!threat||!u.retreatPoint||!coverBlocks(cover,threat,u.retreatPoint))this.leaveCover(u);
+    else if(u.tactic==='retreat'&&Math.hypot(u.x-u.retreatPoint.x,u.y-u.retreatPoint.y)<5){u.tactic='cover';u.tacticTimer=COVER_GEOMETRY.holdTime;this.event('cover',u)}
+   }
    if(u.tactic!=='advance'||u.retreatCooldown>0||u.hp>u.maxHp*TACTICS.retreatHp)continue;
    const threat=live.filter(v=>v.side!==u.side&&Math.hypot(v.x-u.x,v.y-u.y)<TACTICS.threatRange).sort((a,b)=>Math.hypot(a.x-u.x,a.y-u.y)-Math.hypot(b.x-u.x,b.y-u.y))[0];
    if(!threat)continue;
-   const cover=this.covers.filter(c=>c.hp>0&&Math.hypot(c.x-u.x,c.y-u.y)<TACTICS.coverSearch).sort((a,b)=>Math.hypot(a.x-u.x,a.y-u.y)-Math.hypot(b.x-u.x,b.y-u.y))[0];
-   if(cover){const dx=cover.x-threat.x,dy=cover.y-threat.y,length=Math.hypot(dx,dy)||1;u.retreatPoint={x:clamp(cover.x+dx/length*24,35,1765),y:clamp(cover.y+dy/length*24,35,365)};u.tactic='retreat';u.tacticTimer=TACTICS.retreatTime;u.retreatCooldown=TACTICS.retreatCooldown;this.event('retreat',u)}
+   const retreat=this.findRetreat(u,threat);
+   if(retreat){u.retreatPoint=retreat.point;u.coverId=retreat.cover.id;u.coverThreatId=threat.id;u.tactic='retreat';u.tacticTimer=TACTICS.retreatTime;u.retreatCooldown=TACTICS.retreatCooldown;this.event('retreat',u)}
   }
   // Nearby ready allies announce a coordinated charge before moving faster.
   for(const u of live){if(u.tactic!=='advance'||u.tacticCooldown>0)continue;
@@ -124,23 +276,23 @@ export class Battle {
  }
  step(dt){
   if(this.result||this.paused||!Number.isFinite(dt))return;dt=clamp(dt,0,.1);this.time+=dt;this.supply=Math.min(160,this.supply+7*dt);this.cooldowns=this.cooldowns.map(v=>Math.max(0,v-dt));this.itemCooldown=Math.max(0,this.itemCooldown-dt);
+  this.effects=this.effects.filter(e=>(e.life-=dt)>0);
+  for(const u of this.units){u.flash=Math.max(0,u.flash-dt);u.healFlash=Math.max(0,(u.healFlash||0)-dt)}
+  this.updateCombat();
   this.updateTactics(dt);
   this.enemyClock-=dt;if(this.enemyClock<=0){const l=LEVELS[this.level-1],n=this.enemyIndex++;this.spawn(l.pattern[n%l.pattern.length],1,[80,200,320,145,255][n%5]);this.enemyClock=l.interval*Math.max(.68,1-this.time/400)}
-  for(const u of this.units){if(u.hp<=0)continue;const c=UNITS[u.type];u.clock-=dt;u.flash=Math.max(0,u.flash-dt);let target=null,dist=Infinity;
+  for(const u of this.units){if(u.hp<=0)continue;const c=UNITS[u.type];u.clock-=dt;let target=null,dist=Infinity;
    if(u.tactic==='shout'){u.walking=false;continue}
-   if(u.tactic==='rally'&&u.rallyPoint){const dx=u.rallyPoint.x-u.x,dy=u.rallyPoint.y-u.y,d=Math.hypot(dx,dy);if(d>3){const move=Math.min(c.speed*dt,d-3);u.x+=dx/d*move;u.y+=dy/d*move;u.walking=true}else u.walking=false;continue}
-   if(u.tactic==='retreat'&&u.retreatPoint){const dx=u.retreatPoint.x-u.x,dy=u.retreatPoint.y-u.y,d=Math.hypot(dx,dy);if(d>0){const move=Math.min(c.speed*dt,d);u.x+=dx/d*move;u.y+=dy/d*move;u.walking=true}continue}
+   if(u.tactic==='rally'&&u.rallyPoint){this.moveUnit(u,u.rallyPoint.x,u.rallyPoint.y,dt,c.speed,3);continue}
+   if(u.tactic==='retreat'&&u.retreatPoint){this.moveUnit(u,u.retreatPoint.x,u.retreatPoint.y,dt,c.speed);continue}
    // Healers prioritize an injured nearby ally, but can still fight alone.
-   if(u.type===6&&u.clock<=0){let ally=null,missing=0;for(const v of this.units){if(v.side!==u.side||v.hp<=0||v===u||Math.hypot(v.x-u.x,v.y-u.y)>190)continue;const deficit=v.maxHp-v.hp;if(deficit>missing){ally=v;missing=deficit}}if(ally&&missing>=8){const healed=Math.min(missing,25*(u.maxHp/UNITS[6].hp));ally.hp+=healed;u.clock=c.rate;u.walking=false;this.effects.push({x:u.x,y:u.y,toX:ally.x,toY:ally.y,life:.22,side:u.side,type:u.type,heal:Math.round(healed)});continue}}
+   if(u.type===6&&u.clock<=0){let ally=null,missing=0;for(const v of this.units){if(v.side!==u.side||v.hp<=0||v===u||Math.hypot(v.x-u.x,v.y-u.y)>190)continue;const deficit=v.maxHp-v.hp;if(deficit>missing){ally=v;missing=deficit}}if(ally&&missing>=8){u.clock=c.rate;u.walking=false;this.startAttack(u,ally,{heal:true});continue}}
    for(const v of this.units){if(v.side===u.side||v.hp<=0)continue;const d=Math.hypot(v.x-u.x,v.y-u.y);if(d<dist){dist=d;target=v}}
    const baseX=u.side?70:1730,baseY=200,baseDist=Math.hypot(baseX-u.x,baseY-u.y);let tx,ty,d;
    if(target){tx=target.x;ty=target.y;d=dist}else{tx=baseX;ty=baseY;d=baseDist}
    let followingWaypoint=false;if(u.waypoint){const wd=Math.hypot(u.waypoint.x-u.x,u.waypoint.y-u.y);if(wd<22)u.waypoint=null;else if(!target||dist>c.range){tx=u.waypoint.x;ty=u.waypoint.y;d=wd;followingWaypoint=true}}
    const attackRange=followingWaypoint?15:target?c.range:c.range+30;
-   if(d>attackRange+.01){const move=Math.min(c.speed*(u.tactic==='charge'?TACTICS.chargeSpeed:1)*dt,d-attackRange);let vx=(tx-u.x)/d,vy=(ty-u.y)/d;
-    // Deflect around an obstacle on the current path, preserving free 2-D movement.
-    for(const rock of this.covers){if(rock.hp<=0||(target&&!followingWaypoint&&dist<c.range+50))continue;const rx=rock.x-u.x,ry=rock.y-u.y,forward=rx*vx+ry*vy,across=rx*vy-ry*vx;if(forward>0&&forward<58&&Math.abs(across)<36){const sign=across===0?(u.id%2?1:-1):Math.sign(across);vx+=-vy*sign*1.2;vy+=(tx-u.x)/d*sign*1.2;const length=Math.hypot(vx,vy);vx/=length;vy/=length;break}}
-    u.x=clamp(u.x+vx*move,35,1765);u.y=clamp(u.y+vy*move,35,365);u.walking=move>0}else{u.walking=false;if(u.clock<=0){u.clock=c.rate;if(target){this.damage(u,target);if(u.type===7)for(const v of this.units){if(v!==target&&v.side!==u.side&&v.hp>0&&Math.hypot(v.x-target.x,v.y-target.y)<=65)this.damage(u,v,.45)}}else{this.base[1-u.side]=Math.max(0,this.base[1-u.side]-u.atk);this.effects.push({x:u.x,y:u.y,toX:baseX,toY:baseY,life:.22,side:u.side,type:u.type,damage:Math.round(u.atk)})}}}
+   if(d>attackRange+.01){if(u.tactic==='cover')u.walking=false;else this.moveUnit(u,tx,ty,dt,c.speed*(u.tactic==='charge'?TACTICS.chargeSpeed:1),attackRange)}else{u.walking=false;if(u.clock<=0){u.clock=c.rate;this.startAttack(u,target)}}
   }
   // Only coordinated charge-mates repel one another, so converging on one
   // target doesn't turn the formation back into a single stacked sprite.
@@ -154,7 +306,7 @@ export class Battle {
    const push=(TACTICS.formationSeparation-d)/2,nx=dx/d,ny=dy/d;
    a.x=clamp(a.x-nx*push,35,1765);a.y=clamp(a.y-ny*push,35,365);b.x=clamp(b.x+nx*push,35,1765);b.y=clamp(b.y+ny*push,35,365);
   }
-  this.units=this.units.filter(u=>{if(u.hp<=0){if(u.side)this.kills++;return false}return true});this.effects=this.effects.filter(e=>(e.life-=dt)>0).slice(-40);
+  this.units=this.units.filter(u=>{if(u.hp<=0){if(u.side)this.kills++;return false}return true});this.effects=this.effects.slice(-40);
   if(this.base[0]<=0)this.result='lose';else if(this.base[1]<=0)this.result='win';else if(this.time>=180)this.result='lose';
  }
 }

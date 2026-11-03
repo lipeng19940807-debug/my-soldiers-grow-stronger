@@ -27,8 +27,8 @@ test('cover angles, shield armor, scout bonus and splash are meaningful',()=>{
  b.covers=[{id:1,x:400,y:220,hp:100,maxHp:100,angle:Math.PI/2}];a.type=1;a.x=400;a.y=300;v.x=400;v.y=200;d=b.damage(a,v);assert.ok(d.absorbed>0);
 });
 test('healers restore allies and grenadiers hit clustered enemies',()=>{
- let b=new Battle(1,profile());b.enemyClock=999;b.initial(6,200);b.initial(0,220);let [healer,ally]=b.units;ally.hp-=50;healer.clock=0;b.step(.1);assert.ok(ally.hp>ally.maxHp-50);assert.ok(b.effects.some(e=>e.heal>0));
- b=new Battle(1,profile());b.enemyClock=999;b.covers=[];b.initial(7,200);b.spawn(0,1,200);b.spawn(0,1,220);const [gun,e1,e2]=b.units;gun.x=400;e1.x=e2.x=500;gun.clock=0;b.step(.1);assert.ok(e1.hp<e1.maxHp);assert.ok(e2.hp<e2.maxHp);
+ let b=new Battle(1,profile());b.enemyClock=999;b.initial(6,200);b.initial(0,220);let [healer,ally]=b.units;ally.hp-=50;healer.clock=0;for(let i=0;i<20&&ally.hp<=ally.maxHp-50;i++)b.step(.1);assert.ok(ally.hp>ally.maxHp-50);assert.ok(b.effects.some(e=>e.heal>0));
+ b=new Battle(1,profile());b.enemyClock=999;b.covers=[];b.initial(7,200);b.spawn(0,1,200);b.spawn(0,1,220);const [gun,e1,e2]=b.units;gun.x=400;e1.x=e2.x=500;gun.clock=0;for(let i=0;i<20&&e1.hp===e1.maxHp;i++)b.step(.1);assert.ok(e1.hp<e1.maxHp);assert.ok(e2.hp<e2.maxHp);
 });
 test('waypoints apply to future reinforcements only; stage patterns vary',()=>{
  const b=new Battle(1,profile());b.initial(0,200);assert.ok(b.setRally(500,90));assert.ok(b.spawn(0,0,200));assert.deepEqual(b.units[1].waypoint,{x:500,y:90});assert.equal(b.units[0].waypoint,null);assert.equal(b.setRally(1700,20),false);assert.ok(new Set(LEVELS.map(l=>l.pattern.join(','))).size>=8);
@@ -37,7 +37,7 @@ test('consumables settle exactly once and never turn negative',async()=>{
  const {reward}=await import('../src/game.js');const p=fresh(),b=new Battle(1,p,'items');assert.ok(b.useItem('crate'));b.result='lose';reward(p,b);assert.equal(p.items.crate,0);assert.equal(reward(p,b),null);assert.equal(p.items.crate,0);
 });
 test('hurt soldiers retreat to cover, time out and advance with cooldown',()=>{
- const b=new Battle(1,profile(),'t',{seed:1});b.enemyClock=999;b.covers=[{id:0,x:430,y:200,hp:120,maxHp:120,angle:0}];b.initial(0,200);b.spawn(0,1,200);let [a,e]=b.units;a.x=400;a.hp=a.maxHp*.5;e.x=550;
+ const b=new Battle(1,profile(),'t',{seed:1});b.enemyClock=999;b.covers=[{id:0,x:330,y:200,hp:120,maxHp:120,angle:0}];b.initial(0,200);b.spawn(0,1,200);let [a,e]=b.units;a.x=400;a.hp=a.maxHp*.5;e.x=550;
  b.step(.1);assert.equal(a.tactic,'retreat');assert.ok(b.events.some(e=>e.kind==='retreat'));assert.ok(a.retreatCooldown>0);
  for(let i=0;i<35;i++)b.step(.1);assert.notEqual(a.tactic,'retreat');assert.ok(a.retreatCooldown>0);
 });

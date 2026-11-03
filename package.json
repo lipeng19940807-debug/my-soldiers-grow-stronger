@@ -5,6 +5,6 @@
   "scripts": {
     "dev": "node scripts/serve.mjs",
     "build": "node scripts/build.mjs",
-    "test": "node --test tests/world.test.mjs tests/battle-expanded.test.mjs tests/progression.test.mjs tests/profile.test.mjs tests/save.test.mjs tests/cover-planner.test.mjs"
+    "test": "node --test tests/world.test.mjs tests/battle-expanded.test.mjs tests/progression.test.mjs tests/profile.test.mjs tests/save.test.mjs tests/cover-planner.test.mjs tests/combat-animation.test.mjs tests/cover-retreat.test.mjs"
   }
 }
