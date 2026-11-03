@@ -1,68 +1,59 @@
-export const UNITS=[{name:'大刀队',role:'近战 · 高生命',cost:22,hp:110,atk:22,range:28,speed:38,rate:.9,cd:1.4},{name:'步枪队',role:'远程 · 稳定输出',cost:36,hp:62,atk:15,range:230,speed:30,rate:1.15,cd:2.2},{name:'机枪队',role:'压制 · 快速连射',cost:62,hp:85,atk:8,range:260,speed:22,rate:.28,cd:4}];
+// Shared campaign data and a continuous, side-view battlefield simulation.
+export const UNITS=[
+ {name:'刀兵',role:'近战 · 突击',cost:22,hp:145,atk:25,range:34,speed:105,rate:.9,cd:1.4},
+ {name:'弓兵',role:'远程 · 输出',cost:36,hp:82,atk:19,range:260,speed:79,rate:1.1,cd:2.2},
+ {name:'盾兵',role:'防御 · 护阵',cost:45,hp:250,atk:17,range:36,speed:68,rate:1.05,cd:2.8},
+ {name:'修仙兵',role:'修仙 · 灵力',cost:64,hp:115,atk:32,range:290,speed:92,rate:1.1,cd:4},
+ {name:'科技兵',role:'科技 · 火力',cost:64,hp:105,atk:17,range:310,speed:84,rate:.48,cd:4}
+];
 const names=['山口前哨','土路遭遇','穿过麦田','山村守望','机枪阵地','补给争夺','侧翼突袭','石桥争夺','精锐来袭','夺回山口'];
-export const LEVELS=names.map((name,i)=>({id:i+1,name,base:160+i*38,interval:4.8-i*.14,enemyScale:.7+i*.055,pattern:i<2?[0,0,1]:i<4?[0,1,0,1]:i<6?[0,1,2,0]:i<8?[1,0,2,1]:[0,2,1,2,0],gold:55+i*13,xp:30+i*8,desc:['敌军步兵较少，熟悉召兵与推进','步枪手加入，近战在前保护后排','敌军更频繁，保持兵力不断档','远程交替出击，混合编队推进','机枪压制，使用大刀队吸引火力','摧毁补给点，奖励更多金币','敌军节奏加快，及时补充前排','火力交错，先攒军需再集中出兵','精锐增援，升级后再来挑战','敌军主阵地，三兵种协同突破'][i]}));
+export const LEVELS=names.map((name,i)=>({id:i+1,name,base:380+i*52,interval:4.7-i*.16,enemyScale:.68+i*.06,pattern:i<2?[0,0,1]:i<5?[0,1,2,0]:[0,2,1,2,0],gold:55+i*13,xp:30+i*8,desc:'击破敌方基地，守住我方阵地'}));
 export function fresh(){return {schema:1,revision:0,gold:160,xp:0,cleared:[],wins:Array(10).fill(0),upgrades:[0,0,0],tech:0,items:{medkit:2,crate:1},lastBattle:null,updated:Date.now()}}
-export function unitAvailable(p,i){return i===0||(i===1&&p.cleared.includes(1))||(i===2&&p.cleared.includes(3))}
-export function rank(p){return 1+Math.floor(p.xp/120)}
+export function unitAvailable(p,i){if(!Number.isInteger(i)||i<0||i>=UNITS.length)return false;if(i<3)return true;return i===3?(p.branch==='cultivation'||p.branch==='fusion'):(p.branch==='technology'||p.branch==='fusion')}
+export function rank(p){return 1+Math.floor((p.xp||0)/120)}
 export function unlocked(p){return Math.min(10,p.cleared.length+1)}
-export function upgradeCost(p,i){return 65+p.upgrades[i]*45}
-export function upgrade(p,i){let cost=upgradeCost(p,i);if(!Number.isInteger(i)||i<0||i>2||p.upgrades[i]>=10||p.gold<cost)return false;p.gold-=cost;p.upgrades[i]++;return true}
-export function reward(p,b){if(!b.result||b.claimed||p.lastBattle===b.id)return null;b.claimed=true;p.lastBattle=b.id;let l=LEVELS[b.level-1],first=!p.cleared.includes(b.level),win=b.result==='win';let gold=win?l.gold+(first?40:0):12,xp=win?l.xp:8;p.gold+=gold;p.xp+=xp;let item=null;if(win){p.wins[b.level-1]++;if(first){p.cleared.push(b.level);p.cleared.sort((a,b)=>a-b)}item=p.wins[b.level-1]%2===0?'crate':'medkit';p.items[item]++}return {gold,xp,first:first&&win,item,win}}
-export const LANES=['上路','中路','下路'];
+export function upgradeCost(p,i){return 65+(p.upgrades[i]||0)*45}
+export function upgrade(p,i){if(!Number.isInteger(i)||i<0||i>2)return false;const cost=upgradeCost(p,i);if(p.upgrades[i]>=10||p.gold<cost)return false;p.gold-=cost;p.upgrades[i]++;return true}
+export function reward(p,b){if(!b.result||b.claimed||p.lastBattle===b.id)return null;b.claimed=true;p.lastBattle=b.id;const l=LEVELS[b.level-1],first=!p.cleared.includes(b.level),win=b.result==='win',gold=win?l.gold+(first?40:0):12,xp=win?l.xp:8;p.gold+=gold;p.xp+=xp;let item=null;if(win){p.wins[b.level-1]++;if(first){p.cleared.push(b.level);p.cleared.sort((a,b)=>a-b)}item=p.wins[b.level-1]%2===0?'crate':'medkit';p.items[item]++}return {gold,xp,first:first&&win,item,win}}
 export const COVER_REDUCTION=.6;
+export const WORLD_WIDTH=1800,WORLD_HEIGHT=400;
+const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
 let uid=0;
-export class Battle{
+export class Battle {
  constructor(level,p,id=globalThis.crypto?.randomUUID?.()||String(Date.now())){
-  this.id=id;this.level=level;this.profile=structuredClone(p);this.time=0;this.supply=70;
-  this.base=[500,LEVELS[level-1].base];this.posts=[[167,166,167],Array(3).fill(Math.round(LEVELS[level-1].base*.65))];this.maxPosts=this.posts.map(a=>[...a]);this.base=this.posts.map(a=>a.reduce((n,v)=>n+v,0));this.maxBase=[...this.base];this.units=[];this.effects=[];this.cooldowns=[0,0,0];
-  this.enemyClock=2;this.enemyIndex=0;this.result=null;this.paused=false;this.kills=0;this.itemCooldown=0;this.usedItems={medkit:0,crate:0};this.claimed=false;
-  this.covers=LANES.flatMap((_,lane)=>[0,1].map(side=>({id:lane*2+side,lane,side,x:side?1000-[420,450,410][lane]:[420,450,410][lane],hp:120,maxHp:120,occupant:null})));
-  this.lanePattern=level<=2?[1,1,0,1,2]:level<=5?[0,1,2,1,0,2]:[2,0,1,2,1,0];
+  this.id=id;this.level=clamp(Math.trunc(level)||1,1,10);this.profile=structuredClone(p);this.time=0;this.supply=100;
+  this.maxBase=[650,LEVELS[this.level-1].base];this.base=[...this.maxBase];this.units=[];this.effects=[];this.cooldowns=UNITS.map(()=>0);
+  this.covers=[{x:480,y:100},{x:620,y:285},{x:970,y:165},{x:1200,y:310},{x:1370,y:75}].map((c,id)=>({...c,id,hp:120,maxHp:120}));
+  this.enemyClock=3;this.enemyIndex=0;this.result=null;this.paused=false;this.claimed=false;this.kills=0;this.itemCooldown=0;this.usedItems={medkit:0,crate:0};
  }
- spawn(type,side=0,lane=1){
-  const c=UNITS[type];if(!c||![0,1].includes(side)||!Number.isInteger(lane)||lane<0||lane>2||this.result||this.paused)return false;
-  const group=this.units.filter(u=>u.side===side&&u.hp>0),onLane=group.filter(u=>u.lane===lane);
-  if(group.length>=18||onLane.length>=6||onLane.some(u=>u.type===type&&Math.abs(u.x-(side?910:90))<45))return false;
-  if(side===0&&(!unitAvailable(this.profile,type)||this.cooldowns[type]>0||this.supply<c.cost))return false;
-  if(side===0){this.supply-=c.cost;this.cooldowns[type]=c.cd}
-  const scale=side?LEVELS[this.level-1].enemyScale:1+this.profile.upgrades[type]*.14+(rank(this.profile)-1)*.025;
-  this.units.push({id:uid++,type,side,lane,x:side?910:90,hp:c.hp*scale,maxHp:c.hp*scale,atk:c.atk*scale,clock:.1,flash:0,walking:true,coverId:null,coverWait:0,passedCover:false});return true;
+ spawn(type,side=0,y=200,free=false){
+  const c=UNITS[type];if(!c||![0,1].includes(side)||!Number.isFinite(y)||this.result||this.paused)return false;
+  if(this.units.filter(u=>u.side===side&&u.hp>0).length>=24)return false;
+  if(!side&&!unitAvailable(this.profile,type))return false;
+  if(!side&&!free&&(this.cooldowns[type]>0||this.supply<c.cost))return false;
+  if(!side&&!free){this.supply-=c.cost;this.cooldowns[type]=c.cd}
+  const scale=side?LEVELS[this.level-1].enemyScale:1+(this.profile.upgrades[type<3?type:type-2]||0)*.14+(rank(this.profile)-1)*.025;
+  this.units.push({id:uid++,type,side,x:side?1700:100,y:clamp(y,35,365),hp:c.hp*scale,maxHp:c.hp*scale,atk:c.atk*scale,clock:.1,flash:0,walking:true});return true;
  }
- useItem(type){if(!['medkit','crate'].includes(type)||this.result||this.paused||this.itemCooldown>0||this.profile.items[type]-this.usedItems[type]<=0)return false;this.usedItems[type]++;this.itemCooldown=5;if(type==='medkit'){this.posts[0]=this.posts[0].map((hp,i)=>hp<=0?0:Math.min(this.maxPosts[0][i],hp+140/3));this.base[0]=this.posts[0].reduce((n,v)=>n+v,0);this.units.filter(u=>!u.side).forEach(u=>u.hp=Math.min(u.maxHp,u.hp+70))}else this.supply=Math.min(160,this.supply+65);return true}
- releaseCover(u){if(u.coverId!==null){const c=this.covers[u.coverId];if(c?.occupant===u.id)c.occupant=null;u.coverId=null}}
+ initial(type,y=200){return this.spawn(type,0,y,true)}
+ useItem(type){if(!['medkit','crate'].includes(type)||this.result||this.paused||this.itemCooldown>0||this.profile.items[type]-this.usedItems[type]<=0)return false;this.usedItems[type]++;this.itemCooldown=5;if(type==='medkit'){this.base[0]=Math.min(this.maxBase[0],this.base[0]+140);this.units.filter(u=>!u.side).forEach(u=>u.hp=Math.min(u.maxHp,u.hp+70))}else this.supply=Math.min(160,this.supply+65);return true}
  damage(attacker,target){
-  let damage=attacker.atk,absorbed=0,broken=false;const cover=target.coverId!==null?this.covers[target.coverId]:null;
-  const frontal=target.side===0?attacker.x>target.x:attacker.x<target.x;
-  if(cover&&cover.hp>0&&attacker.type!==0&&frontal){absorbed=Math.min(cover.hp,damage*COVER_REDUCTION);cover.hp-=absorbed;damage-=absorbed;if(cover.hp<=.001){cover.hp=0;broken=true;this.releaseCover(target)}}
-  target.hp-=damage;target.flash=.1;
-  this.effects.push({x:attacker.x,to:target.x,lane:target.lane,side:attacker.side,type:attacker.type,life:.23,damage:Math.round(damage),covered:absorbed>0,broken});
-  if(target.hp<=0)this.releaseCover(target);return {damage,absorbed,broken};
+  let damage=attacker.atk,absorbed=0;let cover=null;
+  if(UNITS[attacker.type].range>60){cover=this.covers.find(c=>c.hp>0&&Math.hypot(c.x-target.x,c.y-target.y)<50&&(attacker.x-target.x)*(c.x-target.x)>0)}
+  if(cover){absorbed=Math.min(cover.hp,damage*COVER_REDUCTION);cover.hp-=absorbed;damage-=absorbed}
+  target.hp-=damage;target.flash=.1;this.effects.push({x:attacker.x,y:attacker.y,toX:target.x,toY:target.y,life:.22,side:attacker.side,type:attacker.type,damage:Math.round(damage),covered:absorbed>0});return {damage,absorbed,broken:!!cover&&cover.hp<=0};
  }
  step(dt){
-  if(this.result||this.paused)return;dt=Math.max(0,Math.min(dt,.1));this.time+=dt;this.supply=Math.min(160,this.supply+7*dt);this.cooldowns=this.cooldowns.map(v=>Math.max(0,v-dt));this.itemCooldown=Math.max(0,this.itemCooldown-dt);
-  this.enemyClock-=dt;if(this.enemyClock<=0){const l=LEVELS[this.level-1],n=this.enemyIndex++;let lane=this.lanePattern[n%this.lanePattern.length];if(this.posts[0][lane]<=0)lane=this.posts[0].findIndex(hp=>hp>0);if(lane>=0)this.spawn(l.pattern[n%l.pattern.length],1,lane);this.enemyClock=l.interval*Math.max(.65,1-this.time/350)}
-  for(const cover of this.covers){if(cover.occupant!==null&&!this.units.some(u=>u.id===cover.occupant&&u.hp>0&&u.coverId===cover.id))cover.occupant=null}
-  const groups=LANES.map((_,lane)=>this.units.filter(u=>u.lane===lane&&u.hp>0));
-  for(const laneUnits of groups){
-   const ordered=[...laneUnits].sort((a,b)=>a.side-b.side||(a.side?a.x-b.x:b.x-a.x));
-   for(const u of ordered){
-    if(u.hp<=0)continue;const c=UNITS[u.type],dir=u.side?-1:1;u.clock-=dt;u.flash=Math.max(0,u.flash-dt);
-    let target=null,dist=Infinity;for(const v of laneUnits){if(v.hp<=0||v.side===u.side)continue;const d=Math.abs(v.x-u.x);if(d<dist){dist=d;target=v}}
-    const ownCover=this.covers[u.lane*2+u.side],stand=ownCover.x-dir*20;
-    if(u.coverId!==null&&ownCover.hp<=0)this.releaseCover(u);
-    if(u.coverId!==null){if(dist>c.range){u.coverWait+=dt;if(u.coverWait>3){this.releaseCover(u);u.passedCover=true}}else u.coverWait=0}
-    const canTake=u.type>0&&!u.passedCover&&ownCover.hp>0&&(ownCover.occupant===null||ownCover.occupant===u.id)&&(stand-u.x)*dir>=-2&&dist>45;
-    const approachingCover=canTake&&u.coverId===null;
-    if(approachingCover&&Math.abs(stand-u.x)<=c.speed*dt+1){u.x=stand;u.coverId=ownCover.id;ownCover.occupant=u.id;u.coverWait=0}
-    const baseX=u.side?65:935,atBase=Math.abs(baseX-u.x)<=c.range;
-    let move=u.coverId===null&&((approachingCover&&Math.abs(stand-u.x)>1)||(dist>c.range&&!atBase));
-    if(move){let step=c.speed*dt;const sameFile=laneUnits.filter(v=>v.hp>0&&v.side===u.side&&(v.type===0)===(u.type===0)&&(v.x-u.x)*dir>0);for(const v of sameFile)step=Math.min(step,Math.max(0,(v.x-u.x)*dir-52));if(approachingCover)step=Math.min(step,Math.max(0,(stand-u.x)*dir));u.x+=dir*step;u.walking=step>0.01}else u.walking=false;
-    // A moving soldier first reaches cover. Queued shooters can still fire in range.
-    if(!u.walking&&u.clock<=0){if(target&&dist<=c.range){u.clock=c.rate;this.damage(u,target)}else if(atBase&&this.posts[1-u.side][u.lane]>0){u.clock=c.rate;this.posts[1-u.side][u.lane]=Math.max(0,this.posts[1-u.side][u.lane]-u.atk);this.effects.push({x:u.x,to:baseX,lane:u.lane,side:u.side,type:u.type,life:.23,damage:Math.round(u.atk),covered:false})}}
-    if((u.x-stand)*dir>2&&u.coverId===null)u.passedCover=true;
-   }
+  if(this.result||this.paused||!Number.isFinite(dt))return;dt=clamp(dt,0,.1);this.time+=dt;this.supply=Math.min(160,this.supply+7*dt);this.cooldowns=this.cooldowns.map(v=>Math.max(0,v-dt));this.itemCooldown=Math.max(0,this.itemCooldown-dt);
+  this.enemyClock-=dt;if(this.enemyClock<=0){const l=LEVELS[this.level-1],n=this.enemyIndex++;this.spawn(l.pattern[n%l.pattern.length],1,[80,200,320,145,255][n%5]);this.enemyClock=l.interval*Math.max(.68,1-this.time/400)}
+  for(const u of this.units){if(u.hp<=0)continue;const c=UNITS[u.type];u.clock-=dt;u.flash=Math.max(0,u.flash-dt);let target=null,dist=Infinity;
+   for(const v of this.units){if(v.side===u.side||v.hp<=0)continue;const d=Math.hypot(v.x-u.x,v.y-u.y);if(d<dist){dist=d;target=v}}
+   const baseX=u.side?70:1730,baseY=200,baseDist=Math.hypot(baseX-u.x,baseY-u.y);let tx,ty,d;
+   if(target){tx=target.x;ty=target.y;d=dist}else{tx=baseX;ty=baseY;d=baseDist}
+   const attackRange=target?c.range:c.range+30;
+   if(d>attackRange){const move=Math.min(c.speed*dt,d-attackRange);u.x=clamp(u.x+(tx-u.x)/d*move,35,1765);u.y=clamp(u.y+(ty-u.y)/d*move,35,365);u.walking=move>0}else{u.walking=false;if(u.clock<=0){u.clock=c.rate;if(target)this.damage(u,target);else{this.base[1-u.side]=Math.max(0,this.base[1-u.side]-u.atk);this.effects.push({x:u.x,y:u.y,toX:baseX,toY:baseY,life:.22,side:u.side,type:u.type,damage:Math.round(u.atk)})}}}
   }
-  this.units=this.units.filter(u=>{if(u.hp<=0){this.releaseCover(u);if(u.side)this.kills++;return false}return true});this.effects=this.effects.filter(e=>(e.life-=dt)>0).slice(-24);
-  this.base=this.posts.map(a=>a.reduce((n,v)=>n+v,0));if(this.base[0]<=0)this.result='lose';else if(this.base[1]<=0)this.result='win';else if(this.time>=180)this.result='lose';
+  this.units=this.units.filter(u=>{if(u.hp<=0){if(u.side)this.kills++;return false}return true});this.effects=this.effects.filter(e=>(e.life-=dt)>0).slice(-40);
+  if(this.base[0]<=0)this.result='lose';else if(this.base[1]<=0)this.result='win';else if(this.time>=180)this.result='lose';
  }
 }
