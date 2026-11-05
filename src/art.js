@@ -14,7 +14,7 @@ export function drawBattlefield(c,{camera=0,visible=1800,battle}){
  for(let i=0;i<125;i++){const x=(i*137+23)%1800,y=(i*83+19)%390;if(x<camera-30||x>camera+visible+30)continue;line(c,x,y,x+4+(i%5),y+(i%3)-1);if(i%7===0){c.beginPath();c.ellipse(x+13,y+7,9,2,0,0,Math.PI*2);c.stroke()}}
  for(let i=0;i<20;i++){const x=(i*193+100)%1800,y=35+(i*89)%330;if(x<camera-35||x>camera+visible+35)continue;if(i%3===0)rock(c,x,y,.38);else{c.strokeStyle='#948a7a';c.lineWidth=.8;line(c,x-4,y,x-1,y-4);line(c,x-1,y-4,x+1,y);line(c,x+1,y,x+5,y-3)}}
  tent(c,80,218,0,.82);tent(c,1720,218,1,.82);
- if(battle?.covers)for(const cv of battle.covers){const alive=cv.hp>0;if(cv.x<camera-45||cv.x>camera+visible+45)continue;c.save();c.translate(cv.x,cv.y);c.rotate((cv.angle||0)+Math.PI/2);fence(c,0,0,1,!alive);c.restore();if(alive){c.fillStyle=INK;c.fillRect(cv.x-19,cv.y-30,38,4);c.fillStyle='#d9ccb0';c.fillRect(cv.x-18,cv.y-29,36*Math.max(0,cv.hp/cv.maxHp),2)}}
+ if(battle?.covers)for(const cv of battle.covers){const alive=cv.hp>0;if(cv.x<camera-45||cv.x>camera+visible+45)continue;c.save();c.translate(cv.x,cv.y);c.rotate((cv.angle||0)+Math.PI/2);if(cv.material==='stone'){rock(c,-13,2,.78);if(alive)rock(c,14,-3,.9);else rock(c,15,4,.45)}else fence(c,0,0,1,!alive);c.restore();if(alive){c.fillStyle=INK;c.fillRect(cv.x-19,cv.y-30,38,4);c.fillStyle='#d9ccb0';c.fillRect(cv.x-18,cv.y-29,36*Math.max(0,cv.hp/cv.maxHp),2)}}
  c.restore();
 }
 /** Draw one combatant at u.x,u.y in the currently transformed world space.
@@ -29,10 +29,10 @@ export function drawUnit(c,u){
  // simulation, so the wind-up, release and recovery track combat timing.
  const action=u.action;const progress=action?Math.min(1,Math.max(0,action.elapsed/action.duration)):0;
  const swing=action?Math.sin(progress*Math.PI):0;
- c.save();c.translate(4,-3);c.rotate((u.type===0?-0.85:u.type===1?-0.6:u.type===2?-0.2:u.type===5?-0.65:u.type===7?-0.55:-0.2)*swing);
+ c.save();c.translate(4,-3);c.rotate(([0,8,9].includes(u.type)?-0.85:[1,12].includes(u.type)?-0.6:u.type===5?-0.65:u.type===7?-0.55:-0.2)*swing);
  line(c,0,0,12,-4);
  if(u.type===0){ // A wooden club, not a blade.
-  c.fillStyle='#8e7258';c.beginPath();c.moveTo(10,-6);c.lineTo(24,-17);c.quadraticCurveTo(30,-20,30,-13);c.lineTo(14,-2);c.closePath();c.fill();c.stroke();line(c,23,-15,26,-12)
+  c.fillStyle='#8e7258';c.beginPath();c.moveTo(10,-6);c.lineTo(24,-17);c.quadraticCurveTo(30,-20,30,-13);c.lineTo(14,-2);c.closePath();c.fill();c.stroke();line(c,23,-15,26,-12);if(u.weaponTier){c.fillStyle=u.weaponTier===2?'#a9aaa0':'#766d61';c.fillRect(24,-16,5,5);c.strokeRect(24,-16,5,5)}
  }else if(u.type===1){ // Sling and the stone it launches.
   line(c,11,-5,18,-13);line(c,11,-5,19,0);c.fillStyle='#887e70';c.beginPath();c.arc(19,-13,3,0,Math.PI*2);c.fill();c.stroke()
  }else if(u.type===2){c.fillStyle='#b7a588';c.beginPath();c.moveTo(10,-8);c.lineTo(18,-6);c.lineTo(17,7);c.lineTo(12,10);c.lineTo(7,4);c.closePath();c.fill();c.stroke();line(c,13,-5,13,6)
@@ -40,9 +40,23 @@ export function drawUnit(c,u){
  }else if(u.type===4){c.fillStyle='#6c6558';c.fillRect(10-3*swing,-8,17,4);c.strokeRect(10-3*swing,-8,17,4);line(c,17,-4,14,2);if(swing>.65){c.fillStyle='#f5cb7d';c.beginPath();c.arc(29,-6,3,0,Math.PI*2);c.fill()}
  }else if(u.type===5){line(c,11,-4,20,-9);c.fillStyle='#d3c7b4';c.beginPath();c.moveTo(19,-10);c.lineTo(27,-13);c.lineTo(22,-7);c.closePath();c.fill();c.stroke();line(c,-11,-6,-16,-10)
  }else if(u.type===6){c.fillStyle='#e1d3b8';c.fillRect(10,-13,10,10);c.strokeRect(10,-13,10,10);c.strokeStyle='#a45f55';line(c,15,-11,15,-5);line(c,12,-8,18,-8)
+ }else if(u.type===8||u.type===9){
+  line(c,9,-4,25,-17);c.fillStyle=u.weaponTier===2?'#a7a99f':'#777166';c.beginPath();
+  if(u.type===8){c.moveTo(21,-14);c.lineTo(18,-23);c.lineTo(29,-29);c.lineTo(33,-17)}
+  else{c.moveTo(20,-23);c.lineTo(34,-18);c.lineTo(31,-11);c.lineTo(18,-14)}
+  c.closePath();c.fill();c.stroke();
+ }else if(u.type===10||u.type===11){
+  line(c,3,2,31,-10);c.fillStyle=u.weaponTier===2?'#bdbdaf':'#918475';c.beginPath();c.moveTo(29,-12);c.lineTo(38,-13);c.lineTo(31,-8);c.closePath();c.fill();c.stroke();
+ }else if(u.type===12){
+  c.beginPath();c.moveTo(12,-4);c.quadraticCurveTo(23,-8,23,-20);c.stroke();c.fillStyle='#a69a86';c.beginPath();c.arc(23,-21,3,0,Math.PI*2);c.fill();c.stroke();
+ }else if(u.type===13){
+  c.beginPath();c.moveTo(18,-24);c.quadraticCurveTo(32,-9,18,7);c.stroke();line(c,18,-24,16-6*swing,-8);line(c,16-6*swing,-8,18,7);line(c,15-6*swing,-8,31,-8);
  }else{c.fillStyle='#655d51';c.beginPath();c.arc(16,-8,6,0,Math.PI*2);c.fill();c.stroke();line(c,16,-14,19,-17)}
  c.restore();
- c.restore();if(Number.isFinite(u.hp)&&u.maxHp>0){c.fillStyle=INK;c.fillRect(u.x-13,u.y-31,26,4);c.fillStyle=u.side?'#c7796e':'#89a3cf';c.fillRect(u.x-12,u.y-30,24*Math.max(0,Math.min(1,u.hp/u.maxHp)),2)}
+ c.restore();if(Number.isFinite(u.hp)&&u.maxHp>0){c.fillStyle=INK;c.fillRect(u.x-13,u.y-31,26,4);c.fillStyle=u.side?'#c7796e':'#89a3cf';c.fillRect(u.x-12,u.y-30,24*Math.max(0,Math.min(1,u.hp/u.maxHp)),2);
+  if(u.type===2&&u.guardMax>0){c.fillStyle='#75614a';c.fillRect(u.x-12,u.y-27,24,2);c.fillStyle='#debd79';c.fillRect(u.x-12,u.y-27,24*u.guard/u.guardMax,2)}
+  if(u.type===11){c.fillStyle=INK;for(let i=0;i<u.ammo;i++)c.fillRect(u.x-9+i*5,u.y-27,3,2)}
+ }
 }
 /** Paint physical projectiles and compact impacts; damage is resolved by the
  * engine at impact, not by this renderer. All particles are deterministic. */
@@ -51,9 +65,18 @@ export function drawCombatEffects(c,battle,camera=0,visible=1800){
  for(const p of battle.projectiles||[]){if(p.x<camera-40||p.x>camera+visible+40)continue;const x=p.x,y=p.y-(p.z||0)-10;c.save();c.translate(x,y);c.strokeStyle=INK;c.lineWidth=1.4;
   if(p.kind==='throw'){c.fillStyle='#8f8576';c.rotate((p.progress||0)*5);c.beginPath();c.moveTo(-4,-2);c.lineTo(-2,-5);c.lineTo(3,-4);c.lineTo(5,0);c.lineTo(2,4);c.lineTo(-3,3);c.closePath();c.fill();c.stroke()}
   else if(p.kind==='bomb'){c.fillStyle='#4e4942';c.beginPath();c.arc(0,0,5,0,Math.PI*2);c.fill();c.stroke();line(c,1,-5,4,-8);c.fillStyle='#f0c581';c.fillRect(4,-9,2,2)}
+  else if(p.kind==='arrow'||p.kind==='spear'){
+   c.rotate(Math.atan2(p.toY-p.fromY,p.toX-p.fromX));line(c,-(p.kind==='spear'?13:8),0,7,0);line(c,3,-2,7,0);line(c,3,2,7,0)
+  }
   else if(p.kind==='shot'){c.fillStyle='#e7c98c';c.beginPath();c.ellipse(0,0,3,1.6,0,0,Math.PI*2);c.fill();c.stroke()}
   else if(p.kind==='heal'){c.fillStyle='#c8e0c8';c.beginPath();c.arc(0,0,4,0,Math.PI*2);c.fill();c.stroke();c.strokeStyle='#527d69';line(c,-2,0,2,0);line(c,0,-2,0,2)}
   else {c.fillStyle='#c5bad3';c.beginPath();c.arc(0,0,4,0,Math.PI*2);c.fill();c.stroke();c.strokeStyle='#e8dbec';line(c,-7,-2,-11,-3)}c.restore()
+ }
+ const fieldLabels={brace:'架矛',stagger:'破势',swap:'换位',ration:'补给伤员',escort:'接应',recover:'拾回投矛'};
+ for(const event of battle.events||[]){
+  const label=fieldLabels[event.kind];if(!label||event.x<camera-35||event.x>camera+visible+35)continue;
+  c.save();c.globalAlpha=Math.min(1,event.life*2);c.font='bold 11px sans-serif';c.textAlign='center';c.lineWidth=3;
+  c.strokeStyle=INK;c.strokeText(label,event.x,event.y-46);c.fillStyle='#f3e7c7';c.fillText(label,event.x,event.y-46);c.restore();
  }
  for(const e of battle.effects||[]){if(e.x<camera-50||e.x>camera+visible+50)continue;if(e.covered&&Number.isFinite(e.coverX)&&Number.isFinite(e.coverY)){c.save();c.strokeStyle=e.broken?'#b35349':'#7598c5';c.lineWidth=2;c.beginPath();c.arc(e.coverX,e.coverY-8,8+(1-e.life/(e.totalLife||.22))*8,0,Math.PI*2);c.stroke();c.restore()}const t=1-Math.max(0,e.life)/(e.totalLife||.22),x=e.x,y=e.y-11;c.save();c.translate(x,y);c.globalAlpha=Math.max(0,1-t);c.lineWidth=1.5;c.strokeStyle=e.kind==='heal'?'#6d9c80':e.kind==='blast'?'#a66a46':'#493b31';
   if(e.kind==='heal'){c.beginPath();c.arc(0,0,5+t*8,0,Math.PI*2);c.stroke();line(c,-3,-7-t*8,3,-7-t*8);line(c,0,-10-t*8,0,-4-t*8)}
@@ -65,11 +88,18 @@ export function drawCombatEffects(c,battle,camera=0,visible=1800){
 }
 /** Draw a camp into a 900 x 350 logical canvas. Caller sizes/scales canvas.
  * branch: none, cultivation, technology, or fusion. */
-export function drawCamp(c,branch='none'){
+export function drawCamp(c,branch='none',{era='P',firepit=false}={}){
  c.save();c.fillStyle=PAPER;c.fillRect(0,0,900,350);c.strokeStyle='#9a8f7c';c.lineWidth=1;for(let i=0;i<70;i++){let x=(i*139+10)%900,y=55+(i*73)%265;line(c,x,y,x+7,y-1)}
  rock(c,95,290,1.1);rock(c,795,305,.8);fence(c,178,248,1.2);fence(c,722,248,1.2);tent(c,450,226,0,1.65,branch);
  // Campfire and small marching figures make the home scene feel inhabited.
  c.strokeStyle=INK;c.lineWidth=3;line(c,425,298,475,311);line(c,475,298,425,311);c.fillStyle='#bf8461';c.beginPath();c.moveTo(438,302);c.lineTo(446,280);c.lineTo(451,292);c.lineTo(458,277);c.lineTo(463,303);c.closePath();c.fill();c.stroke();
+ if(firepit){
+  for(let i=-2;i<=2;i++)rock(c,450+i*11,310,.25);
+ }
+ if(era==='S'||era==='N'){
+  c.strokeStyle=INK;c.lineWidth=2.4;c.fillStyle='#a58e70';c.fillRect(580,239,60,9);c.strokeRect(580,239,60,9);line(c,590,249,585,267);line(c,629,249,636,267);
+  if(era==='N'){line(c,589,233,623,222);line(c,603,229,623,233)}else rock(c,608,235,.44);
+ }
  for(let i=0;i<5;i++)drawUnit(c,{x:235+i*35,y:285+(i%2)*12,side:0,type:i%3});
  if(branch==='technology'||branch==='fusion'){c.strokeStyle=INK;c.lineWidth=3;line(c,609,225,609,164);line(c,589,225,629,225);line(c,594,170,624,170);line(c,600,156,618,181)}
  if(branch==='cultivation'||branch==='fusion'){c.strokeStyle=INK;c.lineWidth=2;c.beginPath();c.arc(331,170,19,0,Math.PI*2);c.stroke();line(c,331,146,331,140);line(c,307,170,301,170);line(c,355,170,361,170)}

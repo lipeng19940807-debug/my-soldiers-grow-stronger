@@ -10,3 +10,73 @@
 /* Cover planning is a draft: touch-sized actions and a persistent reason line. */
 .cover-editor[hidden]{display:none}.cover-editor{flex:1;min-width:0;align-self:center;padding:2px 4px}.cover-actions{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.cover-actions button{min-height:44px;min-width:62px;padding:7px 9px;font-size:12px}.cover-actions [data-action=confirm-cover]{background:#426f9f}.cover-tools button{min-height:44px;min-width:62px}.cover-tools .active{background:#7891bb;color:#fff}.battle-bottom.is-cover .unit-bar{display:none}.battle-bottom.is-cover .command{max-width:245px;min-width:205px;justify-content:flex-end}.battle-bottom.is-cover #supply{width:100%;text-align:right}.battle-bottom.is-cover .command>button{min-height:44px}#cover-status{min-height:25px;font-size:12px;line-height:1.4;font-weight:750;color:#315f8d;padding:0 0 5px}#cover-status.invalid{color:#9c302a}.battle:has(.is-cover) .arena-tip{left:8px;transform:none;max-width:calc(100% - 174px);white-space:normal}.cover-actions button:focus-visible,.cover-tools button:focus-visible{outline:3px solid #fff4d4;outline-offset:2px}
 @media(max-width:760px){.battle-bottom.is-cover{gap:3px;padding:4px}.cover-editor{padding:0}.cover-actions{gap:4px}.cover-actions button{font-size:11px;padding:5px 7px;min-width:58px}.battle-bottom.is-cover .command{max-width:205px;min-width:190px;gap:4px}#cover-status{font-size:11px}.cover-tools button{font-size:11px;padding:5px 7px;min-width:58px}}
+
+/* The arena owns its touch gestures. Menus can still scroll and use file inputs. */
+#app{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+#app :is(input,textarea,[contenteditable]){-webkit-user-select:auto;user-select:auto;-webkit-touch-callout:default}
+#app img{-webkit-user-drag:none}
+.growth-shell{
+ display:flex;flex-direction:column;gap:8px;min-width:0;
+ padding:max(8px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));
+}
+.growth-header,.growth-tabs,.growth-workspace,.growth-training{width:min(1180px,100%);margin:0 auto}
+.growth-shell .growth-header{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;padding-bottom:7px}
+.growth-header b{display:block}
+.growth-header small{display:block;font-size:11px;font-weight:750;color:#4f4a39}
+.growth-wallet{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.growth-shell .growth-wallet span{background:#e3d4b8;border:1px solid #83755b;border-radius:6px;padding:5px 8px;font-size:12px}
+.growth-tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.growth-shell button{min-height:44px}
+.growth-shell button:focus-visible{outline:3px solid #255178;outline-offset:1px}
+.growth-tabs button{padding:3px 5px;font-size:13px;line-height:1.25}
+.growth-tabs small{display:block;color:#4f463b;font-size:10px}
+.growth-tabs button[aria-pressed=true]{background:#4a573a;color:#fff4d8}
+.growth-tabs button[aria-pressed=true] small{color:#fff4d8}
+.growth-workspace{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1.28fr) minmax(0,1fr);gap:8px}
+.growth-node-list,.growth-detail{min-width:0;min-height:0;border:2px solid #5a5040;border-radius:10px;background:#d2c3a8}
+.growth-node-list{padding:8px 10px;overflow:auto;scrollbar-gutter:stable;overscroll-behavior:contain}
+.growth-list-intro,.growth-detail p,.growth-training p{font-size:12px;line-height:1.45}
+.growth-list-intro{margin:0 0 6px;color:#4c4232}
+.growth-group{margin:0 0 8px}
+.growth-group h2,.growth-detail h3{font-size:13px;margin:0 0 5px}
+.growth-group>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.growth-node{display:flex;flex-direction:column;justify-content:center;gap:3px;padding:6px 8px;text-align:left;font-size:13px;border-width:1px;box-shadow:0 2px 0 #837659}
+.growth-node small{font-size:10px;line-height:1.25;font-weight:700}
+.growth-node.learned{background:#c5d3b1;border-color:#64734a}
+.growth-node.locked{background:#c7ba9f;color:#4d4639}
+.growth-node.unaffordable{background:#e6cca1}
+.growth-node[aria-pressed=true]{outline:2px solid #41698b;outline-offset:0;background:#e7e1cb}
+.growth-detail{display:flex;flex-direction:column;overflow:hidden;background:#e2d5bb}
+.growth-detail-body{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;padding:9px 11px}
+.growth-detail-body>[data-growth-back]{margin:0 0 6px;font-size:12px;padding:4px 7px}
+.growth-detail-head{display:flex;flex-wrap:wrap;gap:5px;justify-content:space-between;align-items:center}
+.growth-detail h2{font-size:clamp(19px,3vw,28px);margin:4px 0}
+.growth-detail p{margin:3px 0 7px}
+.growth-effect{font-weight:650}
+.growth-pill{border:1px solid #71624d;background:#e9dec7;padding:2px 6px;border-radius:99px;font-size:11px;font-weight:750}
+.growth-pill.learned,.growth-pill.available{background:#c8d8ad}
+.growth-pill.unaffordable{background:#efce9c}
+.growth-req{margin:8px 0 2px}
+.growth-req-row{display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin-bottom:6px;font-size:11px}
+.growth-req-row>span{font-weight:750;min-width:46px}
+.growth-req-row button{font-size:11px;padding:4px 7px;border-width:1px}
+.growth-req-row .met{background:#cad7b5}
+.growth-actions{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:6px;border-top:1px solid #81735a;padding:6px 8px;background:#d5c7ac}
+.growth-actions button{padding:4px 10px;font-size:13px}
+.growth-actions .growth-notice{flex:1;min-width:100px;margin:0}
+.growth-notice:empty{display:none}
+.growth-notice.error{color:#852b24;font-weight:800}
+.growth-confirm{margin-top:8px;padding:7px 8px;border:1px solid #8b784f;border-radius:7px;background:#f0dfb9}
+.growth-confirm p:last-child{margin-bottom:0}
+.growth-training .training{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.growth-training .growth-notice{margin-bottom:0}
+@media (orientation:portrait),(max-width:550px){
+ .growth-shell{overflow:auto}
+ .growth-workspace{display:flex;flex-direction:column;flex:none}
+ .growth-node-list{max-height:35vh}
+ .growth-detail{min-height:210px;overflow:visible}
+ .growth-detail-body{overflow:visible}
+ .growth-tabs button{font-size:11px}
+ .growth-wallet{gap:2px}
+ .growth-shell .growth-wallet span{padding:3px 4px;font-size:10px}
+}

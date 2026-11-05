@@ -1,5 +1,6 @@
 import {fresh} from './game.js';
-export function validate(p){const n=(v,max)=>Number.isSafeInteger(v)&&v>=0&&v<=max;return p&&p.schema===1&&n(p.revision,1e9)&&n(p.gold,1e9)&&n(p.xp,1e9)&&Array.isArray(p.upgrades)&&p.upgrades.length>=3&&p.upgrades.length<=5&&p.upgrades.every(v=>n(v,10))&&(p.branch===undefined||['none','cultivation','technology','fusion'].includes(p.branch))&&n(p.tech,10)&&Array.isArray(p.wins)&&p.wins.length===10&&p.wins.every(v=>n(v,1e9))&&Array.isArray(p.cleared)&&p.cleared.length<=10&&p.cleared.every((v,i)=>v===i+1)&&p.items&&['medkit','crate'].every(k=>n(p.items[k],1e6))&&(p.lastBattle===null||typeof p.lastBattle==='string')}
+export function validate(p){const n=(v,max)=>Number.isSafeInteger(v)&&v>=0&&v<=max;return p&&p.schema===1&&n(p.revision,1e9)&&n(p.gold,1e9)&&n(p.xp,1e9)&&(p.materials===undefined||n(p.materials,1e9))&&(p.spirit===undefined||n(p.spirit,1e9))&&Array.isArray(p.upgrades)&&p.upgrades.length>=3&&p.upgrades.length<=5&&p.upgrades.every(v=>n(v,10))&&(p.branch===undefined||['none','cultivation','technology','fusion'].includes(p.branch))&&n(p.tech,10)&&Array.isArray(p.wins)&&p.wins.length===10&&p.wins.every(v=>n(v,1e9))&&Array.isArray(p.cleared)&&p.cleared.length<=10&&p.cleared.every((v,i)=>v===i+1)&&p.items&&['medkit','crate'].every(k=>n(p.items[k],1e6))&&(p.lastBattle===null||typeof p.lastBattle==='string')}
+function parseSave(raw){try{return JSON.parse(raw)}catch{return null}}
 export class SaveStore {
  constructor(storage,prefix='dadao.save') {
   this.storage=storage;this.prefix=prefix;this.expected=null;this.expectedRaw=null;
@@ -7,14 +8,18 @@ export class SaveStore {
  }
  read(k){try{return this.storage.getItem(this.prefix+k)}catch{return null}}
  load() {
-  const pointer=this.read('.head'),raw=this.read('.slot'+pointer);let p;
+  const pointer=this.read('.head'),raw=this.read('.slot'+pointer),p=parseSave(raw);
   this.expected=pointer;this.expectedRaw=raw;this.blocked=false;this.protectedKey=null;
-  try{p=JSON.parse(raw)}catch{}
-  if(validate(p)){this.status='已保存 · 设备本地';this.protectedKey='.slot'+pointer;return p}
-  const found=[0,1,2].map(i=>{try{return {i,p:JSON.parse(this.read('.slot'+i))}}catch{return null}})
-   .filter(x=>x&&validate(x.p)).sort((a,b)=>b.p.revision-a.p.revision);
+  if(validate(p)){
+   delete p._pendingCommit;
+   this.status='已保存 · 设备本地';this.protectedKey='.slot'+pointer;return p;
+  }
+  const records=[0,1,2].map(i=>{const raw=this.read('.slot'+i);return {i,raw,p:parseSave(raw)}});
+  const found=records.filter(x=>validate(x.p)&&x.p._pendingCommit!==true).sort((a,b)=>b.p.revision-a.p.revision);
   if(found.length){this.protectedKey='.slot'+found[0].i;this.status='已从备份恢复';return found[0].p}
-  if([0,1,2].some(i=>this.read('.slot'+i))){this.status='存档损坏：保留原件，请导入备份';this.blocked=true}
+  if(records.some(x=>x.raw&&!(validate(x.p)&&x.p._pendingCommit===true))){
+   this.status='存档损坏：保留原件，请导入备份';this.blocked=true;
+  }
   return fresh();
  }
  assertCurrent() {
@@ -34,14 +39,20 @@ export class SaveStore {
    this.assertCurrent();
    const candidates=[0,1,2].filter(i=>'.slot'+i!==this.protectedKey&&String(i)!==this.expected);
    const slot=candidates.find(i=>this.read('.slot'+i)===null)??candidates[0];
-   const next=structuredClone(p);next.revision++;next.updated=Date.now();
+   const next=structuredClone(p);next.revision++;next.updated=Date.now();delete next._pendingCommit;
    if(!validate(next))throw Error('存档校验失败');
    const raw=JSON.stringify(next);
-   this.storage.setItem(this.prefix+'.slot'+slot,raw);
-   if(this.read('.slot'+slot)!==raw)throw Error('存档未写入');
+   const key='.slot'+slot, staged=JSON.stringify({...next,_pendingCommit:true});
+   this.storage.setItem(this.prefix+key,staged);
+   if(this.read(key)!==staged)throw Error('存档未写入');
+   this.assertCurrent();
    this.storage.setItem(this.prefix+'.head',String(slot));
-   if(this.read('.head')!==String(slot))throw Error('提交未成功');
-   Object.assign(p,next);this.expected=String(slot);this.expectedRaw=raw;this.protectedKey='.slot'+slot;
+   if(this.read('.head')!==String(slot)||this.read(key)!==staged)throw Error('提交未成功');
+   // The head now makes this record authoritative. Finalize the slot for
+   // fallback scanning, leaving the head-readable record if storage refuses.
+   try{this.storage.setItem(this.prefix+key,raw)}catch{}
+   this.expected=String(slot);this.expectedRaw=this.read(key)===raw?raw:staged;this.protectedKey=key;
+   delete p._pendingCommit;Object.assign(p,next);
    this.status='已保存 · 设备本地';return true;
   }catch(error){return this.fail(error)}
  }

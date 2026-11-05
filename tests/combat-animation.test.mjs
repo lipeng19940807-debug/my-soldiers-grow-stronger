@@ -16,7 +16,7 @@ function release(b,source,target,options){const action=b.startAttack(source,targ
 const almost=(a,b)=>assert.ok(Math.abs(a-b)<1e-7,`${a} != ${b}`);
 
 test('eight unit actions expose distinct poses and unchanged combat tuning',()=>{
- assert.deepEqual(UNITS.map(u=>[u.atk,u.range,u.rate]),[[25,34,.9],[19,260,1.1],[17,36,1.05],[32,290,1.1],[17,310,.48],[22,30,.8],[12,205,1.35],[29,245,1.8]]);
+ assert.deepEqual(UNITS.slice(0,8).map(u=>[u.atk,u.range,u.rate]),[[25,34,.9],[19,260,1.1],[17,36,1.05],[32,290,1.1],[17,310,.48],[22,30,.8],[12,205,1.35],[29,245,1.8]]);
  for(let type=0;type<8;type++){
   const {b,source,target}=arena(type);const heal=type===6;
   if(heal){target.side=source.side;target.hp-=60}
