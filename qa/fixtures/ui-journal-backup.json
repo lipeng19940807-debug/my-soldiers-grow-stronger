@@ -1,0 +1,9 @@
+{
+  "origin": "http://127.0.0.1:4188",
+  "keys": {
+    "dadao.test.save.head": "1",
+    "dadao.test.save.slot0": "{\"schema\":1,\"revision\":8,\"gold\":4899,\"xp\":0,\"cleared\":[],\"wins\":[0,0,0,0,0,0,0,0,0,0],\"upgrades\":[0,0,0,0,0],\"tech\":0,\"items\":{\"medkit\":2,\"crate\":1},\"lastBattle\":null,\"updated\":1794039661323,\"materials\":1984,\"spirit\":1000,\"progression\":{\"learned\":[\"P01\"]},\"tree\":{\"version\":1,\"learned\":[\"T01\",\"T02\",\"T03\"],\"blueprints\":[\"B01\"],\"buildings\":{\"B01\":0},\"recruited\":[\"U01\"],\"veteranUnits\":[0,1,2],\"migratedFrom\":\"0.3.0\",\"legacyLearned\":[\"P01\"]},\"branch\":\"none\",\"loadout\":[14,1,2]}",
+    "dadao.test.save.slot1": "{\"schema\":1,\"revision\":9,\"gold\":4911,\"xp\":8,\"cleared\":[],\"wins\":[0,0,0,0,0,0,0,0,0,0],\"upgrades\":[0,0,0,0,0],\"tech\":0,\"items\":{\"medkit\":2,\"crate\":1},\"lastBattle\":\"503145fc-7188-48ae-bfee-ce9e8fee4ae8\",\"updated\":1794039751558,\"materials\":1984,\"spirit\":1000,\"progression\":{\"learned\":[\"P01\"]},\"tree\":{\"version\":1,\"learned\":[\"T01\",\"T02\",\"T03\"],\"blueprints\":[\"B01\"],\"buildings\":{\"B01\":0},\"recruited\":[\"U01\"],\"veteranUnits\":[0,1,2],\"migratedFrom\":\"0.3.0\",\"legacyLearned\":[\"P01\"]},\"branch\":\"none\",\"loadout\":[14,1,2]}",
+    "dadao.test.save.slot2": "{\"schema\":1,\"revision\":3,\"gold\":4988,\"xp\":0,\"cleared\":[],\"wins\":[0,0,0,0,0,0,0,0,0,0],\"upgrades\":[0,0,0,0,0],\"tech\":0,\"items\":{\"medkit\":2,\"crate\":1},\"lastBattle\":null,\"updated\":1794039550170,\"materials\":2000,\"spirit\":1000,\"progression\":{\"learned\":[\"P01\"]},\"tree\":{\"version\":1,\"learned\":[\"T01\"],\"blueprints\":[],\"buildings\":{},\"recruited\":[],\"veteranUnits\":[0,1,2],\"migratedFrom\":\"0.3.0\",\"legacyLearned\":[\"P01\"]},\"branch\":\"none\",\"loadout\":[0,1,2]}"
+  }
+}

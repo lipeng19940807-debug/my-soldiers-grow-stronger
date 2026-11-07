@@ -1,0 +1,115 @@
+{
+  "version": "0.4.0",
+  "files": [
+    {
+      "file": "dist/assets/battlefield.png",
+      "bytes": 2342189,
+      "sha256": "74bd61c015d6df87360d50e514e496a6505f5f8a85ada6343fd69e3e081eac38"
+    },
+    {
+      "file": "dist/assets/equipment.png",
+      "bytes": 1762674,
+      "sha256": "3568b8be108776a16312e7bb396e0c4b458bf1b6d418c9380cb31a31044c3c2d"
+    },
+    {
+      "file": "dist/assets/modern-units.png",
+      "bytes": 1455861,
+      "sha256": "dc31ae3d0c4aac9419597218d4cf8a5db0cdb7fd506a33a71a7d0aa0b1e3bfb0"
+    },
+    {
+      "file": "dist/assets/title-approved.png",
+      "bytes": 2088181,
+      "sha256": "17d7729c9650394608baac5186aff207c2da8f52c3030899d99f1b3c516dc5dd"
+    },
+    {
+      "file": "dist/assets/units.png",
+      "bytes": 1464714,
+      "sha256": "03d508fce247eb0da38ebf8e8c84db395a79be4a46fc8d509c7e153d6da2d1c0"
+    },
+    {
+      "file": "dist/index.html",
+      "bytes": 536,
+      "sha256": "2df7c8cd63c7ff9094a459ba059c5b2a3380467521aa61a1b98189fba6cbf3a3"
+    },
+    {
+      "file": "dist/src/art.js",
+      "bytes": 16416,
+      "sha256": "74b2658888ef0f259ac56b01833ca499785b4f32a07d074eb451ac6c6c1b631c"
+    },
+    {
+      "file": "dist/src/civilization-battle.js",
+      "bytes": 3362,
+      "sha256": "2a15f06deed79eb75102071657d739b27301a1d654efff45525f210bb40dcaff"
+    },
+    {
+      "file": "dist/src/civilization.js",
+      "bytes": 9048,
+      "sha256": "40224f9998fb48cf91a1de67a954149a20b59c7ae47b3c816035b9d33b983815"
+    },
+    {
+      "file": "dist/src/game.js",
+      "bytes": 41538,
+      "sha256": "76b8a02d149a1bca5c2c6707f0e194cbce218d0955aa65bb2c567beac1c868ea"
+    },
+    {
+      "file": "dist/src/growth-ui.js",
+      "bytes": 8064,
+      "sha256": "1b7970709215a175430a786edc58161aa233510f410a50d4f7feab0aca3208cd"
+    },
+    {
+      "file": "dist/src/main.js",
+      "bytes": 23355,
+      "sha256": "dd74856d2254548b8ac9677fca8b5a93065dfdb94b5f9a7cf519ba1bc6d146b0"
+    },
+    {
+      "file": "dist/src/platform.js",
+      "bytes": 587,
+      "sha256": "46352aa9f1b9b5c2cd5043533eb662df313227fc5c0fa59eb5da10672fbb4079"
+    },
+    {
+      "file": "dist/src/profile.js",
+      "bytes": 571,
+      "sha256": "0dca56f280d4fb81523397386fecd713859feaebeb34cc47e7b658c71909a47f"
+    },
+    {
+      "file": "dist/src/progression.js",
+      "bytes": 5168,
+      "sha256": "07dbb7b5fd6ff1128de15716896b684c8f07d55e6e251b1709801f6774190909"
+    },
+    {
+      "file": "dist/src/save.js",
+      "bytes": 6458,
+      "sha256": "7a2b19822ef785c4c8d78cbb1c539bdc9898e44ca0edcb6df87d314339aa5854"
+    },
+    {
+      "file": "dist/src/style.css",
+      "bytes": 13282,
+      "sha256": "6988f1127d63e50aadf42c784ae469251b955ce03c1c40893cb5b0d96805475e"
+    },
+    {
+      "file": "dist/src/tree-battle.js",
+      "bytes": 7782,
+      "sha256": "679f757193c1c9add2f69844c674bfed24012cd576c4fe334449c2c86a2f70c9"
+    },
+    {
+      "file": "dist/src/tree-data.js",
+      "bytes": 60905,
+      "sha256": "197ee7f8b24111fad707fa1facca3cd15976c7ca04b42d235fda3174319877a9"
+    },
+    {
+      "file": "dist/src/tree-progression.js",
+      "bytes": 4988,
+      "sha256": "aa877f089d0a8dd8a1a14c77d58b73adde6241d19354db33e2daacd866319899"
+    },
+    {
+      "file": "dist/src/tree-ui.js",
+      "bytes": 19225,
+      "sha256": "2942cf8afda16550b3f36bd12c56ecaf6592b86f312ff8fcb3b2549810e887f0"
+    },
+    {
+      "file": "dist/src/tree.css",
+      "bytes": 15343,
+      "sha256": "94bc81a6e3c38d3bc9de23c80ed8537e304c077ce93d8077a07becf35e96fdba"
+    }
+  ]
+}

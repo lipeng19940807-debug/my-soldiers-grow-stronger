@@ -1,3 +1,5 @@
+import {treeUnitAvailable,treeHas} from './tree-progression.js';
+import {TREE_UNITS,TREE_MOTIONS,treeStats,treeSupplyRate,treeReward,treeGuard,treeDamage,treeTick,treeHealingTarget,treeHealAmount,treeAfterHeal,chapterForLevel} from './tree-battle.js';
 import {nodeStatus,resourceBalance} from './progression.js';
 import {aimMotion,civilizationLearned,civilizationMotions,civilizationName,civilizationStats,civilizationUnits} from './civilization-battle.js';
 // Shared campaign data and a continuous, side-view battlefield simulation.
@@ -11,7 +13,7 @@ export const UNITS=[
  {name:'斥候',role:'机动 · 切后排',cost:42,hp:100,atk:22,range:30,speed:145,rate:.8,cd:3,ability:'对远程兵伤害提高 35%',unlock:2},
  {name:'灵医',role:'修仙 · 治疗',cost:70,hp:95,atk:12,range:205,speed:85,rate:1.35,cd:5,ability:'治疗附近受伤友军',branch:'cultivation',unlock:3},
  {name:'爆破兵',role:'科技 · 范围',cost:76,hp:100,atk:29,range:245,speed:72,rate:1.8,cd:5,ability:'攻击对周围敌军造成溅射',branch:'technology',unlock:3},
- ...civilizationUnits
+ ...civilizationUnits, ...TREE_UNITS
 ];
 const names=['山口前哨','土路遭遇','穿过荒草','山村守望','木盾阵地','补给争夺','侧翼突袭','石桥争夺','勇士来袭','夺回山口'];
 const patterns=[[0,0,1],[0,1,0,2],[0,1,2,5],[2,0,1,5],[1,0,2,1,5],[0,5,2,1,2],[5,1,0,5,2],[2,1,5,0,2],[1,2,5,1,0],[2,5,1,0,2,5,1]];
@@ -20,6 +22,7 @@ export const LEVELS=names.map((name,i)=>({id:i+1,name,base:380+i*52,interval:4.7
 export function fresh(){return {schema:1,revision:0,gold:160,xp:0,cleared:[],wins:Array(10).fill(0),upgrades:[0,0,0],tech:0,items:{medkit:2,crate:1},lastBattle:null,updated:Date.now()}}
 export function unitAvailable(p,i){
  if(!Number.isInteger(i)||i<0||i>=UNITS.length)return false;
+ if(p.tree||i>=14)return treeUnitAvailable(p,i);
  const u=UNITS[i],progress=p.cleared?.length||0;
  if(u.unlock&&progress<u.unlock)return false;
  if(u.requires)return nodeStatus(p,u.requires).state==='learned';
@@ -40,8 +43,9 @@ export function reward(p,b){
  const level=LEVELS[b.level-1],first=!p.cleared.includes(b.level),win=b.result==='win';
  const gold=win?level.gold+(first?40:0):12,xp=win?level.xp:8;
  const learned=civilizationLearned(b.profile||p);
- const materials=win?10+b.level*2+(first?12:0)+(first&&learned.has('P18')?5:0):0;
- const spirit=win&&learned.has('S22')?2+Math.floor(b.level/3):0;
+ const treeBonus=p.tree&&win?treeReward(p,b.level,first):{materials:0,spirit:0};
+ const materials=win?10+b.level*2+(first?12:0)+(first&&learned.has('P18')?5:0)+treeBonus.materials:0;
+ const spirit=treeBonus.spirit+(win&&learned.has('S22')?2+Math.floor(b.level/3):0);
  p.gold+=gold;p.xp+=xp;
  p.materials=Math.min(1e9,resourceBalance(p.materials)+materials);
  p.spirit=Math.min(1e9,resourceBalance(p.spirit)+spirit);
@@ -68,7 +72,7 @@ export const ATTACK_MOTIONS=Object.freeze([
  Object.freeze({kind:'stab',windup:.07,duration:.25}),
  Object.freeze({kind:'spirit',windup:.12,duration:.44,speed:620,minFlight:.10,maxFlight:.38,arc:18}),
  Object.freeze({kind:'bomb',windup:.16,duration:.50,speed:440,minFlight:.14,maxFlight:.68,arc:76}),
- ...civilizationMotions.map(Object.freeze)
+ ...civilizationMotions.map(Object.freeze),...TREE_MOTIONS.map(Object.freeze)
 ]);
 export const COVER_GEOMETRY=Object.freeze({halfLength:30,clearance:40,holdOffset:42,holdTime:2});
 const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
@@ -105,9 +109,9 @@ let uid=0;
 export class Battle {
  constructor(level,p,id=globalThis.crypto?.randomUUID?.()||String(Date.now()),options={}){
   this.id=id;this.level=clamp(Math.trunc(level)||1,1,10);this.profile=structuredClone(p);this.time=0;this.supply=100;
-  this.research=civilizationLearned(this.profile);
-  this.playerCoverName=this.research.has('S17')?'低石堆':'木掩体';
-  this.rations=Number(this.research.has('P17')&&!p.cleared?.includes(this.level))+Number(this.research.has('S20'));
+  this.research=civilizationLearned(this.profile);this.unitDefinitions=UNITS;this.chapter=chapterForLevel(this.level);
+  this.playerCoverName=(this.research.has('S17')||treeHas(p,'B06'))?'低石堆':'木掩体';
+  this.rations=Number(this.research.has('P17')&&!p.cleared?.includes(this.level))+Number(this.research.has('S20'))+Number(treeHas(p,'B04'));
   this.spentSpears=[];
   this.maxBase=[650,LEVELS[this.level-1].base];this.base=[...this.maxBase];this.units=[];this.effects=[];this.events=[];this.projectiles=[];this.pendingAttacks=[];this.attackId=0;this.cooldowns=UNITS.map(()=>0);
   this.seed=Number.isInteger(options.seed)?options.seed>>>0:Math.floor(Math.random()*4294967296);
@@ -125,8 +129,8 @@ export class Battle {
   const upgradeIndex=c.upgrade??(type<3?type:type===3||type===6?1:type===4||type===7?2:0);
   const scale=side?LEVELS[this.level-1].enemyScale:1+(this.profile.upgrades[upgradeIndex]||0)*.14+(rank(this.profile)-1)*.025;
   const nodes=side?EMPTY_RESEARCH:this.research;
-  const stats=civilizationStats(c,type,nodes);
-  const guardMax=type===2?100*(nodes.has('P06')?1.12:1)+(nodes.has('S15')?18:0):0;
+  const stats=side?civilizationStats(c,type,nodes):treeStats(this.profile,c,civilizationStats(c,type,nodes));
+  const guardMax=type===2?100*(nodes.has('P06')?1.12:1)+(nodes.has('S15')?18:0):treeGuard(c,side?{}:this.profile);
   this.units.push({
    id:uid++,type,side,x:side?1700:100,y:clamp(y,35,365),hp:stats.hp*scale,maxHp:stats.hp*scale,atk:stats.atk*scale,
    stats,weaponTier:!side&&nodes.has('N01')?2:!side&&nodes.has('S01')?1:0,guardMax,guard:guardMax,ammo:type===11?4:0,spearsRecovered:0,poise:0,stagger:0,
@@ -150,7 +154,7 @@ export class Battle {
   return {ok:true,code:'valid',reason:'位置可用，确认后才会生效'};
  }
  canPlaceCover(x,y,angle=0,ignoreId=null){return this.validateCover(x,y,angle,ignoreId,{checkLimit:false,checkPhase:false}).ok}
- placeCover(x,y,angle=0){if(!this.validateCover(x,y,angle).ok)return false;const stone=this.research.has('S17'),hp=stone?155:120;const c={id:this.nextCoverId++,x,y,angle,owner:'player',material:stone?'stone':'wood',hp,maxHp:hp};this.covers.push(c);return c}
+ placeCover(x,y,angle=0){if(!this.validateCover(x,y,angle).ok)return false;const stone=this.research.has('S17')||treeHas(this.profile,'B06'),hp=stone?155:120;const c={id:this.nextCoverId++,x,y,angle,owner:'player',material:stone?'stone':'wood',hp,maxHp:hp};this.covers.push(c);return c}
  moveCover(id,x,y,angle=0){const c=this.covers.find(c=>c.id===id&&c.owner==='player');if(!c||!this.validateCover(x,y,angle,id).ok)return false;Object.assign(c,{x,y,angle});return true}
  removeCover(id){const i=this.covers.findIndex(c=>c.id===id&&c.owner==='player');if(i<0||this.time>0||this.result)return false;this.covers.splice(i,1);return true}
  setRally(x,y){if(this.result||!Number.isFinite(x)||!Number.isFinite(y)||x<100||x>900||y<35||y>365)return false;this.rally={x,y};return true}
@@ -160,7 +164,7 @@ export class Battle {
   if(!target||target.hp<=0)return {damage:0,absorbed:0,broken:false};
   const nodes=attacker.side?EMPTY_RESEARCH:this.research,targetNodes=target.side?EMPTY_RESEARCH:this.research;
   const ranged=attacker.ranged??UNITS[attacker.type].range>60;
-  const shield=target.type===2&&target.guard>0;
+  const shield=target.guardMax>0&&target.guard>0;
   let damage=attacker.atk*multiplier,absorbed=0,cover=null;
   if(attacker.tactic==='charge'){
    damage*=TACTICS.chargeDamage;
@@ -208,6 +212,7 @@ export class Battle {
    const source=this.units.find(u=>u.id===attacker.id&&u.hp>0);
    if(source)source.stagger=Math.max(source.stagger,.24*(nodes.has('S04')?.85:1));
   }
+  damage=treeDamage(this,attacker,target,damage);
   target.lastThreat=this.time;target.hp-=damage;target.flash=.1;
   this.impact('impact',attacker,target.x,target.y,{damage:Math.round(damage),covered:absorbed>0,absorbed,broken:!!cover&&cover.hp<=0,coverId:cover?.id??null,coverX:cover?.x,coverY:cover?.y});
   return {damage,absorbed,broken:!!cover&&cover.hp<=0};
@@ -232,7 +237,7 @@ export class Battle {
   const source={id:u.id,type:u.type,side:u.side,atk:u.atk,tactic:u.tactic,x:u.x,y:u.y,ranged:!!motion.speed,high:motion.high,ambush:!!u.ambushReady};
   if(u.type===11&&!motion.speed)source.atk*=.62;
   u.ambushReady=false;
-  this.pendingAttacks.push({id:action.id,kind:action.kind,sourceId:u.id,source,targetId:action.targetId,targetBase:action.targetBase,targetCover:action.targetCover,heal,healAmount:heal?25*(u.maxHp/UNITS[6].hp):0,releaseAt:this.time+motion.windup,motion});
+  this.pendingAttacks.push({id:action.id,kind:action.kind,sourceId:u.id,source,targetId:action.targetId,targetBase:action.targetBase,targetCover:action.targetCover,heal,healAmount:heal?(u.type===6?25*(u.maxHp/UNITS[6].hp):treeHealAmount(this,u)):0,releaseAt:this.time+motion.windup,motion});
   return action;
  }
  attackRange(u){return u.type===11&&!u.ammo?34:u.stats.range}
@@ -245,11 +250,11 @@ export class Battle {
     const axe=this.units.find(u=>u.id===source.id);
     if(axe)axe.axeCoverHits=(axe.axeCoverHits??0)+1;
    }
-   const damage=source.atk*(source.type===9?1.7:1.25)+extra;
+   const damage=source.atk*((source.type===9||UNITS[source.type].treeRole==='hammer')?1.7:1.25)+extra;
    target.hp=Math.max(0,target.hp-damage);this.impact('impact',source,x,y,{damage:Math.round(damage),broken:target.hp===0});
   }else if(attack.heal){
    const healed=Math.min(Math.max(0,target.maxHp-target.hp),attack.healAmount);
-   if(healed>0){target.hp+=healed;target.healFlash=.18;this.impact('heal',source,x,y,{heal:Math.round(healed)})}
+   if(healed>0){treeAfterHeal(this,source,target);target.hp+=healed;target.healFlash=.18;this.impact('heal',source,x,y,{heal:Math.round(healed)})}
   }else if(target){
    this.damage(source,target);
    if(source.type===7){
@@ -411,7 +416,7 @@ export class Battle {
   }
  }
  step(dt){
-  if(this.result||this.paused||!Number.isFinite(dt))return;dt=clamp(dt,0,.1);this.time+=dt;this.supply=Math.min(160,this.supply+7*dt);this.cooldowns=this.cooldowns.map(v=>Math.max(0,v-dt));this.itemCooldown=Math.max(0,this.itemCooldown-dt);
+  if(this.result||this.paused||!Number.isFinite(dt))return;dt=clamp(dt,0,.1);this.time+=dt;this.supply=Math.min(160,this.supply+treeSupplyRate(this.profile)*dt);this.cooldowns=this.cooldowns.map(v=>Math.max(0,v-dt));this.itemCooldown=Math.max(0,this.itemCooldown-dt);
   this.effects=this.effects.filter(e=>(e.life-=dt)>0);
   for(const u of this.units){
    u.flash=Math.max(0,u.flash-dt);u.healFlash=Math.max(0,(u.healFlash||0)-dt);
@@ -423,7 +428,7 @@ export class Battle {
    }
   }
   this.updateCombat();
-  this.updateTactics(dt);
+  this.updateTactics(dt);treeTick(this,dt);
   this.enemyClock-=dt;if(this.enemyClock<=0){const l=LEVELS[this.level-1],n=this.enemyIndex++;this.spawn(l.pattern[n%l.pattern.length],1,[80,200,320,145,255][n%5]);this.enemyClock=l.interval*Math.max(.68,1-this.time/400)}
   for(const u of this.units){
    if(u.hp<=0)continue;const c=u.stats;u.clock-=dt;let target=null,dist=Infinity;
@@ -431,6 +436,8 @@ export class Battle {
    if(u.tactic==='shout'){u.walking=false;continue}
    if(u.tactic==='rally'&&u.rallyPoint){this.moveUnit(u,u.rallyPoint.x,u.rallyPoint.y,dt,c.speed,3);continue}
    if(u.tactic==='retreat'&&u.retreatPoint){this.moveUnit(u,u.retreatPoint.x,u.retreatPoint.y,dt,c.speed);continue}
+   // Tree healers act only in their documented support conditions.
+   const treeAlly=u.clock<=0?treeHealingTarget(this,u):null;if(treeAlly){u.clock=c.rate;u.walking=false;this.startAttack(u,treeAlly,{heal:true});continue}
    // Healers prioritize an injured nearby ally, but can still fight alone.
    if(u.type===6&&u.clock<=0){let ally=null,missing=0;for(const v of this.units){if(v.side!==u.side||v.hp<=0||v===u||Math.hypot(v.x-u.x,v.y-u.y)>190)continue;const deficit=v.maxHp-v.hp;if(deficit>missing){ally=v;missing=deficit}}if(ally&&missing>=8){u.clock=c.rate;u.walking=false;this.startAttack(u,ally,{heal:true});continue}}
    for(const v of this.units){if(v.side===u.side||v.hp<=0)continue;const d=Math.hypot(v.x-u.x,v.y-u.y);if(d<dist){dist=d;target=v}}
@@ -439,8 +446,8 @@ export class Battle {
     if(spent>=0){this.spentSpears.splice(spent,1);u.ammo++;u.spearsRecovered++;this.event('recover',u)}
    }
    if(u.escortUntil>this.time&&dist>this.attackRange(u)){
-    const ally=this.units.find(v=>v.id===u.escortId&&v.hp>0&&v.tactic==='retreat');
-    if(ally){this.moveUnit(u,ally.x+22,ally.y,dt,c.speed,24);continue}
+    const ally=this.units.find(v=>v.id===u.escortId&&v.hp>0&&(v.tactic==='retreat'||v.id===u.treeSupport));
+    if(ally){this.moveUnit(u,ally.x+22,ally.y,dt,c.speed*(u.treeSupport?1.6:1),24);continue}
    }
    if(!u.side&&u.type===2&&u.tactic==='advance'&&this.research.has('P08')&&u.guard<u.guardMax*.25&&(u.swapReady??0)<=this.time){
     const relief=this.units.find(v=>v!==u&&v.side===u.side&&v.type===2&&v.tactic==='advance'&&v.hp>0&&v.guard>v.guardMax*.65&&distanceBetween(v,u)<=64&&(v.swapReady??0)<=this.time&&!this.covers.some(cover=>cover.hp>0&&segmentDistance(u,v,cover)<COVER_GEOMETRY.clearance));
@@ -450,11 +457,12 @@ export class Battle {
      this.event('swap',relief);
     }
    }
+   if(!u.side&&UNITS[u.type].treeRole==='flyingSword'&&treeHas(this.profile,'X23')){const leader=this.units.find(v=>v!==u&&!v.side&&v.type===u.type&&v.action?.targetId&&Math.hypot(v.x-u.x,v.y-u.y)<130);const shared=leader&&this.units.find(v=>v.id===leader.action.targetId&&v.side!==u.side&&v.hp>0);if(shared){target=shared;dist=Math.hypot(shared.x-u.x,shared.y-u.y)}}
    const baseX=u.side?70:1730,baseY=200,baseDist=Math.hypot(baseX-u.x,baseY-u.y);let tx,ty,d;
    if(target){tx=target.x;ty=target.y;d=dist}else{tx=baseX;ty=baseY;d=baseDist}
    const range=this.attackRange(u);
    let followingWaypoint=false;if(u.waypoint){const wd=Math.hypot(u.waypoint.x-u.x,u.waypoint.y-u.y);if(wd<22)u.waypoint=null;else if(!target||dist>range){tx=u.waypoint.x;ty=u.waypoint.y;d=wd;followingWaypoint=true}}
-   const canDemolish=!u.side&&(u.type===9||(u.type===8&&this.research.has('N02')&&(u.axeCoverHits??0)<2));
+   const canDemolish=!u.side&&(UNITS[u.type].treeRole==='hammer'||u.type===9||(u.type===8&&this.research.has('N02')&&(u.axeCoverHits??0)<2));
    if(canDemolish&&d>range&&u.clock<=0){
     const cover=this.covers.find(c=>c.hp>0&&c.owner!=='player'&&c.material!=='stone'&&distanceBetween(u,c)<=range&&segmentDistance(u,{x:tx,y:ty},c)<30);
     if(cover&&this.startAttack(u,cover,{cover:true})){
