@@ -1,0 +1,11 @@
+{
+  "name": "dadao-mvp",
+  "version": "0.5.1-test.2",
+  "type": "module",
+  "scripts": {
+    "dev": "node scripts/serve.mjs",
+    "build": "node scripts/build.mjs",
+    "test": "node --test tests/world.test.mjs tests/battle-expanded.test.mjs tests/progression.test.mjs tests/profile.test.mjs tests/save.test.mjs tests/cover-planner.test.mjs tests/combat-animation.test.mjs tests/cover-retreat.test.mjs tests/civilization.test.mjs tests/tree80.test.mjs tests/tree-graph.test.mjs tests/taptap-paths.test.mjs tests/expedition.test.mjs tests/field-battle.test.mjs tests/field-healing.test.mjs tests/frontier-intel.test.mjs tests/frontier-briefing.test.mjs tests/tree-ui-expedition.test.mjs tests/expedition-feedback.test.mjs tests/expedition-ui-contract.test.mjs tests/expedition-growth-effects.test.mjs tests/expedition-frontier.test.mjs tests/expedition-cloud-save.test.mjs tests/expedition-restore.test.mjs tests/expedition-cloud-ui.test.mjs",
+    "benchmark:field": "node scripts/benchmark-field-battle.mjs"
+  }
+}

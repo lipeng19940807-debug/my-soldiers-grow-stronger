@@ -1,0 +1,84 @@
+{
+  "createdAt": "2026-11-07T18:24:07.014Z",
+  "scope": "Read-only validation of an actually earned tier5 profile after opening the tier6 encounter with the old engine. No combat or save write performed.",
+  "results": [
+    {
+      "candidate": "mild-shield-old",
+      "oldPendingEncounter": {
+        "enemyCount": 800,
+        "difficulty": 34,
+        "terrain": "plain"
+      },
+      "oldPendingStillValid": true,
+      "allFrontierSpecsUnchanged": true,
+      "tier1to5EnemyArmiesUnchanged": true,
+      "reliefFunctionUnchanged": true,
+      "tier6Enemy": [
+        {
+          "type": 23,
+          "count": 320,
+          "level": 34
+        },
+        {
+          "type": 22,
+          "count": 160,
+          "level": 34
+        },
+        {
+          "type": 24,
+          "count": 120,
+          "level": 34
+        },
+        {
+          "type": 28,
+          "count": 120,
+          "level": 34
+        },
+        {
+          "type": 29,
+          "count": 80,
+          "level": 34
+        }
+      ]
+    },
+    {
+      "candidate": "mild25-shield-old",
+      "oldPendingEncounter": {
+        "enemyCount": 800,
+        "difficulty": 34,
+        "terrain": "plain"
+      },
+      "oldPendingStillValid": true,
+      "allFrontierSpecsUnchanged": true,
+      "tier1to5EnemyArmiesUnchanged": true,
+      "reliefFunctionUnchanged": true,
+      "tier6Enemy": [
+        {
+          "type": 23,
+          "count": 320,
+          "level": 34
+        },
+        {
+          "type": 22,
+          "count": 160,
+          "level": 34
+        },
+        {
+          "type": 24,
+          "count": 120,
+          "level": 34
+        },
+        {
+          "type": 28,
+          "count": 120,
+          "level": 34
+        },
+        {
+          "type": 29,
+          "count": 80,
+          "level": 34
+        }
+      ]
+    }
+  ]
+}

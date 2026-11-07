@@ -1,0 +1,439 @@
+{
+  "createdAt": "2026-11-07T18:35:06.413Z",
+  "actualFreshRunStarted": "2026-11-07T18:26:58.766Z",
+  "selectedRoute": "The completed19-repeat single fresh replay in replay.mjs and route-results.json. No branch rollback or later spending probes are spliced into this final route.",
+  "sourceEquivalence": {
+    "verifiedAt": "2026-11-07T18:35:06.383Z",
+    "commit": "c519c0c4fd5c1616a4b6d3b5d4311a1db686adb3",
+    "workingTreeStatus": "",
+    "files": [
+      {
+        "file": "expedition.js",
+        "main": "8a476defc29e17364d586fb7806ebcc002b263d29143aa5425c323c9066b3195",
+        "frozen": "8a476defc29e17364d586fb7806ebcc002b263d29143aa5425c323c9066b3195",
+        "equal": true
+      },
+      {
+        "file": "field-battle.js",
+        "main": "6c520b8fe2f690af791ecd7fea3792a73b8d1ffec15d4678631bcaded4b4a9c8",
+        "frozen": "6c520b8fe2f690af791ecd7fea3792a73b8d1ffec15d4678631bcaded4b4a9c8",
+        "equal": true
+      },
+      {
+        "file": "field-healing.js",
+        "main": "98041850ef50deb4999951dc21307a5182e8af8baaf5d7eb36fa106d7a4fcbe3",
+        "frozen": "98041850ef50deb4999951dc21307a5182e8af8baaf5d7eb36fa106d7a4fcbe3",
+        "equal": true
+      }
+    ]
+  },
+  "parameters": {
+    "medicWindowSeconds": 2,
+    "medicFloor": 0.25,
+    "formula": "max(0.25,1/n) for nth actual spirit-medic treatment of the same target within the fixed window; first treatment starts window, later treatments do not extend it; both sides; no change to manual healing or commander bonus",
+    "tier6": {
+      "enemyCount": 800,
+      "difficulty": 34,
+      "terrain": "plain",
+      "composition": [
+        {
+          "type": 23,
+          "count": 320
+        },
+        {
+          "type": 22,
+          "count": 160
+        },
+        {
+          "type": 24,
+          "count": 120
+        },
+        {
+          "type": 28,
+          "count": 120
+        },
+        {
+          "type": 29,
+          "count": 80
+        }
+      ]
+    },
+    "tiers7and8": "Original formations unchanged"
+  },
+  "stages": [
+    {
+      "tier": 1,
+      "cumulativeRepeats": 0,
+      "additionalRepeats": 0,
+      "repeatRoute": "First frontier after three forts.",
+      "stageGoldSpent": 990,
+      "armyBefore": 83,
+      "armyAfter": 34,
+      "dead": 49,
+      "lossPercent": 59.036144578313255,
+      "coreRows": [
+        {
+          "type": 0,
+          "count": 71,
+          "level": 1,
+          "skill": 0
+        },
+        {
+          "type": 1,
+          "count": 6,
+          "level": 1,
+          "skill": 0
+        },
+        {
+          "type": 2,
+          "count": 6,
+          "level": 1,
+          "skill": 0
+        }
+      ],
+      "commanderBonusPercent": 5,
+      "goldAfter": 800,
+      "foodAfter": 394
+    },
+    {
+      "tier": 2,
+      "cumulativeRepeats": 2,
+      "additionalRepeats": 2,
+      "repeatRoute": "Two additional tier1 wins.",
+      "stageGoldSpent": 2395,
+      "armyBefore": 186,
+      "armyAfter": 83,
+      "dead": 103,
+      "lossPercent": 55.376344086021504,
+      "coreRows": [
+        {
+          "type": 0,
+          "count": 174,
+          "level": 5,
+          "skill": 1
+        },
+        {
+          "type": 1,
+          "count": 6,
+          "level": 1,
+          "skill": 0
+        },
+        {
+          "type": 2,
+          "count": 6,
+          "level": 1,
+          "skill": 0
+        }
+      ],
+      "commanderBonusPercent": 10,
+      "goldAfter": 1685,
+      "foodAfter": 805
+    },
+    {
+      "tier": 3,
+      "cumulativeRepeats": 3,
+      "additionalRepeats": 1,
+      "repeatRoute": "One more tier1 win.",
+      "stageGoldSpent": 2480,
+      "armyBefore": 320,
+      "armyAfter": 60,
+      "dead": 260,
+      "lossPercent": 81.25,
+      "coreRows": [
+        {
+          "type": 0,
+          "count": 310,
+          "level": 5,
+          "skill": 1
+        },
+        {
+          "type": 1,
+          "count": 6,
+          "level": 1,
+          "skill": 0
+        },
+        {
+          "type": 2,
+          "count": 4,
+          "level": 1,
+          "skill": 0
+        }
+      ],
+      "commanderBonusPercent": 15,
+      "goldAfter": 3365,
+      "foodAfter": 1109
+    },
+    {
+      "tier": 4,
+      "cumulativeRepeats": 6,
+      "additionalRepeats": 3,
+      "repeatRoute": "3 additional tier3 wins.",
+      "stageGoldSpent": 12618,
+      "armyBefore": 500,
+      "armyAfter": 316,
+      "dead": 184,
+      "lossPercent": 36.8,
+      "coreRows": [
+        {
+          "type": 0,
+          "count": 493,
+          "level": 16,
+          "skill": 3
+        },
+        {
+          "type": 1,
+          "count": 6,
+          "level": 1,
+          "skill": 0
+        },
+        {
+          "type": 2,
+          "count": 1,
+          "level": 1,
+          "skill": 0
+        }
+      ],
+      "commanderBonusPercent": 35,
+      "goldAfter": 7227,
+      "foodAfter": 2069
+    },
+    {
+      "tier": 5,
+      "cumulativeRepeats": 7,
+      "additionalRepeats": 1,
+      "repeatRoute": "1 additional tier3 wins.",
+      "stageGoldSpent": 8673,
+      "armyBefore": 650,
+      "armyAfter": 329,
+      "dead": 321,
+      "lossPercent": 49.38461538461539,
+      "coreRows": [
+        {
+          "type": 0,
+          "count": 644,
+          "level": 24,
+          "skill": 3
+        },
+        {
+          "type": 1,
+          "count": 6,
+          "level": 1,
+          "skill": 0
+        }
+      ],
+      "commanderBonusPercent": 47.5,
+      "goldAfter": 12714,
+      "foodAfter": 3134
+    },
+    {
+      "tier": 6,
+      "cumulativeRepeats": 11,
+      "additionalRepeats": 4,
+      "repeatRoute": "4 additional tier3 wins; leftover earned gold spent on camp recruits.",
+      "stageGoldSpent": 26153,
+      "armyBefore": 774,
+      "armyAfter": 353,
+      "dead": 421,
+      "lossPercent": 54.39276485788114,
+      "coreRows": [
+        {
+          "type": 0,
+          "count": 558,
+          "level": 30,
+          "skill": 3
+        },
+        {
+          "type": 1,
+          "count": 6,
+          "level": 1,
+          "skill": 0
+        },
+        {
+          "type": 28,
+          "count": 150,
+          "level": 20,
+          "skill": 3
+        },
+        {
+          "type": 29,
+          "count": 60,
+          "level": 15,
+          "skill": 3
+        }
+      ],
+      "commanderBonusPercent": 77.5,
+      "goldAfter": 16101,
+      "foodAfter": 5986
+    },
+    {
+      "tier": 7,
+      "cumulativeRepeats": 15,
+      "additionalRepeats": 4,
+      "repeatRoute": "4 additional tier5 wins.",
+      "stageGoldSpent": 51124,
+      "armyBefore": 903,
+      "armyAfter": 429,
+      "dead": 474,
+      "lossPercent": 52.49169435215947,
+      "coreRows": [
+        {
+          "type": 0,
+          "count": 450,
+          "level": 40,
+          "skill": 3
+        },
+        {
+          "type": 1,
+          "count": 3,
+          "level": 1,
+          "skill": 0
+        },
+        {
+          "type": 28,
+          "count": 300,
+          "level": 34,
+          "skill": 3
+        },
+        {
+          "type": 29,
+          "count": 150,
+          "level": 30,
+          "skill": 3
+        }
+      ],
+      "commanderBonusPercent": 120,
+      "goldAfter": 30227,
+      "foodAfter": 11598
+    },
+    {
+      "tier": 8,
+      "cumulativeRepeats": 19,
+      "additionalRepeats": 4,
+      "repeatRoute": "4 additional tier6 wins.",
+      "stageGoldSpent": 78596,
+      "armyBefore": 952,
+      "armyAfter": 730,
+      "dead": 222,
+      "lossPercent": 23.319327731092436,
+      "coreRows": [
+        {
+          "type": 0,
+          "count": 450,
+          "level": 55,
+          "skill": 3
+        },
+        {
+          "type": 1,
+          "count": 2,
+          "level": 1,
+          "skill": 0
+        },
+        {
+          "type": 28,
+          "count": 300,
+          "level": 50,
+          "skill": 3
+        },
+        {
+          "type": 29,
+          "count": 200,
+          "level": 45,
+          "skill": 3
+        }
+      ],
+      "commanderBonusPercent": 172.5,
+      "goldAfter": 39631,
+      "foodAfter": 19027
+    }
+  ],
+  "final": {
+    "frontierWins": 8,
+    "army": 730,
+    "gold": 39631,
+    "food": 19027,
+    "mapSeconds": 558.7999999998204,
+    "battleSeconds": 778.0833333333313,
+    "idealSimulatedSeconds": 1336.8833333331518
+  },
+  "ledger": {
+    "gold": {
+      "spent": 183029,
+      "gained": 222500
+    },
+    "food": {
+      "spent": 7579,
+      "gained": 26506
+    },
+    "materials": {
+      "spent": 178,
+      "gained": 5194
+    },
+    "spirit": {
+      "spent": 173,
+      "gained": 2080
+    }
+  },
+  "comparisonWithOldSelectedRoute": {
+    "repeatsBefore": 21,
+    "repeatsAfter": 19,
+    "goldSpentBefore": 224108,
+    "goldSpentAfter": 183029,
+    "firstTier6ExtraRepeatsBefore": 9,
+    "firstTier6ExtraRepeatsAfter": 4
+  },
+  "actualFreshTier6FiveSeedProbe": {
+    "runs": 5,
+    "wins": 5,
+    "minLossPercent": 40.05167958656331,
+    "maxLossPercent": 54.39276485788114,
+    "maxReplenishGold": 5511
+  },
+  "matureConfigurationsFiveSeedProbe": {
+    "6": {
+      "runs": 5,
+      "wins": 5,
+      "minLossPercent": 9.161147902869757,
+      "maxLossPercent": 11.147902869757175,
+      "maxReplenishGold": 1651
+    },
+    "7": {
+      "runs": 5,
+      "wins": 5,
+      "minLossPercent": 11.08786610878661,
+      "maxLossPercent": 20.711297071129707,
+      "maxReplenishGold": 3560
+    },
+    "8": {
+      "runs": 5,
+      "wins": 5,
+      "minLossPercent": 8.05439330543933,
+      "maxLossPercent": 14.435146443514643,
+      "maxReplenishGold": 2257
+    }
+  },
+  "failureRecovery": {
+    "scope": "Separate legal continuation of the fresh-earned tier5 snapshot; not inserted into the winning route.",
+    "underpreparedTier6Won": false,
+    "armyAfterLoss": 0,
+    "armyAfterRelief": 18,
+    "paidArmy": 400,
+    "armyAfterTier3Win": 379,
+    "goldAfter": 12636,
+    "foodAfter": 2930
+  },
+  "tier7RemainingRisk": "The selected lower-level early-push army loses52.5% at tier7, although mature reference armies satisfy5–25% across5 seeds. Four optional legal-spending probes did not solve this gap cheaply enough to justify changing the already-replayed final route.",
+  "lastOptionalSpendingProbe": {
+    "choice": "strengthen-medics",
+    "goldSpent": 8205,
+    "army": 949,
+    "dead": 390,
+    "lossPercent": 41.0958904109589,
+    "notSelected": true
+  },
+  "limits": [
+    "Default seed7319, map foreknowledge, real camp returns,60Hz movement/combat, fixed covers, skill use whenever ready.",
+    "The 5-seed probes are isolated battle variants, not5 complete fresh runs.",
+    "Candidate and failure-recovery branches are disclosed separately; only the selected route is claimed as one uninterrupted fresh replay.",
+    "Not full browser/mobile/human experience acceptance or a global-minimum repeat proof. Ideal engine time is not human completion time."
+  ]
+}

@@ -1,0 +1,159 @@
+{
+  "createdAt": "2026-11-07T18:35:06.413Z",
+  "recommended": {
+    "medicWindowSeconds": 2,
+    "medicFloor": 0.25,
+    "formula": "max(0.25,1/n) for nth actual spirit-medic treatment of the same target within the fixed window; first treatment starts window, later treatments do not extend it; both sides; no change to manual healing or commander bonus",
+    "tier6": {
+      "enemyCount": 800,
+      "difficulty": 34,
+      "terrain": "plain",
+      "composition": [
+        {
+          "type": 23,
+          "count": 320
+        },
+        {
+          "type": 22,
+          "count": 160
+        },
+        {
+          "type": 24,
+          "count": 120
+        },
+        {
+          "type": 28,
+          "count": 120
+        },
+        {
+          "type": 29,
+          "count": 80
+        }
+      ]
+    },
+    "tiers7and8": "Original formations unchanged"
+  },
+  "compatibility": {
+    "createdAt": "2026-11-07T18:24:07.014Z",
+    "scope": "Read-only validation of an actually earned tier5 profile after opening the tier6 encounter with the old engine. No combat or save write performed.",
+    "results": [
+      {
+        "candidate": "mild-shield-old",
+        "oldPendingEncounter": {
+          "enemyCount": 800,
+          "difficulty": 34,
+          "terrain": "plain"
+        },
+        "oldPendingStillValid": true,
+        "allFrontierSpecsUnchanged": true,
+        "tier1to5EnemyArmiesUnchanged": true,
+        "reliefFunctionUnchanged": true,
+        "tier6Enemy": [
+          {
+            "type": 23,
+            "count": 320,
+            "level": 34
+          },
+          {
+            "type": 22,
+            "count": 160,
+            "level": 34
+          },
+          {
+            "type": 24,
+            "count": 120,
+            "level": 34
+          },
+          {
+            "type": 28,
+            "count": 120,
+            "level": 34
+          },
+          {
+            "type": 29,
+            "count": 80,
+            "level": 34
+          }
+        ]
+      },
+      {
+        "candidate": "mild25-shield-old",
+        "oldPendingEncounter": {
+          "enemyCount": 800,
+          "difficulty": 34,
+          "terrain": "plain"
+        },
+        "oldPendingStillValid": true,
+        "allFrontierSpecsUnchanged": true,
+        "tier1to5EnemyArmiesUnchanged": true,
+        "reliefFunctionUnchanged": true,
+        "tier6Enemy": [
+          {
+            "type": 23,
+            "count": 320,
+            "level": 34
+          },
+          {
+            "type": 22,
+            "count": 160,
+            "level": 34
+          },
+          {
+            "type": 24,
+            "count": 120,
+            "level": 34
+          },
+          {
+            "type": 28,
+            "count": 120,
+            "level": 34
+          },
+          {
+            "type": 29,
+            "count": 80,
+            "level": 34
+          }
+        ]
+      }
+    ]
+  },
+  "matureMultiSeed": {
+    "6": {
+      "runs": 5,
+      "wins": 5,
+      "minLossPercent": 9.161147902869757,
+      "maxLossPercent": 11.147902869757175,
+      "maxReplenishGold": 1651
+    },
+    "7": {
+      "runs": 5,
+      "wins": 5,
+      "minLossPercent": 11.08786610878661,
+      "maxLossPercent": 20.711297071129707,
+      "maxReplenishGold": 3560
+    },
+    "8": {
+      "runs": 5,
+      "wins": 5,
+      "minLossPercent": 8.05439330543933,
+      "maxLossPercent": 14.435146443514643,
+      "maxReplenishGold": 2257
+    }
+  },
+  "actualFreshMediumMultiSeed": {
+    "runs": 5,
+    "wins": 5,
+    "minLossPercent": 40.05167958656331,
+    "maxLossPercent": 54.39276485788114,
+    "maxReplenishGold": 5511
+  },
+  "selectionReason": "25% floor keeps all tested mature battles within5–25% losses; the old/new tier6 formation preserves saved encounter count/difficulty/terrain while enabling the actual4-repeat transition. New actual camp spending keeps tested transitional losses below70%.",
+  "risks": [
+    "Default seed7319, map foreknowledge, real camp returns,60Hz movement/combat, fixed covers, skill use whenever ready.",
+    "The 5-seed probes are isolated battle variants, not5 complete fresh runs.",
+    "Candidate and failure-recovery branches are disclosed separately; only the selected route is claimed as one uninterrupted fresh replay.",
+    "Not full browser/mobile/human experience acceptance or a global-minimum repeat proof. Ideal engine time is not human completion time.",
+    "The selected lower-level early-push army loses52.5% at tier7, although mature reference armies satisfy5–25% across5 seeds. Four optional legal-spending probes did not solve this gap cheaply enough to justify changing the already-replayed final route."
+  ],
+  "finalFreshSummary": "/tmp/soldier-new-balance-fresh-20261107/final-summary.json"
+}

@@ -1,0 +1,239 @@
+{
+  "createdAt": "2026-11-07T18:29:04.862Z",
+  "scope": "Isolated seed variants of actually afforded fresh tier6 configuration under formal frozen candidate, not5 complete fresh playthroughs.",
+  "player": [
+    {
+      "type": 0,
+      "count": 558,
+      "level": 30,
+      "skill": 3
+    },
+    {
+      "type": 1,
+      "count": 6,
+      "level": 1,
+      "skill": 0
+    },
+    {
+      "type": 28,
+      "count": 150,
+      "level": 20,
+      "skill": 3
+    },
+    {
+      "type": 29,
+      "count": 60,
+      "level": 15,
+      "skill": 3
+    }
+  ],
+  "originalSeed": 213213,
+  "runs": [
+    {
+      "seed": 213213,
+      "offset": 0,
+      "result": "win",
+      "initial": [
+        774,
+        800
+      ],
+      "dead": [
+        421,
+        800
+      ],
+      "lossFraction": 0.5439276485788114,
+      "time": 37.93333333333246,
+      "replenishCost": {
+        "gold": 5511,
+        "food": 842
+      },
+      "survivors": [
+        {
+          "type": 0,
+          "count": 221,
+          "merc": 0
+        },
+        {
+          "type": 29,
+          "count": 51,
+          "merc": 0
+        },
+        {
+          "type": 28,
+          "count": 78,
+          "merc": 0
+        },
+        {
+          "type": 1,
+          "count": 3,
+          "merc": 0
+        }
+      ],
+      "referenceMatch": true
+    },
+    {
+      "seed": 213214,
+      "offset": 1,
+      "result": "win",
+      "initial": [
+        774,
+        800
+      ],
+      "dead": [
+        341,
+        800
+      ],
+      "lossFraction": 0.4405684754521964,
+      "time": 29.83333333333292,
+      "replenishCost": {
+        "gold": 4973,
+        "food": 682
+      },
+      "survivors": [
+        {
+          "type": 28,
+          "count": 74,
+          "merc": 0
+        },
+        {
+          "type": 0,
+          "count": 309,
+          "merc": 0
+        },
+        {
+          "type": 29,
+          "count": 46,
+          "merc": 0
+        },
+        {
+          "type": 1,
+          "count": 4,
+          "merc": 0
+        }
+      ]
+    },
+    {
+      "seed": 213250,
+      "offset": 37,
+      "result": "win",
+      "initial": [
+        774,
+        800
+      ],
+      "dead": [
+        350,
+        800
+      ],
+      "lossFraction": 0.45219638242894056,
+      "time": 32.29999999999945,
+      "replenishCost": {
+        "gold": 4718,
+        "food": 700
+      },
+      "survivors": [
+        {
+          "type": 28,
+          "count": 87,
+          "merc": 0
+        },
+        {
+          "type": 29,
+          "count": 49,
+          "merc": 0
+        },
+        {
+          "type": 0,
+          "count": 284,
+          "merc": 0
+        },
+        {
+          "type": 1,
+          "count": 4,
+          "merc": 0
+        }
+      ]
+    },
+    {
+      "seed": 221132,
+      "offset": 7919,
+      "result": "win",
+      "initial": [
+        774,
+        800
+      ],
+      "dead": [
+        310,
+        800
+      ],
+      "lossFraction": 0.4005167958656331,
+      "time": 32.73333333333276,
+      "replenishCost": {
+        "gold": 4092,
+        "food": 620
+      },
+      "survivors": [
+        {
+          "type": 28,
+          "count": 93,
+          "merc": 0
+        },
+        {
+          "type": 0,
+          "count": 310,
+          "merc": 0
+        },
+        {
+          "type": 29,
+          "count": 55,
+          "merc": 0
+        },
+        {
+          "type": 1,
+          "count": 6,
+          "merc": 0
+        }
+      ]
+    },
+    {
+      "seed": 229051,
+      "offset": 15838,
+      "result": "win",
+      "initial": [
+        774,
+        800
+      ],
+      "dead": [
+        336,
+        800
+      ],
+      "lossFraction": 0.43410852713178294,
+      "time": 32.18333333333279,
+      "replenishCost": {
+        "gold": 4627,
+        "food": 672
+      },
+      "survivors": [
+        {
+          "type": 28,
+          "count": 81,
+          "merc": 0
+        },
+        {
+          "type": 0,
+          "count": 299,
+          "merc": 0
+        },
+        {
+          "type": 29,
+          "count": 53,
+          "merc": 0
+        },
+        {
+          "type": 1,
+          "count": 5,
+          "merc": 0
+        }
+      ]
+    }
+  ]
+}

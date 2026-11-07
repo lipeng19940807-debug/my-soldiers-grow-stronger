@@ -1,0 +1,25 @@
+{
+  "verifiedAt": "2026-11-07T18:35:06.383Z",
+  "commit": "c519c0c4fd5c1616a4b6d3b5d4311a1db686adb3",
+  "workingTreeStatus": "",
+  "files": [
+    {
+      "file": "expedition.js",
+      "main": "8a476defc29e17364d586fb7806ebcc002b263d29143aa5425c323c9066b3195",
+      "frozen": "8a476defc29e17364d586fb7806ebcc002b263d29143aa5425c323c9066b3195",
+      "equal": true
+    },
+    {
+      "file": "field-battle.js",
+      "main": "6c520b8fe2f690af791ecd7fea3792a73b8d1ffec15d4678631bcaded4b4a9c8",
+      "frozen": "6c520b8fe2f690af791ecd7fea3792a73b8d1ffec15d4678631bcaded4b4a9c8",
+      "equal": true
+    },
+    {
+      "file": "field-healing.js",
+      "main": "98041850ef50deb4999951dc21307a5182e8af8baaf5d7eb36fa106d7a4fcbe3",
+      "frozen": "98041850ef50deb4999951dc21307a5182e8af8baaf5d7eb36fa106d7a4fcbe3",
+      "equal": true
+    }
+  ]
+}
