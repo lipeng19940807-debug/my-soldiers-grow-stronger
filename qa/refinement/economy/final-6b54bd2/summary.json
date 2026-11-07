@@ -1,0 +1,768 @@
+{
+  "commit": "6b54bd269b09aa59754be45f28c3543ef687a114",
+  "workingTreeStatus": "M qa/refinement/build.log",
+  "expeditionSha256": "58cc9a77ad9aa2eb5c5107cd49b7be020046c280380d45bfc1f509dc41f1ce3c  src/expedition.js",
+  "baselineSeed": 7319,
+  "scope": "Bounded deterministic model probe only, not a full-game, browser, mobile or human-playthrough acceptance.",
+  "minimumRepeatsClaim": "Among tested fixed policies, tier2 first succeeds at2 additional tier1 wins; not a global optimum proof. For level5+skill1 policy, tier3 succeeds after1 more tier1 win following tier2.",
+  "costToEnhanceAfterFirstTier1Win": {
+    "repeatsNeeded": 0,
+    "unitType": 0,
+    "newLevel": 5,
+    "newSkill": 1,
+    "gold": 395
+  },
+  "tier2Cases": [
+    {
+      "levelGoal": 1,
+      "repeats": 0,
+      "tier2Won": false,
+      "actualLevel": 1,
+      "army": 114,
+      "afterArmy": 0
+    },
+    {
+      "levelGoal": 1,
+      "repeats": 1,
+      "tier2Won": false,
+      "actualLevel": 1,
+      "army": 164,
+      "afterArmy": 0
+    },
+    {
+      "levelGoal": 1,
+      "repeats": 2,
+      "tier2Won": true,
+      "actualLevel": 1,
+      "army": 219,
+      "afterArmy": 72
+    },
+    {
+      "levelGoal": 1,
+      "repeats": 3,
+      "tier2Won": true,
+      "actualLevel": 1,
+      "army": 275,
+      "afterArmy": 154
+    },
+    {
+      "levelGoal": 1,
+      "repeats": 4,
+      "tier2Won": true,
+      "actualLevel": 1,
+      "army": 339,
+      "afterArmy": 248
+    },
+    {
+      "levelGoal": 1,
+      "repeats": 5,
+      "tier2Won": true,
+      "actualLevel": 1,
+      "army": 399,
+      "afterArmy": 321
+    },
+    {
+      "levelGoal": 3,
+      "repeats": 0,
+      "tier2Won": false,
+      "actualLevel": 3,
+      "army": 99,
+      "afterArmy": 0
+    },
+    {
+      "levelGoal": 3,
+      "repeats": 1,
+      "tier2Won": false,
+      "actualLevel": 3,
+      "army": 152,
+      "afterArmy": 0
+    },
+    {
+      "levelGoal": 3,
+      "repeats": 2,
+      "tier2Won": true,
+      "actualLevel": 3,
+      "army": 211,
+      "afterArmy": 102
+    },
+    {
+      "levelGoal": 3,
+      "repeats": 3,
+      "tier2Won": true,
+      "actualLevel": 3,
+      "army": 273,
+      "afterArmy": 182
+    },
+    {
+      "levelGoal": 3,
+      "repeats": 4,
+      "tier2Won": true,
+      "actualLevel": 3,
+      "army": 335,
+      "afterArmy": 258
+    },
+    {
+      "levelGoal": 3,
+      "repeats": 5,
+      "tier2Won": true,
+      "actualLevel": 3,
+      "army": 399,
+      "afterArmy": 335
+    },
+    {
+      "levelGoal": 5,
+      "repeats": 0,
+      "tier2Won": false,
+      "actualLevel": 5,
+      "army": 74,
+      "afterArmy": 0
+    },
+    {
+      "levelGoal": 5,
+      "repeats": 1,
+      "tier2Won": false,
+      "actualLevel": 5,
+      "army": 123,
+      "afterArmy": 0
+    },
+    {
+      "levelGoal": 5,
+      "repeats": 2,
+      "tier2Won": true,
+      "actualLevel": 5,
+      "army": 186,
+      "afterArmy": 83
+    },
+    {
+      "levelGoal": 5,
+      "repeats": 3,
+      "tier2Won": true,
+      "actualLevel": 5,
+      "army": 252,
+      "afterArmy": 181
+    },
+    {
+      "levelGoal": 5,
+      "repeats": 4,
+      "tier2Won": true,
+      "actualLevel": 5,
+      "army": 320,
+      "afterArmy": 264
+    },
+    {
+      "levelGoal": 5,
+      "repeats": 5,
+      "tier2Won": true,
+      "actualLevel": 5,
+      "army": 393,
+      "afterArmy": 336
+    },
+    {
+      "levelGoal": 7,
+      "repeats": 0,
+      "tier2Won": false,
+      "actualLevel": 5,
+      "army": 74,
+      "afterArmy": 0
+    },
+    {
+      "levelGoal": 7,
+      "repeats": 1,
+      "tier2Won": false,
+      "actualLevel": 7,
+      "army": 85,
+      "afterArmy": 0
+    },
+    {
+      "levelGoal": 7,
+      "repeats": 2,
+      "tier2Won": true,
+      "actualLevel": 7,
+      "army": 148,
+      "afterArmy": 53
+    },
+    {
+      "levelGoal": 7,
+      "repeats": 3,
+      "tier2Won": true,
+      "actualLevel": 7,
+      "army": 220,
+      "afterArmy": 155
+    },
+    {
+      "levelGoal": 7,
+      "repeats": 4,
+      "tier2Won": true,
+      "actualLevel": 7,
+      "army": 288,
+      "afterArmy": 235
+    },
+    {
+      "levelGoal": 7,
+      "repeats": 5,
+      "tier2Won": true,
+      "actualLevel": 7,
+      "army": 360,
+      "afterArmy": 309
+    },
+    {
+      "levelGoal": 10,
+      "repeats": 0,
+      "tier2Won": false,
+      "actualLevel": 5,
+      "army": 74,
+      "afterArmy": 0
+    },
+    {
+      "levelGoal": 10,
+      "repeats": 1,
+      "tier2Won": false,
+      "actualLevel": 7,
+      "army": 85,
+      "afterArmy": 0
+    },
+    {
+      "levelGoal": 10,
+      "repeats": 2,
+      "tier2Won": false,
+      "actualLevel": 8,
+      "army": 123,
+      "afterArmy": 0
+    },
+    {
+      "levelGoal": 10,
+      "repeats": 3,
+      "tier2Won": true,
+      "actualLevel": 9,
+      "army": 163,
+      "afterArmy": 90
+    },
+    {
+      "levelGoal": 10,
+      "repeats": 4,
+      "tier2Won": true,
+      "actualLevel": 10,
+      "army": 203,
+      "afterArmy": 157
+    },
+    {
+      "levelGoal": 10,
+      "repeats": 5,
+      "tier2Won": true,
+      "actualLevel": 10,
+      "army": 276,
+      "afterArmy": 234
+    }
+  ],
+  "selectedSingleLegalRoute": {
+    "afterFirstTier1": {
+      "mapSeconds": 63.033333333331036,
+      "battleSeconds": 125.23333333333565,
+      "idealSimulatedSeconds": 188.26666666666668,
+      "gold": 800,
+      "food": 394,
+      "army": 34,
+      "rows": [
+        {
+          "type": 0,
+          "count": 22,
+          "level": 1,
+          "skill": 0
+        },
+        {
+          "type": 1,
+          "count": 6,
+          "level": 1,
+          "skill": 0
+        },
+        {
+          "type": 2,
+          "count": 6,
+          "level": 1,
+          "skill": 0
+        }
+      ],
+      "xp": 430,
+      "materials": 273,
+      "spirit": 106,
+      "day": 1,
+      "forts": [
+        "fort1",
+        "fort2",
+        "fort3"
+      ],
+      "frontierWins": 1
+    },
+    "beforeTier2": {
+      "mapSeconds": 110.68333333332833,
+      "battleSeconds": 159.73333333333628,
+      "idealSimulatedSeconds": 270.4166666666646,
+      "gold": 5,
+      "food": 474,
+      "army": 186,
+      "rows": [
+        {
+          "type": 0,
+          "count": 174,
+          "level": 5,
+          "skill": 1
+        },
+        {
+          "type": 1,
+          "count": 6,
+          "level": 1,
+          "skill": 0
+        },
+        {
+          "type": 2,
+          "count": 6,
+          "level": 1,
+          "skill": 0
+        }
+      ],
+      "xp": 590,
+      "materials": 363,
+      "spirit": 142,
+      "day": 1,
+      "forts": [
+        "fort1",
+        "fort2",
+        "fort3"
+      ],
+      "frontierWins": 1
+    },
+    "afterTier2": {
+      "mapSeconds": 120.19999999999446,
+      "battleSeconds": 181.61666666666966,
+      "idealSimulatedSeconds": 301.8166666666641,
+      "gold": 1685,
+      "food": 805,
+      "army": 83,
+      "rows": [
+        {
+          "type": 0,
+          "count": 73,
+          "level": 5,
+          "skill": 1
+        },
+        {
+          "type": 1,
+          "count": 6,
+          "level": 1,
+          "skill": 0
+        },
+        {
+          "type": 2,
+          "count": 4,
+          "level": 1,
+          "skill": 0
+        }
+      ],
+      "xp": 750,
+      "materials": 453,
+      "spirit": 178,
+      "day": 2,
+      "forts": [
+        "fort1",
+        "fort2",
+        "fort3"
+      ],
+      "frontierWins": 2
+    },
+    "beforeTier3": {
+      "mapSeconds": 148.80000000001056,
+      "battleSeconds": 194.5166666666699,
+      "idealSimulatedSeconds": 343.3166666666805,
+      "gold": 5,
+      "food": 549,
+      "army": 320,
+      "rows": [
+        {
+          "type": 0,
+          "count": 310,
+          "level": 5,
+          "skill": 1
+        },
+        {
+          "type": 1,
+          "count": 6,
+          "level": 1,
+          "skill": 0
+        },
+        {
+          "type": 2,
+          "count": 4,
+          "level": 1,
+          "skill": 0
+        }
+      ],
+      "xp": 830,
+      "materials": 498,
+      "spirit": 196,
+      "day": 2,
+      "forts": [
+        "fort1",
+        "fort2",
+        "fort3"
+      ],
+      "frontierWins": 2
+    },
+    "afterTier3": {
+      "mapSeconds": 158.33333333335148,
+      "battleSeconds": 220.10000000000306,
+      "idealSimulatedSeconds": 378.43333333335454,
+      "gold": 3365,
+      "food": 1109,
+      "army": 60,
+      "rows": [
+        {
+          "type": 0,
+          "count": 52,
+          "level": 5,
+          "skill": 1
+        },
+        {
+          "type": 1,
+          "count": 6,
+          "level": 1,
+          "skill": 0
+        },
+        {
+          "type": 2,
+          "count": 2,
+          "level": 1,
+          "skill": 0
+        }
+      ],
+      "xp": 1070,
+      "materials": 633,
+      "spirit": 250,
+      "day": 2,
+      "forts": [
+        "fort1",
+        "fort2",
+        "fort3"
+      ],
+      "frontierWins": 3
+    },
+    "afterTier3Resupply": {
+      "mapSeconds": 167.88333333335908,
+      "battleSeconds": 220.10000000000306,
+      "idealSimulatedSeconds": 387.9833333333621,
+      "gold": 5,
+      "food": 437,
+      "army": 396,
+      "rows": [
+        {
+          "type": 0,
+          "count": 388,
+          "level": 5,
+          "skill": 1
+        },
+        {
+          "type": 1,
+          "count": 6,
+          "level": 1,
+          "skill": 0
+        },
+        {
+          "type": 2,
+          "count": 2,
+          "level": 1,
+          "skill": 0
+        }
+      ],
+      "xp": 1070,
+      "materials": 633,
+      "spirit": 250,
+      "day": 2,
+      "forts": [
+        "fort1",
+        "fort2",
+        "fort3"
+      ],
+      "frontierWins": 3
+    },
+    "battles": [
+      {
+        "id": "fort1",
+        "seed": 15238,
+        "result": "win",
+        "initial": [
+          41,
+          16
+        ],
+        "dead": [
+          4,
+          16
+        ],
+        "loot": {
+          "gold": 100,
+          "food": 40,
+          "xp": 45,
+          "materials": 30,
+          "spirit": 12
+        }
+      },
+      {
+        "id": "patrol1",
+        "seed": 23157,
+        "result": "win",
+        "initial": [
+          37,
+          12
+        ],
+        "dead": [
+          3,
+          12
+        ],
+        "loot": {
+          "gold": 50,
+          "food": 18,
+          "xp": 20,
+          "materials": 12,
+          "spirit": 4
+        }
+      },
+      {
+        "id": "event2",
+        "seed": 31076,
+        "result": "win",
+        "initial": [
+          34,
+          10
+        ],
+        "dead": [
+          1,
+          10
+        ],
+        "loot": {
+          "gold": 50,
+          "food": 18,
+          "xp": 20,
+          "materials": 12,
+          "spirit": 4
+        }
+      },
+      {
+        "id": "fort2",
+        "seed": 38995,
+        "result": "win",
+        "initial": [
+          53,
+          30
+        ],
+        "dead": [
+          11,
+          30
+        ],
+        "loot": {
+          "gold": 200,
+          "food": 40,
+          "xp": 90,
+          "materials": 60,
+          "spirit": 24
+        }
+      },
+      {
+        "id": "patrol2",
+        "seed": 46914,
+        "result": "win",
+        "initial": [
+          42,
+          12
+        ],
+        "dead": [
+          1,
+          12
+        ],
+        "loot": {
+          "gold": 50,
+          "food": 18,
+          "xp": 20,
+          "materials": 12,
+          "spirit": 4
+        }
+      },
+      {
+        "id": "patrol3",
+        "seed": 54833,
+        "result": "win",
+        "initial": [
+          41,
+          12
+        ],
+        "dead": [
+          1,
+          12
+        ],
+        "loot": {
+          "gold": 50,
+          "food": 18,
+          "xp": 20,
+          "materials": 12,
+          "spirit": 4
+        }
+      },
+      {
+        "id": "fort3",
+        "seed": 62752,
+        "result": "win",
+        "initial": [
+          72,
+          52
+        ],
+        "dead": [
+          19,
+          52
+        ],
+        "loot": {
+          "gold": 300,
+          "food": 40,
+          "xp": 135,
+          "materials": 90,
+          "spirit": 36
+        }
+      },
+      {
+        "id": "frontier",
+        "seed": 70671,
+        "result": "win",
+        "initial": [
+          83,
+          80
+        ],
+        "dead": [
+          49,
+          80
+        ],
+        "loot": {
+          "gold": 800,
+          "food": 240,
+          "xp": 80,
+          "materials": 45,
+          "spirit": 18
+        }
+      },
+      {
+        "id": "frontier-repeat-1",
+        "seed": 78590,
+        "result": "win",
+        "initial": [
+          74,
+          80
+        ],
+        "dead": [
+          31,
+          80
+        ],
+        "loot": {
+          "gold": 800,
+          "food": 240,
+          "xp": 80,
+          "materials": 45,
+          "spirit": 18
+        }
+      },
+      {
+        "id": "frontier-repeat-1",
+        "seed": 86509,
+        "result": "win",
+        "initial": [
+          123,
+          80
+        ],
+        "dead": [
+          17,
+          80
+        ],
+        "loot": {
+          "gold": 800,
+          "food": 240,
+          "xp": 80,
+          "materials": 45,
+          "spirit": 18
+        }
+      },
+      {
+        "id": "frontier",
+        "seed": 94428,
+        "result": "win",
+        "initial": [
+          186,
+          140
+        ],
+        "dead": [
+          103,
+          140
+        ],
+        "loot": {
+          "gold": 1680,
+          "food": 360,
+          "xp": 160,
+          "materials": 90,
+          "spirit": 36
+        }
+      },
+      {
+        "id": "frontier-repeat-1",
+        "seed": 102347,
+        "result": "win",
+        "initial": [
+          251,
+          80
+        ],
+        "dead": [
+          11,
+          80
+        ],
+        "loot": {
+          "gold": 800,
+          "food": 240,
+          "xp": 80,
+          "materials": 45,
+          "spirit": 18
+        }
+      },
+      {
+        "id": "frontier",
+        "seed": 110266,
+        "result": "win",
+        "initial": [
+          320,
+          240
+        ],
+        "dead": [
+          260,
+          240
+        ],
+        "loot": {
+          "gold": 3360,
+          "food": 560,
+          "xp": 240,
+          "materials": 135,
+          "spirit": 54
+        }
+      }
+    ]
+  },
+  "limits": [
+    "Fresh default seed7319; no resource/unit/position/victory injection. Each strategy branches from a legally earned snapshot.",
+    "All map and battle steps1/60; rally/heal immediately whenever ready, three fixed covers x550/y300,450,600; no tactical rally movement.",
+    "Map foreknowledge; simulated time excludes actual UI, rendering, human thinking and pauses; not player completion time.",
+    "Only type0 unit level and skill upgrades. No research, production, legacy upgrades, mercenaries or idle income waiting.",
+    "Two additional first-tier wins before stage2; after stage2 add 0–3 first-tier wins then attempt stage3. Bounded fixed policy, not minimum-repeat proof."
+  ],
+  "scriptFiles": [
+    "audit.mjs",
+    "repro-day-boundary.mjs",
+    "explore.mjs",
+    "tier3.mjs"
+  ],
+  "resultFiles": [
+    "results.json",
+    "day-boundary.json",
+    "exploration-results.json",
+    "tier3-results.json"
+  ]
+}

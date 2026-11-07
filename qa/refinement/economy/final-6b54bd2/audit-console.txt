@@ -1,0 +1,39 @@
+{
+  "ok": true,
+  "commit": "6b54bd269b09aa59754be45f28c3543ef687a114",
+  "firstFrontier": {
+    "mapSeconds": 63.033333333331036,
+    "battleSeconds": 125.23333333333565,
+    "idealSimulatedSeconds": 188.26666666666668,
+    "trainingGold": 990,
+    "trainingFood": 198,
+    "gold": 800,
+    "food": 394,
+    "army": 34,
+    "day": 1,
+    "forts": [
+      "fort1",
+      "fort2",
+      "fort3"
+    ],
+    "frontierWins": 1
+  },
+  "repeatRecovery": {
+    "mapSeconds": 82.08333333332996,
+    "battleSeconds": 147.0333333333357,
+    "idealSimulatedSeconds": 229.11666666666565,
+    "trainingGold": 1480,
+    "trainingFood": 296,
+    "gold": 1110,
+    "food": 536,
+    "army": 28,
+    "day": 1,
+    "forts": [
+      "fort1",
+      "fort2",
+      "fort3"
+    ],
+    "frontierWins": 1
+  },
+  "output": "/tmp/soldier-natural-60hz-20261107/final-1c33caf/results.json"
+}
