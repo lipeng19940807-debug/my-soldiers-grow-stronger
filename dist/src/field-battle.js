@@ -1,4 +1,5 @@
 import {UNITS,rank} from './game.js';
+import {spiritHealingAmount} from './field-healing.js';
 import {treeStats,treeGuard,treeDamage,treeTick,treeHealingTarget,treeHealAmount,treeAfterHeal} from './tree-battle.js';
 import {civilizationStats,civilizationLearned} from './civilization-battle.js';
 import {treeHas} from './tree-progression.js';
@@ -10,7 +11,7 @@ const TARGET_CELLS=Array.from({length:49},(_,i)=>({dx:i%7-3,dy:Math.floor(i/7)-3
 // Describe only effects supported by this finite-army battlefield.
 export function fieldAbility(type){
  const role=UNITS[type]?.treeRole;
- const roles={axe:'每两次命中造成短暂硬直',sling:'远程持续压制',qiGuard:'鼓舞时触发短时护气',herbalist:'在掩体附近治疗受伤友军',spear:'架矛减轻冲锋伤害',hammer:'重击敌方木掩体',bow:'快速远程射击',qiSword:'短冲支援附近受伤友军',bronzeSword:'格挡近战并加速反击',bronzeShield:'与低护盾友军换位',crossbow:'削减护盾并对护盾目标增伤',talisman:'为掩体附近的队友施加护气',ironSpear:'架枪抵挡冲锋并造成硬直',cavalry:'鼓舞期间冲锋增伤',flyingSword:'飞剑无视低掩体',spiritMedic:'治疗受伤队友并施加护气'};
+ const roles={axe:'每两次命中造成短暂硬直',sling:'远程持续压制',qiGuard:'鼓舞时触发短时护气',herbalist:'在掩体附近治疗受伤友军',spear:'架矛减轻冲锋伤害',hammer:'重击敌方木掩体',bow:'快速远程射击',qiSword:'短冲支援附近受伤友军',bronzeSword:'格挡近战并加速反击',bronzeShield:'与低护盾友军换位',crossbow:'削减护盾并对护盾目标增伤',talisman:'为掩体附近的队友施加护气',ironSpear:'架枪抵挡冲锋并造成硬直',cavalry:'鼓舞期间冲锋增伤',flyingSword:'飞剑无视低掩体',spiritMedic:'治疗附近单个友军并施加护气；同一目标2秒内连续受疗递减，最低25%' };
  return roles[role]||['近战突击','远程投石','护盾吸收部分远程伤害，耐久可耗尽','灵力穿透一半掩体减伤','高速远程连射','对远程兵伤害提高 35%','优先治疗附近受伤友军','攻击溅射附近敌军','每两次命中造成短暂硬直','重击敌方木掩体','架矛减轻冲锋伤害','携带 4 支投矛，用尽后近战','远程持续压制','快速远程射击'][type]||'按兵种基础属性作战';
 }
 export class FieldBattle {
@@ -56,7 +57,8 @@ export class FieldBattle {
   if(u.type===6)ally=this.units.filter(v=>v!==u&&v.side===u.side&&v.hp>0&&v.maxHp-v.hp>=8&&dist(v,u)<190).sort((a,b)=>(b.maxHp-b.hp)-(a.maxHp-a.hp))[0];
   if(!ally)return false;
   const amount=u.type===6?25*(u.maxHp/UNITS[6].hp):treeHealAmount(this,u)*(u.maxHp/UNITS[u.type].hp);
-  ally.hp=Math.min(ally.maxHp,ally.hp+amount);treeAfterHeal(this,u,ally);this.event('heal',ally);u.clock=u.rate;u.walking=false;return true;
+  const received=u.type===29?spiritHealingAmount(ally,this.time,amount):amount;
+  ally.hp=Math.min(ally.maxHp,ally.hp+received);treeAfterHeal(this,u,ally);this.event('heal',ally);u.clock=u.rate;u.walking=false;return true;
  }
 
  start(){if(this.phase!=='deploy')return false;this.phase='battle';this.checkResult();return true}

@@ -19,3 +19,26 @@ test('prototype keys are not battlefield commands',()=>{const b=new FieldBattle(
 test('fixed combat clock produces identical outcome across display frame rates',()=>{const run=dt=>{const b=new FieldBattle({player:[{type:0,count:80,level:6},{type:1,count:20,level:6}],enemy:[{type:0,count:80,level:6},{type:1,count:20,level:6}],initialCap:60,seed:7319});b.start();for(let i=0;i<20000&&!b.result;i++)b.advance(dt);return b.summary()};const a=run(1/60);assert.ok(a.result);assert.deepEqual(run(1/30),a);assert.deepEqual(run(1/20),a)});
 
 test('expedition commander experience bonus is bounded and cannot bypass growth through unlimited replay',()=>{const make=xp=>new FieldBattle({profile:{xp},player:[{type:0,count:1}],initialCap:1}).units[0];assert.equal(make(79*120).atk,make(1e9).atk);assert.ok(make(120).atk>make(0).atk);assert.ok(Number.isFinite(make(1e9).hp))});
+
+test('spirit healing is local, single-target and never revives or heals self',()=>{
+ const b=new FieldBattle({player:[{type:29,count:1,level:10},{type:0,count:2,level:10}],enemy:[{type:0,count:1,level:10}]});
+ const medic=b.units.find(u=>!u.side&&u.type===29),allies=b.units.filter(u=>!u.side&&u.type===0),enemy=b.units.find(u=>u.side);
+ Object.assign(medic,{x:200,y:300,clock:0,hp:20});Object.assign(enemy,{x:205,y:300,hp:10});
+ Object.assign(allies[0],{x:450,y:300,hp:10});Object.assign(allies[1],{x:210,y:300,hp:0});
+ assert.equal(b.support(medic),false);assert.equal(medic.hp,20);assert.equal(enemy.hp,10);assert.equal(allies[1].hp,0);
+ allies[0].x=449;assert.equal(b.support(medic),true);assert.ok(allies[0].hp>10);assert.equal(medic.hp,20);assert.equal(b.support(medic),false);
+ medic.clock=0;allies[0].hp=allies[0].maxHp-10;b.support(medic);assert.ok(allies[0].hp<=allies[0].maxHp);
+});
+test('repeated spirit aegis refreshes one bounded reduction rather than stacking invulnerability',()=>{
+ const b=new FieldBattle({player:[{type:29,count:2,level:1},{type:0,count:1,level:40}],enemy:[{type:0,count:1,level:1}]});
+ const medics=b.units.filter(u=>!u.side&&u.type===29),ally=b.units.find(u=>!u.side&&u.type===0),enemy=b.units.find(u=>u.side);
+ Object.assign(ally,{x:250,y:300,hp:100});for(const u of medics){Object.assign(u,{x:240,y:300,clock:0});assert.equal(b.support(u),true)}
+ assert.equal(ally.qiUntil,2);const before=ally.hp;b.hit(enemy,ally);assert.ok(Math.abs(before-ally.hp-enemy.atk*.78)<1e-8);
+});
+
+test('medic concentration applies equally to both sides and active heal does not consume its window',()=>{
+ const rows=[{type:29,count:2,level:1},{type:0,count:1,level:30}],b=new FieldBattle({player:rows,enemy:rows});
+ const gains=[];for(const side of [0,1]){const target=b.units.find(u=>u.side===side&&u.type===0),medics=b.units.filter(u=>u.side===side&&u.type===29);Object.assign(target,{x:300+side*600,y:400,hp:10});const local=[];for(const u of medics){Object.assign(u,{x:target.x-20,y:400,clock:0});const before=target.hp;assert.equal(b.support(u),true);local.push(target.hp-before)}gains.push(local);assert.equal(target.medicHealCount,2);assert.equal(target.medicWindowUntil,2)}
+ assert.deepEqual(gains[0],gains[1]);assert.ok(Math.abs(gains[0][1]*2-gains[0][0])<1e-8);
+ b.start();const target=b.units.find(u=>!u.side&&u.type===0),count=target.medicHealCount,until=target.medicWindowUntil;assert.equal(b.useSkill('heal'),true);assert.equal(target.medicHealCount,count);assert.equal(target.medicWindowUntil,until);
+});
