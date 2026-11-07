@@ -1,0 +1,483 @@
+{
+  "createdAt": "2026-11-07T18:39:53.328Z",
+  "completedAt": "2026-11-07T18:39:55.156Z",
+  "commit": "328eb83fc1f35c7dd6e80abe0453aa1bbfe22c79",
+  "workingTreeStatus": "",
+  "sourceHashes": [
+    {
+      "file": "expedition.js",
+      "frozen": "8a476defc29e17364d586fb7806ebcc002b263d29143aa5425c323c9066b3195",
+      "main": "8a476defc29e17364d586fb7806ebcc002b263d29143aa5425c323c9066b3195"
+    },
+    {
+      "file": "field-battle.js",
+      "frozen": "6c520b8fe2f690af791ecd7fea3792a73b8d1ffec15d4678631bcaded4b4a9c8",
+      "main": "6c520b8fe2f690af791ecd7fea3792a73b8d1ffec15d4678631bcaded4b4a9c8"
+    },
+    {
+      "file": "field-healing.js",
+      "frozen": "98041850ef50deb4999951dc21307a5182e8af8baaf5d7eb36fa106d7a4fcbe3",
+      "main": "98041850ef50deb4999951dc21307a5182e8af8baaf5d7eb36fa106d7a4fcbe3"
+    }
+  ],
+  "scope": "One no-rollback continuation from the earned 19-repeat fresh-to-tier8 terminal state; not a replacement of that run, not a new full fresh-to80 proof.",
+  "sourceState": "/tmp/soldier-new-balance-fresh-20261107/state-final.json",
+  "sourceStateSha256": "0444bfe657ef666a1e371932b57376cdc582930257df731196df1b254cdfe19a",
+  "ok": true,
+  "baselineFreshRepeatWins": 19,
+  "extraRepeatBattles": 2,
+  "totalRepeatWinsIfCombined": 21,
+  "before": {
+    "gold": 39631,
+    "food": 19027,
+    "materials": 5016,
+    "spirit": 1907,
+    "xp": 8970,
+    "army": 730,
+    "rows": [
+      {
+        "type": 0,
+        "count": 282,
+        "level": 55,
+        "skill": 3
+      },
+      {
+        "type": 1,
+        "count": 2,
+        "level": 1,
+        "skill": 0
+      },
+      {
+        "type": 2,
+        "count": 0,
+        "level": 1,
+        "skill": 0
+      },
+      {
+        "type": 28,
+        "count": 263,
+        "level": 50,
+        "skill": 3
+      },
+      {
+        "type": 29,
+        "count": 183,
+        "level": 45,
+        "skill": 3
+      }
+    ],
+    "position": {
+      "x": 1525.3010017838383,
+      "y": 212.48822089559818
+    },
+    "day": 5,
+    "dayProgress": 78.79999999999681,
+    "encounterSerial": 37,
+    "frontierWins": 8,
+    "commanderBonusPercent": 185
+  },
+  "after": {
+    "gold": 9865,
+    "food": 21721,
+    "materials": 5566,
+    "spirit": 2129,
+    "xp": 9930,
+    "army": 952,
+    "rows": [
+      {
+        "type": 0,
+        "count": 450,
+        "level": 80,
+        "skill": 3
+      },
+      {
+        "type": 1,
+        "count": 2,
+        "level": 1,
+        "skill": 0
+      },
+      {
+        "type": 2,
+        "count": 0,
+        "level": 1,
+        "skill": 0
+      },
+      {
+        "type": 28,
+        "count": 300,
+        "level": 50,
+        "skill": 3
+      },
+      {
+        "type": 29,
+        "count": 200,
+        "level": 45,
+        "skill": 3
+      }
+    ],
+    "position": {
+      "x": 239.36550652997192,
+      "y": 795.432801804754
+    },
+    "day": 6,
+    "dayProgress": 6.449999999999982,
+    "encounterSerial": 39,
+    "frontierWins": 8,
+    "commanderBonusPercent": 197.5
+  },
+  "costs": {
+    "upgradeGold": 58625,
+    "restorationGold": 3141,
+    "restorationFood": 446,
+    "restoredSoldiers": 223,
+    "extraDeaths": 1
+  },
+  "ledger": {
+    "gold": {
+      "spent": 61766,
+      "gained": 32000
+    },
+    "food": {
+      "spent": 666,
+      "gained": 3360
+    },
+    "materials": {
+      "spent": 0,
+      "gained": 550
+    },
+    "spirit": {
+      "spent": 0,
+      "gained": 222
+    }
+  },
+  "restores": [
+    {
+      "type": 0,
+      "count": 168,
+      "cost": {
+        "gold": 1512,
+        "food": 336,
+        "materials": 0,
+        "spirit": 0
+      },
+      "goldAfter": 38119
+    },
+    {
+      "type": 28,
+      "count": 37,
+      "cost": {
+        "gold": 1110,
+        "food": 74,
+        "materials": 0,
+        "spirit": 0
+      },
+      "goldAfter": 37009
+    },
+    {
+      "type": 29,
+      "count": 17,
+      "cost": {
+        "gold": 510,
+        "food": 34,
+        "materials": 0,
+        "spirit": 0
+      },
+      "goldAfter": 36499
+    },
+    {
+      "type": 0,
+      "count": 1,
+      "cost": {
+        "gold": 9,
+        "food": 2,
+        "materials": 0,
+        "spirit": 0
+      },
+      "goldAfter": 20715
+    }
+  ],
+  "upgrades": [
+    {
+      "from": 55,
+      "to": 56,
+      "gold": 1925,
+      "goldAfter": 34574
+    },
+    {
+      "from": 56,
+      "to": 57,
+      "gold": 1960,
+      "goldAfter": 32614
+    },
+    {
+      "from": 57,
+      "to": 58,
+      "gold": 1995,
+      "goldAfter": 30619
+    },
+    {
+      "from": 58,
+      "to": 59,
+      "gold": 2030,
+      "goldAfter": 28589
+    },
+    {
+      "from": 59,
+      "to": 60,
+      "gold": 2065,
+      "goldAfter": 26524
+    },
+    {
+      "from": 60,
+      "to": 61,
+      "gold": 2100,
+      "goldAfter": 24424
+    },
+    {
+      "from": 61,
+      "to": 62,
+      "gold": 2135,
+      "goldAfter": 22289
+    },
+    {
+      "from": 62,
+      "to": 63,
+      "gold": 2170,
+      "goldAfter": 20119
+    },
+    {
+      "from": 63,
+      "to": 64,
+      "gold": 2205,
+      "goldAfter": 17914
+    },
+    {
+      "from": 64,
+      "to": 65,
+      "gold": 2240,
+      "goldAfter": 15674
+    },
+    {
+      "from": 65,
+      "to": 66,
+      "gold": 2275,
+      "goldAfter": 13399
+    },
+    {
+      "from": 66,
+      "to": 67,
+      "gold": 2310,
+      "goldAfter": 11089
+    },
+    {
+      "from": 67,
+      "to": 68,
+      "gold": 2345,
+      "goldAfter": 8744
+    },
+    {
+      "from": 68,
+      "to": 69,
+      "gold": 2380,
+      "goldAfter": 6364
+    },
+    {
+      "from": 69,
+      "to": 70,
+      "gold": 2415,
+      "goldAfter": 3949
+    },
+    {
+      "from": 70,
+      "to": 71,
+      "gold": 2450,
+      "goldAfter": 17499
+    },
+    {
+      "from": 71,
+      "to": 72,
+      "gold": 2485,
+      "goldAfter": 15014
+    },
+    {
+      "from": 72,
+      "to": 73,
+      "gold": 2520,
+      "goldAfter": 12494
+    },
+    {
+      "from": 73,
+      "to": 74,
+      "gold": 2555,
+      "goldAfter": 9939
+    },
+    {
+      "from": 74,
+      "to": 75,
+      "gold": 2590,
+      "goldAfter": 7349
+    },
+    {
+      "from": 75,
+      "to": 76,
+      "gold": 2625,
+      "goldAfter": 4724
+    },
+    {
+      "from": 76,
+      "to": 77,
+      "gold": 2660,
+      "goldAfter": 18055
+    },
+    {
+      "from": 77,
+      "to": 78,
+      "gold": 2695,
+      "goldAfter": 15360
+    },
+    {
+      "from": 78,
+      "to": 79,
+      "gold": 2730,
+      "goldAfter": 12630
+    },
+    {
+      "from": 79,
+      "to": 80,
+      "gold": 2765,
+      "goldAfter": 9865
+    }
+  ],
+  "battles": [
+    {
+      "id": "frontier-repeat-6",
+      "seed": 308241,
+      "result": "win",
+      "beforeArmy": 952,
+      "beforeRows": [
+        {
+          "type": 0,
+          "count": 450,
+          "level": 70,
+          "skill": 3
+        },
+        {
+          "type": 1,
+          "count": 2,
+          "level": 1,
+          "skill": 0
+        },
+        {
+          "type": 2,
+          "count": 0,
+          "level": 1,
+          "skill": 0
+        },
+        {
+          "type": 28,
+          "count": 300,
+          "level": 50,
+          "skill": 3
+        },
+        {
+          "type": 29,
+          "count": 200,
+          "level": 45,
+          "skill": 3
+        }
+      ],
+      "commanderBonusPercent": 185,
+      "dead": [
+        0,
+        800
+      ],
+      "survivors": 952,
+      "loot": {
+        "gold": 16000,
+        "food": 1680,
+        "xp": 480,
+        "materials": 275,
+        "spirit": 111
+      },
+      "battleSeconds": 27.016666666666413
+    },
+    {
+      "id": "frontier-repeat-6",
+      "seed": 316160,
+      "result": "win",
+      "beforeArmy": 952,
+      "beforeRows": [
+        {
+          "type": 0,
+          "count": 450,
+          "level": 76,
+          "skill": 3
+        },
+        {
+          "type": 1,
+          "count": 2,
+          "level": 1,
+          "skill": 0
+        },
+        {
+          "type": 2,
+          "count": 0,
+          "level": 1,
+          "skill": 0
+        },
+        {
+          "type": 28,
+          "count": 300,
+          "level": 50,
+          "skill": 3
+        },
+        {
+          "type": 29,
+          "count": 200,
+          "level": 45,
+          "skill": 3
+        }
+      ],
+      "commanderBonusPercent": 195.00000000000003,
+      "dead": [
+        1,
+        800
+      ],
+      "survivors": 951,
+      "loot": {
+        "gold": 16000,
+        "food": 1680,
+        "xp": 480,
+        "materials": 275,
+        "spirit": 111
+      },
+      "battleSeconds": 31.566666666666155
+    }
+  ],
+  "extraMapSeconds": 47.64999999999858,
+  "extraBattleSeconds": 58.58333333333257,
+  "extraIdealSimulatedSeconds": 106.23333333333115,
+  "level80Stats": {
+    "type": 0,
+    "count": 450,
+    "level": 80,
+    "skill": 3,
+    "hp": 3778.3273500000005,
+    "attack": 827.0112200122501,
+    "attackInterval": 0.82944,
+    "range": 19.72,
+    "speed": 60.9,
+    "commanderBonusPercent": 197.5
+  },
+  "overCapAttempt": {
+    "ok": false,
+    "message": "已达兵种最高等级80级",
+    "profileUnchanged": true
+  },
+  "assumptions": [
+    "Default earned map seed7319 and natural encounter serial retained. No funds, units, coordinates, levels, outcomes or seeds injected.",
+    "All map and battle advancement at1/60. Actual camp travel/recruitTraining/upgradeUnit and settleEncounter. Three valid cover placements at550,300/450/600; rally and heal whenever ready including opening tick.",
+    "Known map, ideal automatic skill timing, deterministic engine simulation only; elapsed simulated time is not human completion time.",
+    "First restore450 clubs,300 flying units and200 medics at camp; retain surviving sling units. Before each repeat upgrade clubs with a3000gold reserve. Repeat tier6 at most3times. Restore combat losses and return to camp before completion. Any defeat is settled and stops the route without rollback."
+  ]
+}

@@ -1,0 +1,4552 @@
+{
+  "createdAt": "2026-11-07T18:39:53.328Z",
+  "commit": "328eb83fc1f35c7dd6e80abe0453aa1bbfe22c79",
+  "workingTreeStatus": "",
+  "sourceState": "/tmp/soldier-new-balance-fresh-20261107/state-final.json",
+  "sourceStateSha256": "0444bfe657ef666a1e371932b57376cdc582930257df731196df1b254cdfe19a",
+  "modelRoot": "/tmp/soldier-new-balance-fresh-20261107/model",
+  "sourceHashes": [
+    {
+      "file": "expedition.js",
+      "frozen": "8a476defc29e17364d586fb7806ebcc002b263d29143aa5425c323c9066b3195",
+      "main": "8a476defc29e17364d586fb7806ebcc002b263d29143aa5425c323c9066b3195"
+    },
+    {
+      "file": "field-battle.js",
+      "frozen": "6c520b8fe2f690af791ecd7fea3792a73b8d1ffec15d4678631bcaded4b4a9c8",
+      "main": "6c520b8fe2f690af791ecd7fea3792a73b8d1ffec15d4678631bcaded4b4a9c8"
+    },
+    {
+      "file": "field-healing.js",
+      "frozen": "98041850ef50deb4999951dc21307a5182e8af8baaf5d7eb36fa106d7a4fcbe3",
+      "main": "98041850ef50deb4999951dc21307a5182e8af8baaf5d7eb36fa106d7a4fcbe3"
+    }
+  ],
+  "scope": "One no-rollback continuation from the earned 19-repeat fresh-to-tier8 terminal state; not a replacement of that run, not a new full fresh-to80 proof.",
+  "assumptions": [
+    "Default earned map seed7319 and natural encounter serial retained. No funds, units, coordinates, levels, outcomes or seeds injected.",
+    "All map and battle advancement at1/60. Actual camp travel/recruitTraining/upgradeUnit and settleEncounter. Three valid cover placements at550,300/450/600; rally and heal whenever ready including opening tick.",
+    "Known map, ideal automatic skill timing, deterministic engine simulation only; elapsed simulated time is not human completion time.",
+    "First restore450 clubs,300 flying units and200 medics at camp; retain surviving sling units. Before each repeat upgrade clubs with a3000gold reserve. Repeat tier6 at most3times. Restore combat losses and return to camp before completion. Any defeat is settled and stops the route without rollback."
+  ],
+  "before": {
+    "gold": 39631,
+    "food": 19027,
+    "materials": 5016,
+    "spirit": 1907,
+    "xp": 8970,
+    "army": 730,
+    "rows": [
+      {
+        "type": 0,
+        "count": 282,
+        "level": 55,
+        "skill": 3
+      },
+      {
+        "type": 1,
+        "count": 2,
+        "level": 1,
+        "skill": 0
+      },
+      {
+        "type": 2,
+        "count": 0,
+        "level": 1,
+        "skill": 0
+      },
+      {
+        "type": 28,
+        "count": 263,
+        "level": 50,
+        "skill": 3
+      },
+      {
+        "type": 29,
+        "count": 183,
+        "level": 45,
+        "skill": 3
+      }
+    ],
+    "position": {
+      "x": 1525.3010017838383,
+      "y": 212.48822089559818
+    },
+    "day": 5,
+    "dayProgress": 78.79999999999681,
+    "encounterSerial": 37,
+    "frontierWins": 8,
+    "commanderBonusPercent": 185
+  },
+  "baselineFreshRepeatWins": 19,
+  "upgradeGoldRequired": 58625,
+  "repeatBudget": 3,
+  "ledger": {
+    "gold": {
+      "spent": 61766,
+      "gained": 32000
+    },
+    "food": {
+      "spent": 666,
+      "gained": 3360
+    },
+    "materials": {
+      "spent": 0,
+      "gained": 550
+    },
+    "spirit": {
+      "spent": 0,
+      "gained": 222
+    }
+  },
+  "logs": [
+    {
+      "kind": "walk",
+      "target": {
+        "id": "camp",
+        "x": 180,
+        "y": 820,
+        "name": "河谷营地",
+        "kind": "camp"
+      },
+      "before": {
+        "gold": 39631,
+        "food": 19027,
+        "materials": 5016,
+        "spirit": 1907,
+        "xp": 8970,
+        "army": 730,
+        "rows": [
+          {
+            "type": 0,
+            "count": 282,
+            "level": 55,
+            "skill": 3
+          },
+          {
+            "type": 1,
+            "count": 2,
+            "level": 1,
+            "skill": 0
+          },
+          {
+            "type": 2,
+            "count": 0,
+            "level": 1,
+            "skill": 0
+          },
+          {
+            "type": 28,
+            "count": 263,
+            "level": 50,
+            "skill": 3
+          },
+          {
+            "type": 29,
+            "count": 183,
+            "level": 45,
+            "skill": 3
+          }
+        ],
+        "position": {
+          "x": 1525.3010017838383,
+          "y": 212.48822089559818
+        },
+        "day": 5,
+        "dayProgress": 78.79999999999681,
+        "encounterSerial": 37,
+        "frontierWins": 8,
+        "commanderBonusPercent": 185
+      },
+      "after": {
+        "gold": 39631,
+        "food": 19027,
+        "materials": 5016,
+        "spirit": 1907,
+        "xp": 8970,
+        "army": 730,
+        "rows": [
+          {
+            "type": 0,
+            "count": 282,
+            "level": 55,
+            "skill": 3
+          },
+          {
+            "type": 1,
+            "count": 2,
+            "level": 1,
+            "skill": 0
+          },
+          {
+            "type": 2,
+            "count": 0,
+            "level": 1,
+            "skill": 0
+          },
+          {
+            "type": 28,
+            "count": 263,
+            "level": 50,
+            "skill": 3
+          },
+          {
+            "type": 29,
+            "count": 183,
+            "level": 45,
+            "skill": 3
+          }
+        ],
+        "position": {
+          "x": 239.62518839423444,
+          "y": 795.3326209332282
+        },
+        "day": 5,
+        "dayProgress": 88.3333333333296,
+        "encounterSerial": 37,
+        "frontierWins": 8,
+        "commanderBonusPercent": 185
+      },
+      "mapSeconds": 9.533333333333387
+    },
+    {
+      "kind": "rest-at-camp",
+      "before": {
+        "gold": 39631,
+        "food": 19027,
+        "materials": 5016,
+        "spirit": 1907,
+        "xp": 8970,
+        "army": 730,
+        "rows": [
+          {
+            "type": 0,
+            "count": 282,
+            "level": 55,
+            "skill": 3
+          },
+          {
+            "type": 1,
+            "count": 2,
+            "level": 1,
+            "skill": 0
+          },
+          {
+            "type": 2,
+            "count": 0,
+            "level": 1,
+            "skill": 0
+          },
+          {
+            "type": 28,
+            "count": 263,
+            "level": 50,
+            "skill": 3
+          },
+          {
+            "type": 29,
+            "count": 183,
+            "level": 45,
+            "skill": 3
+          }
+        ],
+        "position": {
+          "x": 239.62518839423444,
+          "y": 795.3326209332282
+        },
+        "day": 5,
+        "dayProgress": 88.3333333333296,
+        "encounterSerial": 37,
+        "frontierWins": 8,
+        "commanderBonusPercent": 185
+      },
+      "after": {
+        "gold": 39631,
+        "food": 19027,
+        "materials": 5016,
+        "spirit": 1907,
+        "xp": 8970,
+        "army": 730,
+        "rows": [
+          {
+            "type": 0,
+            "count": 282,
+            "level": 55,
+            "skill": 3
+          },
+          {
+            "type": 1,
+            "count": 2,
+            "level": 1,
+            "skill": 0
+          },
+          {
+            "type": 2,
+            "count": 0,
+            "level": 1,
+            "skill": 0
+          },
+          {
+            "type": 28,
+            "count": 263,
+            "level": 50,
+            "skill": 3
+          },
+          {
+            "type": 29,
+            "count": 183,
+            "level": 45,
+            "skill": 3
+          }
+        ],
+        "position": {
+          "x": 239.62518839423444,
+          "y": 795.3326209332282
+        },
+        "day": 5,
+        "dayProgress": 88.3333333333296,
+        "encounterSerial": 37,
+        "frontierWins": 8,
+        "commanderBonusPercent": 185
+      },
+      "cost": {
+        "gold": 0,
+        "food": 0,
+        "materials": 0,
+        "spirit": 0
+      }
+    },
+    {
+      "kind": "restore-army",
+      "type": 0,
+      "count": 168,
+      "target": 450,
+      "before": {
+        "gold": 39631,
+        "food": 19027,
+        "materials": 5016,
+        "spirit": 1907,
+        "xp": 8970,
+        "army": 730,
+        "rows": [
+          {
+            "type": 0,
+            "count": 282,
+            "level": 55,
+            "skill": 3
+          },
+          {
+            "type": 1,
+            "count": 2,
+            "level": 1,
+            "skill": 0
+          },
+          {
+            "type": 2,
+            "count": 0,
+            "level": 1,
+            "skill": 0
+          },
+          {
+            "type": 28,
+            "count": 263,
+            "level": 50,
+            "skill": 3
+          },
+          {
+            "type": 29,
+            "count": 183,
+            "level": 45,
+            "skill": 3
+          }
+        ],
+        "position": {
+          "x": 239.62518839423444,
+          "y": 795.3326209332282
+        },
+        "day": 5,
+        "dayProgress": 88.3333333333296,
+        "encounterSerial": 37,
+        "frontierWins": 8,
+        "commanderBonusPercent": 185
+      },
+      "after": {
+        "gold": 38119,
+        "food": 18691,
+        "materials": 5016,
+        "spirit": 1907,
+        "xp": 8970,
+        "army": 898,
+        "rows": [
+          {
+            "type": 0,
+            "count": 450,
+            "level": 55,
+            "skill": 3
+          },
+          {
+            "type": 1,
+            "count": 2,
+            "level": 1,
+            "skill": 0
+          },
+          {
+            "type": 2,
+            "count": 0,
+            "level": 1,
+            "skill": 0
+          },
+          {
+            "type": 28,
+            "count": 263,
+            "level": 50,
+            "skill": 3
+          },
+          {
+            "type": 29,
+            "count": 183,
+            "level": 45,
+            "skill": 3
+          }
+        ],
+        "position": {
+          "x": 239.62518839423444,
+          "y": 795.3326209332282
+        },
+        "day": 5,
+        "dayProgress": 88.3333333333296,
+        "encounterSerial": 37,
+        "frontierWins": 8,
+        "commanderBonusPercent": 185
+      },
+      "cost": {
+        "gold": 1512,
+        "food": 336,
+        "materials": 0,
+        "spirit": 0
+      }
+    },
+    {
+      "kind": "restore-army",
+      "type": 28,
+      "count": 37,
+      "target": 300,
+      "before": {
+        "gold": 38119,
+        "food": 18691,
+        "materials": 5016,
+        "spirit": 1907,
+        "xp": 8970,
+        "army": 898,
+        "rows": [
+          {
+            "type": 0,
+            "count": 450,
+            "level": 55,
+            "skill": 3
+          },
+          {
+            "type": 1,
+            "count": 2,
+            "level": 1,
+            "skill": 0
+          },
+          {
+            "type": 2,
+            "count": 0,
+            "level": 1,
+            "skill": 0
+          },
+          {
+            "type": 28,
+            "count": 263,
+            "level": 50,
+            "skill": 3
+          },
+          {
+            "type": 29,
+            "count": 183,
+            "level": 45,
+            "skill": 3
+          }
+        ],
+        "position": {
+          "x": 239.62518839423444,
+          "y": 795.3326209332282
+        },
+        "day": 5,
+        "dayProgress": 88.3333333333296,
+        "encounterSerial": 37,
+        "frontierWins": 8,
+        "commanderBonusPercent": 185
+      },
+      "after": {
+        "gold": 37009,
+        "food": 18617,
+        "materials": 5016,
+        "spirit": 1907,
+        "xp": 8970,
+        "army": 935,
+        "rows": [
+          {
+            "type": 0,
+            "count": 450,
+            "level": 55,
+            "skill": 3
+          },
+          {
+            "type": 1,
+            "count": 2,
+            "level": 1,
+            "skill": 0
+          },
+          {
+            "type": 2,
+            "count": 0,
+            "level": 1,
+            "skill": 0
+          },
+          {
+            "type": 28,
+            "count": 300,
+            "level": 50,
+            "skill": 3
+          },
+          {
+            "type": 29,
+            "count": 183,
+            "level": 45,
+            "skill": 3
+          }
+        ],
+        "position": {
+          "x": 239.62518839423444,
+          "y": 795.3326209332282
+        },
+        "day": 5,
+        "dayProgress": 88.3333333333296,
+        "encounterSerial": 37,
+        "frontierWins": 8,
+        "commanderBonusPercent": 185
+      },
+      "cost": {
+        "gold": 1110,
+        "food": 74,
+        "materials": 0,
+        "spirit": 0
+      }
+    },
+    {
+      "kind": "restore-army",
+      "type": 29,
+      "count": 17,
+      "target": 200,
+      "before": {
+        "gold": 37009,
+        "food": 18617,
+        "materials": 5016,
+        "spirit": 1907,
+        "xp": 8970,
+        "army": 935,
+        "rows": [
+          {
+            "type": 0,
+            "count": 450,
+            "level": 55,
+            "skill": 3
+          },
+          {
+            "type": 1,
+            "count": 2,
+            "level": 1,
+            "skill": 0
+          },
+          {
+            "type": 2,
+            "count": 0,
+            "level": 1,
+            "skill": 0
+          },
+          {
+            "type": 28,
+            "count": 300,
+            "level": 50,
+            "skill": 3
+          },
+          {
+            "type": 29,
+            "count": 183,
+            "level": 45,
+            "skill": 3
+          }
+        ],
+        "position": {
+          "x": 239.62518839423444,
+          "y": 795.3326209332282
+        },
+        "day": 5,
+        "dayProgress": 88.3333333333296,
+        "encounterSerial": 37,
+        "frontierWins": 8,
+        "commanderBonusPercent": 185
+      },
+      "after": {
+        "gold": 36499,
+        "food": 18583,
+        "materials": 5016,
+        "spirit": 1907,
+        "xp": 8970,
+        "army": 952,
+        "rows": [
+          {
+            "type": 0,
+            "count": 450,
+            "level": 55,
+            "skill": 3
+          },
+          {
+            "type": 1,
+            "count": 2,
+            "level": 1,
+            "skill": 0
+          },
+          {
+            "type": 2,
+            "count": 0,
+            "level": 1,
+            "skill": 0
+          },
+          {
+            "type": 28,
+            "count": 300,
+            "level": 50,
+            "skill": 3
+          },
+          {
+            "type": 29,
+            "count": 200,
+            "level": 45,
+            "skill": 3
+          }
+        ],
+        "position": {
+          "x": 239.62518839423444,
+          "y": 795.3326209332282
+        },
+        "day": 5,
+        "dayProgress": 88.3333333333296,
+        "encounterSerial": 37,
+        "frontierWins": 8,
+        "commanderBonusPercent": 185
+      },
+      "cost": {
+        "gold": 510,
+        "food": 34,
+        "materials": 0,
+        "spirit": 0
+      }
+    },
+    {
+      "kind": "upgrade-clubs",
+      "from": 55,
+      "to": 56,
+      "before": {
+        "gold": 36499,
+        "food": 18583,
+        "materials": 5016,
+        "spirit": 1907,
+        "xp": 8970,
+        "army": 952,
+        "rows": [
+          {
+            "type": 0,
+            "count": 450,
+            "level": 55,
+            "skill": 3
+          },
+          {
+            "type": 1,
+            "count": 2,
+            "level": 1,
+            "skill": 0
+          },
+          {
+            "type": 2,
+            "count": 0,
+            "level": 1,
+            "skill": 0
+          },
+          {
+            "type": 28,
+            "count": 300,
+            "level": 50,
+            "skill": 3
+          },
+          {
+            "type": 29,
+            "count": 200,
+            "level": 45,
+            "skill": 3
+          }
+        ],
+        "position": {
+          "x": 239.62518839423444,
+          "y": 795.3326209332282
+        },
+        "day": 5,
+        "dayProgress": 88.3333333333296,
+        "encounterSerial": 37,
+        "frontierWins": 8,
+        "commanderBonusPercent": 185
+      },
+      "after": {
+        "gold": 34574,
+        "food": 18583,
+        "materials": 5016,
+        "spirit": 1907,
+        "xp": 8970,
+        "army": 952,
+        "rows": [
+          {
+            "type": 0,
+            "count": 450,
+            "level": 56,
+            "skill": 3
+          },
+          {
+            "type": 1,
+            "count": 2,
+            "level": 1,
+            "skill": 0
+          },
+          {
+            "type": 2,
+            "count": 0,
+            "level": 1,
+            "skill": 0
+          },
+          {
+            "type": 28,
+            "count": 300,
+            "level": 50,
+            "skill": 3
+          },
+          {
+            "type": 29,
+            "count": 200,
+            "level": 45,
+            "skill": 3
+          }
+        ],
+        "position": {
+          "x": 239.62518839423444,
+          "y": 795.3326209332282
+        },
+        "day": 5,
+        "dayProgress": 88.3333333333296,
+        "encounterSerial": 37,
+        "frontierWins": 8,
+        "commanderBonusPercent": 185
+      },
+      "cost": {
+        "gold": 1925,
+        "food": 0,
+        "materials": 0,
+        "spirit": 0
+      }
+    },
+    {
+      "kind": "upgrade-clubs",
+      "from": 56,
+      "to": 57,
+      "before": {
+        "gold": 34574,
+        "food": 18583,
+        "materials": 5016,
+        "spirit": 1907,
+        "xp": 8970,
+        "army": 952,
+        "rows": [
+          {
+            "type": 0,
+            "count": 450,
+            "level": 56,
+            "skill": 3
+          },
+          {
+            "type": 1,
+            "count": 2,
+            "level": 1,
+            "skill": 0
+          },
+          {
+            "type": 2,
+            "count": 0,
+            "level": 1,
+            "skill": 0
+          },
+          {
+            "type": 28,
+            "count": 300,
+            "level": 50,
+            "skill": 3
+          },
+          {
+            "type": 29,
+            "count": 200,
+            "level": 45,
+            "skill": 3
+          }
+        ],
+        "position": {
+          "x": 239.62518839423444,
+          "y": 795.3326209332282
+        },
+        "day": 5,
+        "dayProgress": 88.3333333333296,
+        "encounterSerial": 37,
+        "frontierWins": 8,
+        "commanderBonusPercent": 185
+      },
+      "after": {
+        "gold": 32614,
+        "food": 18583,
+        "materials": 5016,
+        "spirit": 1907,
+        "xp": 8970,
+        "army": 952,
+        "rows": [
+          {
+            "type": 0,
+            "count": 450,
+            "level": 57,
+            "skill": 3
+          },
+          {
+            "type": 1,
+            "count": 2,
+            "level": 1,
+            "skill": 0
+          },
+          {
+            "type": 2,
+            "count": 0,
+            "level": 1,
+            "skill": 0
+          },
+          {
+            "type": 28,
+            "count": 300,
+            "level": 50,
+            "skill": 3
+          },
+          {
+            "type": 29,
+            "count": 200,
+            "level": 45,
+            "skill": 3
+          }
+        ],
+        "position": {
+          "x": 239.62518839423444,
+          "y": 795.3326209332282
+        },
+        "day": 5,
+        "dayProgress": 88.3333333333296,
+        "encounterSerial": 37,
+        "frontierWins": 8,
+        "commanderBonusPercent": 185
+      },
+      "cost": {
+        "gold": 1960,
+        "food": 0,
+        "materials": 0,
+        "spirit": 0
+      }
+    },
+    {
+      "kind": "upgrade-clubs",
+      "from": 57,
+      "to": 58,
+      "before": {
+        "gold": 32614,
+        "food": 18583,
+        "materials": 5016,
+        "spirit": 1907,
+        "xp": 8970,
+        "army": 952,
+        "rows": [
+          {
+            "type": 0,
+            "count": 450,
+            "level": 57,
+            "skill": 3
+          },
+          {
+            "type": 1,
+            "count": 2,
+            "level": 1,
+            "skill": 0
+          },
+          {
+            "type": 2,
+            "count": 0,
+            "level": 1,
+            "skill": 0
+          },
+          {
+            "type": 28,
+            "count": 300,
+            "level": 50,
+            "skill": 3
+          },
+          {
+            "type": 29,
+            "count": 200,
+            "level": 45,
+            "skill": 3
+          }
+        ],
+        "position": {
+          "x": 239.62518839423444,
+          "y": 795.3326209332282
+        },
+        "day": 5,
+        "dayProgress": 88.3333333333296,
+        "encounterSerial": 37,
+        "frontierWins": 8,
+        "commanderBonusPercent": 185
+      },
+      "after": {
+        "gold": 30619,
+        "food": 18583,
+        "materials": 5016,
+        "spirit": 1907,
+        "xp": 8970,
+        "army": 952,
+        "rows": [
+          {
+            "type": 0,
+            "count": 450,
+            "level": 58,
+            "skill": 3
+          },
+          {
+            "type": 1,
+            "count": 2,
+            "level": 1,
+            "skill": 0
+          },
+          {
+            "type": 2,
+            "count": 0,
+            "level": 1,
+            "skill": 0
+          },
+          {
+            "type": 28,
+            "count": 300,
+            "level": 50,
+            "skill": 3
+          },
+          {
+            "type": 29,
+            "count": 200,
+            "level": 45,
+            "skill": 3
+          }
+        ],
+        "position": {
+          "x": 239.62518839423444,
+          "y": 795.3326209332282
+        },
+        "day": 5,
+        "dayProgress": 88.3333333333296,
+        "encounterSerial": 37,
+        "frontierWins": 8,
+        "commanderBonusPercent": 185
+      },
+      "cost": {
+        "gold": 1995,
+        "food": 0,
+        "materials": 0,
+        "spirit": 0
+      }
+    },
+    {
+      "kind": "upgrade-clubs",
+      "from": 58,
+      "to": 59,
+      "before": {
+        "gold": 30619,
+        "food": 18583,
+        "materials": 5016,
+        "spirit": 1907,
+        "xp": 8970,
+        "army": 952,
+        "rows": [
+          {
+            "type": 0,
+            "count": 450,
+            "level": 58,
+            "skill": 3
+          },
+          {
+            "type": 1,
+            "count": 2,
+            "level": 1,
+            "skill": 0
+          },
+          {
+            "type": 2,
+            "count": 0,
+            "level": 1,
+            "skill": 0
+          },
+          {
+            "type": 28,
+            "count": 300,
+            "level": 50,
+            "skill": 3
+          },
+          {
+            "type": 29,
+            "count": 200,
+            "level": 45,
+            "skill": 3
+          }
+        ],
+        "position": {
+          "x": 239.62518839423444,
+          "y": 795.3326209332282
+        },
+        "day": 5,
+        "dayProgress": 88.3333333333296,
+        "encounterSerial": 37,
+        "frontierWins": 8,
+        "commanderBonusPercent": 185
+      },
+      "after": {
+        "gold": 28589,
+        "food": 18583,
+        "materials": 5016,
+        "spirit": 1907,
+        "xp": 8970,
+        "army": 952,
+        "rows": [
+          {
+            "type": 0,
+            "count": 450,
+            "level": 59,
+            "skill": 3
+          },
+          {
+            "type": 1,
+            "count": 2,
+            "level": 1,
+            "skill": 0
+          },
+          {
+            "type": 2,
+            "count": 0,
+            "level": 1,
+            "skill": 0
+          },
+          {
+            "type": 28,
+            "count": 300,
+            "level": 50,
+            "skill": 3
+          },
+          {
+            "type": 29,
+            "count": 200,
+            "level": 45,
+            "skill": 3
+          }
+        ],
+        "position": {
+          "x": 239.62518839423444,
+          "y": 795.3326209332282
+        },
+        "day": 5,
+        "dayProgress": 88.3333333333296,
+        "encounterSerial": 37,
+        "frontierWins": 8,
+        "commanderBonusPercent": 185
+      },
+      "cost": {
+        "gold": 2030,
+        "food": 0,
+        "materials": 0,
+        "spirit": 0
+      }
+    },
+    {
+      "kind": "upgrade-clubs",
+      "from": 59,
+      "to": 60,
+      "before": {
+        "gold": 28589,
+        "food": 18583,
+        "materials": 5016,
+        "spirit": 1907,
+        "xp": 8970,
+        "army": 952,
+        "rows": [
+          {
+            "type": 0,
+            "count": 450,
+            "level": 59,
+            "skill": 3
+          },
+          {
+            "type": 1,
+            "count": 2,
+            "level": 1,
+            "skill": 0
+          },
+          {
+            "type": 2,
+            "count": 0,
+            "level": 1,
+            "skill": 0
+          },
+          {
+            "type": 28,
+            "count": 300,
+            "level": 50,
+            "skill": 3
+          },
+          {
+            "type": 29,
+            "count": 200,
+            "level": 45,
+            "skill": 3
+          }
+        ],
+        "position": {
+          "x": 239.62518839423444,
+          "y": 795.3326209332282
+        },
+        "day": 5,
+        "dayProgress": 88.3333333333296,
+        "encounterSerial": 37,
+        "frontierWins": 8,
+        "commanderBonusPercent": 185
+      },
+      "after": {
+        "gold": 26524,
+        "food": 18583,
+        "materials": 5016,
+        "spirit": 1907,
+        "xp": 8970,
+        "army": 952,
+        "rows": [
+          {
+            "type": 0,
+            "count": 450,
+            "level": 60,
+            "skill": 3
+          },
+          {
+            "type": 1,
+            "count": 2,
+            "level": 1,
+            "skill": 0
+          },
+          {
+            "type": 2,
+            "count": 0,
+            "level": 1,
+            "skill": 0
+          },
+          {
+            "type": 28,
+            "count": 300,
+            "level": 50,
+            "skill": 3
+          },
+          {
+            "type": 29,
+            "count": 200,
+            "level": 45,
+            "skill": 3
+          }
+        ],
+        "position": {
+          "x": 239.62518839423444,
+          "y": 795.3326209332282
+        },
+        "day": 5,
+        "dayProgress": 88.3333333333296,
+        "encounterSerial": 37,
+        "frontierWins": 8,
+        "commanderBonusPercent": 185
+      },
+      "cost": {
+        "gold": 2065,
+        "food": 0,
+        "materials": 0,
+        "spirit": 0
+      }
+    },
+    {
+      "kind": "upgrade-clubs",
+      "from": 60,
+      "to": 61,
+      "before": {
+        "gold": 26524,
+        "food": 18583,
+        "materials": 5016,
+        "spirit": 1907,
+        "xp": 8970,
+        "army": 952,
+        "rows": [
+          {
+            "type": 0,
+            "count": 450,
+            "level": 60,
+            "skill": 3
+          },
+          {
+            "type": 1,
+            "count": 2,
+            "level": 1,
+            "skill": 0
+          },
+          {
+            "type": 2,
+            "count": 0,
+            "level": 1,
+            "skill": 0
+          },
+          {
+            "type": 28,
+            "count": 300,
+            "level": 50,
+            "skill": 3
+          },
+          {
+            "type": 29,
+            "count": 200,
+            "level": 45,
+            "skill": 3
+          }
+        ],
+        "position": {
+          "x": 239.62518839423444,
+          "y": 795.3326209332282
+        },
+        "day": 5,
+        "dayProgress": 88.3333333333296,
+        "encounterSerial": 37,
+        "frontierWins": 8,
+        "commanderBonusPercent": 185
+      },
+      "after": {
+        "gold": 24424,
+        "food": 18583,
+        "materials": 5016,
+        "spirit": 1907,
+        "xp": 8970,
+        "army": 952,
+        "rows": [
+          {
+            "type": 0,
+            "count": 450,
+            "level": 61,
+            "skill": 3
+          },
+          {
+            "type": 1,
+            "count": 2,
+            "level": 1,
+            "skill": 0
+          },
+          {
+            "type": 2,
+            "count": 0,
+            "level": 1,
+            "skill": 0
+          },
+          {
+            "type": 28,
+            "count": 300,
+            "level": 50,
+            "skill": 3
+          },
+          {
+            "type": 29,
+            "count": 200,
+            "level": 45,
+            "skill": 3
+          }
+        ],
+        "position": {
+          "x": 239.62518839423444,
+          "y": 795.3326209332282
+        },
+        "day": 5,
+        "dayProgress": 88.3333333333296,
+        "encounterSerial": 37,
+        "frontierWins": 8,
+        "commanderBonusPercent": 185
+      },
+      "cost": {
+        "gold": 2100,
+        "food": 0,
+        "materials": 0,
+        "spirit": 0
+      }
+    },
+    {
+      "kind": "upgrade-clubs",
+      "from": 61,
+      "to": 62,
+      "before": {
+        "gold": 24424,
+        "food": 18583,
+        "materials": 5016,
+        "spirit": 1907,
+        "xp": 8970,
+        "army": 952,
+        "rows": [
+          {
+            "type": 0,
+            "count": 450,
+            "level": 61,
+            "skill": 3
+          },
+          {
+            "type": 1,
+            "count": 2,
+            "level": 1,
+            "skill": 0
+          },
+          {
+            "type": 2,
+            "count": 0,
+            "level": 1,
+            "skill": 0
+          },
+          {
+            "type": 28,
+            "count": 300,
+            "level": 50,
+            "skill": 3
+          },
+          {
+            "type": 29,
+            "count": 200,
+            "level": 45,
+            "skill": 3
+          }
+        ],
+        "position": {
+          "x": 239.62518839423444,
+          "y": 795.3326209332282
+        },
+        "day": 5,
+        "dayProgress": 88.3333333333296,
+        "encounterSerial": 37,
+        "frontierWins": 8,
+        "commanderBonusPercent": 185
+      },
+      "after": {
+        "gold": 22289,
+        "food": 18583,
+        "materials": 5016,
+        "spirit": 1907,
+        "xp": 8970,
+        "army": 952,
+        "rows": [
+          {
+            "type": 0,
+            "count": 450,
+            "level": 62,
+            "skill": 3
+          },
+          {
+            "type": 1,
+            "count": 2,
+            "level": 1,
+            "skill": 0
+          },
+          {
+            "type": 2,
+            "count": 0,
+            "level": 1,
+            "skill": 0
+          },
+          {
+            "type": 28,
+            "count": 300,
+            "level": 50,
+            "skill": 3
+          },
+          {
+            "type": 29,
+            "count": 200,
+            "level": 45,
+            "skill": 3
+          }
+        ],
+        "position": {
+          "x": 239.62518839423444,
+          "y": 795.3326209332282
+        },
+        "day": 5,
+        "dayProgress": 88.3333333333296,
+        "encounterSerial": 37,
+        "frontierWins": 8,
+        "commanderBonusPercent": 185
+      },
+      "cost": {
+        "gold": 2135,
+        "food": 0,
+        "materials": 0,
+        "spirit": 0
+      }
+    },
+    {
+      "kind": "upgrade-clubs",
+      "from": 62,
+      "to": 63,
+      "before": {
+        "gold": 22289,
+        "food": 18583,
+        "materials": 5016,
+        "spirit": 1907,
+        "xp": 8970,
+        "army": 952,
+        "rows": [
+          {
+            "type": 0,
+            "count": 450,
+            "level": 62,
+            "skill": 3
+          },
+          {
+            "type": 1,
+            "count": 2,
+            "level": 1,
+            "skill": 0
+          },
+          {
+            "type": 2,
+            "count": 0,
+            "level": 1,
+            "skill": 0
+          },
+          {
+            "type": 28,
+            "count": 300,
+            "level": 50,
+            "skill": 3
+          },
+          {
+            "type": 29,
+            "count": 200,
+            "level": 45,
+            "skill": 3
+          }
+        ],
+        "position": {
+          "x": 239.62518839423444,
+          "y": 795.3326209332282
+        },
+        "day": 5,
+        "dayProgress": 88.3333333333296,
+        "encounterSerial": 37,
+        "frontierWins": 8,
+        "commanderBonusPercent": 185
+      },
+      "after": {
+        "gold": 20119,
+        "food": 18583,
+        "materials": 5016,
+        "spirit": 1907,
+        "xp": 8970,
+        "army": 952,
+        "rows": [
+          {
+            "type": 0,
+            "count": 450,
+            "level": 63,
+            "skill": 3
+          },
+          {
+            "type": 1,
+            "count": 2,
+            "level": 1,
+            "skill": 0
+          },
+          {
+            "type": 2,
+            "count": 0,
+            "level": 1,
+            "skill": 0
+          },
+          {
+            "type": 28,
+            "count": 300,
+            "level": 50,
+            "skill": 3
+          },
+          {
+            "type": 29,
+            "count": 200,
+            "level": 45,
+            "skill": 3
+          }
+        ],
+        "position": {
+          "x": 239.62518839423444,
+          "y": 795.3326209332282
+        },
+        "day": 5,
+        "dayProgress": 88.3333333333296,
+        "encounterSerial": 37,
+        "frontierWins": 8,
+        "commanderBonusPercent": 185
+      },
+      "cost": {
+        "gold": 2170,
+        "food": 0,
+        "materials": 0,
+        "spirit": 0
+      }
+    },
+    {
+      "kind": "upgrade-clubs",
+      "from": 63,
+      "to": 64,
+      "before": {
+        "gold": 20119,
+        "food": 18583,
+        "materials": 5016,
+        "spirit": 1907,
+        "xp": 8970,
+        "army": 952,
+        "rows": [
+          {
+            "type": 0,
+            "count": 450,
+            "level": 63,
+            "skill": 3
+          },
+          {
+            "type": 1,
+            "count": 2,
+            "level": 1,
+            "skill": 0
+          },
+          {
+            "type": 2,
+            "count": 0,
+            "level": 1,
+            "skill": 0
+          },
+          {
+            "type": 28,
+            "count": 300,
+            "level": 50,
+            "skill": 3
+          },
+          {
+            "type": 29,
+            "count": 200,
+            "level": 45,
+            "skill": 3
+          }
+        ],
+        "position": {
+          "x": 239.62518839423444,
+          "y": 795.3326209332282
+        },
+        "day": 5,
+        "dayProgress": 88.3333333333296,
+        "encounterSerial": 37,
+        "frontierWins": 8,
+        "commanderBonusPercent": 185
+      },
+      "after": {
+        "gold": 17914,
+        "food": 18583,
+        "materials": 5016,
+        "spirit": 1907,
+        "xp": 8970,
+        "army": 952,
+        "rows": [
+          {
+            "type": 0,
+            "count": 450,
+            "level": 64,
+            "skill": 3
+          },
+          {
+            "type": 1,
+            "count": 2,
+            "level": 1,
+            "skill": 0
+          },
+          {
+            "type": 2,
+            "count": 0,
+            "level": 1,
+            "skill": 0
+          },
+          {
+            "type": 28,
+            "count": 300,
+            "level": 50,
+            "skill": 3
+          },
+          {
+            "type": 29,
+            "count": 200,
+            "level": 45,
+            "skill": 3
+          }
+        ],
+        "position": {
+          "x": 239.62518839423444,
+          "y": 795.3326209332282
+        },
+        "day": 5,
+        "dayProgress": 88.3333333333296,
+        "encounterSerial": 37,
+        "frontierWins": 8,
+        "commanderBonusPercent": 185
+      },
+      "cost": {
+        "gold": 2205,
+        "food": 0,
+        "materials": 0,
+        "spirit": 0
+      }
+    },
+    {
+      "kind": "upgrade-clubs",
+      "from": 64,
+      "to": 65,
+      "before": {
+        "gold": 17914,
+        "food": 18583,
+        "materials": 5016,
+        "spirit": 1907,
+        "xp": 8970,
+        "army": 952,
+        "rows": [
+          {
+            "type": 0,
+            "count": 450,
+            "level": 64,
+            "skill": 3
+          },
+          {
+            "type": 1,
+            "count": 2,
+            "level": 1,
+            "skill": 0
+          },
+          {
+            "type": 2,
+            "count": 0,
+            "level": 1,
+            "skill": 0
+          },
+          {
+            "type": 28,
+            "count": 300,
+            "level": 50,
+            "skill": 3
+          },
+          {
+            "type": 29,
+            "count": 200,
+            "level": 45,
+            "skill": 3
+          }
+        ],
+        "position": {
+          "x": 239.62518839423444,
+          "y": 795.3326209332282
+        },
+        "day": 5,
+        "dayProgress": 88.3333333333296,
+        "encounterSerial": 37,
+        "frontierWins": 8,
+        "commanderBonusPercent": 185
+      },
+      "after": {
+        "gold": 15674,
+        "food": 18583,
+        "materials": 5016,
+        "spirit": 1907,
+        "xp": 8970,
+        "army": 952,
+        "rows": [
+          {
+            "type": 0,
+            "count": 450,
+            "level": 65,
+            "skill": 3
+          },
+          {
+            "type": 1,
+            "count": 2,
+            "level": 1,
+            "skill": 0
+          },
+          {
+            "type": 2,
+            "count": 0,
+            "level": 1,
+            "skill": 0
+          },
+          {
+            "type": 28,
+            "count": 300,
+            "level": 50,
+            "skill": 3
+          },
+          {
+            "type": 29,
+            "count": 200,
+            "level": 45,
+            "skill": 3
+          }
+        ],
+        "position": {
+          "x": 239.62518839423444,
+          "y": 795.3326209332282
+        },
+        "day": 5,
+        "dayProgress": 88.3333333333296,
+        "encounterSerial": 37,
+        "frontierWins": 8,
+        "commanderBonusPercent": 185
+      },
+      "cost": {
+        "gold": 2240,
+        "food": 0,
+        "materials": 0,
+        "spirit": 0
+      }
+    },
+    {
+      "kind": "upgrade-clubs",
+      "from": 65,
+      "to": 66,
+      "before": {
+        "gold": 15674,
+        "food": 18583,
+        "materials": 5016,
+        "spirit": 1907,
+        "xp": 8970,
+        "army": 952,
+        "rows": [
+          {
+            "type": 0,
+            "count": 450,
+            "level": 65,
+            "skill": 3
+          },
+          {
+            "type": 1,
+            "count": 2,
+            "level": 1,
+            "skill": 0
+          },
+          {
+            "type": 2,
+            "count": 0,
+            "level": 1,
+            "skill": 0
+          },
+          {
+            "type": 28,
+            "count": 300,
+            "level": 50,
+            "skill": 3
+          },
+          {
+            "type": 29,
+            "count": 200,
+            "level": 45,
+            "skill": 3
+          }
+        ],
+        "position": {
+          "x": 239.62518839423444,
+          "y": 795.3326209332282
+        },
+        "day": 5,
+        "dayProgress": 88.3333333333296,
+        "encounterSerial": 37,
+        "frontierWins": 8,
+        "commanderBonusPercent": 185
+      },
+      "after": {
+        "gold": 13399,
+        "food": 18583,
+        "materials": 5016,
+        "spirit": 1907,
+        "xp": 8970,
+        "army": 952,
+        "rows": [
+          {
+            "type": 0,
+            "count": 450,
+            "level": 66,
+            "skill": 3
+          },
+          {
+            "type": 1,
+            "count": 2,
+            "level": 1,
+            "skill": 0
+          },
+          {
+            "type": 2,
+            "count": 0,
+            "level": 1,
+            "skill": 0
+          },
+          {
+            "type": 28,
+            "count": 300,
+            "level": 50,
+            "skill": 3
+          },
+          {
+            "type": 29,
+            "count": 200,
+            "level": 45,
+            "skill": 3
+          }
+        ],
+        "position": {
+          "x": 239.62518839423444,
+          "y": 795.3326209332282
+        },
+        "day": 5,
+        "dayProgress": 88.3333333333296,
+        "encounterSerial": 37,
+        "frontierWins": 8,
+        "commanderBonusPercent": 185
+      },
+      "cost": {
+        "gold": 2275,
+        "food": 0,
+        "materials": 0,
+        "spirit": 0
+      }
+    },
+    {
+      "kind": "upgrade-clubs",
+      "from": 66,
+      "to": 67,
+      "before": {
+        "gold": 13399,
+        "food": 18583,
+        "materials": 5016,
+        "spirit": 1907,
+        "xp": 8970,
+        "army": 952,
+        "rows": [
+          {
+            "type": 0,
+            "count": 450,
+            "level": 66,
+            "skill": 3
+          },
+          {
+            "type": 1,
+            "count": 2,
+            "level": 1,
+            "skill": 0
+          },
+          {
+            "type": 2,
+            "count": 0,
+            "level": 1,
+            "skill": 0
+          },
+          {
+            "type": 28,
+            "count": 300,
+            "level": 50,
+            "skill": 3
+          },
+          {
+            "type": 29,
+            "count": 200,
+            "level": 45,
+            "skill": 3
+          }
+        ],
+        "position": {
+          "x": 239.62518839423444,
+          "y": 795.3326209332282
+        },
+        "day": 5,
+        "dayProgress": 88.3333333333296,
+        "encounterSerial": 37,
+        "frontierWins": 8,
+        "commanderBonusPercent": 185
+      },
+      "after": {
+        "gold": 11089,
+        "food": 18583,
+        "materials": 5016,
+        "spirit": 1907,
+        "xp": 8970,
+        "army": 952,
+        "rows": [
+          {
+            "type": 0,
+            "count": 450,
+            "level": 67,
+            "skill": 3
+          },
+          {
+            "type": 1,
+            "count": 2,
+            "level": 1,
+            "skill": 0
+          },
+          {
+            "type": 2,
+            "count": 0,
+            "level": 1,
+            "skill": 0
+          },
+          {
+            "type": 28,
+            "count": 300,
+            "level": 50,
+            "skill": 3
+          },
+          {
+            "type": 29,
+            "count": 200,
+            "level": 45,
+            "skill": 3
+          }
+        ],
+        "position": {
+          "x": 239.62518839423444,
+          "y": 795.3326209332282
+        },
+        "day": 5,
+        "dayProgress": 88.3333333333296,
+        "encounterSerial": 37,
+        "frontierWins": 8,
+        "commanderBonusPercent": 185
+      },
+      "cost": {
+        "gold": 2310,
+        "food": 0,
+        "materials": 0,
+        "spirit": 0
+      }
+    },
+    {
+      "kind": "upgrade-clubs",
+      "from": 67,
+      "to": 68,
+      "before": {
+        "gold": 11089,
+        "food": 18583,
+        "materials": 5016,
+        "spirit": 1907,
+        "xp": 8970,
+        "army": 952,
+        "rows": [
+          {
+            "type": 0,
+            "count": 450,
+            "level": 67,
+            "skill": 3
+          },
+          {
+            "type": 1,
+            "count": 2,
+            "level": 1,
+            "skill": 0
+          },
+          {
+            "type": 2,
+            "count": 0,
+            "level": 1,
+            "skill": 0
+          },
+          {
+            "type": 28,
+            "count": 300,
+            "level": 50,
+            "skill": 3
+          },
+          {
+            "type": 29,
+            "count": 200,
+            "level": 45,
+            "skill": 3
+          }
+        ],
+        "position": {
+          "x": 239.62518839423444,
+          "y": 795.3326209332282
+        },
+        "day": 5,
+        "dayProgress": 88.3333333333296,
+        "encounterSerial": 37,
+        "frontierWins": 8,
+        "commanderBonusPercent": 185
+      },
+      "after": {
+        "gold": 8744,
+        "food": 18583,
+        "materials": 5016,
+        "spirit": 1907,
+        "xp": 8970,
+        "army": 952,
+        "rows": [
+          {
+            "type": 0,
+            "count": 450,
+            "level": 68,
+            "skill": 3
+          },
+          {
+            "type": 1,
+            "count": 2,
+            "level": 1,
+            "skill": 0
+          },
+          {
+            "type": 2,
+            "count": 0,
+            "level": 1,
+            "skill": 0
+          },
+          {
+            "type": 28,
+            "count": 300,
+            "level": 50,
+            "skill": 3
+          },
+          {
+            "type": 29,
+            "count": 200,
+            "level": 45,
+            "skill": 3
+          }
+        ],
+        "position": {
+          "x": 239.62518839423444,
+          "y": 795.3326209332282
+        },
+        "day": 5,
+        "dayProgress": 88.3333333333296,
+        "encounterSerial": 37,
+        "frontierWins": 8,
+        "commanderBonusPercent": 185
+      },
+      "cost": {
+        "gold": 2345,
+        "food": 0,
+        "materials": 0,
+        "spirit": 0
+      }
+    },
+    {
+      "kind": "upgrade-clubs",
+      "from": 68,
+      "to": 69,
+      "before": {
+        "gold": 8744,
+        "food": 18583,
+        "materials": 5016,
+        "spirit": 1907,
+        "xp": 8970,
+        "army": 952,
+        "rows": [
+          {
+            "type": 0,
+            "count": 450,
+            "level": 68,
+            "skill": 3
+          },
+          {
+            "type": 1,
+            "count": 2,
+            "level": 1,
+            "skill": 0
+          },
+          {
+            "type": 2,
+            "count": 0,
+            "level": 1,
+            "skill": 0
+          },
+          {
+            "type": 28,
+            "count": 300,
+            "level": 50,
+            "skill": 3
+          },
+          {
+            "type": 29,
+            "count": 200,
+            "level": 45,
+            "skill": 3
+          }
+        ],
+        "position": {
+          "x": 239.62518839423444,
+          "y": 795.3326209332282
+        },
+        "day": 5,
+        "dayProgress": 88.3333333333296,
+        "encounterSerial": 37,
+        "frontierWins": 8,
+        "commanderBonusPercent": 185
+      },
+      "after": {
+        "gold": 6364,
+        "food": 18583,
+        "materials": 5016,
+        "spirit": 1907,
+        "xp": 8970,
+        "army": 952,
+        "rows": [
+          {
+            "type": 0,
+            "count": 450,
+            "level": 69,
+            "skill": 3
+          },
+          {
+            "type": 1,
+            "count": 2,
+            "level": 1,
+            "skill": 0
+          },
+          {
+            "type": 2,
+            "count": 0,
+            "level": 1,
+            "skill": 0
+          },
+          {
+            "type": 28,
+            "count": 300,
+            "level": 50,
+            "skill": 3
+          },
+          {
+            "type": 29,
+            "count": 200,
+            "level": 45,
+            "skill": 3
+          }
+        ],
+        "position": {
+          "x": 239.62518839423444,
+          "y": 795.3326209332282
+        },
+        "day": 5,
+        "dayProgress": 88.3333333333296,
+        "encounterSerial": 37,
+        "frontierWins": 8,
+        "commanderBonusPercent": 185
+      },
+      "cost": {
+        "gold": 2380,
+        "food": 0,
+        "materials": 0,
+        "spirit": 0
+      }
+    },
+    {
+      "kind": "upgrade-clubs",
+      "from": 69,
+      "to": 70,
+      "before": {
+        "gold": 6364,
+        "food": 18583,
+        "materials": 5016,
+        "spirit": 1907,
+        "xp": 8970,
+        "army": 952,
+        "rows": [
+          {
+            "type": 0,
+            "count": 450,
+            "level": 69,
+            "skill": 3
+          },
+          {
+            "type": 1,
+            "count": 2,
+            "level": 1,
+            "skill": 0
+          },
+          {
+            "type": 2,
+            "count": 0,
+            "level": 1,
+            "skill": 0
+          },
+          {
+            "type": 28,
+            "count": 300,
+            "level": 50,
+            "skill": 3
+          },
+          {
+            "type": 29,
+            "count": 200,
+            "level": 45,
+            "skill": 3
+          }
+        ],
+        "position": {
+          "x": 239.62518839423444,
+          "y": 795.3326209332282
+        },
+        "day": 5,
+        "dayProgress": 88.3333333333296,
+        "encounterSerial": 37,
+        "frontierWins": 8,
+        "commanderBonusPercent": 185
+      },
+      "after": {
+        "gold": 3949,
+        "food": 18583,
+        "materials": 5016,
+        "spirit": 1907,
+        "xp": 8970,
+        "army": 952,
+        "rows": [
+          {
+            "type": 0,
+            "count": 450,
+            "level": 70,
+            "skill": 3
+          },
+          {
+            "type": 1,
+            "count": 2,
+            "level": 1,
+            "skill": 0
+          },
+          {
+            "type": 2,
+            "count": 0,
+            "level": 1,
+            "skill": 0
+          },
+          {
+            "type": 28,
+            "count": 300,
+            "level": 50,
+            "skill": 3
+          },
+          {
+            "type": 29,
+            "count": 200,
+            "level": 45,
+            "skill": 3
+          }
+        ],
+        "position": {
+          "x": 239.62518839423444,
+          "y": 795.3326209332282
+        },
+        "day": 5,
+        "dayProgress": 88.3333333333296,
+        "encounterSerial": 37,
+        "frontierWins": 8,
+        "commanderBonusPercent": 185
+      },
+      "cost": {
+        "gold": 2415,
+        "food": 0,
+        "materials": 0,
+        "spirit": 0
+      }
+    },
+    {
+      "kind": "walk",
+      "target": {
+        "x": 1580,
+        "y": 180
+      },
+      "before": {
+        "gold": 3949,
+        "food": 18583,
+        "materials": 5016,
+        "spirit": 1907,
+        "xp": 8970,
+        "army": 952,
+        "rows": [
+          {
+            "type": 0,
+            "count": 450,
+            "level": 70,
+            "skill": 3
+          },
+          {
+            "type": 1,
+            "count": 2,
+            "level": 1,
+            "skill": 0
+          },
+          {
+            "type": 2,
+            "count": 0,
+            "level": 1,
+            "skill": 0
+          },
+          {
+            "type": 28,
+            "count": 300,
+            "level": 50,
+            "skill": 3
+          },
+          {
+            "type": 29,
+            "count": 200,
+            "level": 45,
+            "skill": 3
+          }
+        ],
+        "position": {
+          "x": 239.62518839423444,
+          "y": 795.3326209332282
+        },
+        "day": 5,
+        "dayProgress": 88.3333333333296,
+        "encounterSerial": 37,
+        "frontierWins": 8,
+        "commanderBonusPercent": 185
+      },
+      "after": {
+        "gold": 3949,
+        "food": 18583,
+        "materials": 5016,
+        "spirit": 1907,
+        "xp": 8970,
+        "army": 952,
+        "rows": [
+          {
+            "type": 0,
+            "count": 450,
+            "level": 70,
+            "skill": 3
+          },
+          {
+            "type": 1,
+            "count": 2,
+            "level": 1,
+            "skill": 0
+          },
+          {
+            "type": 2,
+            "count": 0,
+            "level": 1,
+            "skill": 0
+          },
+          {
+            "type": 28,
+            "count": 300,
+            "level": 50,
+            "skill": 3
+          },
+          {
+            "type": 29,
+            "count": 200,
+            "level": 45,
+            "skill": 3
+          }
+        ],
+        "position": {
+          "x": 1524.150477637665,
+          "y": 213.10855461958812
+        },
+        "day": 5,
+        "dayProgress": 97.84999999999573,
+        "encounterSerial": 37,
+        "frontierWins": 8,
+        "commanderBonusPercent": 185
+      },
+      "mapSeconds": 9.516666666666813
+    },
+    {
+      "kind": "battle",
+      "id": "frontier-repeat-6",
+      "seed": 308241,
+      "difficulty": 34,
+      "terrain": "plain",
+      "enemy": [
+        {
+          "type": 23,
+          "count": 320,
+          "level": 34
+        },
+        {
+          "type": 22,
+          "count": 160,
+          "level": 34
+        },
+        {
+          "type": 24,
+          "count": 120,
+          "level": 34
+        },
+        {
+          "type": 28,
+          "count": 120,
+          "level": 34
+        },
+        {
+          "type": 29,
+          "count": 80,
+          "level": 34
+        }
+      ],
+      "before": {
+        "gold": 3949,
+        "food": 18583,
+        "materials": 5016,
+        "spirit": 1907,
+        "xp": 8970,
+        "army": 952,
+        "rows": [
+          {
+            "type": 0,
+            "count": 450,
+            "level": 70,
+            "skill": 3
+          },
+          {
+            "type": 1,
+            "count": 2,
+            "level": 1,
+            "skill": 0
+          },
+          {
+            "type": 2,
+            "count": 0,
+            "level": 1,
+            "skill": 0
+          },
+          {
+            "type": 28,
+            "count": 300,
+            "level": 50,
+            "skill": 3
+          },
+          {
+            "type": 29,
+            "count": 200,
+            "level": 45,
+            "skill": 3
+          }
+        ],
+        "position": {
+          "x": 1524.150477637665,
+          "y": 213.10855461958812
+        },
+        "day": 5,
+        "dayProgress": 97.84999999999573,
+        "encounterSerial": 38,
+        "frontierWins": 8,
+        "commanderBonusPercent": 185
+      },
+      "result": "win",
+      "initial": [
+        952,
+        800
+      ],
+      "dead": [
+        0,
+        800
+      ],
+      "survivors": [
+        {
+          "type": 0,
+          "count": 450,
+          "merc": 0
+        },
+        {
+          "type": 28,
+          "count": 300,
+          "merc": 0
+        },
+        {
+          "type": 29,
+          "count": 200,
+          "merc": 0
+        },
+        {
+          "type": 1,
+          "count": 2,
+          "merc": 0
+        }
+      ],
+      "battleSeconds": 27.016666666666413,
+      "loot": {
+        "gold": 16000,
+        "food": 1680,
+        "xp": 480,
+        "materials": 275,
+        "spirit": 111
+      },
+      "after": {
+        "gold": 19949,
+        "food": 20263,
+        "materials": 5291,
+        "spirit": 2018,
+        "xp": 9450,
+        "army": 952,
+        "rows": [
+          {
+            "type": 0,
+            "count": 450,
+            "level": 70,
+            "skill": 3
+          },
+          {
+            "type": 1,
+            "count": 2,
+            "level": 1,
+            "skill": 0
+          },
+          {
+            "type": 2,
+            "count": 0,
+            "level": 1,
+            "skill": 0
+          },
+          {
+            "type": 28,
+            "count": 300,
+            "level": 50,
+            "skill": 3
+          },
+          {
+            "type": 29,
+            "count": 200,
+            "level": 45,
+            "skill": 3
+          }
+        ],
+        "position": {
+          "x": 1524.150477637665,
+          "y": 213.10855461958812
+        },
+        "day": 5,
+        "dayProgress": 97.84999999999573,
+        "encounterSerial": 38,
+        "frontierWins": 8,
+        "commanderBonusPercent": 195.00000000000003
+      }
+    },
+    {
+      "kind": "walk",
+      "target": {
+        "id": "camp",
+        "x": 180,
+        "y": 820,
+        "name": "河谷营地",
+        "kind": "camp"
+      },
+      "before": {
+        "gold": 19949,
+        "food": 20263,
+        "materials": 5291,
+        "spirit": 2018,
+        "xp": 9450,
+        "army": 952,
+        "rows": [
+          {
+            "type": 0,
+            "count": 450,
+            "level": 70,
+            "skill": 3
+          },
+          {
+            "type": 1,
+            "count": 2,
+            "level": 1,
+            "skill": 0
+          },
+          {
+            "type": 2,
+            "count": 0,
+            "level": 1,
+            "skill": 0
+          },
+          {
+            "type": 28,
+            "count": 300,
+            "level": 50,
+            "skill": 3
+          },
+          {
+            "type": 29,
+            "count": 200,
+            "level": 45,
+            "skill": 3
+          }
+        ],
+        "position": {
+          "x": 1524.150477637665,
+          "y": 213.10855461958812
+        },
+        "day": 5,
+        "dayProgress": 97.84999999999573,
+        "encounterSerial": 38,
+        "frontierWins": 8,
+        "commanderBonusPercent": 195.00000000000003
+      },
+      "after": {
+        "gold": 19949,
+        "food": 20263,
+        "materials": 5291,
+        "spirit": 2018,
+        "xp": 9450,
+        "army": 952,
+        "rows": [
+          {
+            "type": 0,
+            "count": 450,
+            "level": 70,
+            "skill": 3
+          },
+          {
+            "type": 1,
+            "count": 2,
+            "level": 1,
+            "skill": 0
+          },
+          {
+            "type": 2,
+            "count": 0,
+            "level": 1,
+            "skill": 0
+          },
+          {
+            "type": 28,
+            "count": 300,
+            "level": 50,
+            "skill": 3
+          },
+          {
+            "type": 29,
+            "count": 200,
+            "level": 45,
+            "skill": 3
+          }
+        ],
+        "position": {
+          "x": 238.3659345471798,
+          "y": 795.7956731245575
+        },
+        "day": 5,
+        "dayProgress": 107.38333333332852,
+        "encounterSerial": 38,
+        "frontierWins": 8,
+        "commanderBonusPercent": 195.00000000000003
+      },
+      "mapSeconds": 9.533333333332791
+    },
+    {
+      "kind": "rest-at-camp",
+      "before": {
+        "gold": 19949,
+        "food": 20263,
+        "materials": 5291,
+        "spirit": 2018,
+        "xp": 9450,
+        "army": 952,
+        "rows": [
+          {
+            "type": 0,
+            "count": 450,
+            "level": 70,
+            "skill": 3
+          },
+          {
+            "type": 1,
+            "count": 2,
+            "level": 1,
+            "skill": 0
+          },
+          {
+            "type": 2,
+            "count": 0,
+            "level": 1,
+            "skill": 0
+          },
+          {
+            "type": 28,
+            "count": 300,
+            "level": 50,
+            "skill": 3
+          },
+          {
+            "type": 29,
+            "count": 200,
+            "level": 45,
+            "skill": 3
+          }
+        ],
+        "position": {
+          "x": 238.3659345471798,
+          "y": 795.7956731245575
+        },
+        "day": 5,
+        "dayProgress": 107.38333333332852,
+        "encounterSerial": 38,
+        "frontierWins": 8,
+        "commanderBonusPercent": 195.00000000000003
+      },
+      "after": {
+        "gold": 19949,
+        "food": 20263,
+        "materials": 5291,
+        "spirit": 2018,
+        "xp": 9450,
+        "army": 952,
+        "rows": [
+          {
+            "type": 0,
+            "count": 450,
+            "level": 70,
+            "skill": 3
+          },
+          {
+            "type": 1,
+            "count": 2,
+            "level": 1,
+            "skill": 0
+          },
+          {
+            "type": 2,
+            "count": 0,
+            "level": 1,
+            "skill": 0
+          },
+          {
+            "type": 28,
+            "count": 300,
+            "level": 50,
+            "skill": 3
+          },
+          {
+            "type": 29,
+            "count": 200,
+            "level": 45,
+            "skill": 3
+          }
+        ],
+        "position": {
+          "x": 238.3659345471798,
+          "y": 795.7956731245575
+        },
+        "day": 5,
+        "dayProgress": 107.38333333332852,
+        "encounterSerial": 38,
+        "frontierWins": 8,
+        "commanderBonusPercent": 195.00000000000003
+      },
+      "cost": {
+        "gold": 0,
+        "food": 0,
+        "materials": 0,
+        "spirit": 0
+      }
+    },
+    {
+      "kind": "upgrade-clubs",
+      "from": 70,
+      "to": 71,
+      "before": {
+        "gold": 19949,
+        "food": 20263,
+        "materials": 5291,
+        "spirit": 2018,
+        "xp": 9450,
+        "army": 952,
+        "rows": [
+          {
+            "type": 0,
+            "count": 450,
+            "level": 70,
+            "skill": 3
+          },
+          {
+            "type": 1,
+            "count": 2,
+            "level": 1,
+            "skill": 0
+          },
+          {
+            "type": 2,
+            "count": 0,
+            "level": 1,
+            "skill": 0
+          },
+          {
+            "type": 28,
+            "count": 300,
+            "level": 50,
+            "skill": 3
+          },
+          {
+            "type": 29,
+            "count": 200,
+            "level": 45,
+            "skill": 3
+          }
+        ],
+        "position": {
+          "x": 238.3659345471798,
+          "y": 795.7956731245575
+        },
+        "day": 5,
+        "dayProgress": 107.38333333332852,
+        "encounterSerial": 38,
+        "frontierWins": 8,
+        "commanderBonusPercent": 195.00000000000003
+      },
+      "after": {
+        "gold": 17499,
+        "food": 20263,
+        "materials": 5291,
+        "spirit": 2018,
+        "xp": 9450,
+        "army": 952,
+        "rows": [
+          {
+            "type": 0,
+            "count": 450,
+            "level": 71,
+            "skill": 3
+          },
+          {
+            "type": 1,
+            "count": 2,
+            "level": 1,
+            "skill": 0
+          },
+          {
+            "type": 2,
+            "count": 0,
+            "level": 1,
+            "skill": 0
+          },
+          {
+            "type": 28,
+            "count": 300,
+            "level": 50,
+            "skill": 3
+          },
+          {
+            "type": 29,
+            "count": 200,
+            "level": 45,
+            "skill": 3
+          }
+        ],
+        "position": {
+          "x": 238.3659345471798,
+          "y": 795.7956731245575
+        },
+        "day": 5,
+        "dayProgress": 107.38333333332852,
+        "encounterSerial": 38,
+        "frontierWins": 8,
+        "commanderBonusPercent": 195.00000000000003
+      },
+      "cost": {
+        "gold": 2450,
+        "food": 0,
+        "materials": 0,
+        "spirit": 0
+      }
+    },
+    {
+      "kind": "upgrade-clubs",
+      "from": 71,
+      "to": 72,
+      "before": {
+        "gold": 17499,
+        "food": 20263,
+        "materials": 5291,
+        "spirit": 2018,
+        "xp": 9450,
+        "army": 952,
+        "rows": [
+          {
+            "type": 0,
+            "count": 450,
+            "level": 71,
+            "skill": 3
+          },
+          {
+            "type": 1,
+            "count": 2,
+            "level": 1,
+            "skill": 0
+          },
+          {
+            "type": 2,
+            "count": 0,
+            "level": 1,
+            "skill": 0
+          },
+          {
+            "type": 28,
+            "count": 300,
+            "level": 50,
+            "skill": 3
+          },
+          {
+            "type": 29,
+            "count": 200,
+            "level": 45,
+            "skill": 3
+          }
+        ],
+        "position": {
+          "x": 238.3659345471798,
+          "y": 795.7956731245575
+        },
+        "day": 5,
+        "dayProgress": 107.38333333332852,
+        "encounterSerial": 38,
+        "frontierWins": 8,
+        "commanderBonusPercent": 195.00000000000003
+      },
+      "after": {
+        "gold": 15014,
+        "food": 20263,
+        "materials": 5291,
+        "spirit": 2018,
+        "xp": 9450,
+        "army": 952,
+        "rows": [
+          {
+            "type": 0,
+            "count": 450,
+            "level": 72,
+            "skill": 3
+          },
+          {
+            "type": 1,
+            "count": 2,
+            "level": 1,
+            "skill": 0
+          },
+          {
+            "type": 2,
+            "count": 0,
+            "level": 1,
+            "skill": 0
+          },
+          {
+            "type": 28,
+            "count": 300,
+            "level": 50,
+            "skill": 3
+          },
+          {
+            "type": 29,
+            "count": 200,
+            "level": 45,
+            "skill": 3
+          }
+        ],
+        "position": {
+          "x": 238.3659345471798,
+          "y": 795.7956731245575
+        },
+        "day": 5,
+        "dayProgress": 107.38333333332852,
+        "encounterSerial": 38,
+        "frontierWins": 8,
+        "commanderBonusPercent": 195.00000000000003
+      },
+      "cost": {
+        "gold": 2485,
+        "food": 0,
+        "materials": 0,
+        "spirit": 0
+      }
+    },
+    {
+      "kind": "upgrade-clubs",
+      "from": 72,
+      "to": 73,
+      "before": {
+        "gold": 15014,
+        "food": 20263,
+        "materials": 5291,
+        "spirit": 2018,
+        "xp": 9450,
+        "army": 952,
+        "rows": [
+          {
+            "type": 0,
+            "count": 450,
+            "level": 72,
+            "skill": 3
+          },
+          {
+            "type": 1,
+            "count": 2,
+            "level": 1,
+            "skill": 0
+          },
+          {
+            "type": 2,
+            "count": 0,
+            "level": 1,
+            "skill": 0
+          },
+          {
+            "type": 28,
+            "count": 300,
+            "level": 50,
+            "skill": 3
+          },
+          {
+            "type": 29,
+            "count": 200,
+            "level": 45,
+            "skill": 3
+          }
+        ],
+        "position": {
+          "x": 238.3659345471798,
+          "y": 795.7956731245575
+        },
+        "day": 5,
+        "dayProgress": 107.38333333332852,
+        "encounterSerial": 38,
+        "frontierWins": 8,
+        "commanderBonusPercent": 195.00000000000003
+      },
+      "after": {
+        "gold": 12494,
+        "food": 20263,
+        "materials": 5291,
+        "spirit": 2018,
+        "xp": 9450,
+        "army": 952,
+        "rows": [
+          {
+            "type": 0,
+            "count": 450,
+            "level": 73,
+            "skill": 3
+          },
+          {
+            "type": 1,
+            "count": 2,
+            "level": 1,
+            "skill": 0
+          },
+          {
+            "type": 2,
+            "count": 0,
+            "level": 1,
+            "skill": 0
+          },
+          {
+            "type": 28,
+            "count": 300,
+            "level": 50,
+            "skill": 3
+          },
+          {
+            "type": 29,
+            "count": 200,
+            "level": 45,
+            "skill": 3
+          }
+        ],
+        "position": {
+          "x": 238.3659345471798,
+          "y": 795.7956731245575
+        },
+        "day": 5,
+        "dayProgress": 107.38333333332852,
+        "encounterSerial": 38,
+        "frontierWins": 8,
+        "commanderBonusPercent": 195.00000000000003
+      },
+      "cost": {
+        "gold": 2520,
+        "food": 0,
+        "materials": 0,
+        "spirit": 0
+      }
+    },
+    {
+      "kind": "upgrade-clubs",
+      "from": 73,
+      "to": 74,
+      "before": {
+        "gold": 12494,
+        "food": 20263,
+        "materials": 5291,
+        "spirit": 2018,
+        "xp": 9450,
+        "army": 952,
+        "rows": [
+          {
+            "type": 0,
+            "count": 450,
+            "level": 73,
+            "skill": 3
+          },
+          {
+            "type": 1,
+            "count": 2,
+            "level": 1,
+            "skill": 0
+          },
+          {
+            "type": 2,
+            "count": 0,
+            "level": 1,
+            "skill": 0
+          },
+          {
+            "type": 28,
+            "count": 300,
+            "level": 50,
+            "skill": 3
+          },
+          {
+            "type": 29,
+            "count": 200,
+            "level": 45,
+            "skill": 3
+          }
+        ],
+        "position": {
+          "x": 238.3659345471798,
+          "y": 795.7956731245575
+        },
+        "day": 5,
+        "dayProgress": 107.38333333332852,
+        "encounterSerial": 38,
+        "frontierWins": 8,
+        "commanderBonusPercent": 195.00000000000003
+      },
+      "after": {
+        "gold": 9939,
+        "food": 20263,
+        "materials": 5291,
+        "spirit": 2018,
+        "xp": 9450,
+        "army": 952,
+        "rows": [
+          {
+            "type": 0,
+            "count": 450,
+            "level": 74,
+            "skill": 3
+          },
+          {
+            "type": 1,
+            "count": 2,
+            "level": 1,
+            "skill": 0
+          },
+          {
+            "type": 2,
+            "count": 0,
+            "level": 1,
+            "skill": 0
+          },
+          {
+            "type": 28,
+            "count": 300,
+            "level": 50,
+            "skill": 3
+          },
+          {
+            "type": 29,
+            "count": 200,
+            "level": 45,
+            "skill": 3
+          }
+        ],
+        "position": {
+          "x": 238.3659345471798,
+          "y": 795.7956731245575
+        },
+        "day": 5,
+        "dayProgress": 107.38333333332852,
+        "encounterSerial": 38,
+        "frontierWins": 8,
+        "commanderBonusPercent": 195.00000000000003
+      },
+      "cost": {
+        "gold": 2555,
+        "food": 0,
+        "materials": 0,
+        "spirit": 0
+      }
+    },
+    {
+      "kind": "upgrade-clubs",
+      "from": 74,
+      "to": 75,
+      "before": {
+        "gold": 9939,
+        "food": 20263,
+        "materials": 5291,
+        "spirit": 2018,
+        "xp": 9450,
+        "army": 952,
+        "rows": [
+          {
+            "type": 0,
+            "count": 450,
+            "level": 74,
+            "skill": 3
+          },
+          {
+            "type": 1,
+            "count": 2,
+            "level": 1,
+            "skill": 0
+          },
+          {
+            "type": 2,
+            "count": 0,
+            "level": 1,
+            "skill": 0
+          },
+          {
+            "type": 28,
+            "count": 300,
+            "level": 50,
+            "skill": 3
+          },
+          {
+            "type": 29,
+            "count": 200,
+            "level": 45,
+            "skill": 3
+          }
+        ],
+        "position": {
+          "x": 238.3659345471798,
+          "y": 795.7956731245575
+        },
+        "day": 5,
+        "dayProgress": 107.38333333332852,
+        "encounterSerial": 38,
+        "frontierWins": 8,
+        "commanderBonusPercent": 195.00000000000003
+      },
+      "after": {
+        "gold": 7349,
+        "food": 20263,
+        "materials": 5291,
+        "spirit": 2018,
+        "xp": 9450,
+        "army": 952,
+        "rows": [
+          {
+            "type": 0,
+            "count": 450,
+            "level": 75,
+            "skill": 3
+          },
+          {
+            "type": 1,
+            "count": 2,
+            "level": 1,
+            "skill": 0
+          },
+          {
+            "type": 2,
+            "count": 0,
+            "level": 1,
+            "skill": 0
+          },
+          {
+            "type": 28,
+            "count": 300,
+            "level": 50,
+            "skill": 3
+          },
+          {
+            "type": 29,
+            "count": 200,
+            "level": 45,
+            "skill": 3
+          }
+        ],
+        "position": {
+          "x": 238.3659345471798,
+          "y": 795.7956731245575
+        },
+        "day": 5,
+        "dayProgress": 107.38333333332852,
+        "encounterSerial": 38,
+        "frontierWins": 8,
+        "commanderBonusPercent": 195.00000000000003
+      },
+      "cost": {
+        "gold": 2590,
+        "food": 0,
+        "materials": 0,
+        "spirit": 0
+      }
+    },
+    {
+      "kind": "upgrade-clubs",
+      "from": 75,
+      "to": 76,
+      "before": {
+        "gold": 7349,
+        "food": 20263,
+        "materials": 5291,
+        "spirit": 2018,
+        "xp": 9450,
+        "army": 952,
+        "rows": [
+          {
+            "type": 0,
+            "count": 450,
+            "level": 75,
+            "skill": 3
+          },
+          {
+            "type": 1,
+            "count": 2,
+            "level": 1,
+            "skill": 0
+          },
+          {
+            "type": 2,
+            "count": 0,
+            "level": 1,
+            "skill": 0
+          },
+          {
+            "type": 28,
+            "count": 300,
+            "level": 50,
+            "skill": 3
+          },
+          {
+            "type": 29,
+            "count": 200,
+            "level": 45,
+            "skill": 3
+          }
+        ],
+        "position": {
+          "x": 238.3659345471798,
+          "y": 795.7956731245575
+        },
+        "day": 5,
+        "dayProgress": 107.38333333332852,
+        "encounterSerial": 38,
+        "frontierWins": 8,
+        "commanderBonusPercent": 195.00000000000003
+      },
+      "after": {
+        "gold": 4724,
+        "food": 20263,
+        "materials": 5291,
+        "spirit": 2018,
+        "xp": 9450,
+        "army": 952,
+        "rows": [
+          {
+            "type": 0,
+            "count": 450,
+            "level": 76,
+            "skill": 3
+          },
+          {
+            "type": 1,
+            "count": 2,
+            "level": 1,
+            "skill": 0
+          },
+          {
+            "type": 2,
+            "count": 0,
+            "level": 1,
+            "skill": 0
+          },
+          {
+            "type": 28,
+            "count": 300,
+            "level": 50,
+            "skill": 3
+          },
+          {
+            "type": 29,
+            "count": 200,
+            "level": 45,
+            "skill": 3
+          }
+        ],
+        "position": {
+          "x": 238.3659345471798,
+          "y": 795.7956731245575
+        },
+        "day": 5,
+        "dayProgress": 107.38333333332852,
+        "encounterSerial": 38,
+        "frontierWins": 8,
+        "commanderBonusPercent": 195.00000000000003
+      },
+      "cost": {
+        "gold": 2625,
+        "food": 0,
+        "materials": 0,
+        "spirit": 0
+      }
+    },
+    {
+      "kind": "walk",
+      "target": {
+        "x": 1580,
+        "y": 180
+      },
+      "before": {
+        "gold": 4724,
+        "food": 20263,
+        "materials": 5291,
+        "spirit": 2018,
+        "xp": 9450,
+        "army": 952,
+        "rows": [
+          {
+            "type": 0,
+            "count": 450,
+            "level": 76,
+            "skill": 3
+          },
+          {
+            "type": 1,
+            "count": 2,
+            "level": 1,
+            "skill": 0
+          },
+          {
+            "type": 2,
+            "count": 0,
+            "level": 1,
+            "skill": 0
+          },
+          {
+            "type": 28,
+            "count": 300,
+            "level": 50,
+            "skill": 3
+          },
+          {
+            "type": 29,
+            "count": 200,
+            "level": 45,
+            "skill": 3
+          }
+        ],
+        "position": {
+          "x": 238.3659345471798,
+          "y": 795.7956731245575
+        },
+        "day": 5,
+        "dayProgress": 107.38333333332852,
+        "encounterSerial": 38,
+        "frontierWins": 8,
+        "commanderBonusPercent": 195.00000000000003
+      },
+      "after": {
+        "gold": 4724,
+        "food": 20263,
+        "materials": 5291,
+        "spirit": 2018,
+        "xp": 9450,
+        "army": 952,
+        "rows": [
+          {
+            "type": 0,
+            "count": 450,
+            "level": 76,
+            "skill": 3
+          },
+          {
+            "type": 1,
+            "count": 2,
+            "level": 1,
+            "skill": 0
+          },
+          {
+            "type": 2,
+            "count": 0,
+            "level": 1,
+            "skill": 0
+          },
+          {
+            "type": 28,
+            "count": 300,
+            "level": 50,
+            "skill": 3
+          },
+          {
+            "type": 29,
+            "count": 200,
+            "level": 45,
+            "skill": 3
+          }
+        ],
+        "position": {
+          "x": 1525.0105644560083,
+          "y": 212.64493617456571
+        },
+        "day": 5,
+        "dayProgress": 116.91666666666131,
+        "encounterSerial": 38,
+        "frontierWins": 8,
+        "commanderBonusPercent": 195.00000000000003
+      },
+      "mapSeconds": 9.533333333332795
+    },
+    {
+      "kind": "battle",
+      "id": "frontier-repeat-6",
+      "seed": 316160,
+      "difficulty": 34,
+      "terrain": "plain",
+      "enemy": [
+        {
+          "type": 23,
+          "count": 320,
+          "level": 34
+        },
+        {
+          "type": 22,
+          "count": 160,
+          "level": 34
+        },
+        {
+          "type": 24,
+          "count": 120,
+          "level": 34
+        },
+        {
+          "type": 28,
+          "count": 120,
+          "level": 34
+        },
+        {
+          "type": 29,
+          "count": 80,
+          "level": 34
+        }
+      ],
+      "before": {
+        "gold": 4724,
+        "food": 20263,
+        "materials": 5291,
+        "spirit": 2018,
+        "xp": 9450,
+        "army": 952,
+        "rows": [
+          {
+            "type": 0,
+            "count": 450,
+            "level": 76,
+            "skill": 3
+          },
+          {
+            "type": 1,
+            "count": 2,
+            "level": 1,
+            "skill": 0
+          },
+          {
+            "type": 2,
+            "count": 0,
+            "level": 1,
+            "skill": 0
+          },
+          {
+            "type": 28,
+            "count": 300,
+            "level": 50,
+            "skill": 3
+          },
+          {
+            "type": 29,
+            "count": 200,
+            "level": 45,
+            "skill": 3
+          }
+        ],
+        "position": {
+          "x": 1525.0105644560083,
+          "y": 212.64493617456571
+        },
+        "day": 5,
+        "dayProgress": 116.91666666666131,
+        "encounterSerial": 39,
+        "frontierWins": 8,
+        "commanderBonusPercent": 195.00000000000003
+      },
+      "result": "win",
+      "initial": [
+        952,
+        800
+      ],
+      "dead": [
+        1,
+        800
+      ],
+      "survivors": [
+        {
+          "type": 29,
+          "count": 200,
+          "merc": 0
+        },
+        {
+          "type": 0,
+          "count": 449,
+          "merc": 0
+        },
+        {
+          "type": 28,
+          "count": 300,
+          "merc": 0
+        },
+        {
+          "type": 1,
+          "count": 2,
+          "merc": 0
+        }
+      ],
+      "battleSeconds": 31.566666666666155,
+      "loot": {
+        "gold": 16000,
+        "food": 1680,
+        "xp": 480,
+        "materials": 275,
+        "spirit": 111
+      },
+      "after": {
+        "gold": 20724,
+        "food": 21943,
+        "materials": 5566,
+        "spirit": 2129,
+        "xp": 9930,
+        "army": 951,
+        "rows": [
+          {
+            "type": 0,
+            "count": 449,
+            "level": 76,
+            "skill": 3
+          },
+          {
+            "type": 1,
+            "count": 2,
+            "level": 1,
+            "skill": 0
+          },
+          {
+            "type": 2,
+            "count": 0,
+            "level": 1,
+            "skill": 0
+          },
+          {
+            "type": 28,
+            "count": 300,
+            "level": 50,
+            "skill": 3
+          },
+          {
+            "type": 29,
+            "count": 200,
+            "level": 45,
+            "skill": 3
+          }
+        ],
+        "position": {
+          "x": 1525.0105644560083,
+          "y": 212.64493617456571
+        },
+        "day": 5,
+        "dayProgress": 116.91666666666131,
+        "encounterSerial": 39,
+        "frontierWins": 8,
+        "commanderBonusPercent": 197.5
+      }
+    },
+    {
+      "kind": "walk",
+      "target": {
+        "id": "camp",
+        "x": 180,
+        "y": 820,
+        "name": "河谷营地",
+        "kind": "camp"
+      },
+      "before": {
+        "gold": 20724,
+        "food": 21943,
+        "materials": 5566,
+        "spirit": 2129,
+        "xp": 9930,
+        "army": 951,
+        "rows": [
+          {
+            "type": 0,
+            "count": 449,
+            "level": 76,
+            "skill": 3
+          },
+          {
+            "type": 1,
+            "count": 2,
+            "level": 1,
+            "skill": 0
+          },
+          {
+            "type": 2,
+            "count": 0,
+            "level": 1,
+            "skill": 0
+          },
+          {
+            "type": 28,
+            "count": 300,
+            "level": 50,
+            "skill": 3
+          },
+          {
+            "type": 29,
+            "count": 200,
+            "level": 45,
+            "skill": 3
+          }
+        ],
+        "position": {
+          "x": 1525.0105644560083,
+          "y": 212.64493617456571
+        },
+        "day": 5,
+        "dayProgress": 116.91666666666131,
+        "encounterSerial": 39,
+        "frontierWins": 8,
+        "commanderBonusPercent": 197.5
+      },
+      "after": {
+        "gold": 20724,
+        "food": 21723,
+        "materials": 5566,
+        "spirit": 2129,
+        "xp": 9930,
+        "army": 951,
+        "rows": [
+          {
+            "type": 0,
+            "count": 449,
+            "level": 76,
+            "skill": 3
+          },
+          {
+            "type": 1,
+            "count": 2,
+            "level": 1,
+            "skill": 0
+          },
+          {
+            "type": 2,
+            "count": 0,
+            "level": 1,
+            "skill": 0
+          },
+          {
+            "type": 28,
+            "count": 300,
+            "level": 50,
+            "skill": 3
+          },
+          {
+            "type": 29,
+            "count": 200,
+            "level": 45,
+            "skill": 3
+          }
+        ],
+        "position": {
+          "x": 239.36550652997192,
+          "y": 795.432801804754
+        },
+        "day": 6,
+        "dayProgress": 6.449999999999982,
+        "encounterSerial": 39,
+        "frontierWins": 8,
+        "commanderBonusPercent": 197.5
+      },
+      "mapSeconds": 9.533333333332791
+    },
+    {
+      "kind": "rest-at-camp",
+      "before": {
+        "gold": 20724,
+        "food": 21723,
+        "materials": 5566,
+        "spirit": 2129,
+        "xp": 9930,
+        "army": 951,
+        "rows": [
+          {
+            "type": 0,
+            "count": 449,
+            "level": 76,
+            "skill": 3
+          },
+          {
+            "type": 1,
+            "count": 2,
+            "level": 1,
+            "skill": 0
+          },
+          {
+            "type": 2,
+            "count": 0,
+            "level": 1,
+            "skill": 0
+          },
+          {
+            "type": 28,
+            "count": 300,
+            "level": 50,
+            "skill": 3
+          },
+          {
+            "type": 29,
+            "count": 200,
+            "level": 45,
+            "skill": 3
+          }
+        ],
+        "position": {
+          "x": 239.36550652997192,
+          "y": 795.432801804754
+        },
+        "day": 6,
+        "dayProgress": 6.449999999999982,
+        "encounterSerial": 39,
+        "frontierWins": 8,
+        "commanderBonusPercent": 197.5
+      },
+      "after": {
+        "gold": 20724,
+        "food": 21723,
+        "materials": 5566,
+        "spirit": 2129,
+        "xp": 9930,
+        "army": 951,
+        "rows": [
+          {
+            "type": 0,
+            "count": 449,
+            "level": 76,
+            "skill": 3
+          },
+          {
+            "type": 1,
+            "count": 2,
+            "level": 1,
+            "skill": 0
+          },
+          {
+            "type": 2,
+            "count": 0,
+            "level": 1,
+            "skill": 0
+          },
+          {
+            "type": 28,
+            "count": 300,
+            "level": 50,
+            "skill": 3
+          },
+          {
+            "type": 29,
+            "count": 200,
+            "level": 45,
+            "skill": 3
+          }
+        ],
+        "position": {
+          "x": 239.36550652997192,
+          "y": 795.432801804754
+        },
+        "day": 6,
+        "dayProgress": 6.449999999999982,
+        "encounterSerial": 39,
+        "frontierWins": 8,
+        "commanderBonusPercent": 197.5
+      },
+      "cost": {
+        "gold": 0,
+        "food": 0,
+        "materials": 0,
+        "spirit": 0
+      }
+    },
+    {
+      "kind": "restore-army",
+      "type": 0,
+      "count": 1,
+      "target": 450,
+      "before": {
+        "gold": 20724,
+        "food": 21723,
+        "materials": 5566,
+        "spirit": 2129,
+        "xp": 9930,
+        "army": 951,
+        "rows": [
+          {
+            "type": 0,
+            "count": 449,
+            "level": 76,
+            "skill": 3
+          },
+          {
+            "type": 1,
+            "count": 2,
+            "level": 1,
+            "skill": 0
+          },
+          {
+            "type": 2,
+            "count": 0,
+            "level": 1,
+            "skill": 0
+          },
+          {
+            "type": 28,
+            "count": 300,
+            "level": 50,
+            "skill": 3
+          },
+          {
+            "type": 29,
+            "count": 200,
+            "level": 45,
+            "skill": 3
+          }
+        ],
+        "position": {
+          "x": 239.36550652997192,
+          "y": 795.432801804754
+        },
+        "day": 6,
+        "dayProgress": 6.449999999999982,
+        "encounterSerial": 39,
+        "frontierWins": 8,
+        "commanderBonusPercent": 197.5
+      },
+      "after": {
+        "gold": 20715,
+        "food": 21721,
+        "materials": 5566,
+        "spirit": 2129,
+        "xp": 9930,
+        "army": 952,
+        "rows": [
+          {
+            "type": 0,
+            "count": 450,
+            "level": 76,
+            "skill": 3
+          },
+          {
+            "type": 1,
+            "count": 2,
+            "level": 1,
+            "skill": 0
+          },
+          {
+            "type": 2,
+            "count": 0,
+            "level": 1,
+            "skill": 0
+          },
+          {
+            "type": 28,
+            "count": 300,
+            "level": 50,
+            "skill": 3
+          },
+          {
+            "type": 29,
+            "count": 200,
+            "level": 45,
+            "skill": 3
+          }
+        ],
+        "position": {
+          "x": 239.36550652997192,
+          "y": 795.432801804754
+        },
+        "day": 6,
+        "dayProgress": 6.449999999999982,
+        "encounterSerial": 39,
+        "frontierWins": 8,
+        "commanderBonusPercent": 197.5
+      },
+      "cost": {
+        "gold": 9,
+        "food": 2,
+        "materials": 0,
+        "spirit": 0
+      }
+    },
+    {
+      "kind": "upgrade-clubs",
+      "from": 76,
+      "to": 77,
+      "before": {
+        "gold": 20715,
+        "food": 21721,
+        "materials": 5566,
+        "spirit": 2129,
+        "xp": 9930,
+        "army": 952,
+        "rows": [
+          {
+            "type": 0,
+            "count": 450,
+            "level": 76,
+            "skill": 3
+          },
+          {
+            "type": 1,
+            "count": 2,
+            "level": 1,
+            "skill": 0
+          },
+          {
+            "type": 2,
+            "count": 0,
+            "level": 1,
+            "skill": 0
+          },
+          {
+            "type": 28,
+            "count": 300,
+            "level": 50,
+            "skill": 3
+          },
+          {
+            "type": 29,
+            "count": 200,
+            "level": 45,
+            "skill": 3
+          }
+        ],
+        "position": {
+          "x": 239.36550652997192,
+          "y": 795.432801804754
+        },
+        "day": 6,
+        "dayProgress": 6.449999999999982,
+        "encounterSerial": 39,
+        "frontierWins": 8,
+        "commanderBonusPercent": 197.5
+      },
+      "after": {
+        "gold": 18055,
+        "food": 21721,
+        "materials": 5566,
+        "spirit": 2129,
+        "xp": 9930,
+        "army": 952,
+        "rows": [
+          {
+            "type": 0,
+            "count": 450,
+            "level": 77,
+            "skill": 3
+          },
+          {
+            "type": 1,
+            "count": 2,
+            "level": 1,
+            "skill": 0
+          },
+          {
+            "type": 2,
+            "count": 0,
+            "level": 1,
+            "skill": 0
+          },
+          {
+            "type": 28,
+            "count": 300,
+            "level": 50,
+            "skill": 3
+          },
+          {
+            "type": 29,
+            "count": 200,
+            "level": 45,
+            "skill": 3
+          }
+        ],
+        "position": {
+          "x": 239.36550652997192,
+          "y": 795.432801804754
+        },
+        "day": 6,
+        "dayProgress": 6.449999999999982,
+        "encounterSerial": 39,
+        "frontierWins": 8,
+        "commanderBonusPercent": 197.5
+      },
+      "cost": {
+        "gold": 2660,
+        "food": 0,
+        "materials": 0,
+        "spirit": 0
+      }
+    },
+    {
+      "kind": "upgrade-clubs",
+      "from": 77,
+      "to": 78,
+      "before": {
+        "gold": 18055,
+        "food": 21721,
+        "materials": 5566,
+        "spirit": 2129,
+        "xp": 9930,
+        "army": 952,
+        "rows": [
+          {
+            "type": 0,
+            "count": 450,
+            "level": 77,
+            "skill": 3
+          },
+          {
+            "type": 1,
+            "count": 2,
+            "level": 1,
+            "skill": 0
+          },
+          {
+            "type": 2,
+            "count": 0,
+            "level": 1,
+            "skill": 0
+          },
+          {
+            "type": 28,
+            "count": 300,
+            "level": 50,
+            "skill": 3
+          },
+          {
+            "type": 29,
+            "count": 200,
+            "level": 45,
+            "skill": 3
+          }
+        ],
+        "position": {
+          "x": 239.36550652997192,
+          "y": 795.432801804754
+        },
+        "day": 6,
+        "dayProgress": 6.449999999999982,
+        "encounterSerial": 39,
+        "frontierWins": 8,
+        "commanderBonusPercent": 197.5
+      },
+      "after": {
+        "gold": 15360,
+        "food": 21721,
+        "materials": 5566,
+        "spirit": 2129,
+        "xp": 9930,
+        "army": 952,
+        "rows": [
+          {
+            "type": 0,
+            "count": 450,
+            "level": 78,
+            "skill": 3
+          },
+          {
+            "type": 1,
+            "count": 2,
+            "level": 1,
+            "skill": 0
+          },
+          {
+            "type": 2,
+            "count": 0,
+            "level": 1,
+            "skill": 0
+          },
+          {
+            "type": 28,
+            "count": 300,
+            "level": 50,
+            "skill": 3
+          },
+          {
+            "type": 29,
+            "count": 200,
+            "level": 45,
+            "skill": 3
+          }
+        ],
+        "position": {
+          "x": 239.36550652997192,
+          "y": 795.432801804754
+        },
+        "day": 6,
+        "dayProgress": 6.449999999999982,
+        "encounterSerial": 39,
+        "frontierWins": 8,
+        "commanderBonusPercent": 197.5
+      },
+      "cost": {
+        "gold": 2695,
+        "food": 0,
+        "materials": 0,
+        "spirit": 0
+      }
+    },
+    {
+      "kind": "upgrade-clubs",
+      "from": 78,
+      "to": 79,
+      "before": {
+        "gold": 15360,
+        "food": 21721,
+        "materials": 5566,
+        "spirit": 2129,
+        "xp": 9930,
+        "army": 952,
+        "rows": [
+          {
+            "type": 0,
+            "count": 450,
+            "level": 78,
+            "skill": 3
+          },
+          {
+            "type": 1,
+            "count": 2,
+            "level": 1,
+            "skill": 0
+          },
+          {
+            "type": 2,
+            "count": 0,
+            "level": 1,
+            "skill": 0
+          },
+          {
+            "type": 28,
+            "count": 300,
+            "level": 50,
+            "skill": 3
+          },
+          {
+            "type": 29,
+            "count": 200,
+            "level": 45,
+            "skill": 3
+          }
+        ],
+        "position": {
+          "x": 239.36550652997192,
+          "y": 795.432801804754
+        },
+        "day": 6,
+        "dayProgress": 6.449999999999982,
+        "encounterSerial": 39,
+        "frontierWins": 8,
+        "commanderBonusPercent": 197.5
+      },
+      "after": {
+        "gold": 12630,
+        "food": 21721,
+        "materials": 5566,
+        "spirit": 2129,
+        "xp": 9930,
+        "army": 952,
+        "rows": [
+          {
+            "type": 0,
+            "count": 450,
+            "level": 79,
+            "skill": 3
+          },
+          {
+            "type": 1,
+            "count": 2,
+            "level": 1,
+            "skill": 0
+          },
+          {
+            "type": 2,
+            "count": 0,
+            "level": 1,
+            "skill": 0
+          },
+          {
+            "type": 28,
+            "count": 300,
+            "level": 50,
+            "skill": 3
+          },
+          {
+            "type": 29,
+            "count": 200,
+            "level": 45,
+            "skill": 3
+          }
+        ],
+        "position": {
+          "x": 239.36550652997192,
+          "y": 795.432801804754
+        },
+        "day": 6,
+        "dayProgress": 6.449999999999982,
+        "encounterSerial": 39,
+        "frontierWins": 8,
+        "commanderBonusPercent": 197.5
+      },
+      "cost": {
+        "gold": 2730,
+        "food": 0,
+        "materials": 0,
+        "spirit": 0
+      }
+    },
+    {
+      "kind": "upgrade-clubs",
+      "from": 79,
+      "to": 80,
+      "before": {
+        "gold": 12630,
+        "food": 21721,
+        "materials": 5566,
+        "spirit": 2129,
+        "xp": 9930,
+        "army": 952,
+        "rows": [
+          {
+            "type": 0,
+            "count": 450,
+            "level": 79,
+            "skill": 3
+          },
+          {
+            "type": 1,
+            "count": 2,
+            "level": 1,
+            "skill": 0
+          },
+          {
+            "type": 2,
+            "count": 0,
+            "level": 1,
+            "skill": 0
+          },
+          {
+            "type": 28,
+            "count": 300,
+            "level": 50,
+            "skill": 3
+          },
+          {
+            "type": 29,
+            "count": 200,
+            "level": 45,
+            "skill": 3
+          }
+        ],
+        "position": {
+          "x": 239.36550652997192,
+          "y": 795.432801804754
+        },
+        "day": 6,
+        "dayProgress": 6.449999999999982,
+        "encounterSerial": 39,
+        "frontierWins": 8,
+        "commanderBonusPercent": 197.5
+      },
+      "after": {
+        "gold": 9865,
+        "food": 21721,
+        "materials": 5566,
+        "spirit": 2129,
+        "xp": 9930,
+        "army": 952,
+        "rows": [
+          {
+            "type": 0,
+            "count": 450,
+            "level": 80,
+            "skill": 3
+          },
+          {
+            "type": 1,
+            "count": 2,
+            "level": 1,
+            "skill": 0
+          },
+          {
+            "type": 2,
+            "count": 0,
+            "level": 1,
+            "skill": 0
+          },
+          {
+            "type": 28,
+            "count": 300,
+            "level": 50,
+            "skill": 3
+          },
+          {
+            "type": 29,
+            "count": 200,
+            "level": 45,
+            "skill": 3
+          }
+        ],
+        "position": {
+          "x": 239.36550652997192,
+          "y": 795.432801804754
+        },
+        "day": 6,
+        "dayProgress": 6.449999999999982,
+        "encounterSerial": 39,
+        "frontierWins": 8,
+        "commanderBonusPercent": 197.5
+      },
+      "cost": {
+        "gold": 2765,
+        "food": 0,
+        "materials": 0,
+        "spirit": 0
+      }
+    }
+  ],
+  "after": {
+    "gold": 9865,
+    "food": 21721,
+    "materials": 5566,
+    "spirit": 2129,
+    "xp": 9930,
+    "army": 952,
+    "rows": [
+      {
+        "type": 0,
+        "count": 450,
+        "level": 80,
+        "skill": 3
+      },
+      {
+        "type": 1,
+        "count": 2,
+        "level": 1,
+        "skill": 0
+      },
+      {
+        "type": 2,
+        "count": 0,
+        "level": 1,
+        "skill": 0
+      },
+      {
+        "type": 28,
+        "count": 300,
+        "level": 50,
+        "skill": 3
+      },
+      {
+        "type": 29,
+        "count": 200,
+        "level": 45,
+        "skill": 3
+      }
+    ],
+    "position": {
+      "x": 239.36550652997192,
+      "y": 795.432801804754
+    },
+    "day": 6,
+    "dayProgress": 6.449999999999982,
+    "encounterSerial": 39,
+    "frontierWins": 8,
+    "commanderBonusPercent": 197.5
+  },
+  "extraRepeatBattles": 2,
+  "extraMapSeconds": 47.64999999999858,
+  "extraBattleSeconds": 58.58333333333257,
+  "extraIdealSimulatedSeconds": 106.23333333333115,
+  "cumulativeMapSeconds": 606.449999999819,
+  "cumulativeBattleSeconds": 836.6666666666639,
+  "level80Stats": {
+    "type": 0,
+    "count": 450,
+    "level": 80,
+    "skill": 3,
+    "hp": 3778.3273500000005,
+    "attack": 827.0112200122501,
+    "attackInterval": 0.82944,
+    "range": 19.72,
+    "speed": 60.9,
+    "commanderBonusPercent": 197.5
+  },
+  "overCapAttempt": {
+    "ok": false,
+    "message": "已达兵种最高等级80级",
+    "profileUnchanged": true
+  },
+  "ok": true,
+  "completedAt": "2026-11-07T18:39:55.156Z",
+  "costs": {
+    "upgradeGold": 58625,
+    "restorationGold": 3141,
+    "restorationFood": 446,
+    "restoredSoldiers": 223,
+    "extraDeaths": 1
+  }
+}
