@@ -1,0 +1,46 @@
+{
+  "ok": true,
+  "data": {
+    "result": {
+      "list": [
+        {
+          "file_size": 19814532,
+          "is_releasing": false,
+          "min_runtime_version": "2.4.0",
+          "original_file_name": "my-soldiers-grow-stronger-0.5.0-taptap-h5.zip",
+          "package_id": 448042,
+          "screen_orientation": 0,
+          "updated_time": 1794067603
+        },
+        {
+          "file_size": 19765096,
+          "is_releasing": false,
+          "min_runtime_version": "2.4.0",
+          "original_file_name": "my-soldiers-grow-stronger-0.4.1-taptap-h5-qa2.zip",
+          "package_id": 447742,
+          "screen_orientation": 0,
+          "updated_time": 1794063871
+        }
+      ],
+      "page": 1,
+      "page_size": 20,
+      "total": 2
+    },
+    "status": "completed"
+  },
+  "meta": {
+    "catalog": {
+      "source_version": "1.0.67",
+      "digest": "sha256:9ab540f05007cf219c6e0d96a9fb3f3a88ccfe9c94f1049163ef0760eec3bd4b",
+      "loaded_from": "cache"
+    }
+  },
+  "_notice": {
+    "update": {
+      "command": "taptap-cli update",
+      "current": "2026.10.21",
+      "latest": "2026.11.4",
+      "message": "taptap-cli 2026.11.4 available, current 2026.10.21, run: taptap-cli update"
+    }
+  }
+}

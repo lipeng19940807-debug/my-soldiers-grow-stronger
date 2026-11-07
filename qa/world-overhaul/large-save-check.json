@@ -1,0 +1,10 @@
+{
+  "sourceCommit": "956ae0717987701c3f482c544633bea8a4985ab8",
+  "fixture": "80 current nodes, 30 unit types, total1000, all explored, pending encounter, all production10",
+  "roundTrips": 30,
+  "jsonBytes": 5756,
+  "peakStoredBytes": 17341,
+  "keys": 4,
+  "result": "passed",
+  "scope": "in-memory journal simulation, not phone storage quota measurement"
+}
