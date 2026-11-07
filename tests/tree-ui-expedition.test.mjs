@@ -24,3 +24,4 @@ test('legacy mode retains its flow while expedition presents node-specific suppo
  assert.ok(source.includes('上述远征效果与训练前置已生效。'));
  assert.ok(source.includes("p().expedition?'旧版细分战术尚未全部承接，请以新军队卡的已接入效果为准。':'原有效果继续生效。'"));
 });
+test('confirmation repeats expedition effect rather than legacy promise',()=>{assert.ok(source.includes('<p>${pr.expedition?expeditionNodeEffect(n):n.effect}</p><p>消耗'));});

@@ -20,3 +20,12 @@ test('tier six introduces advanced troops gradually without changing saved encou
  assert.deepEqual(encounterArmy(e).map(({type,count})=>({type,count})),[{type:23,count:320},{type:22,count:160},{type:24,count:120},{type:28,count:120},{type:29,count:80}]);
  assert.deepEqual(encounterArmy({kind:'frontier',difficulty:46,enemyCount:1000}).map(x=>x.type),[26,28,29]);
 });
+
+test('eighth victory completes the region and subsequent battles do not invent new tiers',()=>{
+ let p=ready();p.expedition.frontierWins=7;p=beginEncounter(p,'frontier','frontier').profile;p=win(p).profile;
+ assert.equal(p.expedition.frontierWins,8);assert.equal(frontierStatus(p).completed,true);
+ const preview=interact(p,'frontier','frontier');assert.deepEqual(preview.event.choices,['repeat','leave']);
+ p=beginEncounter(p,'frontier','frontier').profile;p=win(p).profile;assert.equal(p.expedition.frontierWins,8);assert.ok(validate(p));
+ p=interact(p,'frontier','frontier','repeat-1').profile;p=win(p).profile;assert.equal(p.expedition.frontierWins,8);
+ p.expedition.frontierWins=12;assert.ok(validate(p));p=beginEncounter(p,'frontier','frontier').profile;p=win(p).profile;assert.equal(p.expedition.frontierWins,12);assert.equal(frontierStatus(p).completed,true);
+});

@@ -89,3 +89,12 @@
 .expedition-cloud-panel{border-top:1px solid #a18e69;margin-top:20px;padding-top:8px;padding-bottom:max(22px,env(safe-area-inset-bottom))}
 .expedition-cloud-panel select{display:block;width:100%;min-height:44px;margin:8px 0;padding:8px;border:1px solid #8b7959;border-radius:6px;background:#eee0bf;color:#3e382b;font:14px system-ui}
 .expedition-cloud-panel [aria-label="云存档操作确认"]{border:2px solid #8b7959;padding:12px;margin-top:12px;background:#f3e6c8}
+/* Journey follow-up: keep important controls touch-sized; scroll details instead of shrinking text. */
+@media(min-width:600px) and (max-height:500px){
+ .exp-army-detail{grid-template-rows:auto auto;align-content:start;overscroll-behavior:contain}
+ .exp-army-detail button,.exp-army-detail select{min-height:44px}
+ .exp-army-groups p,.exp-army-groups small,.exp-upgrade-row small,.exp-unit-overview>div>small{font-size:11px;line-height:1.45}
+ .exp-army-groups h3 small{font-size:11px}
+ .exp-formation-extra button{font-size:11px;min-height:44px}
+ .exp-army-groups{padding-bottom:5px}
+}
