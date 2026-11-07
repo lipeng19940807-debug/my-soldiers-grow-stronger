@@ -1,0 +1,289 @@
+[
+  {
+    "test": "single-finger pan",
+    "before": {
+      "title": "石斧兵",
+      "transform": "translate(139px, 41px) scale(1)",
+      "wallet": "4899金币1984营材1000灵材"
+    },
+    "after": {
+      "title": "石斧兵",
+      "transform": "translate(209px, 18px) scale(1)",
+      "wallet": "4899金币1984营材1000灵材"
+    },
+    "pass": true
+  },
+  {
+    "test": "two-finger pinch",
+    "after": {
+      "dialogs": 0,
+      "title": "石斧兵",
+      "zoom": "150%"
+    },
+    "pass": true
+  },
+  {
+    "test": "touch cancel recovery and tap fork",
+    "nodes": [
+      {
+        "bottom": 143,
+        "id": "T01",
+        "top": 63
+      },
+      {
+        "bottom": 143,
+        "id": "T02",
+        "top": 63
+      },
+      {
+        "bottom": 143,
+        "id": "T03",
+        "top": 63
+      },
+      {
+        "bottom": 227,
+        "id": "T05",
+        "top": 147
+      },
+      {
+        "bottom": 311,
+        "id": "B01",
+        "top": 231
+      }
+    ],
+    "outgoing": [
+      "T03",
+      "T05",
+      "B01"
+    ],
+    "title": "燧石打制",
+    "pass": true
+  },
+  {
+    "test": "667 landscape full route without shrinking labels",
+    "height": 375,
+    "nodes": [
+      {
+        "bottom": 169.5,
+        "font": "15px",
+        "id": "T01",
+        "right": 267.5,
+        "x": 171.5,
+        "y": 89.5
+      },
+      {
+        "bottom": 169.5,
+        "font": "15px",
+        "id": "T02",
+        "right": 367.5,
+        "x": 271.5,
+        "y": 89.5
+      },
+      {
+        "bottom": 169.5,
+        "font": "15px",
+        "id": "T03",
+        "right": 467.5,
+        "x": 371.5,
+        "y": 89.5
+      },
+      {
+        "bottom": 269.5,
+        "font": "15px",
+        "id": "B01",
+        "right": 467.5,
+        "x": 371.5,
+        "y": 189.5
+      },
+      {
+        "bottom": 269.5,
+        "font": "15px",
+        "id": "U01",
+        "right": 567.5,
+        "x": 471.5,
+        "y": 189.5
+      }
+    ],
+    "panelOpen": false,
+    "wallet": "4899金币1984营材1000灵材",
+    "width": 667,
+    "pass": true
+  },
+  {
+    "test": "research-build-recruit-equip reload",
+    "pass": true,
+    "observed": {
+      "start": {
+        "gold": 5000,
+        "materials": 2000,
+        "spirit": 1000
+      },
+      "afterResearchT01T02T03": {
+        "gold": 4944,
+        "materials": 1996
+      },
+      "recruitBlockedBeforeBuild": true,
+      "cancelBuildUnchanged": true,
+      "afterBuildB01": {
+        "gold": 4918,
+        "materials": 1988,
+        "slot": 1
+      },
+      "afterRecruitAndReload": {
+        "gold": 4899,
+        "materials": 1984,
+        "spirit": 1000,
+        "loadoutSlot1": "石斧兵"
+      }
+    }
+  },
+  {
+    "test": "667 safe areas and 44px controls",
+    "controls": [
+      {
+        "bottom": 49.5,
+        "height": 44,
+        "label": "返回营地",
+        "left": 58,
+        "right": 117.6796875,
+        "top": 5.5,
+        "width": 59.6796875
+      },
+      {
+        "bottom": 130,
+        "height": 44,
+        "label": "科技",
+        "left": 58,
+        "right": 116,
+        "top": 86,
+        "width": 58
+      },
+      {
+        "bottom": 181,
+        "height": 44,
+        "label": "修仙",
+        "left": 58,
+        "right": 116,
+        "top": 137,
+        "width": 58
+      },
+      {
+        "bottom": 232,
+        "height": 44,
+        "label": "建筑",
+        "left": 58,
+        "right": 116,
+        "top": 188,
+        "width": 58
+      },
+      {
+        "bottom": 283,
+        "height": 44,
+        "label": "兵种",
+        "left": 58,
+        "right": 116,
+        "top": 239,
+        "width": 58
+      },
+      {
+        "bottom": 108,
+        "height": 44,
+        "label": "节点详情",
+        "left": 531,
+        "right": 609,
+        "top": 64,
+        "width": 78
+      },
+      {
+        "bottom": 352,
+        "height": 44,
+        "label": "选择成长篇章",
+        "left": 58,
+        "right": 172,
+        "top": 308,
+        "width": 114
+      },
+      {
+        "bottom": 352,
+        "height": 44,
+        "label": "查找节点",
+        "left": 176,
+        "right": 220,
+        "top": 308,
+        "width": 44
+      },
+      {
+        "bottom": 352,
+        "height": 44,
+        "label": "全部节点",
+        "left": 224,
+        "right": 280,
+        "top": 308,
+        "width": 56
+      },
+      {
+        "bottom": 352,
+        "height": 44,
+        "label": "更多成长树选项",
+        "left": 284,
+        "right": 328,
+        "top": 308,
+        "width": 44
+      },
+      {
+        "bottom": 352,
+        "height": 44,
+        "label": "缩小地图",
+        "left": 435,
+        "right": 479,
+        "top": 308,
+        "width": 44
+      },
+      {
+        "bottom": 352,
+        "height": 44,
+        "label": "放大地图",
+        "left": 482,
+        "right": 526,
+        "top": 308,
+        "width": 44
+      },
+      {
+        "bottom": 352,
+        "height": 44,
+        "label": "编队出征",
+        "left": 530,
+        "right": 609,
+        "top": 308,
+        "width": 79
+      }
+    ],
+    "height": 375,
+    "scrollWidth": 667,
+    "width": 667,
+    "pass": true
+  },
+  {
+    "test": "old full80 save import and reload",
+    "done": 80,
+    "title": "筑基灵医",
+    "total": 80,
+    "wallet": "1736金币1498营材790灵材",
+    "pass": true
+  },
+  {
+    "test": "future160 remain disabled",
+    "disabled": true,
+    "planned": 160,
+    "total": 240,
+    "wallet": "1736金币1498营材790灵材",
+    "pass": true
+  },
+  {
+    "test": "full80 sixteen built camp plots retained",
+    "occupied": 16,
+    "plots": 16,
+    "title": "成长营地 · 16/16",
+    "pass": true
+  }
+]

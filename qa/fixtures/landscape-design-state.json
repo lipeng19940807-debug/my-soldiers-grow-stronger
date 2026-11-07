@@ -1,0 +1,68 @@
+{
+  "schema": 1,
+  "revision": 0,
+  "gold": 4944,
+  "xp": 0,
+  "cleared": [],
+  "wins": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "upgrades": [
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "tech": 0,
+  "items": {
+    "medkit": 2,
+    "crate": 1
+  },
+  "lastBattle": null,
+  "updated": 1794039412234,
+  "materials": 1996,
+  "spirit": 1000,
+  "progression": {
+    "learned": [
+      "P01"
+    ]
+  },
+  "tree": {
+    "version": 1,
+    "learned": [
+      "T01",
+      "T02",
+      "T03"
+    ],
+    "blueprints": [
+      "B01"
+    ],
+    "buildings": {},
+    "recruited": [],
+    "veteranUnits": [
+      0,
+      1,
+      2
+    ],
+    "migratedFrom": "0.3.0",
+    "legacyLearned": [
+      "P01"
+    ]
+  },
+  "branch": "none",
+  "loadout": [
+    0,
+    1,
+    2
+  ]
+}

@@ -1,0 +1,160 @@
+{
+  "version": "0.4.1",
+  "files": [
+    {
+      "file": "index.html",
+      "sha256": "fe24f557e581fb1a2c26287a063342959a1dadfd6dfe19df4e9c18dce8659b4d",
+      "distSha256": "fe24f557e581fb1a2c26287a063342959a1dadfd6dfe19df4e9c18dce8659b4d"
+    },
+    {
+      "file": "src/art.js",
+      "sha256": "74b2658888ef0f259ac56b01833ca499785b4f32a07d074eb451ac6c6c1b631c",
+      "distSha256": "74b2658888ef0f259ac56b01833ca499785b4f32a07d074eb451ac6c6c1b631c"
+    },
+    {
+      "file": "src/civilization-battle.js",
+      "sha256": "2a15f06deed79eb75102071657d739b27301a1d654efff45525f210bb40dcaff",
+      "distSha256": "2a15f06deed79eb75102071657d739b27301a1d654efff45525f210bb40dcaff"
+    },
+    {
+      "file": "src/civilization.js",
+      "sha256": "40224f9998fb48cf91a1de67a954149a20b59c7ae47b3c816035b9d33b983815",
+      "distSha256": "40224f9998fb48cf91a1de67a954149a20b59c7ae47b3c816035b9d33b983815"
+    },
+    {
+      "file": "src/game.js",
+      "sha256": "76b8a02d149a1bca5c2c6707f0e194cbce218d0955aa65bb2c567beac1c868ea",
+      "distSha256": "76b8a02d149a1bca5c2c6707f0e194cbce218d0955aa65bb2c567beac1c868ea"
+    },
+    {
+      "file": "src/growth-ui.js",
+      "sha256": "1b7970709215a175430a786edc58161aa233510f410a50d4f7feab0aca3208cd",
+      "distSha256": "1b7970709215a175430a786edc58161aa233510f410a50d4f7feab0aca3208cd"
+    },
+    {
+      "file": "src/main.js",
+      "sha256": "93ca18635793567913970422de7702fc402253932719c1e1a35f4252099e3c64",
+      "distSha256": "93ca18635793567913970422de7702fc402253932719c1e1a35f4252099e3c64"
+    },
+    {
+      "file": "src/platform.js",
+      "sha256": "46352aa9f1b9b5c2cd5043533eb662df313227fc5c0fa59eb5da10672fbb4079",
+      "distSha256": "46352aa9f1b9b5c2cd5043533eb662df313227fc5c0fa59eb5da10672fbb4079"
+    },
+    {
+      "file": "src/profile.js",
+      "sha256": "0dca56f280d4fb81523397386fecd713859feaebeb34cc47e7b658c71909a47f",
+      "distSha256": "0dca56f280d4fb81523397386fecd713859feaebeb34cc47e7b658c71909a47f"
+    },
+    {
+      "file": "src/progression.js",
+      "sha256": "07dbb7b5fd6ff1128de15716896b684c8f07d55e6e251b1709801f6774190909",
+      "distSha256": "07dbb7b5fd6ff1128de15716896b684c8f07d55e6e251b1709801f6774190909"
+    },
+    {
+      "file": "src/save.js",
+      "sha256": "7a2b19822ef785c4c8d78cbb1c539bdc9898e44ca0edcb6df87d314339aa5854",
+      "distSha256": "7a2b19822ef785c4c8d78cbb1c539bdc9898e44ca0edcb6df87d314339aa5854"
+    },
+    {
+      "file": "src/style.css",
+      "sha256": "6988f1127d63e50aadf42c784ae469251b955ce03c1c40893cb5b0d96805475e",
+      "distSha256": "6988f1127d63e50aadf42c784ae469251b955ce03c1c40893cb5b0d96805475e"
+    },
+    {
+      "file": "src/tree-art-frames.js",
+      "sha256": "97e7140e073216b36f0163dd6c4624452ce18f7a07b3a5918b0ceedb3e547fa5",
+      "distSha256": "97e7140e073216b36f0163dd6c4624452ce18f7a07b3a5918b0ceedb3e547fa5"
+    },
+    {
+      "file": "src/tree-art.js",
+      "sha256": "c4de003b6785822daf71991c8f2bbd9b811d89be1c0a87c107a028becb3995dd",
+      "distSha256": "c4de003b6785822daf71991c8f2bbd9b811d89be1c0a87c107a028becb3995dd"
+    },
+    {
+      "file": "src/tree-battle.js",
+      "sha256": "679f757193c1c9add2f69844c674bfed24012cd576c4fe334449c2c86a2f70c9",
+      "distSha256": "679f757193c1c9add2f69844c674bfed24012cd576c4fe334449c2c86a2f70c9"
+    },
+    {
+      "file": "src/tree-data.js",
+      "sha256": "197ee7f8b24111fad707fa1facca3cd15976c7ca04b42d235fda3174319877a9",
+      "distSha256": "197ee7f8b24111fad707fa1facca3cd15976c7ca04b42d235fda3174319877a9"
+    },
+    {
+      "file": "src/tree-graph.js",
+      "sha256": "9dec5acbb84167335e0a3eb2079349928f308a0f79629f5d1f922e539e9ec0e9",
+      "distSha256": "9dec5acbb84167335e0a3eb2079349928f308a0f79629f5d1f922e539e9ec0e9"
+    },
+    {
+      "file": "src/tree-progression.js",
+      "sha256": "aa877f089d0a8dd8a1a14c77d58b73adde6241d19354db33e2daacd866319899",
+      "distSha256": "aa877f089d0a8dd8a1a14c77d58b73adde6241d19354db33e2daacd866319899"
+    },
+    {
+      "file": "src/tree-ui.js",
+      "sha256": "cffb5a68c3383e017326f297a70dc8d3871c41deb8102733282f303eef4a788e",
+      "distSha256": "cffb5a68c3383e017326f297a70dc8d3871c41deb8102733282f303eef4a788e"
+    },
+    {
+      "file": "src/tree.css",
+      "sha256": "883f500c548481475bd1ccf83648cf5f04a5e4458562e317a3703df350ed6b5f",
+      "distSha256": "883f500c548481475bd1ccf83648cf5f04a5e4458562e317a3703df350ed6b5f"
+    },
+    {
+      "file": "assets/battlefield.png",
+      "sha256": "74bd61c015d6df87360d50e514e496a6505f5f8a85ada6343fd69e3e081eac38",
+      "distSha256": "74bd61c015d6df87360d50e514e496a6505f5f8a85ada6343fd69e3e081eac38"
+    },
+    {
+      "file": "assets/equipment.png",
+      "sha256": "3568b8be108776a16312e7bb396e0c4b458bf1b6d418c9380cb31a31044c3c2d",
+      "distSha256": "3568b8be108776a16312e7bb396e0c4b458bf1b6d418c9380cb31a31044c3c2d"
+    },
+    {
+      "file": "assets/modern-units.png",
+      "sha256": "dc31ae3d0c4aac9419597218d4cf8a5db0cdb7fd506a33a71a7d0aa0b1e3bfb0",
+      "distSha256": "dc31ae3d0c4aac9419597218d4cf8a5db0cdb7fd506a33a71a7d0aa0b1e3bfb0"
+    },
+    {
+      "file": "assets/title-approved.png",
+      "sha256": "17d7729c9650394608baac5186aff207c2da8f52c3030899d99f1b3c516dc5dd",
+      "distSha256": "17d7729c9650394608baac5186aff207c2da8f52c3030899d99f1b3c516dc5dd"
+    },
+    {
+      "file": "assets/tree/buildings.png",
+      "sha256": "721396f57972cbe14d60374de68824baa3a55adc59623efb24d18d4cad908aae",
+      "distSha256": "721396f57972cbe14d60374de68824baa3a55adc59623efb24d18d4cad908aae"
+    },
+    {
+      "file": "assets/tree/cultivation.png",
+      "sha256": "9c6edb0566c12f6bd9660a59490f88dca8aa7f4a0490b0477886ffbe21a038f8",
+      "distSha256": "9c6edb0566c12f6bd9660a59490f88dca8aa7f4a0490b0477886ffbe21a038f8"
+    },
+    {
+      "file": "assets/tree/panel.png",
+      "sha256": "144591136cbc4fbe1110fa2a0395851b954872732ca48f3a15b59e9c9706901c",
+      "distSha256": "144591136cbc4fbe1110fa2a0395851b954872732ca48f3a15b59e9c9706901c"
+    },
+    {
+      "file": "assets/tree/paper.png",
+      "sha256": "f2d7ac1523e555d56fd694f8fda276cdb0e99dc63116aa94e4ddedbbf721e219",
+      "distSha256": "f2d7ac1523e555d56fd694f8fda276cdb0e99dc63116aa94e4ddedbbf721e219"
+    },
+    {
+      "file": "assets/tree/technology.png",
+      "sha256": "62a811d38d6c07e7680ef337a4fa251222a0943bdb4900e5f93425bda031d673",
+      "distSha256": "62a811d38d6c07e7680ef337a4fa251222a0943bdb4900e5f93425bda031d673"
+    },
+    {
+      "file": "assets/tree/troops.png",
+      "sha256": "670ce14653af289fa887b72dafe5554d2e088ebe6cfcdd1d2c9af693f0075a3e",
+      "distSha256": "670ce14653af289fa887b72dafe5554d2e088ebe6cfcdd1d2c9af693f0075a3e"
+    },
+    {
+      "file": "assets/units.png",
+      "sha256": "03d508fce247eb0da38ebf8e8c84db395a79be4a46fc8d509c7e153d6da2d1c0",
+      "distSha256": "03d508fce247eb0da38ebf8e8c84db395a79be4a46fc8d509c7e153d6da2d1c0"
+    }
+  ]
+}
