@@ -83,3 +83,7 @@
 @media(min-width:600px) and (max-height:500px){.exp-army-redesign .exp-panel-head{padding:0 65px 5px 0;min-height:45px;margin:0}.exp-army-redesign .exp-panel-head h1{margin:2px 0}}
 .exp-repeat-tier{display:flex;gap:10px;align-items:center;justify-content:flex-end;font-size:12px;margin:8px 0}.exp-repeat-tier select{font-size:12px;min-height:36px;padding:5px;background:#eeddb5;border:1px solid #8b7048;border-radius:4px}
 .exp-modal:has(.exp-frontier-preview){max-height:92vh;overflow:auto}.exp-repeat-tier select{max-width:270px}
+/* Save controls retain the parchment settings style and touch-sized targets. */
+.expedition-cloud-panel{border-top:1px solid #a18e69;margin-top:20px;padding-top:8px;padding-bottom:max(22px,env(safe-area-inset-bottom))}
+.expedition-cloud-panel select{display:block;width:100%;min-height:44px;margin:8px 0;padding:8px;border:1px solid #8b7959;border-radius:6px;background:#eee0bf;color:#3e382b;font:14px system-ui}
+.expedition-cloud-panel [aria-label="云存档操作确认"]{border:2px solid #8b7959;padding:12px;margin-top:12px;background:#f3e6c8}

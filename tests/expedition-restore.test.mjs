@@ -1,0 +1,10 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {SaveStore} from '../src/save.js';
+import {restoreWithBackup,readRestoreBackup} from '../src/expedition-restore.js';
+class Memory {map=new Map();getItem(k){return this.map.get(k)??null}setItem(k,v){this.map.set(k,String(v))}}
+function fixture(){const m=new Memory(),s=new SaveStore(m,'test'),p=s.load();p.gold=777;s.save(p);return {m,s,p}}
+test('cloud restore verifies a separate old snapshot before replacing progress',()=>{const {m,s,p}=fixture(),cloud=structuredClone(p);cloud.gold=10;const next=restoreWithBackup(s,p,cloud);assert.equal(next.gold,10);assert.deepEqual(readRestoreBackup(s),p);assert.equal(new SaveStore(m,'test').load().gold,10);assert.equal(p.gold,777)});
+test('failed and silently ignored backup writes never change the local head',()=>{for(const silent of [false,true]){const {m,s,p}=fixture(),before=JSON.stringify([...m.map]);const original=m.setItem.bind(m);m.setItem=(k,v)=>{if(k.endsWith('.before-cloud-restore')){if(silent)return;throw Error('quota')}original(k,v)};assert.throws(()=>restoreWithBackup(s,p,{...p,gold:0}));assert.equal(JSON.stringify([...m.map]),before);assert.equal(new SaveStore(m,'test').load().gold,777)}});
+test('stale tabs and invalid cloud records cannot replace progress or backups',()=>{const {m,s,p}=fixture(),second=new SaveStore(m,'test'),other=second.load();other.gold=999;second.save(other);assert.throws(()=>restoreWithBackup(s,p,p),/其他页面/);assert.equal(readRestoreBackup(s),null);assert.equal(new SaveStore(m,'test').load().gold,999);assert.throws(()=>restoreWithBackup(second,other,{bad:true}),/格式/)});
+test('failed restore retains both current journal and verified rescue backup',()=>{const {m,s,p}=fixture(),set=m.setItem.bind(m);m.setItem=(k,v)=>{if(k.includes('.slot'))throw Error('quota');set(k,v)};assert.throws(()=>restoreWithBackup(s,p,{...p,gold:0}));assert.equal(readRestoreBackup(s).gold,777);assert.equal(new SaveStore(m,'test').load().gold,777)});
