@@ -1,0 +1,13 @@
+{
+  "version": "0.4.1",
+  "project_id": "appgprj_6ae978ebe27081918a39bbf7f870f8ed",
+  "commit_sha": "0976c163dc511f496590d3ae2682bcd14c0c083d",
+  "deployment_id": "appgdep_6aef29ce9b2c8191a6cc83e076190df0",
+  "saved_version_id": "appgprj_6ae978ebe27081918a39bbf7f870f8ed~appgver_97833637fdb481919554b03adb5e9fc0",
+  "status": "succeeded",
+  "url": "https://my-soldiers-grow-stronger-mvp.lipeng19940807.chatgpt.site",
+  "access": "owner-private",
+  "physical_phone_validation": "not_run",
+  "browser_viewport_validation": "844x390 final screenshot; previous 667x375 touch and save flow passed",
+  "tests": "108/108"
+}
