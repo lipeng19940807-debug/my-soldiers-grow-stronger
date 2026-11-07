@@ -30,9 +30,9 @@ export class FieldBattle {
    const c=side?base:treeStats(this.profile,base,civilizationStats(base,row.type,nodes));
    const upgradeIndex=base.upgrade??(row.type<3?row.type:row.type===3||row.type===6?1:row.type===4||row.type===7?2:0);
    const legacy=side?1:1+(this.profile.upgrades?.[upgradeIndex]||0)*.14+(rank(this.profile)-1)*.025;
-   const scale=(1+(row.level-1)*.09)*legacy,slot=n++,rows=Math.min(22,Math.max(6,Math.ceil(Math.sqrt(Math.min(this.initialCap,this.initial[side]))))),col=Math.floor(slot/rows),r=slot%rows;
+   const scale=(1+(row.level-1)*.09)*legacy,slot=n++,rows=Math.min(22,Math.max(6,Math.ceil(Math.sqrt(Math.min(this.initialCap,this.initial[side]))))),col=Math.floor(slot/rows),r=slot%rows,spacing=Math.min(2.4,Math.max(1,Math.sqrt(100/Math.max(1,Math.min(this.initialCap,this.initial[side])))));
    const guard=row.type===2?100*(nodes.has('P06')?1.12:1)+(nodes.has('S15')?18:0):treeGuard(base,side?{}:this.profile);
-   this.units.push({id:this.nextId++,...row,side,x:side?1430-col*16:170+col*16,y:450+(r-(rows-1)/2)*28,hp:c.hp*scale,maxHp:c.hp*scale,atk:c.atk*scale*(1+(row.skill||0)*.05),range:c.range>60?Math.min(240,c.range*.7):Math.max(19,c.range*.58),speed:Math.max(35,c.speed*.58),rate:c.rate,clock:this.random()*.7,targetId:null,flash:0,boost:0,kind:c.range>60?'ranged':guard>0?'shield':'melee',guard,guardMax:guard,ammo:row.type===11?4:null,stagger:0,walking:false,tactic:'advance',ranged:c.range>60});
+   this.units.push({id:this.nextId++,...row,side,x:side?1430-col*16*spacing:170+col*16*spacing,y:450+(r-(rows-1)/2)*28*spacing,hp:c.hp*scale,maxHp:c.hp*scale,atk:c.atk*scale*(1+(row.skill||0)*.05),range:c.range>60?Math.min(240,c.range*.7):Math.max(19,c.range*.58),speed:Math.max(35,c.speed*.58),rate:c.rate,clock:this.random()*.7,targetId:null,flash:0,boost:0,kind:c.range>60?'ranged':guard>0?'shield':'melee',guard,guardMax:guard,ammo:row.type===11?4:null,stagger:0,walking:false,tactic:'advance',ranged:c.range>60});
   }
  }
  event(kind,u){if(this.effects.length<75)this.effects.push({kind,x:u.x,y:u.y,life:.4})}
@@ -61,7 +61,7 @@ export class FieldBattle {
  deployCover(x,y){if(this.phase!=='deploy'||this.covers.length>=3||!Number.isFinite(x)||!Number.isFinite(y)||x<240||x>590||y<80||y>820||this.covers.some(c=>Math.hypot(x-c.x,y-c.y)<130))return false;this.covers.push({x,y,hp:260,maxHp:260,id:this.covers.length,owner:0});return true}
  removeCover(){if(this.phase!=='deploy')return false;return !!this.covers.pop()}
  setRally(x,y){if(this.phase!=='battle'||!Number.isFinite(x)||!Number.isFinite(y))return false;this.rally={x:limit(x,100,1500),y:limit(y,60,840)};return true}
- useSkill(kind){if(this.phase!=='battle'||!(kind in this.cooldowns)||this.cooldowns[kind]>0)return false;this.cooldowns[kind]=kind==='heal'?28:22;for(const u of this.units)if(!u.side&&u.hp>0){if(kind==='heal')u.hp=Math.min(u.maxHp,u.hp+u.maxHp*.22);else u.boost=7}this.effects.push({kind,x:240,y:450,life:1});return true}
+ useSkill(kind){if(this.phase!=='battle'||!Object.hasOwn(this.cooldowns,kind)||this.cooldowns[kind]>0)return false;this.cooldowns[kind]=kind==='heal'?28:22;for(const u of this.units)if(!u.side&&u.hp>0){if(kind==='heal')u.hp=Math.min(u.maxHp,u.hp+u.maxHp*.22);else u.boost=7}this.effects.push({kind,x:240,y:450,life:1});return true}
  retreat(){if(this.result)return false;this.result='retreat';this.phase='result';return true}
  checkResult(){const alive=[0,0];for(const u of this.units)if(u.hp>0)alive[u.side]++;if(alive[0]+this.reserves[0].length===0)this.result='lose';else if(alive[1]+this.reserves[1].length===0)this.result='win';else if(this.time>=240||this.time-this.lastDamage>55&&this.time>70)this.result='retreat';if(this.result)this.phase='result'}
  updateTargets(){

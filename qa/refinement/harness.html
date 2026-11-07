@@ -1,0 +1,15 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>远征隔离验收</title><link rel="stylesheet" href="../../src/style.css"><link rel="stylesheet" href="../../src/tree.css"><link rel="stylesheet" href="../../src/expedition.css"><link rel="stylesheet" href="../../src/expedition-battle.css"><div id="app"></div><output id="qa-state" style="position:fixed;right:6px;top:5px;font:9px monospace;z-index:50;background:#eee9;color:#333;max-width:130px"></output><script type="module">
+import {mountExpedition} from '../../src/expedition-ui.js';
+import {fresh} from '../../src/game.js';
+import {normalizeProfile} from '../../src/profile.js';
+import {normalizeExpeditionProfile,EVENTS,FORTS,beginEncounter} from '../../src/expedition.js';
+import {validate} from '../../src/save.js';
+const q=new URLSearchParams(location.search),scenario=q.get('scenario')||'world';let p=normalizeExpeditionProfile(normalizeProfile(fresh())),commits=0,attempts=0,failed=false,dispose;
+p.gold=130;p.expedition.food=100;
+if(['receipt','empty','failed'].includes(scenario)){p.expedition.player={x:EVENTS[0].x,y:EVENTS[0].y};p.expedition.explored=[...new Set([...p.expedition.explored,7*18+3])];}
+if(scenario==='empty')p.gold=p.expedition.food=1e9;
+if(scenario==='battle'){p.expedition.player={x:FORTS[0].x,y:FORTS[0].y};p=beginEncounter(p,'fort','fort1').profile;}
+if(scenario==='far-army')p.expedition.player={x:600,y:800};
+function report(){document.querySelector('#qa-state').textContent='隔离测试 '+scenario+'\n保存 '+commits+' / 尝试 '+attempts+'\n金 '+p.gold+' 粮 '+p.expedition.food+'\n事件 '+p.expedition.events.length+' 有效 '+validate(p);}
+dispose=mountExpedition(document.querySelector('#app'),{getProfile:()=>p,initialMode:scenario.includes('army')?'army':scenario==='camp'?'camp':'world',commit:candidate=>{attempts++;if(scenario==='failed'&&candidate.expedition.events.length&&!failed){failed=true;report();return {ok:false,message:'验收：模拟存储失败'}}p=candidate;commits++;report();return {ok:true}},onGrowth:()=>{document.querySelector('#app').innerHTML='<button onclick="location.reload()">返回测试</button><p>成长树入口已触发</p>'},onSettings:()=>{document.querySelector('#app').innerHTML='<p>存档设置入口已触发</p>'}});report();
+</script></html>

@@ -1,0 +1,22 @@
+const escape=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const button=(label,action,extra='')=>`<button data-exp="${action}" ${extra}>${label}</button>`;
+const terrainName={plain:'河谷平原',forest:'林地掩护',bridge:'石桥争夺'};
+export function battleMarkup({battle,mode=battle.phase,paused=false,initialRatio=.75,encounter={}}){
+ const deploy=mode==='deploy',s=battle.summary(),title=encounter?.name||(encounter?.kind==='fort'?'据点攻坚':'野外遭遇');
+ return `<section class="exp-battle-scene ${deploy?'is-deploy':'is-combat'}" aria-label="${deploy?'战前布阵':'交战中'}">
+ <canvas class="exp-field" aria-label="${deploy?'点击蓝色虚线区域放置木掩体':'点击战场设置我军集结点'}"></canvas>
+ <header class="exp-war-title"><span class="exp-war-seal">${deploy?'阵':'战'}</span><div><h1>${deploy?'战前布阵':paused?'战斗暂停':'两军交锋'}</h1><p>${escape(terrainName[battle.terrain])} · ${escape(title)}</p></div></header>
+ <div class="exp-war-score" aria-live="off"><span id="exp-battle-count">我军 ${s.active[0]} / 后备 ${s.reserve[0]}　敌军 ${s.active[1]} / 后备 ${s.reserve[1]}</span><span id="exp-battle-time">${deploy?`掩体 ${battle.covers.length}/3`:'0 秒'}</span></div>
+ <div class="exp-war-flags" aria-hidden="true"><span>我 军</span><span>敌 军</span></div>
+ <footer class="exp-war-command"><div class="exp-war-instruction"><b>${deploy?'① 选择首发　② 点击蓝区放掩体　③ 开战':'点击地面集结 · 接敌后自动作战'}</b><span>${deploy?'掩体可选，最多 3 处；调整首发比例不会清除已放置掩体。':'阵亡后由后备自动补入，后备耗尽不再增援。'}</span></div>
+ <div class="exp-war-controls">${deploy?`<div class="exp-war-ratios" role="group" aria-label="首发比例">${[50,75,100].map(r=>button(r===100?'全军首发':`首发 ${r}%`,`ratio-${r}`,`aria-pressed="${Math.round(initialRatio*100)===r}" title="保留已放置掩体，重新分配首发与后备"`)).join('')}</div>${button('撤销掩体','undo-cover',`class="exp-war-undo" ${battle.covers.length?'':'disabled'}`)}<div class="exp-war-spacer"></div>${button('撤退','retreat','class="exp-war-retreat"')}${button('开始战斗','start-battle','class="exp-primary exp-war-start"')}`:`<div class="exp-war-skill"><div>${button('鼓舞','skill-rally',`aria-label="鼓舞：全军攻击与速度提升 7 秒，冷却 22 秒"`)}<small>强化 7 秒 · 冷却 22 秒</small></div><div>${button('治疗','skill-heal',`aria-label="治疗：恢复全军百分之二十二生命，冷却 28 秒"`)}<small>恢复 22% · 冷却 28 秒</small></div></div><div class="exp-war-loss">阵亡 <strong data-battle-dead>${s.dead[0]}</strong><small>本战初始 ${s.initial[0]} 人</small></div><div class="exp-war-spacer"></div>${button(paused?'继续战斗':'暂停','pause')}${button('撤退','retreat','class="exp-war-retreat"')}`}</div>
+ </footer>${paused&&!deploy?'<div class="exp-war-paused" role="status">已暂停 · 点击「继续战斗」恢复</div>':''}</section>`;
+}
+/** Optional live HUD helper; safe alongside the existing count/time updater. */
+export function updateBattleHud(root,battle,{mode=battle.phase,paused=false}={}){
+ const s=battle.summary(),set=(selector,value)=>{const el=root.querySelector(selector);if(el&&el.textContent!==value)el.textContent=value};
+ set('#exp-battle-count',`我军 ${s.active[0]} / 后备 ${s.reserve[0]}　敌军 ${s.active[1]} / 后备 ${s.reserve[1]}`);
+ set('#exp-battle-time',mode==='deploy'?`掩体 ${battle.covers.length}/3`:`${Math.floor(s.time)} 秒`);set('[data-battle-dead]',String(s.dead[0]));
+ const undo=root.querySelector('[data-exp="undo-cover"]');if(undo)undo.disabled=!battle.covers.length;
+ for(const [kind,name]of [['rally','鼓舞'],['heal','治疗']]){const el=root.querySelector(`[data-exp="skill-${kind}"]`);if(el){const remaining=Math.ceil(battle.cooldowns[kind]);el.disabled=remaining>0||paused;el.textContent=name+(remaining?` · ${remaining}s`:'');el.style.setProperty('--cooldown',`${battle.cooldowns[kind]/(kind==='heal'?28:22)*100}%`)}}
+}
