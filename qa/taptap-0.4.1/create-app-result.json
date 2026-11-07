@@ -1,0 +1,64 @@
+{
+  "ok": true,
+  "data": {
+    "handoff": {
+      "stage": "draft_created",
+      "completed": [
+        "game draft created"
+      ],
+      "pending": [
+        "complete profile materials",
+        "upload and bind a package",
+        "submit for review when ready"
+      ],
+      "userActionRequired": true,
+      "userActionSummary": "草稿已创建；需要继续补齐资料并上传、绑定可运行包体",
+      "nextActions": [
+        {
+          "id": "inspect_profile",
+          "label": "检查资料缺口和动态素材规格",
+          "requiresConfirmation": false
+        },
+        {
+          "id": "upload_package",
+          "label": "上传包体",
+          "requiresConfirmation": true
+        }
+      ],
+      "links": [
+        {
+          "kind": "admin",
+          "label": "开发者后台资料页",
+          "url": "https://developer.taptap.cn/v3/428164/app/1038654/store/update",
+          "available": true,
+          "source": "derived_from_ids"
+        }
+      ]
+    },
+    "result": {
+      "app_id": "1038654",
+      "category": "strategy",
+      "created": true,
+      "developer_id": "428164",
+      "is_level": false,
+      "package_type_saved": true,
+      "title": "我的小兵越打越强"
+    },
+    "status": "completed"
+  },
+  "meta": {
+    "catalog": {
+      "source_version": "1.0.67",
+      "digest": "sha256:9ab540f05007cf219c6e0d96a9fb3f3a88ccfe9c94f1049163ef0760eec3bd4b",
+      "loaded_from": "cache"
+    }
+  },
+  "_notice": {
+    "update": {
+      "command": "taptap-cli update",
+      "current": "2026.10.21",
+      "latest": "2026.11.4",
+      "message": "taptap-cli 2026.11.4 available, current 2026.10.21, run: taptap-cli update"
+    }
+  }
+}
