@@ -1,0 +1,264 @@
+{
+  "createdAt": "2026-11-07T18:12:50.117Z",
+  "commit": "f107261ac4a61c6da63712c151f8e4786a2e6916",
+  "sourceState": "/tmp/soldier-longline-85d8625-20261107/successful-route/state-final.json",
+  "scope": "A continuation from the earned fresh-to-tier8 final snapshot. Only actual upgradeUnit transactions are used. Not a claim that the prior single fresh replay already included level80.",
+  "before": {
+    "gold": 43352,
+    "food": 25317,
+    "rows": [
+      {
+        "type": 0,
+        "trained": 449,
+        "merc": 0,
+        "deployed": 449,
+        "level": 65,
+        "skill": 3,
+        "count": 449,
+        "reserve": 0
+      },
+      {
+        "type": 1,
+        "trained": 6,
+        "merc": 0,
+        "deployed": 6,
+        "level": 1,
+        "skill": 0,
+        "count": 6,
+        "reserve": 0
+      },
+      {
+        "type": 2,
+        "trained": 0,
+        "merc": 0,
+        "deployed": 0,
+        "level": 1,
+        "skill": 0,
+        "count": 0,
+        "reserve": 0
+      },
+      {
+        "type": 28,
+        "trained": 300,
+        "merc": 0,
+        "deployed": 300,
+        "level": 60,
+        "skill": 3,
+        "count": 300,
+        "reserve": 0
+      },
+      {
+        "type": 29,
+        "trained": 200,
+        "merc": 0,
+        "deployed": 200,
+        "level": 55,
+        "skill": 3,
+        "count": 200,
+        "reserve": 0
+      }
+    ]
+  },
+  "operations": [
+    {
+      "type": 0,
+      "from": 65,
+      "to": 66,
+      "cost": 2275,
+      "goldAfter": 41077
+    },
+    {
+      "type": 0,
+      "from": 66,
+      "to": 67,
+      "cost": 2310,
+      "goldAfter": 38767
+    },
+    {
+      "type": 0,
+      "from": 67,
+      "to": 68,
+      "cost": 2345,
+      "goldAfter": 36422
+    },
+    {
+      "type": 0,
+      "from": 68,
+      "to": 69,
+      "cost": 2380,
+      "goldAfter": 34042
+    },
+    {
+      "type": 0,
+      "from": 69,
+      "to": 70,
+      "cost": 2415,
+      "goldAfter": 31627
+    },
+    {
+      "type": 0,
+      "from": 70,
+      "to": 71,
+      "cost": 2450,
+      "goldAfter": 29177
+    },
+    {
+      "type": 0,
+      "from": 71,
+      "to": 72,
+      "cost": 2485,
+      "goldAfter": 26692
+    },
+    {
+      "type": 0,
+      "from": 72,
+      "to": 73,
+      "cost": 2520,
+      "goldAfter": 24172
+    },
+    {
+      "type": 0,
+      "from": 73,
+      "to": 74,
+      "cost": 2555,
+      "goldAfter": 21617
+    },
+    {
+      "type": 0,
+      "from": 74,
+      "to": 75,
+      "cost": 2590,
+      "goldAfter": 19027
+    },
+    {
+      "type": 0,
+      "from": 75,
+      "to": 76,
+      "cost": 2625,
+      "goldAfter": 16402
+    },
+    {
+      "type": 0,
+      "from": 76,
+      "to": 77,
+      "cost": 2660,
+      "goldAfter": 13742
+    },
+    {
+      "type": 0,
+      "from": 77,
+      "to": 78,
+      "cost": 2695,
+      "goldAfter": 11047
+    },
+    {
+      "type": 0,
+      "from": 78,
+      "to": 79,
+      "cost": 2730,
+      "goldAfter": 8317
+    },
+    {
+      "type": 0,
+      "from": 79,
+      "to": 80,
+      "cost": 2765,
+      "goldAfter": 5552
+    }
+  ],
+  "extraRepeatBattles": 0,
+  "goldSpent": 37800,
+  "after": {
+    "gold": 5552,
+    "food": 25317,
+    "rows": [
+      {
+        "type": 0,
+        "trained": 449,
+        "merc": 0,
+        "deployed": 449,
+        "level": 80,
+        "skill": 3,
+        "count": 449,
+        "reserve": 0
+      },
+      {
+        "type": 1,
+        "trained": 6,
+        "merc": 0,
+        "deployed": 6,
+        "level": 1,
+        "skill": 0,
+        "count": 6,
+        "reserve": 0
+      },
+      {
+        "type": 2,
+        "trained": 0,
+        "merc": 0,
+        "deployed": 0,
+        "level": 1,
+        "skill": 0,
+        "count": 0,
+        "reserve": 0
+      },
+      {
+        "type": 28,
+        "trained": 300,
+        "merc": 0,
+        "deployed": 300,
+        "level": 60,
+        "skill": 3,
+        "count": 300,
+        "reserve": 0
+      },
+      {
+        "type": 29,
+        "trained": 200,
+        "merc": 0,
+        "deployed": 200,
+        "level": 55,
+        "skill": 3,
+        "count": 200,
+        "reserve": 0
+      }
+    ]
+  },
+  "level80Stats": {
+    "type": 0,
+    "count": 449,
+    "level": 80,
+    "skill": 3,
+    "hp": 3778.3273500000005,
+    "attack": 827.0112200122501,
+    "attackInterval": 0.82944,
+    "range": 19.72,
+    "speed": 60.9,
+    "commanderBonusPercent": 197.5
+  },
+  "overCapAttempt": "已达当前等级上限，攻占据点可提升",
+  "allThreeCoreTypesCostFromOriginalEnd": {
+    "perType": [
+      {
+        "type": 0,
+        "from": 65,
+        "to": 80,
+        "goldRequired": 37800
+      },
+      {
+        "type": 28,
+        "from": 60,
+        "to": 80,
+        "goldRequired": 48650
+      },
+      {
+        "type": 29,
+        "from": 55,
+        "to": 80,
+        "goldRequired": 58625
+      }
+    ],
+    "total": 145075,
+    "shortfall": 101723
+  }
+}

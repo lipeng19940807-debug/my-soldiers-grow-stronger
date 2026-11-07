@@ -1,0 +1,12 @@
+import {readFileSync,writeFileSync} from 'node:fs';
+import {execFileSync} from 'node:child_process';
+import {pathToFileURL} from 'node:url';
+const root='/Users/lipeng1/Documents/Codex/2026-11-07/soldiers-world-feedback/source',d='/tmp/soldier-longline-85d8625-20261107/successful-route/';
+const E=await import(pathToFileURL(root+'/src/expedition.js')),{FieldBattle,expeditionCommanderBonus}=await import(pathToFileURL(root+'/src/field-battle.js'));
+const saved=JSON.parse(readFileSync(d+'state-final.json','utf8'));let p=structuredClone(saved.profile);
+const before={gold:p.gold,food:p.expedition.food,rows:E.armySummary(p).rows},operations=[];
+while(p.expedition.army[0].level<80){const from=p.expedition.army[0].level,cost=E.unitUpgradeCost(p,0),r=E.upgradeUnit(p,0);if(!r.ok)throw Error(r.message);p=r.profile;operations.push({type:0,from,to:p.expedition.army[0].level,cost,goldAfter:p.gold});}
+const b=new FieldBattle({player:[{type:0,count:1,level:80,skill:p.expedition.army[0].skill}],enemy:[],initialCap:1,profile:p}),u=b.units[0];
+const perTypeTo80=Object.entries(saved.profile.expedition.army).filter(([t,a])=>[0,28,29].includes(+t)).map(([t,a])=>({type:+t,from:a.level,to:80,goldRequired:35*(a.level+79)*(80-a.level)/2}));
+const report={createdAt:new Date().toISOString(),commit:execFileSync('git',['rev-parse','HEAD'],{cwd:root,encoding:'utf8'}).trim(),sourceState:d+'state-final.json',scope:'A continuation from the earned fresh-to-tier8 final snapshot. Only actual upgradeUnit transactions are used. Not a claim that the prior single fresh replay already included level80.',before,operations,extraRepeatBattles:0,goldSpent:before.gold-p.gold,after:{gold:p.gold,food:p.expedition.food,rows:E.armySummary(p).rows},level80Stats:{type:0,count:p.expedition.army[0].trained+p.expedition.army[0].merc,level:80,skill:p.expedition.army[0].skill,hp:u.maxHp,attack:u.atk,attackInterval:u.rate,range:u.range,speed:u.speed,commanderBonusPercent:expeditionCommanderBonus(p)*100},overCapAttempt:E.upgradeUnit(p,0).message,allThreeCoreTypesCostFromOriginalEnd:{perType:perTypeTo80,total:perTypeTo80.reduce((s,x)=>s+x.goldRequired,0),shortfall:perTypeTo80.reduce((s,x)=>s+x.goldRequired,0)-before.gold}};
+writeFileSync(d+'clubs-level80.json',JSON.stringify(report,null,2)+'\n');writeFileSync(d+'state-clubs-level80.json',JSON.stringify({profile:p,mapTime:saved.mapTime,battleTime:saved.battleTime},null,2)+'\n');console.log(JSON.stringify(report,null,2));

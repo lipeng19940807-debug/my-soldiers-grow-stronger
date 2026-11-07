@@ -1,0 +1,553 @@
+{
+  "createdAt": "2026-11-07T18:12:16.724Z",
+  "commitAtMeasurement": "f107261ac4a61c6da63712c151f8e4786a2e6916",
+  "baselineReplaysMatch": true,
+  "runs": [
+    {
+      "tier": 6,
+      "mode": "baseline",
+      "result": "win",
+      "dead": [
+        6,
+        800
+      ],
+      "time": 49.416666666665144,
+      "playerMedicEffectiveHealing": 801929.9452249475,
+      "enemyMedicEffectiveHealing": 347271.0682078393,
+      "playerMedicCasts": 2431,
+      "playerMedicMaximumRange": 249.9874162195613,
+      "playerGlobalHeal": 37262.100905061816,
+      "playerGlobalHealCasts": 2,
+      "playerEffectiveDamageTaken": 848454.7866174646
+    },
+    {
+      "tier": 6,
+      "mode": "no-player-medic-healing",
+      "result": "win",
+      "dead": [
+        350,
+        800
+      ],
+      "time": 30.783333333332866,
+      "playerMedicEffectiveHealing": 0,
+      "enemyMedicEffectiveHealing": 233187.0683918965,
+      "playerMedicCasts": 0,
+      "playerMedicMaximumRange": 0,
+      "playerGlobalHeal": 20781.250935413176,
+      "playerGlobalHealCasts": 2,
+      "playerEffectiveDamageTaken": 588151.8935187067
+    },
+    {
+      "tier": 6,
+      "mode": "no-commander-bonus",
+      "result": "lose",
+      "dead": [
+        906,
+        327
+      ],
+      "time": 66.7499999999975,
+      "playerMedicEffectiveHealing": 917152.2387903848,
+      "enemyMedicEffectiveHealing": 449638.0937748315,
+      "playerMedicCasts": 4599,
+      "playerMedicMaximumRange": 249.98933607275356,
+      "playerGlobalHeal": 12221.15424372899,
+      "playerGlobalHealCasts": 3,
+      "playerEffectiveDamageTaken": 1560841.3009766235
+    },
+    {
+      "tier": 6,
+      "mode": "no-player-global-heal",
+      "result": "win",
+      "dead": [
+        6,
+        800
+      ],
+      "time": 49.19999999999849,
+      "playerMedicEffectiveHealing": 839322.7113750514,
+      "enemyMedicEffectiveHealing": 344829.9680963417,
+      "playerMedicCasts": 2446,
+      "playerMedicMaximumRange": 249.9874162195613,
+      "playerGlobalHeal": 0,
+      "playerGlobalHealCasts": 0,
+      "playerEffectiveDamageTaken": 848587.0670174647
+    },
+    {
+      "tier": 8,
+      "mode": "baseline",
+      "result": "win",
+      "dead": [
+        1,
+        1000
+      ],
+      "time": 67.83333333333077,
+      "playerMedicEffectiveHealing": 2720573.4709245004,
+      "enemyMedicEffectiveHealing": 709390.9807978811,
+      "playerMedicCasts": 4304,
+      "playerMedicMaximumRange": 249.99338524223796,
+      "playerGlobalHeal": 32781.74936992838,
+      "playerGlobalHealCasts": 3,
+      "playerEffectiveDamageTaken": 2756478.137494516
+    },
+    {
+      "tier": 8,
+      "mode": "no-player-medic-healing",
+      "result": "win",
+      "dead": [
+        495,
+        1000
+      ],
+      "time": 41.39999999999893,
+      "playerMedicEffectiveHealing": 0,
+      "enemyMedicEffectiveHealing": 563515.6694650368,
+      "playerMedicCasts": 0,
+      "playerMedicMaximumRange": 0,
+      "playerGlobalHeal": 37060.51426071068,
+      "playerGlobalHealCasts": 2,
+      "playerEffectiveDamageTaken": 1678751.3162090455
+    },
+    {
+      "tier": 8,
+      "mode": "no-commander-bonus",
+      "result": "lose",
+      "dead": [
+        956,
+        400
+      ],
+      "time": 69.34999999999735,
+      "playerMedicEffectiveHealing": 1418984.3648243966,
+      "enemyMedicEffectiveHealing": 850853.4826517855,
+      "playerMedicCasts": 4496,
+      "playerMedicMaximumRange": 249.99685314090712,
+      "playerGlobalHeal": 22303.268037852118,
+      "playerGlobalHealCasts": 3,
+      "playerEffectiveDamageTaken": 2476426.434102064
+    },
+    {
+      "tier": 8,
+      "mode": "no-player-global-heal",
+      "result": "win",
+      "dead": [
+        1,
+        1000
+      ],
+      "time": 67.39999999999746,
+      "playerMedicEffectiveHealing": 2752597.5154944174,
+      "enemyMedicEffectiveHealing": 701152.026056296,
+      "playerMedicCasts": 4321,
+      "playerMedicMaximumRange": 249.99338524223796,
+      "playerGlobalHeal": 0,
+      "playerGlobalHealCasts": 0,
+      "playerEffectiveDamageTaken": 2755720.4326945078
+    }
+  ],
+  "configurationByTier": [
+    {
+      "tier": 1,
+      "seed": 70671,
+      "player": [
+        {
+          "type": 0,
+          "count": 71,
+          "level": 1,
+          "skill": 0,
+          "name": "棍棒勇士"
+        },
+        {
+          "type": 1,
+          "count": 6,
+          "level": 1,
+          "skill": 0,
+          "name": "投石手"
+        },
+        {
+          "type": 2,
+          "count": 6,
+          "level": 1,
+          "skill": 0,
+          "name": "木盾卫"
+        }
+      ],
+      "enemy": [
+        {
+          "type": 0,
+          "count": 44,
+          "level": 3,
+          "name": "棍棒勇士"
+        },
+        {
+          "type": 1,
+          "count": 20,
+          "level": 3,
+          "name": "投石手"
+        },
+        {
+          "type": 2,
+          "count": 16,
+          "level": 3,
+          "name": "木盾卫"
+        }
+      ],
+      "commanderBonusPercent": 5
+    },
+    {
+      "tier": 2,
+      "seed": 94428,
+      "player": [
+        {
+          "type": 0,
+          "count": 174,
+          "level": 5,
+          "skill": 1,
+          "name": "棍棒勇士"
+        },
+        {
+          "type": 1,
+          "count": 6,
+          "level": 1,
+          "skill": 0,
+          "name": "投石手"
+        },
+        {
+          "type": 2,
+          "count": 6,
+          "level": 1,
+          "skill": 0,
+          "name": "木盾卫"
+        }
+      ],
+      "enemy": [
+        {
+          "type": 18,
+          "count": 77,
+          "level": 6,
+          "name": "石矛兵"
+        },
+        {
+          "type": 20,
+          "count": 35,
+          "level": 6,
+          "name": "短弓手"
+        },
+        {
+          "type": 2,
+          "count": 28,
+          "level": 6,
+          "name": "木盾卫"
+        }
+      ],
+      "commanderBonusPercent": 10
+    },
+    {
+      "tier": 3,
+      "seed": 110266,
+      "player": [
+        {
+          "type": 0,
+          "count": 310,
+          "level": 5,
+          "skill": 1,
+          "name": "棍棒勇士"
+        },
+        {
+          "type": 1,
+          "count": 6,
+          "level": 1,
+          "skill": 0,
+          "name": "投石手"
+        },
+        {
+          "type": 2,
+          "count": 4,
+          "level": 1,
+          "skill": 0,
+          "name": "木盾卫"
+        }
+      ],
+      "enemy": [
+        {
+          "type": 18,
+          "count": 132,
+          "level": 10,
+          "name": "石矛兵"
+        },
+        {
+          "type": 20,
+          "count": 60,
+          "level": 10,
+          "name": "短弓手"
+        },
+        {
+          "type": 2,
+          "count": 48,
+          "level": 10,
+          "name": "木盾卫"
+        }
+      ],
+      "commanderBonusPercent": 15
+    },
+    {
+      "tier": 4,
+      "seed": 141942,
+      "player": [
+        {
+          "type": 0,
+          "count": 493,
+          "level": 16,
+          "skill": 3,
+          "name": "棍棒勇士"
+        },
+        {
+          "type": 1,
+          "count": 6,
+          "level": 1,
+          "skill": 0,
+          "name": "投石手"
+        },
+        {
+          "type": 2,
+          "count": 1,
+          "level": 1,
+          "skill": 0,
+          "name": "木盾卫"
+        }
+      ],
+      "enemy": [
+        {
+          "type": 22,
+          "count": 221,
+          "level": 16,
+          "name": "青铜剑士"
+        },
+        {
+          "type": 24,
+          "count": 100,
+          "level": 16,
+          "name": "重弩手"
+        },
+        {
+          "type": 23,
+          "count": 79,
+          "level": 16,
+          "name": "青铜盾卫"
+        }
+      ],
+      "commanderBonusPercent": 35
+    },
+    {
+      "tier": 5,
+      "seed": 157780,
+      "player": [
+        {
+          "type": 0,
+          "count": 644,
+          "level": 24,
+          "skill": 3,
+          "name": "棍棒勇士"
+        },
+        {
+          "type": 1,
+          "count": 6,
+          "level": 1,
+          "skill": 0,
+          "name": "投石手"
+        }
+      ],
+      "enemy": [
+        {
+          "type": 22,
+          "count": 330,
+          "level": 24,
+          "name": "青铜剑士"
+        },
+        {
+          "type": 24,
+          "count": 150,
+          "level": 24,
+          "name": "重弩手"
+        },
+        {
+          "type": 23,
+          "count": 120,
+          "level": 24,
+          "name": "青铜盾卫"
+        }
+      ],
+      "commanderBonusPercent": 47.5
+    },
+    {
+      "tier": 6,
+      "seed": 260727,
+      "player": [
+        {
+          "type": 0,
+          "count": 450,
+          "level": 40,
+          "skill": 3,
+          "name": "棍棒勇士"
+        },
+        {
+          "type": 1,
+          "count": 6,
+          "level": 1,
+          "skill": 0,
+          "name": "投石手"
+        },
+        {
+          "type": 28,
+          "count": 300,
+          "level": 34,
+          "skill": 3,
+          "name": "御剑兵"
+        },
+        {
+          "type": 29,
+          "count": 150,
+          "level": 30,
+          "skill": 3,
+          "name": "筑基灵医"
+        }
+      ],
+      "enemy": [
+        {
+          "type": 26,
+          "count": 441,
+          "level": 34,
+          "name": "铁枪卫"
+        },
+        {
+          "type": 28,
+          "count": 200,
+          "level": 34,
+          "name": "御剑兵"
+        },
+        {
+          "type": 29,
+          "count": 159,
+          "level": 34,
+          "name": "筑基灵医"
+        }
+      ],
+      "commanderBonusPercent": 120
+    },
+    {
+      "tier": 7,
+      "seed": 284484,
+      "player": [
+        {
+          "type": 0,
+          "count": 450,
+          "level": 50,
+          "skill": 3,
+          "name": "棍棒勇士"
+        },
+        {
+          "type": 1,
+          "count": 6,
+          "level": 1,
+          "skill": 0,
+          "name": "投石手"
+        },
+        {
+          "type": 28,
+          "count": 300,
+          "level": 46,
+          "skill": 3,
+          "name": "御剑兵"
+        },
+        {
+          "type": 29,
+          "count": 200,
+          "level": 40,
+          "skill": 3,
+          "name": "筑基灵医"
+        }
+      ],
+      "enemy": [
+        {
+          "type": 26,
+          "count": 550,
+          "level": 46,
+          "name": "铁枪卫"
+        },
+        {
+          "type": 28,
+          "count": 250,
+          "level": 46,
+          "name": "御剑兵"
+        },
+        {
+          "type": 29,
+          "count": 200,
+          "level": 46,
+          "name": "筑基灵医"
+        }
+      ],
+      "commanderBonusPercent": 150
+    },
+    {
+      "tier": 8,
+      "seed": 316160,
+      "player": [
+        {
+          "type": 0,
+          "count": 450,
+          "level": 65,
+          "skill": 3,
+          "name": "棍棒勇士"
+        },
+        {
+          "type": 1,
+          "count": 6,
+          "level": 1,
+          "skill": 0,
+          "name": "投石手"
+        },
+        {
+          "type": 28,
+          "count": 300,
+          "level": 60,
+          "skill": 3,
+          "name": "御剑兵"
+        },
+        {
+          "type": 29,
+          "count": 200,
+          "level": 55,
+          "skill": 3,
+          "name": "筑基灵医"
+        }
+      ],
+      "enemy": [
+        {
+          "type": 26,
+          "count": 550,
+          "level": 60,
+          "name": "铁枪卫"
+        },
+        {
+          "type": 28,
+          "count": 250,
+          "level": 60,
+          "name": "御剑兵"
+        },
+        {
+          "type": 29,
+          "count": 200,
+          "level": 60,
+          "name": "筑基灵医"
+        }
+      ],
+      "commanderBonusPercent": 195
+    }
+  ],
+  "semantics": [
+    "Spirit medics heal one living allied target within strict radius250 per cast, never self. No cover requirement. They can heal other medics.",
+    "Each medic has its own1.35s cooldown. Several medics can heal the same ally, but HP is capped at maxHp. No shared target cooldown or diminishing return is implemented.",
+    "Per-cast healing=42*(X09?1.15:1)*(medicMaxHp/baseHp); medicMaxHp includes unit level, commander bonus and research HP bonuses. Thus commander improves both durability/damage and medic healing.",
+    "Each heal refreshes target.qiUntil=time+2. Incoming damage is multiplied by0.78 once while active, not stacked once per medic. X22 reduces first hit by0.8 separately.",
+    "Manual heal is intentionally global to active player units,22% maxHp every28s on this route. The spirit-medic ability itself is not global.",
+    "Ablations change only an in-memory isolated replay. They do not establish another naturally reachable route and cannot assign universal contributions. Disabling medic support makes medics attack instead, so fight duration also changes."
+  ],
+  "finding": "No unlimited range or unbounded HP/stacking invulnerability found in these code paths. Commander scaling is decisive for wins in the two isolated tests; mass medic healing is decisive for nearly zero casualties. Lack of shared target limits permits very strong local additive healing.",
+  "scope": "Main successful route uses21 repeat wins, prescient map knowledge and ideal skill timing. Full-play acceptance, global optimization and perpetual invulnerability are not claimed."
+}
