@@ -9,7 +9,7 @@ test('H5 entry keeps module and CSS URLs inside nested package directory',()=>{
  assert.match(html,/viewport-fit=cover/);
 });
 test('H5 CSS image URLs resolve relative to CSS and stay in the package',()=>{
- for(const f of ['src/style.css','src/tree.css'])for(const [,ref] of text(f).matchAll(/url\(['"]?([^'"\)]+)/g)){assert.ok(ref.startsWith('../assets/'),ref);assert.ok(fs.existsSync(path.resolve(path.dirname(f),ref)),ref)}
+ for(const f of ['src/style.css','src/tree.css'])for(const [,ref] of text(f).matchAll(/url\(['"]?([^'"\)]+)/g)){assert.ok(ref.startsWith('../assets/'),ref);assert.ok(fs.existsSync(path.resolve('public',path.dirname(f),ref)),ref)}
 });
 test('H5 illustrated atlas uses module-relative URL without depending on origin root',()=>{
  assert.match(text('src/tree-art.js'),/new URL\('\.\.\/assets\/tree\/'\+file\+'\.png',import\.meta\.url\)/);
