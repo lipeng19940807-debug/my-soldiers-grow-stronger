@@ -1,0 +1,639 @@
+{
+  "commit": "dd3201089bbea60452643d36e45ce60f14d64ff5",
+  "sourceRoot": "/Users/lipeng1/Documents/Codex/2026-11-07/soldiers-world-feedback/source",
+  "createdAt": "2026-11-07T17:53:08.221Z",
+  "seed": 7319,
+  "assumptions": [
+    "Deterministic engine simulation, not browser or human playtest.",
+    "Default fresh resources, research, levels, skills and seed. No resource, unit, position or victory injection.",
+    "Script knows map locations beforehand, including initially fogged locations. Movement uses actual pathing and patrol collision logic.",
+    "Training only within 100 units of camp, with actual return journeys. No production buildings or waiting for income.",
+    "Battle uses advance(1/60), three covers at x550/y300,450,600; uses rally/heal whenever ready, including opening tick. No tactical rally movement.",
+    "Overworld uses advanceWorld(.25); UI thinking, clicks, rendering, modal time and human skill timing excluded.",
+    "One default-seed route only; ideal simulated duration is not player completion time.",
+    "All authored research, level and skill upgrades are left at fresh values. Earned XP commander effects apply normally."
+  ],
+  "logs": [
+    {
+      "kind": "training",
+      "count": 16,
+      "position": {
+        "x": 180,
+        "y": 820
+      },
+      "after": {
+        "mapSeconds": 0,
+        "battleSeconds": 0,
+        "idealSimulatedSeconds": 0,
+        "trainingGold": 160,
+        "trainingFood": 32,
+        "gold": 0,
+        "food": 68,
+        "army": 40,
+        "day": 1,
+        "forts": [],
+        "frontierWins": 0
+      }
+    },
+    {
+      "kind": "event",
+      "id": "event1",
+      "type": "cache"
+    },
+    {
+      "kind": "training",
+      "count": 1,
+      "position": {
+        "x": 216.26529514734926,
+        "y": 810.4565012770133
+      },
+      "after": {
+        "mapSeconds": 1.75,
+        "battleSeconds": 0,
+        "idealSimulatedSeconds": 1.75,
+        "trainingGold": 170,
+        "trainingFood": 34,
+        "gold": 5,
+        "food": 96,
+        "army": 41,
+        "day": 1,
+        "forts": [],
+        "frontierWins": 0
+      }
+    },
+    {
+      "kind": "battle",
+      "id": "fort1",
+      "seed": 15238,
+      "result": "win",
+      "initial": [
+        41,
+        16
+      ],
+      "dead": [
+        4,
+        16
+      ],
+      "survivors": [
+        {
+          "type": 2,
+          "count": 6,
+          "merc": 0
+        },
+        {
+          "type": 1,
+          "count": 6,
+          "merc": 0
+        },
+        {
+          "type": 0,
+          "count": 25,
+          "merc": 0
+        }
+      ],
+      "battleSeconds": 16.1333333333337,
+      "after": {
+        "mapSeconds": 4.5,
+        "battleSeconds": 16.1333333333337,
+        "idealSimulatedSeconds": 20.6333333333337,
+        "trainingGold": 170,
+        "trainingFood": 34,
+        "gold": 105,
+        "food": 136,
+        "army": 37,
+        "day": 1,
+        "forts": [
+          "fort1"
+        ],
+        "frontierWins": 0
+      }
+    },
+    {
+      "kind": "battle",
+      "id": "patrol1",
+      "seed": 23157,
+      "result": "win",
+      "initial": [
+        37,
+        12
+      ],
+      "dead": [
+        3,
+        12
+      ],
+      "survivors": [
+        {
+          "type": 0,
+          "count": 22,
+          "merc": 0
+        },
+        {
+          "type": 2,
+          "count": 6,
+          "merc": 0
+        },
+        {
+          "type": 1,
+          "count": 6,
+          "merc": 0
+        }
+      ],
+      "battleSeconds": 15.216666666667003,
+      "after": {
+        "mapSeconds": 5,
+        "battleSeconds": 31.3500000000007,
+        "idealSimulatedSeconds": 36.350000000000705,
+        "trainingGold": 170,
+        "trainingFood": 34,
+        "gold": 155,
+        "food": 154,
+        "army": 34,
+        "day": 1,
+        "forts": [
+          "fort1"
+        ],
+        "frontierWins": 0
+      }
+    },
+    {
+      "kind": "event",
+      "id": "event2",
+      "type": "ambush"
+    },
+    {
+      "kind": "battle",
+      "id": "event2",
+      "seed": 31076,
+      "result": "win",
+      "initial": [
+        34,
+        10
+      ],
+      "dead": [
+        1,
+        10
+      ],
+      "survivors": [
+        {
+          "type": 0,
+          "count": 21,
+          "merc": 0
+        },
+        {
+          "type": 1,
+          "count": 6,
+          "merc": 0
+        },
+        {
+          "type": 2,
+          "count": 6,
+          "merc": 0
+        }
+      ],
+      "battleSeconds": 13.416666666666913,
+      "after": {
+        "mapSeconds": 7.5,
+        "battleSeconds": 44.76666666666762,
+        "idealSimulatedSeconds": 52.26666666666762,
+        "trainingGold": 170,
+        "trainingFood": 34,
+        "gold": 205,
+        "food": 172,
+        "army": 33,
+        "day": 1,
+        "forts": [
+          "fort1"
+        ],
+        "frontierWins": 0
+      }
+    },
+    {
+      "kind": "training",
+      "count": 20,
+      "position": {
+        "x": 205.09216062378502,
+        "y": 777.0477054938182
+      },
+      "after": {
+        "mapSeconds": 12.25,
+        "battleSeconds": 44.76666666666762,
+        "idealSimulatedSeconds": 57.01666666666762,
+        "trainingGold": 370,
+        "trainingFood": 74,
+        "gold": 5,
+        "food": 132,
+        "army": 53,
+        "day": 1,
+        "forts": [
+          "fort1"
+        ],
+        "frontierWins": 0
+      }
+    },
+    {
+      "kind": "battle",
+      "id": "fort2",
+      "seed": 38995,
+      "result": "win",
+      "initial": [
+        53,
+        30
+      ],
+      "dead": [
+        11,
+        30
+      ],
+      "survivors": [
+        {
+          "type": 0,
+          "count": 30,
+          "merc": 0
+        },
+        {
+          "type": 2,
+          "count": 6,
+          "merc": 0
+        },
+        {
+          "type": 1,
+          "count": 6,
+          "merc": 0
+        }
+      ],
+      "battleSeconds": 15.56666666666702,
+      "after": {
+        "mapSeconds": 19.25,
+        "battleSeconds": 60.333333333334636,
+        "idealSimulatedSeconds": 79.58333333333464,
+        "trainingGold": 370,
+        "trainingFood": 74,
+        "gold": 205,
+        "food": 172,
+        "army": 42,
+        "day": 1,
+        "forts": [
+          "fort1",
+          "fort2"
+        ],
+        "frontierWins": 0
+      }
+    },
+    {
+      "kind": "battle",
+      "id": "patrol2",
+      "seed": 46914,
+      "result": "win",
+      "initial": [
+        42,
+        12
+      ],
+      "dead": [
+        1,
+        12
+      ],
+      "survivors": [
+        {
+          "type": 0,
+          "count": 29,
+          "merc": 0
+        },
+        {
+          "type": 1,
+          "count": 6,
+          "merc": 0
+        },
+        {
+          "type": 2,
+          "count": 6,
+          "merc": 0
+        }
+      ],
+      "battleSeconds": 13.866666666666935,
+      "after": {
+        "mapSeconds": 20,
+        "battleSeconds": 74.20000000000157,
+        "idealSimulatedSeconds": 94.20000000000157,
+        "trainingGold": 370,
+        "trainingFood": 74,
+        "gold": 255,
+        "food": 190,
+        "army": 41,
+        "day": 1,
+        "forts": [
+          "fort1",
+          "fort2"
+        ],
+        "frontierWins": 0
+      }
+    },
+    {
+      "kind": "event",
+      "id": "event4",
+      "type": "supply"
+    },
+    {
+      "kind": "battle",
+      "id": "patrol3",
+      "seed": 54833,
+      "result": "win",
+      "initial": [
+        41,
+        12
+      ],
+      "dead": [
+        1,
+        12
+      ],
+      "survivors": [
+        {
+          "type": 0,
+          "count": 28,
+          "merc": 0
+        },
+        {
+          "type": 2,
+          "count": 6,
+          "merc": 0
+        },
+        {
+          "type": 1,
+          "count": 6,
+          "merc": 0
+        }
+      ],
+      "battleSeconds": 14.16666666666695,
+      "after": {
+        "mapSeconds": 26.5,
+        "battleSeconds": 88.36666666666852,
+        "idealSimulatedSeconds": 114.86666666666852,
+        "trainingGold": 370,
+        "trainingFood": 74,
+        "gold": 320,
+        "food": 238,
+        "army": 40,
+        "day": 1,
+        "forts": [
+          "fort1",
+          "fort2"
+        ],
+        "frontierWins": 0
+      }
+    },
+    {
+      "kind": "training",
+      "count": 32,
+      "position": {
+        "x": 207.4131770681339,
+        "y": 808.1396050235829
+      },
+      "after": {
+        "mapSeconds": 36.75,
+        "battleSeconds": 88.36666666666852,
+        "idealSimulatedSeconds": 125.11666666666852,
+        "trainingGold": 690,
+        "trainingFood": 138,
+        "gold": 0,
+        "food": 174,
+        "army": 72,
+        "day": 1,
+        "forts": [
+          "fort1",
+          "fort2"
+        ],
+        "frontierWins": 0
+      }
+    },
+    {
+      "kind": "battle",
+      "id": "fort3",
+      "seed": 62752,
+      "result": "win",
+      "initial": [
+        72,
+        52
+      ],
+      "dead": [
+        19,
+        52
+      ],
+      "survivors": [
+        {
+          "type": 0,
+          "count": 41,
+          "merc": 0
+        },
+        {
+          "type": 2,
+          "count": 6,
+          "merc": 0
+        },
+        {
+          "type": 1,
+          "count": 6,
+          "merc": 0
+        }
+      ],
+      "battleSeconds": 15.983333333333707,
+      "after": {
+        "mapSeconds": 46.75,
+        "battleSeconds": 104.35000000000223,
+        "idealSimulatedSeconds": 151.10000000000224,
+        "trainingGold": 690,
+        "trainingFood": 138,
+        "gold": 300,
+        "food": 214,
+        "army": 53,
+        "day": 1,
+        "forts": [
+          "fort1",
+          "fort2",
+          "fort3"
+        ],
+        "frontierWins": 0
+      }
+    },
+    {
+      "kind": "training",
+      "count": 30,
+      "position": {
+        "x": 207.4131770681339,
+        "y": 808.1396050235829
+      },
+      "after": {
+        "mapSeconds": 56.75,
+        "battleSeconds": 104.35000000000223,
+        "idealSimulatedSeconds": 161.10000000000224,
+        "trainingGold": 990,
+        "trainingFood": 198,
+        "gold": 0,
+        "food": 154,
+        "army": 83,
+        "day": 1,
+        "forts": [
+          "fort1",
+          "fort2",
+          "fort3"
+        ],
+        "frontierWins": 0
+      }
+    },
+    {
+      "kind": "battle",
+      "id": "frontier",
+      "seed": 70671,
+      "result": "win",
+      "initial": [
+        83,
+        80
+      ],
+      "dead": [
+        49,
+        80
+      ],
+      "survivors": [
+        {
+          "type": 2,
+          "count": 6,
+          "merc": 0
+        },
+        {
+          "type": 0,
+          "count": 22,
+          "merc": 0
+        },
+        {
+          "type": 1,
+          "count": 6,
+          "merc": 0
+        }
+      ],
+      "battleSeconds": 20.88333333333343,
+      "after": {
+        "mapSeconds": 66.75,
+        "battleSeconds": 125.23333333333565,
+        "idealSimulatedSeconds": 191.98333333333565,
+        "trainingGold": 990,
+        "trainingFood": 198,
+        "gold": 800,
+        "food": 394,
+        "army": 34,
+        "day": 1,
+        "forts": [
+          "fort1",
+          "fort2",
+          "fort3"
+        ],
+        "frontierWins": 1
+      }
+    },
+    {
+      "kind": "training",
+      "count": 49,
+      "position": {
+        "x": 207.4131770681339,
+        "y": 808.1396050235829
+      },
+      "after": {
+        "mapSeconds": 76.75,
+        "battleSeconds": 125.23333333333565,
+        "idealSimulatedSeconds": 201.98333333333565,
+        "trainingGold": 1480,
+        "trainingFood": 296,
+        "gold": 310,
+        "food": 296,
+        "army": 83,
+        "day": 1,
+        "forts": [
+          "fort1",
+          "fort2",
+          "fort3"
+        ],
+        "frontierWins": 1
+      }
+    },
+    {
+      "kind": "battle",
+      "id": "frontier-repeat-1",
+      "seed": 78590,
+      "result": "win",
+      "initial": [
+        83,
+        80
+      ],
+      "dead": [
+        55,
+        80
+      ],
+      "survivors": [
+        {
+          "type": 0,
+          "count": 16,
+          "merc": 0
+        },
+        {
+          "type": 2,
+          "count": 6,
+          "merc": 0
+        },
+        {
+          "type": 1,
+          "count": 6,
+          "merc": 0
+        }
+      ],
+      "battleSeconds": 21.800000000000043,
+      "after": {
+        "mapSeconds": 86.75,
+        "battleSeconds": 147.0333333333357,
+        "idealSimulatedSeconds": 233.7833333333357,
+        "trainingGold": 1480,
+        "trainingFood": 296,
+        "gold": 1110,
+        "food": 536,
+        "army": 28,
+        "day": 1,
+        "forts": [
+          "fort1",
+          "fort2",
+          "fort3"
+        ],
+        "frontierWins": 1
+      }
+    }
+  ],
+  "firstFrontier": {
+    "mapSeconds": 66.75,
+    "battleSeconds": 125.23333333333565,
+    "idealSimulatedSeconds": 191.98333333333565,
+    "trainingGold": 990,
+    "trainingFood": 198,
+    "gold": 800,
+    "food": 394,
+    "army": 34,
+    "day": 1,
+    "forts": [
+      "fort1",
+      "fort2",
+      "fort3"
+    ],
+    "frontierWins": 1
+  },
+  "repeatRecovery": {
+    "mapSeconds": 86.75,
+    "battleSeconds": 147.0333333333357,
+    "idealSimulatedSeconds": 233.7833333333357,
+    "trainingGold": 1480,
+    "trainingFood": 296,
+    "gold": 1110,
+    "food": 536,
+    "army": 28,
+    "day": 1,
+    "forts": [
+      "fort1",
+      "fort2",
+      "fort3"
+    ],
+    "frontierWins": 1
+  },
+  "ok": true
+}

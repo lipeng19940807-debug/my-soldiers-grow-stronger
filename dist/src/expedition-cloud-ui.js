@@ -1,5 +1,7 @@
 import {ExpeditionCloudSave,CLOUD_SAVE_NOTICE} from './expedition-cloud-save.js';
 
+function snapshotTime(value){if(value===undefined||value===null||value==='')return '时间未提供';const n=Number(value),date=Number.isFinite(n)?new Date(n<1e12?n*1000:n):new Date(value);return Number.isFinite(date.getTime())?date.toLocaleString('zh-CN',{hour12:false}):'时间未提供';}
+
 /** No local writes: restore must preserve a recoverable local copy before committing,
  * and return true/{ok:true} only after the commit is verified. Call cleanup on close.
  * client is an optional contract-test seam; production uses the TapTap adapter. */
@@ -39,7 +41,7 @@ export function mountCloudSavePanel(container,{getProfile,restore,client=new Exp
   preview=null;archives=[];details.textContent='尚未选择云快照，本地进度不会被自动替换。';
   selector.replaceChildren(placeholder);selector.value='';
   const result=await client.listSnapshots();if(!alive)return;archives=result;
-  archives.forEach((archive,index)=>{const option=el('option',String(archive.name||'云快照')+' · '+(index+1),selector);option.value=String(index);});
+  archives.forEach((archive,index)=>{const option=el('option','快照 '+(index+1)+' · '+snapshotTime(archive.modifiedTime),selector);option.value=String(index);});
   say(archives.length?'已读取 '+archives.length+' 份云快照，请明确选择一份后下载预览。':'当前账号没有本游戏的云快照，本地进度保持不变。');
  }));
  on(selector,'change',()=>{if(!alive||busy)return;preview=null;details.textContent='请选择下载并校验；切换快照后必须重新预览。';say(selected()?'已选择快照，尚未下载或恢复。':'未选择快照。');refresh();});

@@ -1,0 +1,63 @@
+{
+  "createdAt": "2026-11-07T17:55:17.341Z",
+  "oldCommit": "c6d6df0cfd6cb31294160f193757fea7120d2770",
+  "candidateCommit": "dd3201089bbea60452643d36e45ce60f14d64ff5",
+  "scope": "Actual old 0.5.0 source to current SaveStore/normalizeProfile using isolated memory only, not platform/origin migration or real phone",
+  "fixtures": "Pending and settled battles are controlled test outcomes. High inventory is an explicitly seeded fixture, not earned progression.",
+  "checks": [
+    {
+      "name": "fresh-050",
+      "oldBytes": 1080,
+      "newBytes": 1081,
+      "gold": 160,
+      "food": 100,
+      "forts": [],
+      "pending": false,
+      "allFieldsRetained": true,
+      "consecutiveSaves": 30,
+      "journalKeys": 4
+    },
+    {
+      "name": "pending-fort-050",
+      "oldBytes": 1348,
+      "newBytes": 1349,
+      "gold": 60,
+      "food": 80,
+      "forts": [],
+      "pending": true,
+      "allFieldsRetained": true,
+      "consecutiveSaves": 30,
+      "journalKeys": 4
+    },
+    {
+      "name": "settled-fort-050",
+      "oldBytes": 1120,
+      "newBytes": 1121,
+      "gold": 160,
+      "food": 120,
+      "forts": [
+        "fort1"
+      ],
+      "pending": false,
+      "allFieldsRetained": true,
+      "consecutiveSaves": 30,
+      "journalKeys": 4
+    },
+    {
+      "name": "high-inventory-fixture-050",
+      "oldBytes": 1063,
+      "newBytes": 1064,
+      "gold": 999999,
+      "food": 999999,
+      "forts": [
+        "fort1",
+        "fort2",
+        "fort3"
+      ],
+      "pending": false,
+      "allFieldsRetained": true,
+      "consecutiveSaves": 30,
+      "journalKeys": 4
+    }
+  ]
+}
