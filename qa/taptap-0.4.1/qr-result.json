@@ -1,0 +1,16 @@
+{
+  "ok": true,
+  "data": {
+    "file_path": "/Users/lipeng1/Documents/Codex/2026-11-07/soldiers-taptap041/source/qa/taptap-0.4.1/soldiers-0.4.1-taptap-test-qr.png",
+    "size": 512,
+    "hint": "必须将该 PNG 文件作为图片附件展示给用户扫码，不要只输出文件路径。"
+  },
+  "_notice": {
+    "update": {
+      "command": "taptap-cli update",
+      "current": "2026.10.21",
+      "latest": "2026.11.4",
+      "message": "taptap-cli 2026.11.4 available, current 2026.10.21, run: taptap-cli update"
+    }
+  }
+}

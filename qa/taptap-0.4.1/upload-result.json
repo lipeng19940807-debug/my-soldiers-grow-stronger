@@ -1,0 +1,72 @@
+{
+  "ok": true,
+  "data": {
+    "applyCommand": "taptap-cli app select-package --dev-id 428164 --app-id 1038654 --data '{\"expected\":{\"kind\":\"none\"},\"package\":{\"id\":\"447742\",\"type\":\"h5\"},\"slot\":\"main\"}' --idempotency-key \u003credacted\u003e --yes",
+    "archive_preflight": {
+      "entry_count": 35,
+      "top_level_entries": [
+        "game"
+      ],
+      "violations": [],
+      "warnings": []
+    },
+    "boundMainPackage": false,
+    "cliTaskId": "6d5ba0f2-4c84-452c-816e-8a21779caf70",
+    "fileName": "my-soldiers-grow-stronger-0.4.1-taptap-h5-qa2.zip",
+    "h5PackageId": 164137,
+    "h5VersionId": 447742,
+    "handoff": {
+      "stage": "package_uploaded",
+      "completed": [
+        "H5 package uploaded",
+        "H5 version created"
+      ],
+      "pending": [
+        "main package slot is not bound",
+        "profile review is still pending"
+      ],
+      "userActionRequired": true,
+      "userActionSummary": "确认主包位绑定后才能继续",
+      "nextActions": [
+        {
+          "id": "bind_main_package",
+          "label": "预览并确认主包位绑定",
+          "requiresConfirmation": true
+        },
+        {
+          "id": "inspect_package",
+          "label": "检查包体状态和手机试玩入口",
+          "requiresConfirmation": false
+        }
+      ],
+      "links": [
+        {
+          "kind": "admin",
+          "label": "开发者后台资料页",
+          "url": "https://developer.taptap.cn/v3/428164/app/1038654/store/update",
+          "available": true,
+          "source": "derived_from_ids"
+        }
+      ]
+    },
+    "nextCommand": "taptap-cli app select-package --dev-id 428164 --app-id 1038654 --data '{\"expected\":{\"kind\":\"none\"},\"package\":{\"id\":\"447742\",\"type\":\"h5\"},\"slot\":\"main\"}' --idempotency-key \u003credacted\u003e --dry-run",
+    "nextStep": "H5 version created but not bound; preview the read-before-write main-slot change, then apply it after user confirmation",
+    "packageSize": 19765096,
+    "readinessCheck": {
+      "bindable": true,
+      "bound": false,
+      "packageRecordAvailable": true,
+      "slotReadable": true,
+      "uploaded": true
+    },
+    "screenOrientation": 0
+  },
+  "_notice": {
+    "update": {
+      "command": "taptap-cli update",
+      "current": "2026.10.21",
+      "latest": "2026.11.4",
+      "message": "taptap-cli 2026.11.4 available, current 2026.10.21, run: taptap-cli update"
+    }
+  }
+}
