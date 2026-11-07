@@ -1,3 +1,4 @@
+import {mountExpedition} from './expedition-ui.js';
 import {mountTree} from './tree-ui.js';
 import {TREE_CHAPTERS} from './tree-data.js';
 import {treeHas} from './tree-progression.js';
@@ -9,7 +10,7 @@ import {drawBattlefield,drawUnit,drawCamp,drawCombatEffects} from './art.js';
 import {normalizeProfile} from './profile.js';
 const app=document.querySelector('#app');let storage;try{storage=localStorage}catch{storage={getItem(){return null},setItem(){throw Error('浏览器存储不可用')}}}
 const store=new SaveStore(storage,new URLSearchParams(location.search).has('test')?'dadao.test.save':'dadao.save');let p=normalizeProfile(store.load());let cancelBattlePointer=null;
-let cleanupTree=null;const treeView={};
+let expeditionEntry='world';let cleanupExpedition=null;let cleanupTree=null;const treeView={};
 let speed=1;let view='title',battle=null,chosen=1,camera=0,spawnY=200,placed=0,selectedType=0,deployMode='units',coverPlanner=null,coverPointer=null,stopCoverGesture=null,mapSeed=null,last=0,raf=0,settled=false;
 function save(){const ok=store.save(p);if(!ok)alert('存档未保存：'+store.status);return ok}
 const btn=(label,act,cls='')=>`<button class="${cls}" data-action="${act}">${label}</button>`;
@@ -20,11 +21,12 @@ for(const type of ['contextmenu','selectstart','dragstart']){
 }
 window.addEventListener('blur',()=>cancelBattlePointer?.());
 document.addEventListener('visibilitychange',()=>{if(document.hidden)cancelBattlePointer?.()});
-function render(){cleanupTree?.();cleanupTree=null;cancelAnimationFrame(raf);cancelBattlePointer?.();cancelBattlePointer=null;battle=null;if(view==='title'){app.innerHTML=`<main class="title"><button class="title-start" data-action="home" aria-label="开始游戏"></button><div class="portrait-warning">请旋转手机，横屏体验</div></main>`;return}
+function render(){cleanupExpedition?.();cleanupExpedition=null;cleanupTree?.();cleanupTree=null;cancelAnimationFrame(raf);cancelBattlePointer?.();cancelBattlePointer=null;battle=null;if(view==='title'){app.innerHTML=`<main class="title"><button class="title-start" data-action="home" aria-label="开始游戏"></button><div class="portrait-warning">请旋转手机，横屏体验</div></main>`;return}
+if(view==='home'||view==='levels'){cleanupExpedition=mountExpedition(app,{initialMode:expeditionEntry,getProfile:()=>p,commit:candidate=>{const ok=store.save(candidate);if(ok)p=candidate;return {ok,message:store.status}},onGrowth:()=>{view='growth';render()},onSettings:()=>{view='settings';render()}});expeditionEntry='world';return}
 if(view==='home'){app.innerHTML=`<main class="shell"><header><b>⚑ 我的小兵越打越强</b><span>指挥 Lv.${rank(p)}　经验 ${p.xp%120}/120　金币 ${p.gold}　营材 ${p.materials||0}　灵材 ${p.spirit||0}</span>${btn('设置','settings')}</header><section class="camp"><canvas id="camp-canvas" aria-label="部落营地"></canvas><div class="home-actions">${btn('⚔ 出征','levels','primary')}${btn('🌳 成长树 / 营地','growth')}</div><p>木石扎营 → 石阵守口 → 青铜立寨 → 铁器与筑基 · 前 80 节点</p><small>进度保存在当前浏览器，换设备不会同步。</small></section></main>`;const c=document.querySelector('#camp-canvas');let ctx=c.getContext('2d');c.width=900;c.height=350;drawCamp(ctx,displayBranch(),{era:activeEra(),firepit:nodeStatus(p,'P17').state==='learned'});return}
 if(view==='levels'){app.innerHTML=`<main class="shell"><header>${btn('‹ 营地','home')}<b>四篇成长路线 · 山口十据点</b><span>金币 ${p.gold} / 灵材 ${p.spirit||0}</span></header>${CHAPTER_LEVELS.map((ids,i)=>`<section class="chapter-section"><h2>${i+1}. ${TREE_CHAPTERS[i]}</h2><p>${CHAPTER_GOALS[i]}</p><div class="level-grid">${ids.map(id=>{const l=LEVELS[id-1];return `<button data-level="${id}" ${id>unlocked(p)?'disabled':''}><strong>${String(id).padStart(2,'0')}</strong><b>${l.name}</b><small>${p.cleared.includes(id)?'已收复 · 可重复挑战':id===unlocked(p)?'可出征':'前关解锁'}</small></button>`}).join('')}</div></section>`).join('')}<p class="hint">沿用十个据点战役；四章成长路线均可在这些关卡中试验。每次胜利获得金币、营材和灵材，重复挑战可持续发展。</p></main>`;return}
-if(view==='growth'){cleanupTree=mountTree(app,{getProfile:()=>p,state:treeView,commit:candidate=>{const ok=store.save(candidate);if(ok)p=candidate;return {ok,message:store.status}},onExit:()=>{view='home';render()},onDeploy:()=>{view='levels';render()}});return}
-if(view==='settings'){app.innerHTML=`<main class="shell"><header>${btn('‹ 营地','home')}<b>设置与存档</b></header><div class="settings"><h2>游戏设置</h2><p>当前速度：${speed}×</p>${btn('切换 1× / 2×','speed')}<h2>本地存档</h2><p>${store.status}。存档仅保存在当前浏览器；导出备份可手动带到其他设备。</p>${btn('导出存档','export')}<label class="file-button">导入存档<input type="file" id="import-save" accept="application/json,.json"></label><small>导入会覆盖当前进度，请先备份。</small><p>本地候选版 0.4.1：横屏纸绘成长树，支持前置汇合与后续分叉；前 80 节点可玩，后 160 节点仅作规划。仍使用原版存档标识，旧研究和兵种保留。</p></div></main>`;return}}
+if(view==='growth'){cleanupTree=mountTree(app,{getProfile:()=>p,state:treeView,commit:candidate=>{const ok=store.save(candidate);if(ok)p=candidate;return {ok,message:store.status}},onExit:()=>{view='home';render()},onDeploy:()=>{expeditionEntry='army';view='home';render()}});return}
+if(view==='settings'){app.innerHTML=`<main class="shell"><header>${btn('‹ 营地','home')}<b>设置与存档</b></header><div class="settings"><h2>游戏设置</h2><p>远征阶段使用 1× 速度；探索与战斗均可暂停。</p><h2>本地存档</h2><p>${store.status}。存档仅保存在当前浏览器；导出备份可手动带到其他设备。</p>${btn('导出存档','export')}<label class="file-button">导入存档<input type="file" id="import-save" accept="application/json,.json"></label><small>导入会覆盖当前进度，请先备份。</small><p>远征候选版 0.5.0：垂直俯视地图、探索与奇遇、有限军队、粮食军饷和营地生产。保留原成长树。仅本地测试，云存档及手机宿主仍未验收。</p></div></main>`;return}}
 function activeEra(){return nodeStatus(p,'N01').state==='learned'?'N':nodeStatus(p,'S01').state==='learned'?'S':'P'}
 function displayBranch(){const a=nodeStatus(p,'cultivation').state==='learned',b=nodeStatus(p,'firearms').state==='learned';return a&&b?'fusion':a?'cultivation':b?'technology':'none'}
 function branchName(){return {none:'共同起点',cultivation:'修仙',technology:'科技',fusion:'已学习修仙和科技'}[p.branch]}

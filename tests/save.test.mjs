@@ -1,6 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {fresh} from '../src/game.js';
+import {defaultExpedition} from '../src/expedition.js';
+import {normalizeProfile} from '../src/profile.js';
 import {SaveStore,validate} from '../src/save.js';
 
 class Memory {
@@ -93,4 +95,40 @@ test('restoration keeps usable revision metadata from otherwise damaged records'
  const store=new SaveStore(memory,'test');store.load();assert.equal(store.blocked,true);
  const oldBackup=fresh();assert.ok(store.restore(oldBackup));assert.equal(oldBackup.revision,501);
  assert.equal(new SaveStore(memory,'test').load().revision,501);
+});
+
+const invalidExpeditions=()=>[
+ {...defaultExpedition(),version:999},
+ {...defaultExpedition(),food:-1},
+ {...defaultExpedition(),patrols:[null,null,null]},
+ {...defaultExpedition(),pendingEncounter:{id:'corrupt',kind:'fort',seed:1,enemyCount:16,difficulty:1,army:[null]}},
+];
+test('invalid and future expedition records never crash startup or overwrite protected slots',()=>{
+ for(const expedition of invalidExpeditions()){
+  const memory=new Memory(),bad={...fresh(),revision:30,expedition};
+  assert.equal(validate(bad),false);memory.setItem('test.head','0');memory.setItem('test.slot0',JSON.stringify(bad));
+  const before=[...memory.map],store=new SaveStore(memory,'test'),loaded=store.load();
+  assert.equal(store.blocked,true);assert.equal(loaded.expedition,undefined);assert.doesNotThrow(()=>normalizeProfile(loaded));
+  assert.equal(store.save(normalizeProfile(loaded)),false);assert.deepEqual([...memory.map],before);
+  assert.equal(store.restore(bad),false);assert.deepEqual([...memory.map],before);
+ }
+});
+test('malformed expedition head recovers valid backup while leaving raw records untouched on load',()=>{
+ for(const expedition of invalidExpeditions()){
+  const memory=new Memory(),old={...fresh(),revision:12,gold:321,expedition:defaultExpedition()},bad={...fresh(),revision:13,expedition};
+  memory.setItem('test.head','1');memory.setItem('test.slot0',JSON.stringify(old));memory.setItem('test.slot1',JSON.stringify(bad));
+  const before=[...memory.map],store=new SaveStore(memory,'test'),loaded=store.load();
+  assert.deepEqual(loaded,old);assert.equal(store.blocked,false);assert.equal(store.protectedKey,'.slot0');assert.match(store.status,/备份恢复/);assert.deepEqual([...memory.map],before);
+  assert.doesNotThrow(()=>normalizeProfile(loaded));
+ }
+});
+test('explicit restore archives unsupported expedition bytes before replacing and keeps old schema1 compatible',()=>{
+ const memory=new Memory(),bad={...fresh(),revision:44,expedition:{...defaultExpedition(),version:999}};
+ memory.setItem('test.head','0');memory.setItem('test.slot0',JSON.stringify(bad));const original={head:'0',slots:[memory.getItem('test.slot0'),null,null]};
+ const store=new SaveStore(memory,'test');store.load();assert.equal(store.blocked,true);const backup=normalizeProfile(fresh());
+ assert.ok(store.restore(backup));assert.deepEqual(JSON.parse(memory.getItem('test'+store.damagedBackupKey)),original);assert.equal(store.blocked,false);assert.equal(backup.revision,45);assert.deepEqual(new SaveStore(memory,'test').load(),backup);assert.equal(validate(fresh()),true);
+});
+test('saving invalid expedition rejects atomically before any journal writes',()=>{
+ const memory=new Memory(),store=new SaveStore(memory,'test'),p=store.load();assert.ok(store.save(p));
+ for(const expedition of invalidExpeditions()){const before=[...memory.map],candidate={...p,expedition},unchanged=structuredClone(candidate);assert.equal(store.save(candidate),false);assert.deepEqual([...memory.map],before);assert.deepEqual(candidate,unchanged)}
 });
