@@ -16,10 +16,11 @@ test('unlocked expedition units show training permission instead of the legacy t
  assert.ok(source.includes("pr.expedition?'按人数训练 · 有限库存':unit.cost+' 战斗补给'"));
  assert.ok(source.includes('本次仅解锁训练许可，不赠送士兵。'));
 });
-test('legacy mode retains its old flow while expedition warns about partial tactical migration',()=>{
+test('legacy mode retains its flow while expedition presents node-specific supported effects',()=>{
  assert.ok(source.includes('首次招募后可编入队伍，战斗中按补给花费部署。'));
  assert.ok(source.includes('data-equip="${i}"'));
  assert.ok(source.includes('基础训练加成已接入远征。'));
- assert.ok(source.includes('以军队卡标注的已接入效果为准；旧版细分战术尚未全部承接。'));
+ assert.ok(source.includes('pr.expedition?expeditionNodeEffect(n):n.effect'));
+ assert.ok(source.includes('上述远征效果与训练前置已生效。'));
  assert.ok(source.includes("p().expedition?'旧版细分战术尚未全部承接，请以新军队卡的已接入效果为准。':'原有效果继续生效。'"));
 });

@@ -1,0 +1,93 @@
+{
+  "scope": "Node CPU balance probe, equally sized basic player roster at prior tier level cap and skill10. No active player skills, no claimed natural economy playthrough or phone test.",
+  "results": [
+    {
+      "tier": 1,
+      "unitsEach": 80,
+      "playerLevel": 10,
+      "enemyLevel": 3,
+      "terrain": "forest",
+      "result": "win",
+      "survivors": 65,
+      "seconds": 15.299999999999956,
+      "p95ms": 0.3188329999999979
+    },
+    {
+      "tier": 2,
+      "unitsEach": 140,
+      "playerLevel": 20,
+      "enemyLevel": 6,
+      "terrain": "bridge",
+      "result": "win",
+      "survivors": 109,
+      "seconds": 17.066666666666674,
+      "p95ms": 0.18537500000000762
+    },
+    {
+      "tier": 3,
+      "unitsEach": 240,
+      "playerLevel": 30,
+      "enemyLevel": 10,
+      "terrain": "plain",
+      "result": "win",
+      "survivors": 183,
+      "seconds": 17.066666666666674,
+      "p95ms": 0.24912500000000648
+    },
+    {
+      "tier": 4,
+      "unitsEach": 400,
+      "playerLevel": 40,
+      "enemyLevel": 16,
+      "terrain": "forest",
+      "result": "win",
+      "survivors": 243,
+      "seconds": 19.400000000000123,
+      "p95ms": 0.46212499999998613
+    },
+    {
+      "tier": 5,
+      "unitsEach": 600,
+      "playerLevel": 50,
+      "enemyLevel": 24,
+      "terrain": "bridge",
+      "result": "win",
+      "survivors": 334,
+      "seconds": 23.900000000000347,
+      "p95ms": 0.614875000000012
+    },
+    {
+      "tier": 6,
+      "unitsEach": 800,
+      "playerLevel": 60,
+      "enemyLevel": 34,
+      "terrain": "plain",
+      "result": "win",
+      "survivors": 344,
+      "seconds": 29.433333333333955,
+      "p95ms": 2.0921670000000177
+    },
+    {
+      "tier": 7,
+      "unitsEach": 1000,
+      "playerLevel": 70,
+      "enemyLevel": 46,
+      "terrain": "forest",
+      "result": "win",
+      "survivors": 365,
+      "seconds": 34.10000000000063,
+      "p95ms": 2.4329999999999927
+    },
+    {
+      "tier": 8,
+      "unitsEach": 1000,
+      "playerLevel": 80,
+      "enemyLevel": 60,
+      "terrain": "bridge",
+      "result": "win",
+      "survivors": 131,
+      "seconds": 47.39999999999987,
+      "p95ms": 2.8615829999998823
+    }
+  ]
+}

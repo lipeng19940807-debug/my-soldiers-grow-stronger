@@ -15,3 +15,7 @@ test('hammer can destroy hostile cover without attacking friendly cover',()=>{co
 
 test('level and skill bonuses match additive base coefficients used by army preview',()=>{const base=new FieldBattle({player:[{type:0,count:1,level:1,skill:0}]}).units[0];const upgraded=new FieldBattle({player:[{type:0,count:1,level:3,skill:2}]}).units[0];assert.ok(Math.abs(upgraded.maxHp-base.maxHp*1.18)<1e-9);assert.ok(Math.abs(upgraded.atk-base.atk*1.18*1.1)<1e-9)});
 test('prototype keys are not battlefield commands',()=>{const b=new FieldBattle({player:roster(10),enemy:roster(10)});b.start();for(const kind of ['constructor','toString','__proto__'])assert.equal(b.useSkill(kind),false);assert.deepEqual(b.cooldowns,{rally:0,heal:0});assert.ok(b.units.every(u=>u.boost===0))});
+
+test('fixed combat clock produces identical outcome across display frame rates',()=>{const run=dt=>{const b=new FieldBattle({player:[{type:0,count:80,level:6},{type:1,count:20,level:6}],enemy:[{type:0,count:80,level:6},{type:1,count:20,level:6}],initialCap:60,seed:7319});b.start();for(let i=0;i<20000&&!b.result;i++)b.advance(dt);return b.summary()};const a=run(1/60);assert.ok(a.result);assert.deepEqual(run(1/30),a);assert.deepEqual(run(1/20),a)});
+
+test('expedition commander experience bonus is bounded and cannot bypass growth through unlimited replay',()=>{const make=xp=>new FieldBattle({profile:{xp},player:[{type:0,count:1}],initialCap:1}).units[0];assert.equal(make(79*120).atk,make(1e9).atk);assert.ok(make(120).atk>make(0).atk);assert.ok(Number.isFinite(make(1e9).hp))});

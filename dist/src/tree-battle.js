@@ -68,7 +68,7 @@ export function treeHealingTarget(b,u){
  const role=b.unitDefinitions[u.type]?.treeRole;
  if(!['herbalist','spiritMedic'].includes(role))return null;
  if(role==='herbalist'&&!b.covers.some(c=>c.hp>0&&dist(c,u)<85))return null;
- return b.units.filter(v=>v!==u&&v.side===u.side&&v.hp>0&&v.maxHp-v.hp>=8&&dist(v,u)<(role==='spiritMedic'?250:190)).sort((a,c)=>(c.tactic==='retreat'?2:0)+(1-c.hp/c.maxHp)-(a.tactic==='retreat'?2:0)-(1-a.hp/a.maxHp))[0]||null;
+ const radius=role==='spiritMedic'?250:190;let best=null,score=-Infinity;for(const v of b.units){if(v===u||v.side!==u.side||v.hp<=0||v.maxHp-v.hp<8||(v.x-u.x)**2+(v.y-u.y)**2>=radius*radius)continue;const value=(v.tactic==='retreat'?2:0)+(1-v.hp/v.maxHp);if(value>score){score=value;best=v}}return best;
 }
-export function treeHealAmount(b,u){const r=b.unitDefinitions[u.type]?.treeRole;return (r==='spiritMedic'?42:r==='herbalist'?22:25)*(treeHas(b.profile,'X09')?1.15:1)}
-export function treeAfterHeal(b,source,target){if(treeHas(b.profile,'X15')||b.unitDefinitions[source.type]?.treeRole==='spiritMedic'){target.qiUntil=b.time+2;b.event('aegis',target)}}
+export function treeHealAmount(b,u){const r=b.unitDefinitions[u.type]?.treeRole;return (r==='spiritMedic'?42:r==='herbalist'?22:25)*(!u.side&&treeHas(b.profile,'X09')?1.15:1)}
+export function treeAfterHeal(b,source,target){if(!source.side&&treeHas(b.profile,'X15')||b.unitDefinitions[source.type]?.treeRole==='spiritMedic'){target.qiUntil=b.time+2;b.event('aegis',target)}}
