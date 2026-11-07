@@ -1,0 +1,458 @@
+{
+  "ok": true,
+  "commit": "2335210053387cad28cd15016d2f8b6c0b21234c",
+  "workingTreeStatus": "",
+  "sourceHashes": "58cc9a77ad9aa2eb5c5107cd49b7be020046c280380d45bfc1f509dc41f1ce3c  src/expedition.js\nc9b289cf0e88b52041e138f4b1af39433ef43e966f037211ad75271be546f59f  src/field-battle.js\naa877f089d0a8dd8a1a14c77d58b73adde6241d19354db33e2daacd866319899  src/tree-progression.js\n6117d421a3fbcb9ee5388c9d5f3c906176bf7bed80d03eeb23282c6ac3ad9e78  src/tree-battle.js",
+  "sourceNote": "HEAD advanced from85d8625 to2335210 only by a documentation commit; gameplay modules unchanged.",
+  "route": "One uninterrupted fresh-to-tier8 legal replay. No saved-profile read, failed-battle rollback, resource injection, teleportation or preset level80.",
+  "scope": "Default seed7319, foreknown map,60Hz movement and combat, fixed covers, skill use whenever ready. Model feasibility proof for one route, not full product acceptance or human timing.",
+  "stages": [
+    {
+      "tier": 1,
+      "cumulativeRepeatWins": 0,
+      "incrementalRepeatWins": 0,
+      "farmingRoute": "First frontier after three forts.",
+      "stageGoldSpent": 990,
+      "stageFoodSpentIncludingUpkeep": 198,
+      "stageBattleLossesIncludingFarming": 89,
+      "progressionBattleLosses": 49,
+      "armyBefore": 83,
+      "armyAfter": 34,
+      "armyRows": [
+        {
+          "type": 0,
+          "count": 71,
+          "level": 1,
+          "skill": 0,
+          "name": "棍棒勇士"
+        },
+        {
+          "type": 1,
+          "count": 6,
+          "level": 1,
+          "skill": 0,
+          "name": "投石手"
+        },
+        {
+          "type": 2,
+          "count": 6,
+          "level": 1,
+          "skill": 0,
+          "name": "木盾卫"
+        }
+      ],
+      "commanderBonusPercent": 5,
+      "afterGold": 800,
+      "afterFood": 394,
+      "idealSimulatedSeconds": 188.26666666666668
+    },
+    {
+      "tier": 2,
+      "cumulativeRepeatWins": 2,
+      "incrementalRepeatWins": 2,
+      "farmingRoute": "Two additional tier1 wins.",
+      "stageGoldSpent": 2395,
+      "stageFoodSpentIncludingUpkeep": 429,
+      "stageBattleLossesIncludingFarming": 151,
+      "progressionBattleLosses": 103,
+      "armyBefore": 186,
+      "armyAfter": 83,
+      "armyRows": [
+        {
+          "type": 0,
+          "count": 174,
+          "level": 5,
+          "skill": 1,
+          "name": "棍棒勇士"
+        },
+        {
+          "type": 1,
+          "count": 6,
+          "level": 1,
+          "skill": 0,
+          "name": "投石手"
+        },
+        {
+          "type": 2,
+          "count": 6,
+          "level": 1,
+          "skill": 0,
+          "name": "木盾卫"
+        }
+      ],
+      "commanderBonusPercent": 10,
+      "afterGold": 1685,
+      "afterFood": 805,
+      "idealSimulatedSeconds": 301.8166666666641
+    },
+    {
+      "tier": 3,
+      "cumulativeRepeatWins": 3,
+      "incrementalRepeatWins": 1,
+      "farmingRoute": "One more tier1 win.",
+      "stageGoldSpent": 2480,
+      "stageFoodSpentIncludingUpkeep": 496,
+      "stageBattleLossesIncludingFarming": 271,
+      "progressionBattleLosses": 260,
+      "armyBefore": 320,
+      "armyAfter": 60,
+      "armyRows": [
+        {
+          "type": 0,
+          "count": 310,
+          "level": 5,
+          "skill": 1,
+          "name": "棍棒勇士"
+        },
+        {
+          "type": 1,
+          "count": 6,
+          "level": 1,
+          "skill": 0,
+          "name": "投石手"
+        },
+        {
+          "type": 2,
+          "count": 4,
+          "level": 1,
+          "skill": 0,
+          "name": "木盾卫"
+        }
+      ],
+      "commanderBonusPercent": 15,
+      "afterGold": 3365,
+      "afterFood": 1109,
+      "idealSimulatedSeconds": 378.43333333335454
+    },
+    {
+      "tier": 4,
+      "cumulativeRepeatWins": 6,
+      "incrementalRepeatWins": 3,
+      "farmingRoute": "3 additional tier3 wins.",
+      "stageGoldSpent": 12618,
+      "stageFoodSpentIncludingUpkeep": 1600,
+      "stageBattleLossesIncludingFarming": 544,
+      "progressionBattleLosses": 184,
+      "armyBefore": 500,
+      "armyAfter": 316,
+      "armyRows": [
+        {
+          "type": 0,
+          "count": 493,
+          "level": 16,
+          "skill": 3,
+          "name": "棍棒勇士"
+        },
+        {
+          "type": 1,
+          "count": 6,
+          "level": 1,
+          "skill": 0,
+          "name": "投石手"
+        },
+        {
+          "type": 2,
+          "count": 1,
+          "level": 1,
+          "skill": 0,
+          "name": "木盾卫"
+        }
+      ],
+      "commanderBonusPercent": 35,
+      "afterGold": 7227,
+      "afterFood": 2069,
+      "idealSimulatedSeconds": 527.3000000000827
+    },
+    {
+      "tier": 5,
+      "cumulativeRepeatWins": 7,
+      "incrementalRepeatWins": 1,
+      "farmingRoute": "1 additional tier3 wins.",
+      "stageGoldSpent": 8673,
+      "stageFoodSpentIncludingUpkeep": 775,
+      "stageBattleLossesIncludingFarming": 344,
+      "progressionBattleLosses": 321,
+      "armyBefore": 650,
+      "armyAfter": 329,
+      "armyRows": [
+        {
+          "type": 0,
+          "count": 644,
+          "level": 24,
+          "skill": 3,
+          "name": "棍棒勇士"
+        },
+        {
+          "type": 1,
+          "count": 6,
+          "level": 1,
+          "skill": 0,
+          "name": "投石手"
+        }
+      ],
+      "commanderBonusPercent": 47.5,
+      "afterGold": 12714,
+      "afterFood": 3134,
+      "idealSimulatedSeconds": 603.6166666667513
+    },
+    {
+      "tier": 6,
+      "cumulativeRepeatWins": 16,
+      "incrementalRepeatWins": 9,
+      "farmingRoute": "4 additional tier3 wins then 5 additional tier5 wins.",
+      "stageGoldSpent": 70677,
+      "stageFoodSpentIncludingUpkeep": 1609,
+      "stageBattleLossesIncludingFarming": 168,
+      "progressionBattleLosses": 6,
+      "armyBefore": 906,
+      "armyAfter": 900,
+      "armyRows": [
+        {
+          "type": 0,
+          "count": 450,
+          "level": 40,
+          "skill": 3,
+          "name": "棍棒勇士"
+        },
+        {
+          "type": 1,
+          "count": 6,
+          "level": 1,
+          "skill": 0,
+          "name": "投石手"
+        },
+        {
+          "type": 28,
+          "count": 300,
+          "level": 34,
+          "skill": 3,
+          "name": "御剑兵"
+        },
+        {
+          "type": 29,
+          "count": 150,
+          "level": 30,
+          "skill": 3,
+          "name": "筑基灵医"
+        }
+      ],
+      "commanderBonusPercent": 120,
+      "afterGold": 25627,
+      "afterFood": 11899,
+      "idealSimulatedSeconds": 1040.5166666665766
+    },
+    {
+      "tier": 7,
+      "cumulativeRepeatWins": 18,
+      "incrementalRepeatWins": 2,
+      "farmingRoute": "2 additional tier6 wins.",
+      "stageGoldSpent": 45905,
+      "stageFoodSpentIncludingUpkeep": 332,
+      "stageBattleLossesIncludingFarming": 4,
+      "progressionBattleLosses": 1,
+      "armyBefore": 956,
+      "armyAfter": 955,
+      "armyRows": [
+        {
+          "type": 0,
+          "count": 450,
+          "level": 50,
+          "skill": 3,
+          "name": "棍棒勇士"
+        },
+        {
+          "type": 1,
+          "count": 6,
+          "level": 1,
+          "skill": 0,
+          "name": "投石手"
+        },
+        {
+          "type": 28,
+          "count": 300,
+          "level": 46,
+          "skill": 3,
+          "name": "御剑兵"
+        },
+        {
+          "type": 29,
+          "count": 200,
+          "level": 40,
+          "skill": 3,
+          "name": "筑基灵医"
+        }
+      ],
+      "commanderBonusPercent": 150,
+      "afterGold": 33722,
+      "afterFood": 17007,
+      "idealSimulatedSeconds": 1265.4333333331856
+    },
+    {
+      "tier": 8,
+      "cumulativeRepeatWins": 21,
+      "incrementalRepeatWins": 3,
+      "farmingRoute": "3 additional tier7 wins.",
+      "stageGoldSpent": 80370,
+      "stageFoodSpentIncludingUpkeep": 10,
+      "stageBattleLossesIncludingFarming": 5,
+      "progressionBattleLosses": 1,
+      "armyBefore": 956,
+      "armyAfter": 955,
+      "armyRows": [
+        {
+          "type": 0,
+          "count": 450,
+          "level": 65,
+          "skill": 3,
+          "name": "棍棒勇士"
+        },
+        {
+          "type": 1,
+          "count": 6,
+          "level": 1,
+          "skill": 0,
+          "name": "投石手"
+        },
+        {
+          "type": 28,
+          "count": 300,
+          "level": 60,
+          "skill": 3,
+          "name": "御剑兵"
+        },
+        {
+          "type": 29,
+          "count": 200,
+          "level": 55,
+          "skill": 3,
+          "name": "筑基灵医"
+        }
+      ],
+      "commanderBonusPercent": 195,
+      "afterGold": 43352,
+      "afterFood": 25317,
+      "idealSimulatedSeconds": 1622.7499999997722
+    }
+  ],
+  "expenseGold": {
+    "training": 34641,
+    "earlyLevelAndSkill": 395,
+    "researchBuildingsUnlocks": 1932,
+    "unitLevel": 186375,
+    "unitSkill": 765
+  },
+  "ledger": {
+    "gold": {
+      "spent": 224108,
+      "gained": 267300
+    },
+    "food": {
+      "spent": 5449,
+      "gained": 30666
+    },
+    "materials": {
+      "spent": 178,
+      "gained": 5834
+    },
+    "spirit": {
+      "spent": 173,
+      "gained": 2338
+    }
+  },
+  "totalBattles": 39,
+  "totalRepeatWins": 21,
+  "final": {
+    "army": 955,
+    "gold": 43352,
+    "food": 25317,
+    "day": 5,
+    "frontierWins": 8,
+    "mapSeconds": 596.9166666664524,
+    "battleSeconds": 1025.8333333333198,
+    "idealSimulatedSeconds": 1622.7499999997722
+  },
+  "firstMajorBottleneck": {
+    "transition": "tier5→tier6",
+    "extraRepeats": 9,
+    "split": "4 tier3 +5 tier5",
+    "goldSpent": 70677,
+    "description": "New unit lines start at level1. The successful route pays to upgrade300 flying-sword units to34 and150 medics to30, while450 clubs reach40. This transition is the first large repeat/investment jump in the tested route, not a proved global minimum."
+  },
+  "failedAlternativeProbes": [
+    {
+      "tier": 6,
+      "playerRows": [
+        {
+          "type": 0,
+          "count": 794,
+          "level": 34,
+          "skill": 3
+        },
+        {
+          "type": 1,
+          "count": 6,
+          "level": 1,
+          "skill": 0
+        }
+      ],
+      "initial": [
+        800,
+        800
+      ],
+      "dead": [
+        800,
+        712
+      ],
+      "time": 52.88333333333161,
+      "cumulativeRepeats": 8,
+      "goldAfter": 1698,
+      "foodAfter": 2716
+    },
+    {
+      "tier": 6,
+      "playerRows": [
+        {
+          "type": 0,
+          "count": 450,
+          "level": 30,
+          "skill": 3
+        },
+        {
+          "type": 1,
+          "count": 6,
+          "level": 1,
+          "skill": 0
+        },
+        {
+          "type": 28,
+          "count": 150,
+          "level": 20,
+          "skill": 3
+        },
+        {
+          "type": 29,
+          "count": 60,
+          "level": 15,
+          "skill": 3
+        }
+      ],
+      "initial": [
+        666,
+        800
+      ],
+      "dead": [
+        666,
+        611
+      ],
+      "time": 62.416666666664405,
+      "cumulativeRepeats": 11,
+      "goldAfter": 1208,
+      "foodAfter": 4579
+    }
+  ],
+  "limits": [
+    "Only one seed and selected strategy. Alternative probes informed the final route, which itself contains no rollback.",
+    "Full human/browser/mobile experience, persistence, render performance, alternate timing, defeat recovery and all research combinations are not accepted by this evidence.",
+    "Final idle economy and infinite sustainability are not claimed; verified repeats and replenishment only."
+  ]
+}
