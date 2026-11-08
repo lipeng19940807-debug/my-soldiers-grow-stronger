@@ -1,0 +1,92 @@
+[
+  {
+    "asset": "dist/assets/equipment.png",
+    "bytes": 1762674,
+    "sha256": "3568b8be108776a16312e7bb396e0c4b458bf1b6d418c9380cb31a31044c3c2d",
+    "sourceMatchesBuild": true
+  },
+  {
+    "asset": "dist/assets/title-approved.png",
+    "bytes": 2088181,
+    "sha256": "17d7729c9650394608baac5186aff207c2da8f52c3030899d99f1b3c516dc5dd",
+    "sourceMatchesBuild": true
+  },
+  {
+    "asset": "dist/assets/units.png",
+    "bytes": 1464714,
+    "sha256": "03d508fce247eb0da38ebf8e8c84db395a79be4a46fc8d509c7e153d6da2d1c0",
+    "sourceMatchesBuild": true
+  },
+  {
+    "asset": "dist/assets/modern-units.png",
+    "bytes": 1455861,
+    "sha256": "dc31ae3d0c4aac9419597218d4cf8a5db0cdb7fd506a33a71a7d0aa0b1e3bfb0",
+    "sourceMatchesBuild": true
+  },
+  {
+    "asset": "dist/assets/battlefield.png",
+    "bytes": 2342189,
+    "sha256": "74bd61c015d6df87360d50e514e496a6505f5f8a85ada6343fd69e3e081eac38",
+    "sourceMatchesBuild": true
+  },
+  {
+    "asset": "dist/assets/expedition/world-ground.png",
+    "bytes": 3761349,
+    "sha256": "24473cbed8b19129d6098456853e2adeaf53d18bf1b76ce7aa931763207737c6",
+    "sourceMatchesBuild": true
+  },
+  {
+    "asset": "dist/assets/expedition/atlas.png",
+    "bytes": 2787119,
+    "sha256": "2a89907deb21291d8eb79b9c50cca665f6cb917ed786767882b0e5129469df59",
+    "sourceMatchesBuild": true
+  },
+  {
+    "asset": "dist/assets/expedition/battle-ground.png",
+    "bytes": 2992196,
+    "sha256": "7e2db00ba4180ee0bb6aeb9a52b364abadca1ffbb6bd1b93774a21761853bcd0",
+    "sourceMatchesBuild": true
+  },
+  {
+    "asset": "dist/assets/expedition/resources.png",
+    "bytes": 2565872,
+    "sha256": "5b5f461508104ef36aac3a0e03f9859e80ee2b9673620e69f19ea3967fcfc6ca",
+    "sourceMatchesBuild": true
+  },
+  {
+    "asset": "dist/assets/tree/paper.png",
+    "bytes": 1714663,
+    "sha256": "f2d7ac1523e555d56fd694f8fda276cdb0e99dc63116aa94e4ddedbbf721e219",
+    "sourceMatchesBuild": true
+  },
+  {
+    "asset": "dist/assets/tree/buildings.png",
+    "bytes": 1791281,
+    "sha256": "721396f57972cbe14d60374de68824baa3a55adc59623efb24d18d4cad908aae",
+    "sourceMatchesBuild": true
+  },
+  {
+    "asset": "dist/assets/tree/technology.png",
+    "bytes": 2036146,
+    "sha256": "62a811d38d6c07e7680ef337a4fa251222a0943bdb4900e5f93425bda031d673",
+    "sourceMatchesBuild": true
+  },
+  {
+    "asset": "dist/assets/tree/panel.png",
+    "bytes": 2318914,
+    "sha256": "144591136cbc4fbe1110fa2a0395851b954872732ca48f3a15b59e9c9706901c",
+    "sourceMatchesBuild": true
+  },
+  {
+    "asset": "dist/assets/tree/cultivation.png",
+    "bytes": 2157305,
+    "sha256": "9c6edb0566c12f6bd9660a59490f88dca8aa7f4a0490b0477886ffbe21a038f8",
+    "sourceMatchesBuild": true
+  },
+  {
+    "asset": "dist/assets/tree/troops.png",
+    "bytes": 1549830,
+    "sha256": "670ce14653af289fa887b72dafe5554d2e088ebe6cfcdd1d2c9af693f0075a3e",
+    "sourceMatchesBuild": true
+  }
+]

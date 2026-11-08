@@ -57,7 +57,13 @@ export const NORTH = freeze({
       enemyCount: 100, difficulty: 10, terrain: 'forest', loot: reward(480, 65, 95, 45, 16)},
     {id: 'north-patrol-citadel', kind: 'patrol', name: '要塞巡逻队', x: 1540, y: 285, sourceId: 'north-citadel',
       route: [{x: 1540, y: 285}, {x: 1510, y: 150}, {x: 1700, y: 170}, {x: 1670, y: 350}],
-      enemyCount: 145, difficulty: 15, terrain: 'plain', loot: reward(700, 85, 130, 65, 22)}
+      enemyCount: 145, difficulty: 15, terrain: 'plain', loot: reward(700, 85, 130, 65, 22)},
+    {id: 'north-scout-west', kind: 'patrol', name: '西路散兵', x: 410, y: 460, sourceId: 'north-pass', scout: true,
+      route: [{x: 410, y: 460}, {x: 660, y: 460}, {x: 700, y: 690}], enemyCount: 24, difficulty: 3, terrain: 'plain', loot: reward(35, 10, 12, 6, 2)},
+    {id: 'north-scout-south', kind: 'patrol', name: '南路散兵', x: 700, y: 780, sourceId: 'north-watch', scout: true,
+      route: [{x: 700, y: 780}, {x: 750, y: 650}, {x: 700, y: 690}], enemyCount: 30, difficulty: 4, terrain: 'forest', loot: reward(40, 12, 14, 7, 2)},
+    {id: 'north-scout-east', kind: 'patrol', name: '东路散兵', x: 1470, y: 860, sourceId: 'north-citadel', scout: true,
+      route: [{x: 1470, y: 860}, {x: 1640, y: 760}, {x: 1640, y: 940}], enemyCount: 36, difficulty: 5, terrain: 'plain', loot: reward(45, 14, 16, 8, 3)}
   ],
   // Two crossings and four links make two route loops. These are visible roads,
   // not invisible corridors: ordinary ground is walkable too.
@@ -210,6 +216,13 @@ export function defaultNorth() {
   reveal(state);
   return state;
 }
+export function normalizeNorthPatrols(state) {
+  if(state.patrols.length===NORTH.patrolOrigins.length)return state;
+  const next = clone(state);
+  for (const o of NORTH.patrolOrigins) if (!next.patrols.some(p => p.id === o.id))
+    next.patrols.push({id:o.id,x:o.x,y:o.y,alive:false,mode:'patrol',lostSeconds:0,routeIndex:0,respawnAt:next.elapsed+15});
+  return next;
+}
 export function connectedOutposts(state) {
   const connected = new Set([NORTH.camp.id]);
   let changed = true;
@@ -237,13 +250,13 @@ export function validateNorth(state) {
   if (!validIds(state.explored, Array.from({length: rows * columns}, (_, i) => i)) ||
       !validIds(state.forts, forts.map(p => p.id)) || !validIds(state.events, NORTH.events.map(p => p.id)) ||
       !validIds(state.outposts, NORTH.outposts.map(p => p.id))) return false;
-  if (!Array.isArray(state.patrols) || state.patrols.length !== NORTH.patrolOrigins.length ||
-      !validIds(state.patrols.map(p => p?.id), NORTH.patrolOrigins.map(p => p.id))) return false;
+  if (!Array.isArray(state.patrols) || ![3, NORTH.patrolOrigins.length].includes(state.patrols.length) ||
+      !validIds(state.patrols.map(p => p?.id), NORTH.patrolOrigins.slice(0,state.patrols.length).map(p => p.id))) return false;
   for (const patrol of state.patrols) {
     const origin = NORTH.patrolOrigins.find(p => p.id === patrol.id);
     if (!northWalkable(patrol) || typeof patrol.alive !== 'boolean' || !['patrol', 'chase', 'return'].includes(patrol.mode) ||
         !finite(patrol.lostSeconds) || patrol.lostSeconds < 0 || patrol.lostSeconds > NORTH.loseSightSeconds + .25 ||
-        !uint(patrol.routeIndex, origin.route.length - 1) || state.forts.includes(origin.sourceId) && patrol.alive) return false;
+        (patrol.respawnAt !== undefined && (!finite(patrol.respawnAt) || patrol.respawnAt < 0 || patrol.respawnAt > 1e12)) || !uint(patrol.routeIndex, origin.route.length - 1) || state.forts.includes(origin.sourceId) && patrol.alive) return false;
   }
   return state.retreatId === NORTH.camp.id || connectedOutposts(state).some(p => p.id === state.retreatId);
 }
@@ -253,7 +266,7 @@ export function northTarget(state, kind, id) {
   else if (kind === 'event') target = NORTH.events.find(p => p.id === id);
   else if (kind === 'patrol') {
     const origin = NORTH.patrolOrigins.find(p => p.id === id), patrol = state.patrols.find(p => p.id === id);
-    if (origin && patrol) target = {...origin, ...patrol};
+    if (origin && patrol) target = {...patrol, ...origin, x:patrol.x, y:patrol.y};
   }
   if (!target) return null;
   const result = {...clone(target), kind: kind === 'outpost' ? 'fort' : kind,
@@ -311,9 +324,13 @@ export function northStep(state, dt, input = {}) {
   const protectedPlayer = safePosition(next, next.player);
   for (const patrol of next.patrols) {
     const origin = NORTH.patrolOrigins.find(p => p.id === patrol.id);
+    if (!patrol.alive && origin.scout && !next.forts.includes(origin.sourceId) && next.elapsed >= (patrol.respawnAt ?? Infinity) && distance(origin,next.player)>280 && !safePosition(next,origin)) {
+      const angle=((input.seed??7319)+Math.floor(next.elapsed)*97+origin.id.length*37)*.73,spawn={x:origin.x+Math.cos(angle)*35,y:origin.y+Math.sin(angle)*35};const point=northWalkable(spawn)&&distance(spawn,next.player)>280&&!safePosition(next,spawn)?spawn:origin;
+      Object.assign(patrol,{x:point.x,y:point.y,alive:true,mode:'patrol',lostSeconds:0,routeIndex:Math.abs((input.seed??7319)+Math.floor(next.elapsed))%origin.route.length});delete patrol.respawnAt;
+    }
     if (!patrol.alive || next.forts.includes(origin.sourceId)) { patrol.alive = false; continue; }
     const playerDistance = distance(patrol, next.player);
-    const sees = !protectedPlayer && playerDistance <= NORTH.detectionRadius && northLineOfSight(patrol, next.player);
+    const sees = (!origin.scout||!next.patrols.some(other=>other!==patrol&&other.alive&&other.mode==='chase')) && !protectedPlayer && playerDistance <= (origin.scout ? 190 : NORTH.detectionRadius) && northLineOfSight(patrol, next.player);
     if (patrol.mode === 'patrol' && sees) { patrol.mode = 'chase'; patrol.lostSeconds = 0; }
     if (patrol.mode === 'chase') {
       patrol.lostSeconds = sees ? 0 : Math.min(NORTH.loseSightSeconds + .25, patrol.lostSeconds + delta);
@@ -346,7 +363,7 @@ export function northComplete(state, kind, id) {
     if (!list.includes(id)) list.push(id);
     for (const patrol of next.patrols) if (NORTH.patrolOrigins.find(o => o.id === patrol.id).sourceId === id) { patrol.alive = false; patrol.mode = 'return'; patrol.lostSeconds = 0; }
   } else if (kind === 'event' && !next.events.includes(id)) next.events.push(id);
-  else if (kind === 'patrol') { const patrol = next.patrols.find(p => p.id === id); patrol.alive = false; patrol.mode = 'return'; patrol.lostSeconds = 0; }
+  else if (kind === 'patrol') { const patrol = next.patrols.find(p => p.id === id); patrol.alive = false; patrol.mode = 'return'; patrol.lostSeconds = 0; if(target.scout)patrol.respawnAt=next.elapsed+90+Math.floor(next.elapsed*17)%41; }
   return next;
 }
 export function northRepairOutpost(state, id) {
