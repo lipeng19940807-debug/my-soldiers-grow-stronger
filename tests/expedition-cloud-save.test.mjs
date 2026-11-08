@@ -52,3 +52,18 @@ test('region envelope, version and expedition v2 must match on both upload and r
  for(const p of invalidProfiles){const s=setup();await assert.rejects(s.client.createSnapshot(p,{confirm:()=>true}),e=>e.code==='invalid');assert.deepEqual(s.calls,[]);}
  for(const options of [{format:'soldiers.snapshot'},{format:'unrelated'},{version:2},...invalidProfiles.map(p=>({p}))]){const s=setup(),archive=seedArchive(s,options),before=JSON.stringify(archive);await assert.rejects(s.client.readSnapshot(archive),e=>e.code==='invalid');assert.deepEqual(s.calls,['download','read']);assert.equal(JSON.stringify(archive),before);}
 });
+
+test('mock cloud roundtrip retains a real settled report and scout respawn deadline',async()=>{
+ const {beginEncounter,settleEncounter}=await import('../src/expedition.js');
+ let p=profile();const scout=p.expedition.patrols.find(x=>x.id==='scout1');p.expedition.player={x:scout.x,y:scout.y};
+ const start=beginEncounter(p,'patrol','scout1');assert.ok(start.ok);p=start.profile;
+ const settled=settleEncounter(p,{id:p.expedition.pendingEncounter.id,result:'win',survivors:[{type:0,count:9,merc:0},{type:1,count:6,merc:0},{type:2,count:6,merc:0}]});assert.ok(settled.ok);p=settled.profile;
+ assert.ok(p.expedition.patrols.find(x=>x.id==='scout1').respawnAt>0);assert.equal(p.expedition.lastSettlement.report.survivors,21);
+ const s=setup(),before=JSON.stringify(p),r=await s.client.createSnapshot(p,{confirm:()=>true});assert.equal(r.status,'verified');
+ assert.deepEqual((await s.client.readSnapshot(r.archive)).profile,p);assert.equal(JSON.stringify(p),before);
+ assert.equal(s.calls.filter(x=>x==='create').length,1);
+});
+test('report cloud allowlist still rejects nested unrelated fields before transmission',async()=>{
+ const {beginEncounter,settleEncounter,FORTS}=await import('../src/expedition.js');let p=profile();p.expedition.player={x:FORTS[0].x,y:FORTS[0].y};p=beginEncounter(p,'fort','fort1').profile;p=settleEncounter(p,{id:p.expedition.pendingEncounter.id,result:'loss',survivors:[]}).profile;
+ for(const mutate of [r=>r.sessionToken='private',r=>r.rows[0].email='private',r=>r.loot.secret='private']){const q=structuredClone(p);mutate(q.expedition.lastSettlement.report);const s=setup();await assert.rejects(s.client.createSnapshot(q,{confirm:()=>true}),e=>e.code==='invalid');assert.deepEqual(s.calls,[])}
+});

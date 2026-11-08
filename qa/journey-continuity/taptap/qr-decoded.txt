@@ -1,0 +1,2 @@
+{'version': 6, 'format_bits_exact': True, 'error_level': 0, 'mask': 2, 'segments': [{'mode': 4, 'length': 83}, {'mode': 1, 'length': 6}], 'payload': 'https://www.taptap.cn/qrcode/miniapp?id=tapmcc4wtcfchdhcty&type=develop&version_id=452776'}
+All 4 Reed-Solomon blocks verify: 16 zero syndromes each; no correction needed.

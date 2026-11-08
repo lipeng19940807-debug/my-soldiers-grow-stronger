@@ -1,14 +1,14 @@
 # 我的小兵越打越强 · 完整体验持续开发
 
-## 当前候选 0.6.2-test.1（测试版，不是正式发布）
+## 当前候选 0.6.2-test.2（测试版，不是正式发布）
 
 基于 0.6.1-test.4 的 2400×1350 扩大战场与战术 AI，保留独立双方最多 500 在场、各自有限后备、河谷与北境、日时钟、救援/撤退/掩体等现有机制。本轮增加随存档恢复的最近战报、逐兵种出征和阵亡记录、真实训练/升级预算提示，以及两区征程摘要。最近战报是收据，打开不会再次发奖。
 
 当前实际开放前四章 80 个成长节点。目录后 160 节点仍为规划，不可购买；不是 240 节点完整版。测试证据与剩余范围见 `qa/journey-continuity/ACCEPTANCE.md`、`qa/full-game-audit/REPORT.md`。真实手机性能及 TapTap 容器/跨设备云存档仍需实测。
 
-- `npm test`：502 项测试；`npm run build`：正式静态产物到 dist。
+- `npm test`：504 项测试；`npm run build`：正式静态产物到 dist。
 - `DADAO_PORT=4309 node scripts/serve.mjs --dist`：本地正式入口。
-- `BUILD_ID=qa14 node scripts/package-taptap.mjs`：仅测试候选，不覆盖已有包。
+- `BUILD_ID=qa15 node scripts/package-taptap.mjs`：仅测试候选，不覆盖已有包。
 
 以下为历史版本记录，不代表当前已实现范围。
 
