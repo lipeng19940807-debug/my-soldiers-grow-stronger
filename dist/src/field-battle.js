@@ -1,3 +1,4 @@
+import {recordDamage} from './field-damage.js';
 import {attackVisual} from './field-attack-visuals.js';
 import {UNITS,rank} from './game.js';
 import {spiritHealingAmount} from './field-healing.js';
@@ -17,7 +18,7 @@ export function fieldAbility(type){
 }
 export class FieldBattle {
  constructor({player=[],enemy=[],initialCap=500,playerCap,enemyCap,terrain='plain',seed=1,profile=null}={}){
-  this.width=1600;this.height=900;this.seed=seed>>>0;this.terrain=terrain;this.initialCap=limit(Math.floor(initialCap)||200,1,500);this.phase='deploy';this.result=null;this.time=0;this.units=[];this.effects=[];this.covers=[];this.reserves=[[],[]];this.dead=[0,0];this.original=[[],[]];this.initial=[0,0];this.rally=null;this.cooldowns={rally:0,heal:0};this.nextId=1;this.aiClock=0;this.reinforceClock=0;this.lastDamage=0;this.profile=profile||{};this.research=civilizationLearned(this.profile);this.unitDefinitions=UNITS;
+  this.width=1600;this.height=900;this.seed=seed>>>0;this.terrain=terrain;this.initialCap=limit(Math.floor(initialCap)||200,1,500);this.phase='deploy';this.result=null;this.time=0;this.units=[];this.effects=[];this.damageNumbers=[];this.covers=[];this.reserves=[[],[]];this.dead=[0,0];this.original=[[],[]];this.initial=[0,0];this.rally=null;this.cooldowns={rally:0,heal:0};this.nextId=1;this.aiClock=0;this.reinforceClock=0;this.lastDamage=0;this.profile=profile||{};this.research=civilizationLearned(this.profile);this.unitDefinitions=UNITS;
   // Explicit side limits override the legacy shared cap; neither side borrows the other's limit.
   this.playerCap=playerCap==null?this.initialCap:limit(Math.floor(playerCap)||1,1,500);
   this.enemyCap=enemyCap==null?this.initialCap:limit(Math.floor(enemyCap)||1,1,500);
@@ -54,7 +55,7 @@ export class FieldBattle {
   if(cover){const absorb=Math.min(cover.hp,damage*(u.type===3?.225:.45));cover.hp-=absorb;damage-=absorb}
   if([8,14].includes(u.type)&&!UNITS[u.type].treeRole){t.poise=(t.poise||0)+5;if(t.poise>=10){t.stagger=.35;t.poise=0}}
   if(t.type===10&&!t.walking&&u.tactic==='charge')damage*=.8;
-  damage=treeDamage(this,u,t,damage);t.hp-=damage;t.flash=.1;t.lastThreat=this.time;this.lastDamage=this.time;
+  damage=treeDamage(this,u,t,damage);const hpBefore=t.hp;t.hp-=damage;recordDamage(this,t,Math.max(0,hpBefore-Math.max(0,t.hp)));t.flash=.1;t.lastThreat=this.time;this.lastDamage=this.time;
  }
  support(u){
   if(u.clock>0)return false;
@@ -97,7 +98,7 @@ export class FieldBattle {
    if(this.terrain==='bridge'&&((u.x<770&&goal.x>800)||(u.x>830&&goal.x<800))&&(u.y<360||u.y>540))goal={x:u.x<800?745:855,y:450+(u.id%7-3)*14};
    const dx=goal.x-u.x,dy=goal.y-u.y,len=Math.hypot(dx,dy);if(len>2){u.walking=true;const speed=u.speed*(u.escortUntil>this.time?1.6:1)*(u.boost>0?1.2:1)*(this.terrain==='forest'&&u.y<300?.75:1);const step=Math.min(speed*dt,Math.max(0,len-(t?u.range*.85:0)));let nx=u.x+dx/len*step,ny=u.y+dy/len*step;if(this.terrain==='bridge'&&nx>770&&nx<830)ny=limit(ny,355,545);u.x=limit(nx,40,1560);u.y=limit(ny,50,850)}
   }
-  this.units=this.units.filter(u=>{if(u.hp<=0){this.dead[u.side]++;return false}return true});this.effects=this.effects.filter(e=>(e.life-=dt)>0);
+  this.units=this.units.filter(u=>{if(u.hp<=0){this.dead[u.side]++;return false}return true});this.effects=this.effects.filter(e=>(e.life-=dt)>0);this.damageNumbers=this.damageNumbers.filter(e=>(e.life-=dt)>0);
   if(this.reinforceClock<=0){this.fill(0);this.fill(1);this.reinforceClock=1}
   this.checkResult();
  }

@@ -1,0 +1,162 @@
+{
+  "timestamp": "2026-11-08T03:38:35.292Z",
+  "runtime": "v24.11.1",
+  "platform": "darwin",
+  "scope": "Node CPU simulation only, up to 30 simulated seconds; no browser render, mobile device, thermal or TapTap host validation",
+  "results": [
+    {
+      "countPerSide": 100,
+      "terrain": "plain",
+      "roster": "basic melee/ranged/shield",
+      "steps": 900,
+      "p50ms": 0.023,
+      "p95ms": 0.173,
+      "maxms": 1.253,
+      "result": null,
+      "active": [
+        20,
+        8
+      ]
+    },
+    {
+      "countPerSide": 100,
+      "terrain": "forest",
+      "roster": "basic melee/ranged/shield",
+      "steps": 900,
+      "p50ms": 0.023,
+      "p95ms": 0.136,
+      "maxms": 0.604,
+      "result": null,
+      "active": [
+        20,
+        8
+      ]
+    },
+    {
+      "countPerSide": 100,
+      "terrain": "bridge",
+      "roster": "basic melee/ranged/shield",
+      "steps": 900,
+      "p50ms": 0.024,
+      "p95ms": 0.109,
+      "maxms": 0.425,
+      "result": null,
+      "active": [
+        12,
+        15
+      ]
+    },
+    {
+      "countPerSide": 250,
+      "terrain": "plain",
+      "roster": "basic melee/ranged/shield",
+      "steps": 900,
+      "p50ms": 0.045,
+      "p95ms": 0.296,
+      "maxms": 0.959,
+      "result": null,
+      "active": [
+        40,
+        27
+      ]
+    },
+    {
+      "countPerSide": 250,
+      "terrain": "forest",
+      "roster": "basic melee/ranged/shield",
+      "steps": 900,
+      "p50ms": 0.045,
+      "p95ms": 0.281,
+      "maxms": 0.917,
+      "result": null,
+      "active": [
+        13,
+        45
+      ]
+    },
+    {
+      "countPerSide": 250,
+      "terrain": "bridge",
+      "roster": "basic melee/ranged/shield",
+      "steps": 900,
+      "p50ms": 0.045,
+      "p95ms": 0.347,
+      "maxms": 1.006,
+      "result": null,
+      "active": [
+        12,
+        43
+      ]
+    },
+    {
+      "countPerSide": 500,
+      "terrain": "plain",
+      "roster": "basic melee/ranged/shield",
+      "steps": 900,
+      "p50ms": 0.089,
+      "p95ms": 0.708,
+      "maxms": 2.319,
+      "result": null,
+      "active": [
+        59,
+        48
+      ]
+    },
+    {
+      "countPerSide": 500,
+      "terrain": "forest",
+      "roster": "basic melee/ranged/shield",
+      "steps": 900,
+      "p50ms": 0.088,
+      "p95ms": 0.793,
+      "maxms": 2.165,
+      "result": null,
+      "active": [
+        29,
+        81
+      ]
+    },
+    {
+      "countPerSide": 500,
+      "terrain": "bridge",
+      "roster": "basic melee/ranged/shield",
+      "steps": 900,
+      "p50ms": 0.091,
+      "p95ms": 0.876,
+      "maxms": 2.439,
+      "result": null,
+      "active": [
+        58,
+        32
+      ]
+    },
+    {
+      "countPerSide": 500,
+      "terrain": "plain",
+      "roster": "30 types with all current tree research",
+      "steps": 561,
+      "p50ms": 0.311,
+      "p95ms": 2.384,
+      "maxms": 3.016,
+      "result": "win",
+      "active": [
+        115,
+        0
+      ]
+    },
+    {
+      "countPerSide": 500,
+      "terrain": "bridge",
+      "roster": "30 types with all current tree research",
+      "steps": 519,
+      "p50ms": 0.363,
+      "p95ms": 2.402,
+      "maxms": 3.923,
+      "result": "win",
+      "active": [
+        112,
+        0
+      ]
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+[
+  {
+    "terrain": "plain",
+    "seconds": 20,
+    "summaryIdentical": true,
+    "unitHpAndPositionsIdentical": true
+  },
+  {
+    "terrain": "forest",
+    "seconds": 20,
+    "summaryIdentical": true,
+    "unitHpAndPositionsIdentical": true
+  },
+  {
+    "terrain": "bridge",
+    "seconds": 20,
+    "summaryIdentical": true,
+    "unitHpAndPositionsIdentical": true
+  }
+]

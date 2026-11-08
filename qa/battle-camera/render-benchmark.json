@@ -1,0 +1,35 @@
+{
+  "scope": "Desktop Chrome headless canvas draw-only 844x390, synthetically positioned dense 500v500 with real hit damage events, 240 synchronous draws each; not mobile FPS or TapTap",
+  "results": [
+    {
+      "zoom": 1,
+      "active": [
+        500,
+        500
+      ],
+      "p50": 0.30000001192092896,
+      "p95": 5.5,
+      "max": 59.799999952316284
+    },
+    {
+      "zoom": 2,
+      "active": [
+        500,
+        500
+      ],
+      "p50": 0.30000001192092896,
+      "p95": 5.100000023841858,
+      "max": 39
+    },
+    {
+      "zoom": 4,
+      "active": [
+        500,
+        500
+      ],
+      "p50": 0.30000001192092896,
+      "p95": 5.5,
+      "max": 41.19999998807907
+    }
+  ]
+}
