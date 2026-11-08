@@ -5,17 +5,17 @@
   "refs": [
     {
       "source": "index.html",
-      "ref": "./src/style.css?v=0.6.1-test.1-world",
+      "ref": "./src/style.css?v=0.6.1-test.2-clock-patrol",
       "resolved": "src/style.css"
     },
     {
       "source": "index.html",
-      "ref": "./src/tree.css?v=0.6.1-test.1-world",
+      "ref": "./src/tree.css?v=0.6.1-test.2-clock-patrol",
       "resolved": "src/tree.css"
     },
     {
       "source": "index.html",
-      "ref": "./src/expedition.css?v=0.6.1-test.1-world",
+      "ref": "./src/expedition.css?v=0.6.1-test.2-clock-patrol",
       "resolved": "src/expedition.css"
     },
     {
@@ -25,7 +25,7 @@
     },
     {
       "source": "index.html",
-      "ref": "./src/main.js?v=0.6.1-test.1-world",
+      "ref": "./src/main.js?v=0.6.1-test.2-clock-patrol",
       "resolved": "src/main.js"
     },
     {
@@ -668,7 +668,7 @@
     {
       "file": "index.html",
       "status": 200,
-      "bytes": 681
+      "bytes": 709
     },
     {
       "file": "src/art.js",

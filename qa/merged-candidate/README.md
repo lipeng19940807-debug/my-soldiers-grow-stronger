@@ -1,7 +1,7 @@
 # 日时钟 + 巡逻密度合并候选
 
 - 日期：2026-11-08。设备：Mac Studio，Node v24.11.1、真实 Chrome 桌面响应式视口。
-- 候选：0.6.1-test.2，build ID `qa11-clock-patrol`，只打包，未上传 TapTap、未提审、未正式发布。
+- 候选：0.6.1-test.2，build ID `qa11-clock-patrol-r2`，只打包，未上传 TapTap、未提审、未正式发布。
 - 独立工作树：`/Users/lipeng1/Documents/Codex/2026-11-08/soldiers-clock-patrol/source`，分支 `candidate/day-clock-patrol`。不修改 QA10 原工作树及 releases。
 - 合并双亲：日时钟 `6cb273d42e6be11a2a136a2b4711156a4063dbae` 与巡逻密度 `30840ea4e851cf4e36ce54b6ff3308bc4c90a67e`。
 
@@ -32,3 +32,5 @@
 ## 后续变更边界
 - 地图敌队：`src/expedition-art.js` squad()，`src/region-north-art.js` patrol flag()，共享加载 `src/expedition-assets.js`；现有 atlas/troops 可作风格参考，建议用独立透明敌队图集，保留追击/警戒/迷雾反馈。
 - 战斗缩放：`src/expedition-battle-art.js` fieldProjection()/drawField()、`src/expedition-ui.js` fieldTransform与pointerup逆变换、`src/expedition.css`。必须同步镜头绘制与输入坐标，不劫持技能、掩体和集结操作；本轮toast与时钟也在expedition-ui.js，合并时不可覆盖。
+
+- 打包复核时把 index.html 的旧缓存版本串同步到0.6.1-test.2-clock-patrol；再次全测/build/资源审计。最终包为r2，早期未上传包保留不覆盖。截图对应相同最终运行JS/CSS，仅入口缓存查询串更新。
