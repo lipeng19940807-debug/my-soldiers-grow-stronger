@@ -1,0 +1,10 @@
+"initialSeed","strategy","enteredNorthArmy","goalReached","firstFailure","watchArmy","watchMainLevel","watchResult","watchSurvivors","watchEnemyRemaining","ridgeArmy","ridgeResult","ridgeEnemyRemaining","goldFinal","foodFinal"
+7319,"baseline",68,false,"north-watch",133,10,"lose",0,60,"","","",485,520
+7319,"upgrade",68,true,"",146,11,"win",56,0,"","","",2205,734
+7319,"detour",68,true,"",153,12,"win",98,0,133,"win",0,2200,908
+7320,"baseline",62,false,"north-watch",101,10,"lose",0,116,"","","",485,556
+7320,"upgrade",62,false,"north-watch",114,11,"lose",0,100,"","","",5,530
+7320,"detour",62,false,"north-relay-ridge","","","","","",101,"lose",30,445,656
+7321,"baseline",69,false,"north-watch",123,10,"lose",0,78,"","","",480,492
+7321,"upgrade",69,true,"",136,11,"win",33,0,"","","",2200,706
+7321,"detour",69,true,"",135,12,"win",69,0,123,"win",0,2205,882

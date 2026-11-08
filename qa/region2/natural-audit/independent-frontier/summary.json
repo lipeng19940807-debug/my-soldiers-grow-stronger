@@ -1,0 +1,124 @@
+{
+  "evidenceStartedAt": "2026-11-08T00:36:12.880Z",
+  "evidenceFinishedAt": "2026-11-08T00:36:26.542Z",
+  "commit": "8fd4413d5e629bc5fa373a4d91e8778014ef36ab",
+  "branch": "codex/world-region2-design",
+  "sourceSnapshotMatchesCommit": true,
+  "sourceMismatches": [],
+  "originalScriptUnchanged": true,
+  "result": {
+    "completedTier": 8,
+    "firstFailure": null,
+    "battles": 37,
+    "allWins": true,
+    "repeatWins": 19,
+    "gold": 39631,
+    "food": 19027,
+    "army": 730,
+    "goldSpent": 183029,
+    "materials": 5016,
+    "spirit": 1907,
+    "xp": 8970,
+    "idealSimulatedSeconds": 1336.8833333331518
+  },
+  "milestones": [
+    {
+      "tier": 1,
+      "armyBefore": 83,
+      "armyAfter": 34,
+      "dead": 49,
+      "lossPct": 59.0,
+      "goldAfter": 800,
+      "foodAfter": 394,
+      "cumulativeRepeatWins": 0
+    },
+    {
+      "tier": 2,
+      "armyBefore": 186,
+      "armyAfter": 83,
+      "dead": 103,
+      "lossPct": 55.4,
+      "goldAfter": 1685,
+      "foodAfter": 805,
+      "cumulativeRepeatWins": 2
+    },
+    {
+      "tier": 3,
+      "armyBefore": 320,
+      "armyAfter": 60,
+      "dead": 260,
+      "lossPct": 81.2,
+      "goldAfter": 3365,
+      "foodAfter": 1109,
+      "cumulativeRepeatWins": 3
+    },
+    {
+      "tier": 4,
+      "armyBefore": 500,
+      "armyAfter": 316,
+      "dead": 184,
+      "lossPct": 36.8,
+      "goldAfter": 7227,
+      "foodAfter": 2069,
+      "cumulativeRepeatWins": 6
+    },
+    {
+      "tier": 5,
+      "armyBefore": 650,
+      "armyAfter": 329,
+      "dead": 321,
+      "lossPct": 49.4,
+      "goldAfter": 12714,
+      "foodAfter": 3134,
+      "cumulativeRepeatWins": 7
+    },
+    {
+      "tier": 6,
+      "armyBefore": 774,
+      "armyAfter": 353,
+      "dead": 421,
+      "lossPct": 54.4,
+      "goldAfter": 16101,
+      "foodAfter": 5986,
+      "cumulativeRepeatWins": 11
+    },
+    {
+      "tier": 7,
+      "armyBefore": 903,
+      "armyAfter": 429,
+      "dead": 474,
+      "lossPct": 52.5,
+      "goldAfter": 30227,
+      "foodAfter": 11598,
+      "cumulativeRepeatWins": 15
+    },
+    {
+      "tier": 8,
+      "armyBefore": 952,
+      "armyAfter": 730,
+      "dead": 222,
+      "lossPct": 23.3,
+      "goldAfter": 39631,
+      "foodAfter": 19027,
+      "cumulativeRepeatWins": 19
+    }
+  ],
+  "all37OpeningDeploymentsIndependent500": true,
+  "comparisonToOldEvidence": {
+    "purpose": "Comparison only; fresh evidence above is from newly executed current source.",
+    "oldBattleCount": 37,
+    "newBattleCount": 37,
+    "battleChanges": [],
+    "terminalSummaryEqual": true,
+    "ledgerEqual": true
+  },
+  "limitations": [
+    "One default seed7319 route, not robustness across all seeds or all natural player strategies.",
+    "Engine-only, not browser/mobile/human playtest, nor frame rate/performance acceptance.",
+    "Known map coordinates reached only through real movement at60Hz; three legal fixed covers and rally/heal on cooldown at60Hz.",
+    "No injected resources, soldiers, positions or victories; paid training only after real camp return; no field reinforcements or saved-state loading.",
+    "Original repeat/upgrade/research policy unchanged. No optimization, retries after loss, new routes, or publication.",
+    "Old selected replay already used initialCap:500 on both sides; this finding does not validate old UI paths that capped enemy by player troop count.",
+    "Does not cover post-tier8 level80 continuation, northern region, or any source changes after frozen8fd4413 snapshot."
+  ]
+}

@@ -1,0 +1,2376 @@
+{
+  "created": "2026-11-08T00:35:45.830Z",
+  "wallSeconds": 3.437957958,
+  "scope": "Only extend the two already successful east-watch routes for seeds7319/7321. No new strategy search. Refill/upgrade at actual connected supply. After citadel patrol, reinvest remaining actual rewards at level14 target. Finish with actual return to supply and paid training of10.",
+  "rows": [
+    {
+      "seed": 7319,
+      "strategy": "upgrade",
+      "sourceHashes": {
+        "expedition.js": "1f32785cb8fb44f39d072d3aa954839e818c0eec08c93907dbe8fce835ad40da",
+        "region-north.js": "cc656104a85d7b0b43c1a16a475cf942676a8d0454f5213d24888fd75dc6fc37",
+        "field-battle.js": "d3b1fad2dabfd5c2ea5a4326ce82f5647bd31c6488332553941495a0fe2e4cbb",
+        "expedition-ui.js": "357fc0e13183ff007dd3d27e3f23008fd153c65d371981eb8b027d37dbf91fd2"
+      },
+      "ok": true,
+      "firstFailure": null,
+      "entry": {
+        "army": 68,
+        "gold": 300,
+        "food": 214
+      },
+      "boss": {
+        "battleSeed": 134023,
+        "initial": [
+          264,
+          180
+        ],
+        "initialActive": [
+          264,
+          180
+        ],
+        "initialReserve": [
+          0,
+          0
+        ],
+        "playerCap": 500,
+        "enemyCap": 500,
+        "result": "win",
+        "dead": [
+          55,
+          180
+        ],
+        "after": {
+          "stage": "north",
+          "region": "north",
+          "position": {
+            "x": 1593.323160329559,
+            "y": 227.05027376196253
+          },
+          "gold": 4205,
+          "food": 841,
+          "materials": 1163,
+          "xp": 2145,
+          "army": 209,
+          "armyRows": [
+            {
+              "type": 0,
+              "trained": 198,
+              "merc": 0,
+              "deployed": 198,
+              "level": 14,
+              "skill": 0,
+              "count": 198,
+              "reserve": 0
+            },
+            {
+              "type": 1,
+              "trained": 6,
+              "merc": 0,
+              "deployed": 6,
+              "level": 1,
+              "skill": 0,
+              "count": 6,
+              "reserve": 0
+            },
+            {
+              "type": 2,
+              "trained": 5,
+              "merc": 0,
+              "deployed": 5,
+              "level": 1,
+              "skill": 0,
+              "count": 5,
+              "reserve": 0
+            }
+          ],
+          "day": 1,
+          "dayProgress": 87,
+          "forts": [
+            "fort1",
+            "fort2",
+            "fort3"
+          ],
+          "northForts": [
+            "north-pass",
+            "north-watch",
+            "north-citadel"
+          ],
+          "outposts": [
+            "north-relay-west",
+            "north-relay-east",
+            "north-relay-ridge"
+          ],
+          "connected": [
+            "north-relay-west",
+            "north-relay-east",
+            "north-relay-ridge"
+          ],
+          "events": [
+            "north-event-supply",
+            "north-event-cache",
+            "north-event-ambush"
+          ],
+          "retreat": "north-camp",
+          "mapSeconds": 87,
+          "battleSeconds": 248.9833333333374
+        }
+      },
+      "postWinTraining": {
+        "count": 10,
+        "cost": {
+          "gold": 100,
+          "food": 20
+        },
+        "before": {
+          "stage": "north",
+          "region": "north",
+          "position": {
+            "x": 1440.6965297491502,
+            "y": 335.96015227475556
+          },
+          "gold": 4205,
+          "food": 841,
+          "materials": 1163,
+          "xp": 2145,
+          "army": 209,
+          "armyRows": [
+            {
+              "type": 0,
+              "trained": 198,
+              "merc": 0,
+              "deployed": 198,
+              "level": 14,
+              "skill": 0,
+              "count": 198,
+              "reserve": 0
+            },
+            {
+              "type": 1,
+              "trained": 6,
+              "merc": 0,
+              "deployed": 6,
+              "level": 1,
+              "skill": 0,
+              "count": 6,
+              "reserve": 0
+            },
+            {
+              "type": 2,
+              "trained": 5,
+              "merc": 0,
+              "deployed": 5,
+              "level": 1,
+              "skill": 0,
+              "count": 5,
+              "reserve": 0
+            }
+          ],
+          "day": 1,
+          "dayProgress": 88.25,
+          "forts": [
+            "fort1",
+            "fort2",
+            "fort3"
+          ],
+          "northForts": [
+            "north-pass",
+            "north-watch",
+            "north-citadel"
+          ],
+          "outposts": [
+            "north-relay-west",
+            "north-relay-east",
+            "north-relay-ridge"
+          ],
+          "connected": [
+            "north-relay-west",
+            "north-relay-east",
+            "north-relay-ridge"
+          ],
+          "events": [
+            "north-event-supply",
+            "north-event-cache",
+            "north-event-ambush"
+          ],
+          "retreat": "north-camp",
+          "mapSeconds": 88.25,
+          "battleSeconds": 248.9833333333374
+        },
+        "after": {
+          "stage": "north",
+          "region": "north",
+          "position": {
+            "x": 1440.6965297491502,
+            "y": 335.96015227475556
+          },
+          "gold": 4105,
+          "food": 821,
+          "materials": 1163,
+          "xp": 2145,
+          "army": 219,
+          "armyRows": [
+            {
+              "type": 0,
+              "trained": 208,
+              "merc": 0,
+              "deployed": 208,
+              "level": 14,
+              "skill": 0,
+              "count": 208,
+              "reserve": 0
+            },
+            {
+              "type": 1,
+              "trained": 6,
+              "merc": 0,
+              "deployed": 6,
+              "level": 1,
+              "skill": 0,
+              "count": 6,
+              "reserve": 0
+            },
+            {
+              "type": 2,
+              "trained": 5,
+              "merc": 0,
+              "deployed": 5,
+              "level": 1,
+              "skill": 0,
+              "count": 5,
+              "reserve": 0
+            }
+          ],
+          "day": 1,
+          "dayProgress": 88.25,
+          "forts": [
+            "fort1",
+            "fort2",
+            "fort3"
+          ],
+          "northForts": [
+            "north-pass",
+            "north-watch",
+            "north-citadel"
+          ],
+          "outposts": [
+            "north-relay-west",
+            "north-relay-east",
+            "north-relay-ridge"
+          ],
+          "connected": [
+            "north-relay-west",
+            "north-relay-east",
+            "north-relay-ridge"
+          ],
+          "events": [
+            "north-event-supply",
+            "north-event-cache",
+            "north-event-ambush"
+          ],
+          "retreat": "north-camp",
+          "mapSeconds": 88.25,
+          "battleSeconds": 248.9833333333374
+        }
+      },
+      "final": {
+        "stage": "north",
+        "region": "north",
+        "position": {
+          "x": 1440.6965297491502,
+          "y": 335.96015227475556
+        },
+        "gold": 4105,
+        "food": 821,
+        "materials": 1163,
+        "xp": 2145,
+        "army": 219,
+        "armyRows": [
+          {
+            "type": 0,
+            "trained": 208,
+            "merc": 0,
+            "deployed": 208,
+            "level": 14,
+            "skill": 0,
+            "count": 208,
+            "reserve": 0
+          },
+          {
+            "type": 1,
+            "trained": 6,
+            "merc": 0,
+            "deployed": 6,
+            "level": 1,
+            "skill": 0,
+            "count": 6,
+            "reserve": 0
+          },
+          {
+            "type": 2,
+            "trained": 5,
+            "merc": 0,
+            "deployed": 5,
+            "level": 1,
+            "skill": 0,
+            "count": 5,
+            "reserve": 0
+          }
+        ],
+        "day": 1,
+        "dayProgress": 88.25,
+        "forts": [
+          "fort1",
+          "fort2",
+          "fort3"
+        ],
+        "northForts": [
+          "north-pass",
+          "north-watch",
+          "north-citadel"
+        ],
+        "outposts": [
+          "north-relay-west",
+          "north-relay-east",
+          "north-relay-ridge"
+        ],
+        "connected": [
+          "north-relay-west",
+          "north-relay-east",
+          "north-relay-ridge"
+        ],
+        "events": [
+          "north-event-supply",
+          "north-event-cache",
+          "north-event-ambush"
+        ],
+        "retreat": "north-camp",
+        "mapSeconds": 88.25,
+        "battleSeconds": 248.9833333333374
+      },
+      "ops": [
+        [
+          "invest",
+          {
+            "level": 4
+          }
+        ],
+        [
+          "interact",
+          "north-event-supply"
+        ],
+        [
+          "attack",
+          "north-relay-west"
+        ],
+        [
+          "invest",
+          {
+            "level": 5
+          }
+        ],
+        [
+          "interact",
+          "north-event-cache"
+        ],
+        [
+          "invest",
+          {
+            "level": 6
+          }
+        ],
+        [
+          "attack",
+          "north-pass"
+        ],
+        [
+          "invest",
+          {
+            "level": 8
+          }
+        ],
+        [
+          "attack",
+          "north-relay-east"
+        ],
+        [
+          "invest",
+          {
+            "level": 9
+          }
+        ],
+        [
+          "attack",
+          "north-event-ambush"
+        ],
+        [
+          "invest",
+          {
+            "level": 10
+          }
+        ],
+        [
+          "attack",
+          "north-patrol-watch"
+        ],
+        [
+          "invest",
+          {
+            "level": 20
+          }
+        ],
+        [
+          "attack",
+          "north-watch"
+        ],
+        [
+          "invest",
+          {
+            "level": 12
+          }
+        ],
+        [
+          "attack",
+          "north-relay-ridge"
+        ],
+        [
+          "invest",
+          {
+            "level": 14
+          }
+        ],
+        [
+          "attack",
+          "north-patrol-citadel"
+        ],
+        [
+          "invest",
+          {
+            "level": 14
+          }
+        ],
+        [
+          "attack",
+          "north-citadel"
+        ],
+        [
+          "returnSupply"
+        ],
+        [
+          "trainExact",
+          0,
+          10
+        ]
+      ]
+    },
+    {
+      "seed": 7319,
+      "strategy": "detour",
+      "sourceHashes": {
+        "expedition.js": "1f32785cb8fb44f39d072d3aa954839e818c0eec08c93907dbe8fce835ad40da",
+        "region-north.js": "cc656104a85d7b0b43c1a16a475cf942676a8d0454f5213d24888fd75dc6fc37",
+        "field-battle.js": "d3b1fad2dabfd5c2ea5a4326ce82f5647bd31c6488332553941495a0fe2e4cbb",
+        "expedition-ui.js": "357fc0e13183ff007dd3d27e3f23008fd153c65d371981eb8b027d37dbf91fd2"
+      },
+      "ok": true,
+      "firstFailure": null,
+      "entry": {
+        "army": 68,
+        "gold": 300,
+        "food": 214
+      },
+      "boss": {
+        "battleSeed": 134023,
+        "initial": [
+          272,
+          180
+        ],
+        "initialActive": [
+          272,
+          180
+        ],
+        "initialReserve": [
+          0,
+          0
+        ],
+        "playerCap": 500,
+        "enemyCap": 500,
+        "result": "win",
+        "dead": [
+          52,
+          180
+        ],
+        "after": {
+          "stage": "north",
+          "region": "north",
+          "position": {
+            "x": 1597.0844672377455,
+            "y": 224.78247908725035
+          },
+          "gold": 4205,
+          "food": 949,
+          "materials": 1163,
+          "xp": 2145,
+          "army": 220,
+          "armyRows": [
+            {
+              "type": 0,
+              "trained": 208,
+              "merc": 0,
+              "deployed": 208,
+              "level": 14,
+              "skill": 0,
+              "count": 208,
+              "reserve": 0
+            },
+            {
+              "type": 1,
+              "trained": 6,
+              "merc": 0,
+              "deployed": 6,
+              "level": 1,
+              "skill": 0,
+              "count": 6,
+              "reserve": 0
+            },
+            {
+              "type": 2,
+              "trained": 6,
+              "merc": 0,
+              "deployed": 6,
+              "level": 1,
+              "skill": 0,
+              "count": 6,
+              "reserve": 0
+            }
+          ],
+          "day": 1,
+          "dayProgress": 86.5,
+          "forts": [
+            "fort1",
+            "fort2",
+            "fort3"
+          ],
+          "northForts": [
+            "north-pass",
+            "north-watch",
+            "north-citadel"
+          ],
+          "outposts": [
+            "north-relay-west",
+            "north-relay-east",
+            "north-relay-ridge"
+          ],
+          "connected": [
+            "north-relay-west",
+            "north-relay-east",
+            "north-relay-ridge"
+          ],
+          "events": [
+            "north-event-supply",
+            "north-event-cache",
+            "north-event-ambush",
+            "north-event-merchant"
+          ],
+          "retreat": "north-camp",
+          "mapSeconds": 86.5,
+          "battleSeconds": 244.0666666666711
+        }
+      },
+      "postWinTraining": {
+        "count": 10,
+        "cost": {
+          "gold": 100,
+          "food": 20
+        },
+        "before": {
+          "stage": "north",
+          "region": "north",
+          "position": {
+            "x": 1444.3054510921686,
+            "y": 333.478487411335
+          },
+          "gold": 4205,
+          "food": 949,
+          "materials": 1163,
+          "xp": 2145,
+          "army": 220,
+          "armyRows": [
+            {
+              "type": 0,
+              "trained": 208,
+              "merc": 0,
+              "deployed": 208,
+              "level": 14,
+              "skill": 0,
+              "count": 208,
+              "reserve": 0
+            },
+            {
+              "type": 1,
+              "trained": 6,
+              "merc": 0,
+              "deployed": 6,
+              "level": 1,
+              "skill": 0,
+              "count": 6,
+              "reserve": 0
+            },
+            {
+              "type": 2,
+              "trained": 6,
+              "merc": 0,
+              "deployed": 6,
+              "level": 1,
+              "skill": 0,
+              "count": 6,
+              "reserve": 0
+            }
+          ],
+          "day": 1,
+          "dayProgress": 87.75,
+          "forts": [
+            "fort1",
+            "fort2",
+            "fort3"
+          ],
+          "northForts": [
+            "north-pass",
+            "north-watch",
+            "north-citadel"
+          ],
+          "outposts": [
+            "north-relay-west",
+            "north-relay-east",
+            "north-relay-ridge"
+          ],
+          "connected": [
+            "north-relay-west",
+            "north-relay-east",
+            "north-relay-ridge"
+          ],
+          "events": [
+            "north-event-supply",
+            "north-event-cache",
+            "north-event-ambush",
+            "north-event-merchant"
+          ],
+          "retreat": "north-camp",
+          "mapSeconds": 87.75,
+          "battleSeconds": 244.0666666666711
+        },
+        "after": {
+          "stage": "north",
+          "region": "north",
+          "position": {
+            "x": 1444.3054510921686,
+            "y": 333.478487411335
+          },
+          "gold": 4105,
+          "food": 929,
+          "materials": 1163,
+          "xp": 2145,
+          "army": 230,
+          "armyRows": [
+            {
+              "type": 0,
+              "trained": 218,
+              "merc": 0,
+              "deployed": 218,
+              "level": 14,
+              "skill": 0,
+              "count": 218,
+              "reserve": 0
+            },
+            {
+              "type": 1,
+              "trained": 6,
+              "merc": 0,
+              "deployed": 6,
+              "level": 1,
+              "skill": 0,
+              "count": 6,
+              "reserve": 0
+            },
+            {
+              "type": 2,
+              "trained": 6,
+              "merc": 0,
+              "deployed": 6,
+              "level": 1,
+              "skill": 0,
+              "count": 6,
+              "reserve": 0
+            }
+          ],
+          "day": 1,
+          "dayProgress": 87.75,
+          "forts": [
+            "fort1",
+            "fort2",
+            "fort3"
+          ],
+          "northForts": [
+            "north-pass",
+            "north-watch",
+            "north-citadel"
+          ],
+          "outposts": [
+            "north-relay-west",
+            "north-relay-east",
+            "north-relay-ridge"
+          ],
+          "connected": [
+            "north-relay-west",
+            "north-relay-east",
+            "north-relay-ridge"
+          ],
+          "events": [
+            "north-event-supply",
+            "north-event-cache",
+            "north-event-ambush",
+            "north-event-merchant"
+          ],
+          "retreat": "north-camp",
+          "mapSeconds": 87.75,
+          "battleSeconds": 244.0666666666711
+        }
+      },
+      "final": {
+        "stage": "north",
+        "region": "north",
+        "position": {
+          "x": 1444.3054510921686,
+          "y": 333.478487411335
+        },
+        "gold": 4105,
+        "food": 929,
+        "materials": 1163,
+        "xp": 2145,
+        "army": 230,
+        "armyRows": [
+          {
+            "type": 0,
+            "trained": 218,
+            "merc": 0,
+            "deployed": 218,
+            "level": 14,
+            "skill": 0,
+            "count": 218,
+            "reserve": 0
+          },
+          {
+            "type": 1,
+            "trained": 6,
+            "merc": 0,
+            "deployed": 6,
+            "level": 1,
+            "skill": 0,
+            "count": 6,
+            "reserve": 0
+          },
+          {
+            "type": 2,
+            "trained": 6,
+            "merc": 0,
+            "deployed": 6,
+            "level": 1,
+            "skill": 0,
+            "count": 6,
+            "reserve": 0
+          }
+        ],
+        "day": 1,
+        "dayProgress": 87.75,
+        "forts": [
+          "fort1",
+          "fort2",
+          "fort3"
+        ],
+        "northForts": [
+          "north-pass",
+          "north-watch",
+          "north-citadel"
+        ],
+        "outposts": [
+          "north-relay-west",
+          "north-relay-east",
+          "north-relay-ridge"
+        ],
+        "connected": [
+          "north-relay-west",
+          "north-relay-east",
+          "north-relay-ridge"
+        ],
+        "events": [
+          "north-event-supply",
+          "north-event-cache",
+          "north-event-ambush",
+          "north-event-merchant"
+        ],
+        "retreat": "north-camp",
+        "mapSeconds": 87.75,
+        "battleSeconds": 244.0666666666711
+      },
+      "ops": [
+        [
+          "invest",
+          {
+            "level": 4
+          }
+        ],
+        [
+          "interact",
+          "north-event-supply"
+        ],
+        [
+          "attack",
+          "north-relay-west"
+        ],
+        [
+          "invest",
+          {
+            "level": 5
+          }
+        ],
+        [
+          "interact",
+          "north-event-cache"
+        ],
+        [
+          "invest",
+          {
+            "level": 6
+          }
+        ],
+        [
+          "attack",
+          "north-pass"
+        ],
+        [
+          "invest",
+          {
+            "level": 8
+          }
+        ],
+        [
+          "attack",
+          "north-relay-east"
+        ],
+        [
+          "invest",
+          {
+            "level": 9
+          }
+        ],
+        [
+          "attack",
+          "north-event-ambush"
+        ],
+        [
+          "invest",
+          {
+            "level": 10
+          }
+        ],
+        [
+          "attack",
+          "north-patrol-watch"
+        ],
+        [
+          "interact",
+          "north-event-merchant"
+        ],
+        [
+          "attack",
+          "north-relay-ridge"
+        ],
+        [
+          "invest",
+          {
+            "level": 12
+          }
+        ],
+        [
+          "attack",
+          "north-watch"
+        ],
+        [
+          "invest",
+          {
+            "level": 14
+          }
+        ],
+        [
+          "attack",
+          "north-patrol-citadel"
+        ],
+        [
+          "invest",
+          {
+            "level": 14
+          }
+        ],
+        [
+          "attack",
+          "north-citadel"
+        ],
+        [
+          "returnSupply"
+        ],
+        [
+          "trainExact",
+          0,
+          10
+        ]
+      ]
+    },
+    {
+      "seed": 7321,
+      "strategy": "upgrade",
+      "sourceHashes": {
+        "expedition.js": "1f32785cb8fb44f39d072d3aa954839e818c0eec08c93907dbe8fce835ad40da",
+        "region-north.js": "cc656104a85d7b0b43c1a16a475cf942676a8d0454f5213d24888fd75dc6fc37",
+        "field-battle.js": "d3b1fad2dabfd5c2ea5a4326ce82f5647bd31c6488332553941495a0fe2e4cbb",
+        "expedition-ui.js": "357fc0e13183ff007dd3d27e3f23008fd153c65d371981eb8b027d37dbf91fd2"
+      },
+      "ok": true,
+      "firstFailure": null,
+      "entry": {
+        "army": 69,
+        "gold": 305,
+        "food": 188
+      },
+      "boss": {
+        "battleSeed": 134025,
+        "initial": [
+          235,
+          180
+        ],
+        "initialActive": [
+          235,
+          180
+        ],
+        "initialReserve": [
+          0,
+          0
+        ],
+        "playerCap": 500,
+        "enemyCap": 500,
+        "result": "win",
+        "dead": [
+          57,
+          180
+        ],
+        "after": {
+          "stage": "north",
+          "region": "north",
+          "position": {
+            "x": 1593.323160329559,
+            "y": 227.05027376196253
+          },
+          "gold": 4200,
+          "food": 813,
+          "materials": 1163,
+          "xp": 2145,
+          "army": 178,
+          "armyRows": [
+            {
+              "type": 0,
+              "trained": 169,
+              "merc": 0,
+              "deployed": 169,
+              "level": 14,
+              "skill": 0,
+              "count": 169,
+              "reserve": 0
+            },
+            {
+              "type": 1,
+              "trained": 6,
+              "merc": 0,
+              "deployed": 6,
+              "level": 1,
+              "skill": 0,
+              "count": 6,
+              "reserve": 0
+            },
+            {
+              "type": 2,
+              "trained": 3,
+              "merc": 0,
+              "deployed": 3,
+              "level": 1,
+              "skill": 0,
+              "count": 3,
+              "reserve": 0
+            }
+          ],
+          "day": 1,
+          "dayProgress": 87,
+          "forts": [
+            "fort1",
+            "fort2",
+            "fort3"
+          ],
+          "northForts": [
+            "north-pass",
+            "north-watch",
+            "north-citadel"
+          ],
+          "outposts": [
+            "north-relay-west",
+            "north-relay-east",
+            "north-relay-ridge"
+          ],
+          "connected": [
+            "north-relay-west",
+            "north-relay-east",
+            "north-relay-ridge"
+          ],
+          "events": [
+            "north-event-supply",
+            "north-event-cache",
+            "north-event-ambush"
+          ],
+          "retreat": "north-camp",
+          "mapSeconds": 87,
+          "battleSeconds": 252.83333333333718
+        }
+      },
+      "postWinTraining": {
+        "count": 10,
+        "cost": {
+          "gold": 100,
+          "food": 20
+        },
+        "before": {
+          "stage": "north",
+          "region": "north",
+          "position": {
+            "x": 1440.6965297491502,
+            "y": 335.96015227475556
+          },
+          "gold": 4200,
+          "food": 813,
+          "materials": 1163,
+          "xp": 2145,
+          "army": 178,
+          "armyRows": [
+            {
+              "type": 0,
+              "trained": 169,
+              "merc": 0,
+              "deployed": 169,
+              "level": 14,
+              "skill": 0,
+              "count": 169,
+              "reserve": 0
+            },
+            {
+              "type": 1,
+              "trained": 6,
+              "merc": 0,
+              "deployed": 6,
+              "level": 1,
+              "skill": 0,
+              "count": 6,
+              "reserve": 0
+            },
+            {
+              "type": 2,
+              "trained": 3,
+              "merc": 0,
+              "deployed": 3,
+              "level": 1,
+              "skill": 0,
+              "count": 3,
+              "reserve": 0
+            }
+          ],
+          "day": 1,
+          "dayProgress": 88.25,
+          "forts": [
+            "fort1",
+            "fort2",
+            "fort3"
+          ],
+          "northForts": [
+            "north-pass",
+            "north-watch",
+            "north-citadel"
+          ],
+          "outposts": [
+            "north-relay-west",
+            "north-relay-east",
+            "north-relay-ridge"
+          ],
+          "connected": [
+            "north-relay-west",
+            "north-relay-east",
+            "north-relay-ridge"
+          ],
+          "events": [
+            "north-event-supply",
+            "north-event-cache",
+            "north-event-ambush"
+          ],
+          "retreat": "north-camp",
+          "mapSeconds": 88.25,
+          "battleSeconds": 252.83333333333718
+        },
+        "after": {
+          "stage": "north",
+          "region": "north",
+          "position": {
+            "x": 1440.6965297491502,
+            "y": 335.96015227475556
+          },
+          "gold": 4100,
+          "food": 793,
+          "materials": 1163,
+          "xp": 2145,
+          "army": 188,
+          "armyRows": [
+            {
+              "type": 0,
+              "trained": 179,
+              "merc": 0,
+              "deployed": 179,
+              "level": 14,
+              "skill": 0,
+              "count": 179,
+              "reserve": 0
+            },
+            {
+              "type": 1,
+              "trained": 6,
+              "merc": 0,
+              "deployed": 6,
+              "level": 1,
+              "skill": 0,
+              "count": 6,
+              "reserve": 0
+            },
+            {
+              "type": 2,
+              "trained": 3,
+              "merc": 0,
+              "deployed": 3,
+              "level": 1,
+              "skill": 0,
+              "count": 3,
+              "reserve": 0
+            }
+          ],
+          "day": 1,
+          "dayProgress": 88.25,
+          "forts": [
+            "fort1",
+            "fort2",
+            "fort3"
+          ],
+          "northForts": [
+            "north-pass",
+            "north-watch",
+            "north-citadel"
+          ],
+          "outposts": [
+            "north-relay-west",
+            "north-relay-east",
+            "north-relay-ridge"
+          ],
+          "connected": [
+            "north-relay-west",
+            "north-relay-east",
+            "north-relay-ridge"
+          ],
+          "events": [
+            "north-event-supply",
+            "north-event-cache",
+            "north-event-ambush"
+          ],
+          "retreat": "north-camp",
+          "mapSeconds": 88.25,
+          "battleSeconds": 252.83333333333718
+        }
+      },
+      "final": {
+        "stage": "north",
+        "region": "north",
+        "position": {
+          "x": 1440.6965297491502,
+          "y": 335.96015227475556
+        },
+        "gold": 4100,
+        "food": 793,
+        "materials": 1163,
+        "xp": 2145,
+        "army": 188,
+        "armyRows": [
+          {
+            "type": 0,
+            "trained": 179,
+            "merc": 0,
+            "deployed": 179,
+            "level": 14,
+            "skill": 0,
+            "count": 179,
+            "reserve": 0
+          },
+          {
+            "type": 1,
+            "trained": 6,
+            "merc": 0,
+            "deployed": 6,
+            "level": 1,
+            "skill": 0,
+            "count": 6,
+            "reserve": 0
+          },
+          {
+            "type": 2,
+            "trained": 3,
+            "merc": 0,
+            "deployed": 3,
+            "level": 1,
+            "skill": 0,
+            "count": 3,
+            "reserve": 0
+          }
+        ],
+        "day": 1,
+        "dayProgress": 88.25,
+        "forts": [
+          "fort1",
+          "fort2",
+          "fort3"
+        ],
+        "northForts": [
+          "north-pass",
+          "north-watch",
+          "north-citadel"
+        ],
+        "outposts": [
+          "north-relay-west",
+          "north-relay-east",
+          "north-relay-ridge"
+        ],
+        "connected": [
+          "north-relay-west",
+          "north-relay-east",
+          "north-relay-ridge"
+        ],
+        "events": [
+          "north-event-supply",
+          "north-event-cache",
+          "north-event-ambush"
+        ],
+        "retreat": "north-camp",
+        "mapSeconds": 88.25,
+        "battleSeconds": 252.83333333333718
+      },
+      "ops": [
+        [
+          "invest",
+          {
+            "level": 4
+          }
+        ],
+        [
+          "interact",
+          "north-event-supply"
+        ],
+        [
+          "attack",
+          "north-relay-west"
+        ],
+        [
+          "invest",
+          {
+            "level": 5
+          }
+        ],
+        [
+          "interact",
+          "north-event-cache"
+        ],
+        [
+          "invest",
+          {
+            "level": 6
+          }
+        ],
+        [
+          "attack",
+          "north-pass"
+        ],
+        [
+          "invest",
+          {
+            "level": 8
+          }
+        ],
+        [
+          "attack",
+          "north-relay-east"
+        ],
+        [
+          "invest",
+          {
+            "level": 9
+          }
+        ],
+        [
+          "attack",
+          "north-event-ambush"
+        ],
+        [
+          "invest",
+          {
+            "level": 10
+          }
+        ],
+        [
+          "attack",
+          "north-patrol-watch"
+        ],
+        [
+          "invest",
+          {
+            "level": 20
+          }
+        ],
+        [
+          "attack",
+          "north-watch"
+        ],
+        [
+          "invest",
+          {
+            "level": 12
+          }
+        ],
+        [
+          "attack",
+          "north-relay-ridge"
+        ],
+        [
+          "invest",
+          {
+            "level": 14
+          }
+        ],
+        [
+          "attack",
+          "north-patrol-citadel"
+        ],
+        [
+          "invest",
+          {
+            "level": 14
+          }
+        ],
+        [
+          "attack",
+          "north-citadel"
+        ],
+        [
+          "returnSupply"
+        ],
+        [
+          "trainExact",
+          0,
+          10
+        ]
+      ]
+    },
+    {
+      "seed": 7321,
+      "strategy": "detour",
+      "sourceHashes": {
+        "expedition.js": "1f32785cb8fb44f39d072d3aa954839e818c0eec08c93907dbe8fce835ad40da",
+        "region-north.js": "cc656104a85d7b0b43c1a16a475cf942676a8d0454f5213d24888fd75dc6fc37",
+        "field-battle.js": "d3b1fad2dabfd5c2ea5a4326ce82f5647bd31c6488332553941495a0fe2e4cbb",
+        "expedition-ui.js": "357fc0e13183ff007dd3d27e3f23008fd153c65d371981eb8b027d37dbf91fd2"
+      },
+      "ok": true,
+      "firstFailure": null,
+      "entry": {
+        "army": 69,
+        "gold": 305,
+        "food": 188
+      },
+      "boss": {
+        "battleSeed": 134025,
+        "initial": [
+          243,
+          180
+        ],
+        "initialActive": [
+          243,
+          180
+        ],
+        "initialReserve": [
+          0,
+          0
+        ],
+        "playerCap": 500,
+        "enemyCap": 500,
+        "result": "win",
+        "dead": [
+          59,
+          180
+        ],
+        "after": {
+          "stage": "north",
+          "region": "north",
+          "position": {
+            "x": 1597.0844672377455,
+            "y": 224.78247908725035
+          },
+          "gold": 4200,
+          "food": 921,
+          "materials": 1163,
+          "xp": 2145,
+          "army": 184,
+          "armyRows": [
+            {
+              "type": 0,
+              "trained": 176,
+              "merc": 0,
+              "deployed": 176,
+              "level": 14,
+              "skill": 0,
+              "count": 176,
+              "reserve": 0
+            },
+            {
+              "type": 1,
+              "trained": 6,
+              "merc": 0,
+              "deployed": 6,
+              "level": 1,
+              "skill": 0,
+              "count": 6,
+              "reserve": 0
+            },
+            {
+              "type": 2,
+              "trained": 2,
+              "merc": 0,
+              "deployed": 2,
+              "level": 1,
+              "skill": 0,
+              "count": 2,
+              "reserve": 0
+            }
+          ],
+          "day": 1,
+          "dayProgress": 86.5,
+          "forts": [
+            "fort1",
+            "fort2",
+            "fort3"
+          ],
+          "northForts": [
+            "north-pass",
+            "north-watch",
+            "north-citadel"
+          ],
+          "outposts": [
+            "north-relay-west",
+            "north-relay-east",
+            "north-relay-ridge"
+          ],
+          "connected": [
+            "north-relay-west",
+            "north-relay-east",
+            "north-relay-ridge"
+          ],
+          "events": [
+            "north-event-supply",
+            "north-event-cache",
+            "north-event-ambush",
+            "north-event-merchant"
+          ],
+          "retreat": "north-camp",
+          "mapSeconds": 86.5,
+          "battleSeconds": 251.9166666666708
+        }
+      },
+      "postWinTraining": {
+        "count": 10,
+        "cost": {
+          "gold": 100,
+          "food": 20
+        },
+        "before": {
+          "stage": "north",
+          "region": "north",
+          "position": {
+            "x": 1444.3054510921686,
+            "y": 333.478487411335
+          },
+          "gold": 4200,
+          "food": 921,
+          "materials": 1163,
+          "xp": 2145,
+          "army": 184,
+          "armyRows": [
+            {
+              "type": 0,
+              "trained": 176,
+              "merc": 0,
+              "deployed": 176,
+              "level": 14,
+              "skill": 0,
+              "count": 176,
+              "reserve": 0
+            },
+            {
+              "type": 1,
+              "trained": 6,
+              "merc": 0,
+              "deployed": 6,
+              "level": 1,
+              "skill": 0,
+              "count": 6,
+              "reserve": 0
+            },
+            {
+              "type": 2,
+              "trained": 2,
+              "merc": 0,
+              "deployed": 2,
+              "level": 1,
+              "skill": 0,
+              "count": 2,
+              "reserve": 0
+            }
+          ],
+          "day": 1,
+          "dayProgress": 87.75,
+          "forts": [
+            "fort1",
+            "fort2",
+            "fort3"
+          ],
+          "northForts": [
+            "north-pass",
+            "north-watch",
+            "north-citadel"
+          ],
+          "outposts": [
+            "north-relay-west",
+            "north-relay-east",
+            "north-relay-ridge"
+          ],
+          "connected": [
+            "north-relay-west",
+            "north-relay-east",
+            "north-relay-ridge"
+          ],
+          "events": [
+            "north-event-supply",
+            "north-event-cache",
+            "north-event-ambush",
+            "north-event-merchant"
+          ],
+          "retreat": "north-camp",
+          "mapSeconds": 87.75,
+          "battleSeconds": 251.9166666666708
+        },
+        "after": {
+          "stage": "north",
+          "region": "north",
+          "position": {
+            "x": 1444.3054510921686,
+            "y": 333.478487411335
+          },
+          "gold": 4100,
+          "food": 901,
+          "materials": 1163,
+          "xp": 2145,
+          "army": 194,
+          "armyRows": [
+            {
+              "type": 0,
+              "trained": 186,
+              "merc": 0,
+              "deployed": 186,
+              "level": 14,
+              "skill": 0,
+              "count": 186,
+              "reserve": 0
+            },
+            {
+              "type": 1,
+              "trained": 6,
+              "merc": 0,
+              "deployed": 6,
+              "level": 1,
+              "skill": 0,
+              "count": 6,
+              "reserve": 0
+            },
+            {
+              "type": 2,
+              "trained": 2,
+              "merc": 0,
+              "deployed": 2,
+              "level": 1,
+              "skill": 0,
+              "count": 2,
+              "reserve": 0
+            }
+          ],
+          "day": 1,
+          "dayProgress": 87.75,
+          "forts": [
+            "fort1",
+            "fort2",
+            "fort3"
+          ],
+          "northForts": [
+            "north-pass",
+            "north-watch",
+            "north-citadel"
+          ],
+          "outposts": [
+            "north-relay-west",
+            "north-relay-east",
+            "north-relay-ridge"
+          ],
+          "connected": [
+            "north-relay-west",
+            "north-relay-east",
+            "north-relay-ridge"
+          ],
+          "events": [
+            "north-event-supply",
+            "north-event-cache",
+            "north-event-ambush",
+            "north-event-merchant"
+          ],
+          "retreat": "north-camp",
+          "mapSeconds": 87.75,
+          "battleSeconds": 251.9166666666708
+        }
+      },
+      "final": {
+        "stage": "north",
+        "region": "north",
+        "position": {
+          "x": 1444.3054510921686,
+          "y": 333.478487411335
+        },
+        "gold": 4100,
+        "food": 901,
+        "materials": 1163,
+        "xp": 2145,
+        "army": 194,
+        "armyRows": [
+          {
+            "type": 0,
+            "trained": 186,
+            "merc": 0,
+            "deployed": 186,
+            "level": 14,
+            "skill": 0,
+            "count": 186,
+            "reserve": 0
+          },
+          {
+            "type": 1,
+            "trained": 6,
+            "merc": 0,
+            "deployed": 6,
+            "level": 1,
+            "skill": 0,
+            "count": 6,
+            "reserve": 0
+          },
+          {
+            "type": 2,
+            "trained": 2,
+            "merc": 0,
+            "deployed": 2,
+            "level": 1,
+            "skill": 0,
+            "count": 2,
+            "reserve": 0
+          }
+        ],
+        "day": 1,
+        "dayProgress": 87.75,
+        "forts": [
+          "fort1",
+          "fort2",
+          "fort3"
+        ],
+        "northForts": [
+          "north-pass",
+          "north-watch",
+          "north-citadel"
+        ],
+        "outposts": [
+          "north-relay-west",
+          "north-relay-east",
+          "north-relay-ridge"
+        ],
+        "connected": [
+          "north-relay-west",
+          "north-relay-east",
+          "north-relay-ridge"
+        ],
+        "events": [
+          "north-event-supply",
+          "north-event-cache",
+          "north-event-ambush",
+          "north-event-merchant"
+        ],
+        "retreat": "north-camp",
+        "mapSeconds": 87.75,
+        "battleSeconds": 251.9166666666708
+      },
+      "ops": [
+        [
+          "invest",
+          {
+            "level": 4
+          }
+        ],
+        [
+          "interact",
+          "north-event-supply"
+        ],
+        [
+          "attack",
+          "north-relay-west"
+        ],
+        [
+          "invest",
+          {
+            "level": 5
+          }
+        ],
+        [
+          "interact",
+          "north-event-cache"
+        ],
+        [
+          "invest",
+          {
+            "level": 6
+          }
+        ],
+        [
+          "attack",
+          "north-pass"
+        ],
+        [
+          "invest",
+          {
+            "level": 8
+          }
+        ],
+        [
+          "attack",
+          "north-relay-east"
+        ],
+        [
+          "invest",
+          {
+            "level": 9
+          }
+        ],
+        [
+          "attack",
+          "north-event-ambush"
+        ],
+        [
+          "invest",
+          {
+            "level": 10
+          }
+        ],
+        [
+          "attack",
+          "north-patrol-watch"
+        ],
+        [
+          "interact",
+          "north-event-merchant"
+        ],
+        [
+          "attack",
+          "north-relay-ridge"
+        ],
+        [
+          "invest",
+          {
+            "level": 12
+          }
+        ],
+        [
+          "attack",
+          "north-watch"
+        ],
+        [
+          "invest",
+          {
+            "level": 14
+          }
+        ],
+        [
+          "attack",
+          "north-patrol-citadel"
+        ],
+        [
+          "invest",
+          {
+            "level": 14
+          }
+        ],
+        [
+          "attack",
+          "north-citadel"
+        ],
+        [
+          "returnSupply"
+        ],
+        [
+          "trainExact",
+          0,
+          10
+        ]
+      ]
+    }
+  ],
+  "recovery": {
+    "ok": true,
+    "sourceHashes": {
+      "expedition.js": "1f32785cb8fb44f39d072d3aa954839e818c0eec08c93907dbe8fce835ad40da",
+      "region-north.js": "cc656104a85d7b0b43c1a16a475cf942676a8d0454f5213d24888fd75dc6fc37",
+      "field-battle.js": "d3b1fad2dabfd5c2ea5a4326ce82f5647bd31c6488332553941495a0fe2e4cbb",
+      "expedition-ui.js": "357fc0e13183ff007dd3d27e3f23008fd153c65d371981eb8b027d37dbf91fd2"
+    },
+    "checkpoints": [
+      {
+        "kind": "defeatedNaturalState",
+        "after": {
+          "stage": "north",
+          "region": "north",
+          "position": {
+            "x": 170,
+            "y": 910
+          },
+          "gold": 0,
+          "food": 264,
+          "materials": 293,
+          "xp": 420,
+          "army": 0,
+          "armyRows": [
+            {
+              "type": 0,
+              "trained": 0,
+              "merc": 0,
+              "deployed": 0,
+              "level": 1,
+              "skill": 0,
+              "count": 0,
+              "reserve": 0
+            },
+            {
+              "type": 1,
+              "trained": 0,
+              "merc": 0,
+              "deployed": 0,
+              "level": 1,
+              "skill": 0,
+              "count": 0,
+              "reserve": 0
+            },
+            {
+              "type": 2,
+              "trained": 0,
+              "merc": 0,
+              "deployed": 0,
+              "level": 1,
+              "skill": 0,
+              "count": 0,
+              "reserve": 0
+            }
+          ],
+          "day": 1,
+          "dayProgress": 62.75,
+          "forts": [
+            "fort1",
+            "fort2",
+            "fort3"
+          ],
+          "northForts": [],
+          "outposts": [
+            "north-relay-west"
+          ],
+          "connected": [
+            "north-relay-west"
+          ],
+          "events": [
+            "north-event-supply",
+            "north-event-cache"
+          ],
+          "retreat": "north-camp",
+          "mapSeconds": 62.75,
+          "battleSeconds": 137.91666666666956
+        }
+      },
+      {
+        "kind": "recover18",
+        "after": {
+          "stage": "north",
+          "region": "valley",
+          "position": {
+            "x": 207.4131770681339,
+            "y": 808.1396050235829
+          },
+          "gold": 0,
+          "food": 264,
+          "materials": 293,
+          "xp": 420,
+          "army": 18,
+          "armyRows": [
+            {
+              "type": 0,
+              "trained": 18,
+              "merc": 0,
+              "deployed": 18,
+              "level": 1,
+              "skill": 0,
+              "count": 18,
+              "reserve": 0
+            },
+            {
+              "type": 1,
+              "trained": 0,
+              "merc": 0,
+              "deployed": 0,
+              "level": 1,
+              "skill": 0,
+              "count": 0,
+              "reserve": 0
+            },
+            {
+              "type": 2,
+              "trained": 0,
+              "merc": 0,
+              "deployed": 0,
+              "level": 1,
+              "skill": 0,
+              "count": 0,
+              "reserve": 0
+            }
+          ],
+          "day": 1,
+          "dayProgress": 73.5,
+          "forts": [
+            "fort1",
+            "fort2",
+            "fort3"
+          ],
+          "northForts": [],
+          "outposts": [
+            "north-relay-west"
+          ],
+          "connected": [
+            "north-relay-west"
+          ],
+          "events": [
+            "north-event-supply",
+            "north-event-cache"
+          ],
+          "retreat": "north-camp",
+          "mapSeconds": 73.5,
+          "battleSeconds": 137.91666666666956
+        }
+      },
+      {
+        "kind": "waitForExistingRespawn",
+        "after": {
+          "stage": "north",
+          "region": "valley",
+          "position": {
+            "x": 207.4131770681339,
+            "y": 808.1396050235829
+          },
+          "gold": 0,
+          "food": 303,
+          "materials": 293,
+          "xp": 420,
+          "army": 18,
+          "armyRows": [
+            {
+              "type": 0,
+              "trained": 18,
+              "merc": 0,
+              "deployed": 18,
+              "level": 1,
+              "skill": 0,
+              "count": 18,
+              "reserve": 0
+            },
+            {
+              "type": 1,
+              "trained": 0,
+              "merc": 0,
+              "deployed": 0,
+              "level": 1,
+              "skill": 0,
+              "count": 0,
+              "reserve": 0
+            },
+            {
+              "type": 2,
+              "trained": 0,
+              "merc": 0,
+              "deployed": 0,
+              "level": 1,
+              "skill": 0,
+              "count": 0,
+              "reserve": 0
+            }
+          ],
+          "day": 4,
+          "dayProgress": 0,
+          "forts": [
+            "fort1",
+            "fort2",
+            "fort3"
+          ],
+          "northForts": [],
+          "outposts": [
+            "north-relay-west"
+          ],
+          "connected": [
+            "north-relay-west"
+          ],
+          "events": [
+            "north-event-supply",
+            "north-event-cache"
+          ],
+          "retreat": "north-camp",
+          "mapSeconds": 360,
+          "battleSeconds": 137.91666666666956
+        }
+      },
+      {
+        "kind": "recoveryLoot",
+        "after": {
+          "stage": "north",
+          "region": "valley",
+          "position": {
+            "x": 514.2047026569762,
+            "y": 592.9682402055873
+          },
+          "gold": 50,
+          "food": 321,
+          "materials": 305,
+          "xp": 440,
+          "army": 16,
+          "armyRows": [
+            {
+              "type": 0,
+              "trained": 16,
+              "merc": 0,
+              "deployed": 16,
+              "level": 1,
+              "skill": 0,
+              "count": 16,
+              "reserve": 0
+            },
+            {
+              "type": 1,
+              "trained": 0,
+              "merc": 0,
+              "deployed": 0,
+              "level": 1,
+              "skill": 0,
+              "count": 0,
+              "reserve": 0
+            },
+            {
+              "type": 2,
+              "trained": 0,
+              "merc": 0,
+              "deployed": 0,
+              "level": 1,
+              "skill": 0,
+              "count": 0,
+              "reserve": 0
+            }
+          ],
+          "day": 4,
+          "dayProgress": 2.5,
+          "forts": [
+            "fort1",
+            "fort2",
+            "fort3"
+          ],
+          "northForts": [],
+          "outposts": [
+            "north-relay-west"
+          ],
+          "connected": [
+            "north-relay-west"
+          ],
+          "events": [
+            "north-event-supply",
+            "north-event-cache"
+          ],
+          "retreat": "north-camp",
+          "mapSeconds": 362.5,
+          "battleSeconds": 153.76666666666992
+        }
+      },
+      {
+        "kind": "recoveryTraining",
+        "after": {
+          "stage": "north",
+          "region": "valley",
+          "position": {
+            "x": 204.00913927586214,
+            "y": 803.690124353089
+          },
+          "gold": 0,
+          "food": 311,
+          "materials": 305,
+          "xp": 440,
+          "army": 21,
+          "armyRows": [
+            {
+              "type": 0,
+              "trained": 21,
+              "merc": 0,
+              "deployed": 21,
+              "level": 1,
+              "skill": 0,
+              "count": 21,
+              "reserve": 0
+            },
+            {
+              "type": 1,
+              "trained": 0,
+              "merc": 0,
+              "deployed": 0,
+              "level": 1,
+              "skill": 0,
+              "count": 0,
+              "reserve": 0
+            },
+            {
+              "type": 2,
+              "trained": 0,
+              "merc": 0,
+              "deployed": 0,
+              "level": 1,
+              "skill": 0,
+              "count": 0,
+              "reserve": 0
+            }
+          ],
+          "day": 4,
+          "dayProgress": 5,
+          "forts": [
+            "fort1",
+            "fort2",
+            "fort3"
+          ],
+          "northForts": [],
+          "outposts": [
+            "north-relay-west"
+          ],
+          "connected": [
+            "north-relay-west"
+          ],
+          "events": [
+            "north-event-supply",
+            "north-event-cache"
+          ],
+          "retreat": "north-camp",
+          "mapSeconds": 365,
+          "battleSeconds": 153.76666666666992
+        }
+      }
+    ],
+    "lastBattle": {
+      "kind": "battle",
+      "id": "patrol1",
+      "seed": 86509,
+      "initialCap": 500,
+      "ratio": 1,
+      "playerCap": 500,
+      "enemyCap": 500,
+      "initialActive": [
+        18,
+        12
+      ],
+      "initialReserve": [
+        0,
+        0
+      ],
+      "result": "win",
+      "initial": [
+        18,
+        12
+      ],
+      "dead": [
+        2,
+        12
+      ],
+      "survivors": [
+        {
+          "type": 0,
+          "count": 16,
+          "merc": 0
+        }
+      ],
+      "seconds": 15.850000000000367,
+      "skillMode": "opening",
+      "rallyPoint": 0,
+      "actions": [],
+      "after": {
+        "stage": "north",
+        "region": "valley",
+        "position": {
+          "x": 514.2047026569762,
+          "y": 592.9682402055873
+        },
+        "gold": 50,
+        "food": 321,
+        "materials": 305,
+        "xp": 440,
+        "army": 16,
+        "armyRows": [
+          {
+            "type": 0,
+            "trained": 16,
+            "merc": 0,
+            "deployed": 16,
+            "level": 1,
+            "skill": 0,
+            "count": 16,
+            "reserve": 0
+          },
+          {
+            "type": 1,
+            "trained": 0,
+            "merc": 0,
+            "deployed": 0,
+            "level": 1,
+            "skill": 0,
+            "count": 0,
+            "reserve": 0
+          },
+          {
+            "type": 2,
+            "trained": 0,
+            "merc": 0,
+            "deployed": 0,
+            "level": 1,
+            "skill": 0,
+            "count": 0,
+            "reserve": 0
+          }
+        ],
+        "day": 4,
+        "dayProgress": 2.5,
+        "forts": [
+          "fort1",
+          "fort2",
+          "fort3"
+        ],
+        "northForts": [],
+        "outposts": [
+          "north-relay-west"
+        ],
+        "connected": [
+          "north-relay-west"
+        ],
+        "events": [
+          "north-event-supply",
+          "north-event-cache"
+        ],
+        "retreat": "north-camp",
+        "mapSeconds": 362.5,
+        "battleSeconds": 153.76666666666992
+      }
+    },
+    "final": {
+      "stage": "north",
+      "region": "valley",
+      "position": {
+        "x": 204.00913927586214,
+        "y": 803.690124353089
+      },
+      "gold": 0,
+      "food": 311,
+      "materials": 305,
+      "xp": 440,
+      "army": 21,
+      "armyRows": [
+        {
+          "type": 0,
+          "trained": 21,
+          "merc": 0,
+          "deployed": 21,
+          "level": 1,
+          "skill": 0,
+          "count": 21,
+          "reserve": 0
+        },
+        {
+          "type": 1,
+          "trained": 0,
+          "merc": 0,
+          "deployed": 0,
+          "level": 1,
+          "skill": 0,
+          "count": 0,
+          "reserve": 0
+        },
+        {
+          "type": 2,
+          "trained": 0,
+          "merc": 0,
+          "deployed": 0,
+          "level": 1,
+          "skill": 0,
+          "count": 0,
+          "reserve": 0
+        }
+      ],
+      "day": 4,
+      "dayProgress": 5,
+      "forts": [
+        "fort1",
+        "fort2",
+        "fort3"
+      ],
+      "northForts": [],
+      "outposts": [
+        "north-relay-west"
+      ],
+      "connected": [
+        "north-relay-west"
+      ],
+      "events": [
+        "north-event-supply",
+        "north-event-cache"
+      ],
+      "retreat": "north-camp",
+      "mapSeconds": 365,
+      "battleSeconds": 153.76666666666992
+    }
+  }
+}
