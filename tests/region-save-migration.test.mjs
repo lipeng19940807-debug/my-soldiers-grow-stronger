@@ -2,13 +2,16 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {fresh} from '../src/game.js';
 import {normalizeProfile} from '../src/profile.js';
-import {SaveStore,validate} from '../src/save.js';
+import {SaveStore as RealSaveStore,validate} from '../src/save.js';
+import {acquireSaveSession} from '../src/save-session.js';
+import {FakeLockManager,createTestSaveStore} from './helpers/save-session.mjs';
 import {beginEncounter} from '../src/expedition.js';
 import {restoreWithBackup} from '../src/expedition-restore.js';
 import {loadRegionProfile,importRegionProfile,exportRegionProfile,REGION_SAVE_PREFIX,LEGACY_SAVE_PREFIX} from '../src/region-save-migration.js';
 
 const prefix='migration-test.regions',legacyPrefix='migration-test.legacy';
-const options={prefix,legacyPrefix,normalize:normalizeProfile,validate,validateLegacy:p=>validate(p)&&(!p.expedition||p.expedition.version===1)};
+const SaveStore=await createTestSaveStore([prefix,REGION_SAVE_PREFIX]);
+const options={prefix,legacyPrefix,session:SaveStore.sessionFor(prefix),normalize:normalizeProfile,validate,validateLegacy:p=>validate(p)&&(!p.expedition||p.expedition.version===1)};
 class Memory {
  map=new Map();reads=[];writes=[];
  getItem(key){this.reads.push(key);return this.map.get(key)??null}
@@ -35,7 +38,7 @@ function blocked(result,code){assert.equal(result.ok,false);assert.equal(result.
 
 test('region migration defaults use a separate namespace',()=>{
  assert.equal(REGION_SAVE_PREFIX,'dadao.regions.save');assert.equal(LEGACY_SAVE_PREFIX,'dadao.save');
- const storage=new Memory(),r=loadRegionProfile(storage,{normalize:normalizeProfile,validate});
+ const storage=new Memory(),r=loadRegionProfile(storage,{session:SaveStore.sessionFor(REGION_SAVE_PREFIX),normalize:normalizeProfile,validate});
  assert.equal(r.ok,true,r.message);assert.equal(storage.map.has(REGION_SAVE_PREFIX+'.head'),true);assert.equal(storage.map.has(LEGACY_SAVE_PREFIX+'.head'),false);
 });
 
@@ -245,7 +248,7 @@ test('stale-tab import is rejected without merging or replacing another tab comm
 
 test('a store that reports success without actually committing cannot unlock gameplay',()=>{
  const storage=new Memory();
- const result=loadRegionProfile(storage,{...options,createStore(s,p){const store=new SaveStore(s,p);store.save=()=>true;return store}});
+ const result=loadRegionProfile(storage,{...options,createStore(s,p,settings){const store=new SaveStore(s,p,settings);store.save=()=>true;return store}});
  blocked(result,'commit-unverified');assert.equal(storage.getItem(prefix+'.head'),null);
 });
 
@@ -320,4 +323,102 @@ test('empty-legacy migration retry does not pick up an old tab created after the
 test('an aliased legacy namespace is rejected before reading or writing any data',()=>{
  const storage=new Memory(),result=loadRegionProfile(storage,{...options,prefix:legacyPrefix});
  assert.equal(result.ok,false);assert.equal(result.code,'invalid-options');assert.equal(storage.reads.length,0);assert.equal(storage.writes.length,0);
+});
+
+test('startup without a real session never writes or exposes fresh, legacy or current gameplay',()=>{
+ for(const kind of ['fresh','legacy','current']){
+  const storage=new Memory();
+  if(kind==='legacy')seed(storage,legacyPrefix,legacy());
+  if(kind==='current')seed(storage,prefix,normalizeProfile(legacy()),{slot:2});
+  const before=bytes(storage),writes=storage.writes.length,current=snapshot(storage,prefix);let normalized=false;
+  const result=loadRegionProfile(storage,{...options,session:undefined,normalize:p=>{normalized=true;return normalizeProfile(p)}});
+  blocked(result,'save-lock-unavailable');assert.equal(normalized,false);
+  assert.equal(bytes(storage),before);assert.equal(storage.writes.length,writes);
+  assert.deepEqual(result.rawBackup,{prefix,...current});
+ }
+});
+
+test('unsupported or denied Web Locks never fall back to unlocked migration',async()=>{
+ for(const locks of [null,{}, {request(){throw Error('denied')}}]){
+  const {storage}=legacyMemory(),before=bytes(storage),writes=storage.writes.length;
+  await assert.rejects(acquireSaveSession(prefix,{locks}),{code:'save-lock-unavailable'});
+  blocked(loadRegionProfile(storage,{...options,session:undefined}),'save-lock-unavailable');
+  assert.equal(bytes(storage),before);assert.equal(storage.writes.length,writes);
+ }
+});
+
+test('busy writer lock cannot migrate and closing the owner permits a later safe startup',async()=>{
+ const locks=new FakeLockManager(),session=await acquireSaveSession(prefix,{locks});
+ const {storage,p}=legacyMemory(),before=bytes(storage),writes=storage.writes.length;
+ try{
+  await assert.rejects(acquireSaveSession(prefix,{locks}),{code:'save-lock-busy'});
+  blocked(loadRegionProfile(storage,{...options,session:undefined}),'save-lock-unavailable');
+  assert.equal(bytes(storage),before);assert.equal(storage.writes.length,writes);assert.equal(session.active,true);
+ }finally{session.release()}
+ await new Promise(resolve=>setImmediate(resolve));
+ const next=await acquireSaveSession(prefix,{locks});
+ try{
+  const result=loadRegionProfile(storage,{...options,session:next});
+  assert.equal(result.ok,true,result.message);assert.equal(result.profile.gold,p.gold);assert.equal(result.migrated,true);
+ }finally{next.release()}
+});
+
+test('released, mismatched and forged sessions cannot create even a migration backup',async()=>{
+ const released=await acquireSaveSession(prefix,{locks:new FakeLockManager()});released.release();
+ const mismatched=await acquireSaveSession(prefix+'.other',{locks:new FakeLockManager()});
+ const forged={prefix,active:true,assertActive(){}};
+ try{
+  for(const [session,code] of [[released,'save-session-released'],[mismatched,'save-lock-mismatch'],[forged,'save-lock-unavailable']]){
+   const {storage}=legacyMemory(),before=bytes(storage),writes=storage.writes.length;
+   const result=loadRegionProfile(storage,{...options,session});blocked(result,code);
+   assert.equal(bytes(storage),before);assert.equal(storage.writes.length,writes);assert.equal(storage.getItem(prefix+'.migration-backup'),null);
+  }
+ }finally{mismatched.release()}
+});
+
+test('startup forwards the exact session to its injected store factory',()=>{
+ const storage=new Memory();let calls=0;
+ const result=loadRegionProfile(storage,{...options,createStore(s,p,settings){
+  calls++;assert.equal(s,storage);assert.equal(p,prefix);assert.deepEqual(settings,{session:options.session});
+  return new RealSaveStore(s,p,settings);
+ }});
+ assert.equal(calls,1);assert.equal(result.ok,true,result.message);assert.equal(result.store.session,options.session);
+});
+
+test('a lease released immediately before the migration backup prevents every write',async()=>{
+ const session=await acquireSaveSession(prefix,{locks:new FakeLockManager()});
+ const {storage}=legacyMemory(),before=bytes(storage),writes=storage.writes.length,get=storage.getItem.bind(storage);let backupReads=0;
+ storage.getItem=key=>{if(key===prefix+'.migration-backup'&&++backupReads===2)session.release();return get(key)};
+ try{
+  const result=loadRegionProfile(storage,{...options,session});blocked(result,'save-session-released');
+  assert.equal(bytes(storage),before);assert.equal(storage.writes.length,writes);assert.equal(result.rawBackup.prefix,legacyPrefix);
+ }finally{session.release()}
+});
+
+test('an unchanged supported profile is not playable if normalization releases its session',async()=>{
+ const session=await acquireSaveSession(prefix,{locks:new FakeLockManager()}),storage=new Memory();
+ seed(storage,prefix,normalizeProfile(legacy()));const before=bytes(storage),writes=storage.writes.length;
+ try{
+  const result=loadRegionProfile(storage,{...options,session,normalize:p=>{session.release();return p}});
+  blocked(result,'save-session-released');assert.equal(bytes(storage),before);assert.equal(storage.writes.length,writes);
+ }finally{session.release()}
+});
+
+test('released import sessions retain the exact raw journal without attempting a commit',async()=>{
+ const session=await acquireSaveSession(prefix,{locks:new FakeLockManager()}),storage=new Memory();
+ const start=loadRegionProfile(storage,{...options,session});assert.equal(start.ok,true,start.message);
+ session.release();const before=bytes(storage),writes=storage.writes.length,current=snapshot(storage,prefix);
+ const result=importRegionProfile(start.store,legacy(),options);
+ assert.equal(result.ok,false);assert.equal(result.code,'save-session-released');assert.equal(result.profile,undefined);
+ assert.equal(bytes(storage),before);assert.equal(storage.writes.length,writes);
+ assert.deepEqual(result.rawBackup.beforeImport,{...current,readErrors:[]});
+ assert.deepEqual({head:result.rawBackup.head,slots:result.rawBackup.slots},current);
+});
+
+test('read-only legacy three-slot access requires no lease and leaves all original bytes intact',()=>{
+ const {storage,p}=legacyMemory();storage.setItem(legacyPrefix+'.slot1',JSON.stringify({...p,revision:10}));storage.setItem(legacyPrefix+'.slot2','{broken');
+ const before=bytes(storage),writes=storage.writes.length,reader=new RealSaveStore(storage,legacyPrefix);
+ assert.deepEqual(reader.load(),p);assert.equal(bytes(storage),before);assert.equal(storage.writes.length,writes);
+ assert.equal(reader.save(p),false);assert.equal(reader.restore(p),false);assert.equal(bytes(storage),before);
+ assert.equal(storage.writes.length,writes);assert.deepEqual(JSON.parse(exportRegionProfile(p,{validate})),p);
 });

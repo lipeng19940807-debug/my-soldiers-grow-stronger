@@ -1,7 +1,9 @@
+import {createTestSaveStore} from './helpers/save-session.mjs';
+const SaveStore=await createTestSaveStore(['exp-test', 'reserve-test']);
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {fresh} from '../src/game.js';
-import {validate,SaveStore} from '../src/save.js';
+import {validate} from '../src/save.js';
 import {WORLD,defaultExpedition,normalizeExpeditionProfile,validateExpedition,armySummary,recruitTraining,recruitMerc,changeFormation,advanceWorld,interact,recoverSquad,beginEncounter,settleEncounter,EVENTS,FORTS,CAMP,resourceSummary,upgradeSkill} from '../src/expedition.js';
 const freshP=()=>normalizeExpeditionProfile(fresh());
 test('migration preserves legacy state and refuses future or corrupt state',()=>{const old=fresh(),p=normalizeExpeditionProfile(old);assert.equal(old.expedition,undefined);assert.equal(p.gold,old.gold);assert.ok(validateExpedition(p.expedition));assert.ok(validateExpedition(undefined));p.expedition.version=3;assert.throws(()=>normalizeExpeditionProfile(p));assert.equal(recruitTraining(p,0,1).ok,false);assert.equal(p.expedition.version,3)});

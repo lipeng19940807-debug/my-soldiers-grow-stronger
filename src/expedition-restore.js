@@ -7,6 +7,7 @@ export function restoreWithBackup(store,current,incoming){
  if(!validate(current)||!validate(incoming))throw Error('存档格式无效，未恢复');
  store.assertCurrent();
  const raw=JSON.stringify(current),key=store.prefix+'.before-cloud-restore';
+ store.assertWritable();
  store.storage.setItem(key,raw);
  if(store.read('.before-cloud-restore')!==raw)throw Error('恢复前本地备份未写入，未覆盖当前进度');
  const candidate=normalizeProfile(structuredClone(incoming));

@@ -1,10 +1,12 @@
+import {createTestSaveStore} from './helpers/save-session.mjs';
+const SaveStore=await createTestSaveStore(['test']);
 import test from 'node:test';import assert from 'node:assert/strict';
 import {fresh,Battle,UNITS,unitAvailable,reward,ATTACK_MOTIONS} from '../src/game.js';
 import {normalizeProfile} from '../src/profile.js';
 import {TREE_NODES,PLAYABLE_TREE_NODES,TREE_BY_ID} from '../src/tree-data.js';
 import {treeHas,treeStatus,transactTree,treeType,treeProgress,validateTree} from '../src/tree-progression.js';
 import {treeTick,treeDamage,treeHealingTarget,treeHealAmount,treeAfterHeal,TREE_UNITS} from '../src/tree-battle.js';
-import {SaveStore,validate} from '../src/save.js';
+import {validate} from '../src/save.js';
 export const rich=()=>({...normalizeProfile(fresh()),gold:100000,materials:100000,spirit:100000});
 export function all80(){let p=rich(),slot=0;for(const n of PLAYABLE_TREE_NODES){const result=transactTree(p,{id:n.id,kind:n.lane==='B'?'build':n.lane==='U'?'recruit':'research',slot:n.lane==='B'?slot++:undefined});assert.equal(result.ok,true,n.id+': '+result.reason);p=result.profile}return p}
 class Storage{map=new Map();fail=false;silent=false;getItem(k){return this.map.get(k)??null}setItem(k,v){if(this.fail)throw Object.assign(new Error('blocked'),{name:'QuotaExceededError'});if(!this.silent)this.map.set(k,v)}removeItem(k){this.map.delete(k)}}

@@ -70,6 +70,7 @@ function normalized(profile,{normalize,validate}){
  return profileCopy(candidate);
 }
 function verifiedCommit(store,candidate,validate,method='save'){
+ store.assertWritable();
  if(!store[method](candidate))throw fail('save-failed',store.status||'本地存档未提交，未进入游戏');
  try{
   const snapshot=journal(store.storage,store.prefix),saved=committed(snapshot);
@@ -96,19 +97,22 @@ function resultFailure(error,store,rawBackup){
  * Safe startup boundary. The caller must not enter gameplay unless ok is true.
  * normalize is injected and receives only a copy; validate accepts supported
  * complete profiles, while validateLegacy may restrict old-namespace input.
- * createStore(storage, prefix) is optional and defaults to the real SaveStore.
+ * session must be an active exclusive lease for prefix, including read-only
+ * startup, so a second tab never receives a playable profile it cannot save.
+ * createStore(storage, prefix, {session}) defaults to the real SaveStore.
  * No global localStorage is read. Failures never return a fresh/playable profile.
  * rawBackup on failure contains exact head/slot strings for an export-only UI.
  */
 export function loadRegionProfile(storage,options={}){
- const {prefix=REGION_SAVE_PREFIX,legacyPrefix=LEGACY_SAVE_PREFIX,createStore=(s,p)=>new SaveStore(s,p)}=options;
+ const {prefix=REGION_SAVE_PREFIX,legacyPrefix=LEGACY_SAVE_PREFIX,session,createStore=(s,p,o)=>new SaveStore(s,p,o)}=options;
  let store,rawBackup;
  try{
   optionsChecked(options);
   if(typeof prefix!=='string'||!prefix||typeof legacyPrefix!=='string'||!legacyPrefix||prefix===legacyPrefix)throw fail('invalid-options','新旧存档必须使用不同命名空间');
   const initial=journal(storage,prefix);
   rawBackup={prefix,...initial};
-  store=createStore(storage,prefix);
+  store=createStore(storage,prefix,{session});
+  store.assertWritable();
   // Prime SaveStore's stale-tab checks, but never expose its permissive fallback.
   const loaded=store.load();unchanged(storage,prefix,initial);
   if(present(initial)){
@@ -119,6 +123,7 @@ export function loadRegionProfile(storage,options={}){
    const candidate=normalized(current,options);
    unchanged(storage,prefix,initial);
    if(!equal(profileCopy(current),candidate))verifiedCommit(store,candidate,options.validate);
+   store.assertWritable();
    return {ok:true,profile:candidate,store,migrated:false,source:'regions',recovered:false};
   }
 
@@ -140,6 +145,7 @@ export function loadRegionProfile(storage,options={}){
    // A previous attempt's verified bytes are immutable, including an empty
    // legacy snapshot. Later old-tab writes are never automatically re-imported.
    if(read(storage,backupKey)!==null)throw fail('concurrent-change','其他页面已开始迁移，请刷新后重试');
+   store.assertWritable();
    try{storage.setItem(backupKey,backupRaw)}catch{throw fail('backup-write-failed','旧存档原始备份未写入，未迁移或进入游戏')}
    if(read(storage,backupKey)!==backupRaw)throw fail('backup-write-failed','旧存档原始备份读回不一致，未迁移或进入游戏');
   }

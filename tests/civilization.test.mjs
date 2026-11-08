@@ -1,3 +1,5 @@
+import {createTestSaveStore} from './helpers/save-session.mjs';
+const SaveStore=await createTestSaveStore(['test']);
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
@@ -5,7 +7,7 @@ import { readFileSync } from 'node:fs';
 import { Battle, fresh, reward, UNITS, unitAvailable } from '../src/game.js';
 import { normalizeProfile } from '../src/profile.js';
 import { CIVILIZATION_NODES, learnNode, nodeStatus, unlockedUnits } from '../src/progression.js';
-import { SaveStore, validate } from '../src/save.js';
+import {validate} from '../src/save.js';
 
 const expectedIds = [
   ...Array.from({ length: 20 }, (_, i) => 'P' + String(i + 1).padStart(2, '0')),

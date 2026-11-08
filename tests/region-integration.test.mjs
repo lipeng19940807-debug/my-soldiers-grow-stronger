@@ -1,5 +1,7 @@
+import {createTestSaveStore} from './helpers/save-session.mjs';
+const SaveStore=await createTestSaveStore(['isolated.region']);
 import test from 'node:test';import assert from 'node:assert/strict';
-import {fresh} from '../src/game.js';import {validate,SaveStore} from '../src/save.js';
+import {fresh} from '../src/game.js';import {validate} from '../src/save.js';
 import {NORTH,defaultNorth,validateNorth,northTarget,connectedOutposts} from '../src/region-north.js';
 import {normalizeExpeditionProfile,travelRegion,activeRegion,atSupply,armySummary,resourceSummary,interact,recruitTraining,recruitMerc,buildProduction,recoverSquad,beginEncounter,settleEncounter,advanceWorld,FORTS,CAMP,validateExpedition} from '../src/expedition.js';
 const ready=()=>{const p=normalizeExpeditionProfile(fresh());p.expedition.forts=FORTS.map(x=>x.id);p.expedition.player={x:FORTS[2].x,y:FORTS[2].y};return p};
