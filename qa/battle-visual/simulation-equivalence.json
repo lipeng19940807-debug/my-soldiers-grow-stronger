@@ -1,0 +1,510 @@
+{
+  "timestamp": "2026-11-08T02:56:56.829Z",
+  "results": [
+    {
+      "seed": 1,
+      "count": 30,
+      "summary": {
+        "result": "win",
+        "time": 25.31666666666651,
+        "active": [
+          9,
+          0
+        ],
+        "reserve": [
+          0,
+          0
+        ],
+        "dead": [
+          21,
+          30
+        ],
+        "initial": [
+          30,
+          30
+        ],
+        "survivors": [
+          {
+            "type": 20,
+            "count": 1,
+            "merc": 0
+          },
+          {
+            "type": 15,
+            "count": 1,
+            "merc": 0
+          },
+          {
+            "type": 24,
+            "count": 1,
+            "merc": 0
+          },
+          {
+            "type": 4,
+            "count": 1,
+            "merc": 0
+          },
+          {
+            "type": 3,
+            "count": 1,
+            "merc": 0
+          },
+          {
+            "type": 28,
+            "count": 1,
+            "merc": 0
+          },
+          {
+            "type": 13,
+            "count": 1,
+            "merc": 0
+          },
+          {
+            "type": 12,
+            "count": 1,
+            "merc": 0
+          },
+          {
+            "type": 7,
+            "count": 1,
+            "merc": 0
+          }
+        ]
+      }
+    },
+    {
+      "seed": 1,
+      "count": 500,
+      "summary": {
+        "result": "win",
+        "time": 20.816666666666766,
+        "active": [
+          78,
+          0
+        ],
+        "reserve": [
+          0,
+          0
+        ],
+        "dead": [
+          422,
+          500
+        ],
+        "initial": [
+          500,
+          500
+        ],
+        "survivors": [
+          {
+            "type": 19,
+            "count": 3,
+            "merc": 0
+          },
+          {
+            "type": 13,
+            "count": 4,
+            "merc": 0
+          },
+          {
+            "type": 2,
+            "count": 4,
+            "merc": 0
+          },
+          {
+            "type": 9,
+            "count": 3,
+            "merc": 0
+          },
+          {
+            "type": 20,
+            "count": 2,
+            "merc": 0
+          },
+          {
+            "type": 4,
+            "count": 5,
+            "merc": 0
+          },
+          {
+            "type": 16,
+            "count": 1,
+            "merc": 0
+          },
+          {
+            "type": 26,
+            "count": 6,
+            "merc": 0
+          },
+          {
+            "type": 6,
+            "count": 3,
+            "merc": 0
+          },
+          {
+            "type": 29,
+            "count": 2,
+            "merc": 0
+          },
+          {
+            "type": 7,
+            "count": 9,
+            "merc": 0
+          },
+          {
+            "type": 24,
+            "count": 10,
+            "merc": 0
+          },
+          {
+            "type": 25,
+            "count": 2,
+            "merc": 0
+          },
+          {
+            "type": 15,
+            "count": 4,
+            "merc": 0
+          },
+          {
+            "type": 23,
+            "count": 6,
+            "merc": 0
+          },
+          {
+            "type": 1,
+            "count": 4,
+            "merc": 0
+          },
+          {
+            "type": 17,
+            "count": 4,
+            "merc": 0
+          },
+          {
+            "type": 12,
+            "count": 5,
+            "merc": 0
+          },
+          {
+            "type": 28,
+            "count": 1,
+            "merc": 0
+          }
+        ]
+      }
+    },
+    {
+      "seed": 7319,
+      "count": 30,
+      "summary": {
+        "result": "lose",
+        "time": 25.183333333333184,
+        "active": [
+          0,
+          9
+        ],
+        "reserve": [
+          0,
+          0
+        ],
+        "dead": [
+          30,
+          21
+        ],
+        "initial": [
+          30,
+          30
+        ],
+        "survivors": []
+      }
+    },
+    {
+      "seed": 7319,
+      "count": 500,
+      "summary": {
+        "result": "win",
+        "time": 19.300000000000185,
+        "active": [
+          80,
+          0
+        ],
+        "reserve": [
+          0,
+          0
+        ],
+        "dead": [
+          420,
+          500
+        ],
+        "initial": [
+          500,
+          500
+        ],
+        "survivors": [
+          {
+            "type": 11,
+            "count": 1,
+            "merc": 0
+          },
+          {
+            "type": 16,
+            "count": 7,
+            "merc": 0
+          },
+          {
+            "type": 7,
+            "count": 6,
+            "merc": 0
+          },
+          {
+            "type": 2,
+            "count": 5,
+            "merc": 0
+          },
+          {
+            "type": 9,
+            "count": 6,
+            "merc": 0
+          },
+          {
+            "type": 20,
+            "count": 4,
+            "merc": 0
+          },
+          {
+            "type": 15,
+            "count": 5,
+            "merc": 0
+          },
+          {
+            "type": 24,
+            "count": 9,
+            "merc": 0
+          },
+          {
+            "type": 12,
+            "count": 7,
+            "merc": 0
+          },
+          {
+            "type": 19,
+            "count": 4,
+            "merc": 0
+          },
+          {
+            "type": 26,
+            "count": 8,
+            "merc": 0
+          },
+          {
+            "type": 4,
+            "count": 4,
+            "merc": 0
+          },
+          {
+            "type": 23,
+            "count": 6,
+            "merc": 0
+          },
+          {
+            "type": 1,
+            "count": 3,
+            "merc": 0
+          },
+          {
+            "type": 29,
+            "count": 2,
+            "merc": 0
+          },
+          {
+            "type": 6,
+            "count": 1,
+            "merc": 0
+          },
+          {
+            "type": 13,
+            "count": 2,
+            "merc": 0
+          }
+        ]
+      }
+    },
+    {
+      "seed": 7320,
+      "count": 30,
+      "summary": {
+        "result": "win",
+        "time": 24.949999999999864,
+        "active": [
+          10,
+          0
+        ],
+        "reserve": [
+          0,
+          0
+        ],
+        "dead": [
+          20,
+          30
+        ],
+        "initial": [
+          30,
+          30
+        ],
+        "survivors": [
+          {
+            "type": 15,
+            "count": 1,
+            "merc": 0
+          },
+          {
+            "type": 25,
+            "count": 1,
+            "merc": 0
+          },
+          {
+            "type": 13,
+            "count": 1,
+            "merc": 0
+          },
+          {
+            "type": 7,
+            "count": 1,
+            "merc": 0
+          },
+          {
+            "type": 3,
+            "count": 1,
+            "merc": 0
+          },
+          {
+            "type": 4,
+            "count": 1,
+            "merc": 0
+          },
+          {
+            "type": 1,
+            "count": 1,
+            "merc": 0
+          },
+          {
+            "type": 28,
+            "count": 1,
+            "merc": 0
+          },
+          {
+            "type": 12,
+            "count": 1,
+            "merc": 0
+          },
+          {
+            "type": 24,
+            "count": 1,
+            "merc": 0
+          }
+        ]
+      }
+    },
+    {
+      "seed": 7320,
+      "count": 500,
+      "summary": {
+        "result": "win",
+        "time": 26.283333333333122,
+        "active": [
+          29,
+          0
+        ],
+        "reserve": [
+          0,
+          0
+        ],
+        "dead": [
+          471,
+          500
+        ],
+        "initial": [
+          500,
+          500
+        ],
+        "survivors": [
+          {
+            "type": 6,
+            "count": 1,
+            "merc": 0
+          },
+          {
+            "type": 1,
+            "count": 2,
+            "merc": 0
+          },
+          {
+            "type": 23,
+            "count": 2,
+            "merc": 0
+          },
+          {
+            "type": 24,
+            "count": 5,
+            "merc": 0
+          },
+          {
+            "type": 17,
+            "count": 2,
+            "merc": 0
+          },
+          {
+            "type": 12,
+            "count": 3,
+            "merc": 0
+          },
+          {
+            "type": 9,
+            "count": 1,
+            "merc": 0
+          },
+          {
+            "type": 7,
+            "count": 2,
+            "merc": 0
+          },
+          {
+            "type": 13,
+            "count": 1,
+            "merc": 0
+          },
+          {
+            "type": 4,
+            "count": 1,
+            "merc": 0
+          },
+          {
+            "type": 15,
+            "count": 3,
+            "merc": 0
+          },
+          {
+            "type": 25,
+            "count": 1,
+            "merc": 0
+          },
+          {
+            "type": 26,
+            "count": 1,
+            "merc": 0
+          },
+          {
+            "type": 29,
+            "count": 3,
+            "merc": 0
+          },
+          {
+            "type": 28,
+            "count": 1,
+            "merc": 0
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,3 +1,4 @@
+import {drawAttack} from './field-attack-visuals.js';
 import {treeHas} from './tree-progression.js';
 import {TREE_ART_FRAMES} from './tree-art-frames.js';
 import {asset} from './expedition-assets.js';
@@ -27,7 +28,8 @@ export function drawField(canvas,battle){
  // Project units once in screen space instead of 1000 save/translate/scale/restore stacks.
  c.setTransform(dpr,0,0,dpr,0,0);
  const sw=battle.units.length>250?18:battle.units.length>100?30:42,drawW=sw*scaleX,drawH=drawW*1.2;
- for(const u of battle.units){if(u.hp<=0)continue;const pose=u.walking?(Math.floor(battle.time*6+u.id)%2):0,x=ox+u.x*scaleX,y=oy+u.y*scaleY;c.drawImage(troop(u.side,u.kind,pose,u.type),Math.round(x-drawW/2),Math.round(y-drawH*.6),drawW,drawH);if(u.flash>0)ellipse(c,x,y,8*scaleX,8*scaleY,'#fff2bfa0');if(u.boost>0){c.strokeStyle='#b48b36';c.lineWidth=1;c.beginPath();c.arc(x,y,11*scaleX,0,Math.PI*2);c.stroke()}if(u.hp<u.maxHp*.5){c.fillStyle='#74422c';c.fillRect(x-7*scaleX,y+14*scaleY,14*scaleX,2);c.fillStyle='#c97943';c.fillRect(x-7*scaleX,y+14*scaleY,14*scaleX*Math.max(0,u.hp/u.maxHp),2)}}
+ for(const u of battle.units){if(u.hp<=0)continue;const pose=u.walking?(Math.floor(battle.time*6+u.id)%2):0,x=ox+u.x*scaleX,y=oy+u.y*scaleY;const attackAge=battle.time-(u.lastAttack??-99),recoil=attackAge>=0&&attackAge<.16?Math.sin(attackAge/.16*Math.PI)*2:0,dir=u.attackTarget?Math.sign(u.attackTarget.x-u.x):1;c.drawImage(troop(u.side,u.kind,pose,u.type),Math.round(x-drawW/2-dir*recoil),Math.round(y-drawH*.6),drawW,drawH);if(u.flash>0)ellipse(c,x,y,8*scaleX,8*scaleY,'#fff2bfa0');if(u.boost>0){c.strokeStyle='#b48b36';c.lineWidth=1;c.beginPath();c.arc(x,y,11*scaleX,0,Math.PI*2);c.stroke()}if(u.hp<u.maxHp*.5){c.fillStyle='#74422c';c.fillRect(x-7*scaleX,y+14*scaleY,14*scaleX,2);c.fillStyle='#c97943';c.fillRect(x-7*scaleX,y+14*scaleY,14*scaleX*Math.max(0,u.hp/u.maxHp),2)}}
+ for(const e of battle.effects)if(e.kind==='attack')drawAttack(c,e,{scaleX,scaleY,ox,oy});
  c.setTransform(dpr*scaleX,0,0,dpr*scaleY,dpr*ox,dpr*oy);
  for(const e of battle.effects){if(e.kind==='shot')line(c,[[e.x,e.y],[e.tx,e.ty]],e.side?'#a54c3980':'#3e657b80',2);else if(e.kind==='hit'){line(c,[[(e.tx??e.x)-6,(e.ty??e.y)-6],[(e.tx??e.x)+6,(e.ty??e.y)+6]],'#edc06e',3)}else if(e.kind==='heal'){c.fillStyle='#69874e';c.fillRect(e.x-2,e.y-10,4,20);c.fillRect(e.x-10,e.y-2,20,4)}}
  if(battle.rally){const {x,y}=battle.rally;c.strokeStyle=BLUE;c.lineWidth=3;c.setLineDash([6,6]);c.beginPath();c.ellipse(x,y,32,20,0,0,Math.PI*2);c.stroke();c.setLineDash([]);line(c,[[x,y],[x,y-70]],INK,3);c.fillStyle=BLUE;c.beginPath();c.moveTo(x,y-70);c.lineTo(x+40,y-60);c.lineTo(x,y-45);c.fill()}

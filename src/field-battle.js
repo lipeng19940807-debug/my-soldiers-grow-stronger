@@ -1,3 +1,4 @@
+import {attackVisual} from './field-attack-visuals.js';
 import {UNITS,rank} from './game.js';
 import {spiritHealingAmount} from './field-healing.js';
 import {treeStats,treeGuard,treeDamage,treeTick,treeHealingTarget,treeHealAmount,treeAfterHeal} from './tree-battle.js';
@@ -91,7 +92,7 @@ export class FieldBattle {
   for(const u of this.units){if(u.hp<=0)continue;u.clock-=dt;u.flash=Math.max(0,u.flash-dt);u.boost=Math.max(0,u.boost-dt);u.stagger=Math.max(0,u.stagger-dt);u.tactic=u.boost>0?'charge':this.covers.some(c=>c.hp>0&&dist(u,c)<85)?'cover':'advance';if(u.stagger>0){u.walking=false;continue}if(this.support(u))continue;if(u.ammo===0){u.range=20;u.ranged=false;u.kind='melee'}let t=this.byId?.get(u.targetId);if(t?.hp<=0)t=null;const d=t?dist(u,t):Infinity;
    const demolition=([9].includes(u.type)||UNITS[u.type].treeRole==='hammer')&&this.covers.find(c=>c.hp>0&&c.owner!==u.side&&c.material!=='stone'&&dist(u,c)<55);
    if(demolition&&u.clock<=0){demolition.hp=Math.max(0,demolition.hp-u.atk*1.7);u.clock=u.rate;u.walking=false;this.event('hit',u);continue}
-   if(t&&d<=u.range){u.walking=false;if(u.clock<=0){this.hit(u,t);if(u.type===7)for(const v of this.units)if(v!==t&&v.side!==u.side&&v.hp>0&&dist(v,t)<65)this.hit(u,v,.45);if(u.ammo>0)u.ammo--;u.clock=u.rate;if(this.effects.length<75)this.effects.push({kind:u.ranged?'shot':'hit',x:u.x,y:u.y,tx:t.x,ty:t.y,side:u.side,life:.18});}continue}
+   if(t&&d<=u.range){u.walking=false;if(u.clock<=0){this.hit(u,t);if(u.type===7)for(const v of this.units)if(v!==t&&v.side!==u.side&&v.hp>0&&dist(v,t)<65)this.hit(u,v,.45);if(u.ammo>0)u.ammo--;u.clock=u.rate;u.lastAttack=this.time;u.attackTarget={x:t.x,y:t.y};if(this.effects.length<75)this.effects.push(attackVisual(u,t));}continue}
    let goal=t||this.centers?.[1-u.side]||{x:u.side?150:1450,y:450};if(!u.side&&this.rally&&!t)goal=this.rally;if(u.escortUntil>this.time){const ally=this.byId?.get(u.escortId);if(ally?.hp>0)goal=ally}if(u.waypoint){if(dist(u,u.waypoint)<22)u.waypoint=null;else goal=u.waypoint}
    if(this.terrain==='bridge'&&((u.x<770&&goal.x>800)||(u.x>830&&goal.x<800))&&(u.y<360||u.y>540))goal={x:u.x<800?745:855,y:450+(u.id%7-3)*14};
    const dx=goal.x-u.x,dy=goal.y-u.y,len=Math.hypot(dx,dy);if(len>2){u.walking=true;const speed=u.speed*(u.escortUntil>this.time?1.6:1)*(u.boost>0?1.2:1)*(this.terrain==='forest'&&u.y<300?.75:1);const step=Math.min(speed*dt,Math.max(0,len-(t?u.range*.85:0)));let nx=u.x+dx/len*step,ny=u.y+dy/len*step;if(this.terrain==='bridge'&&nx>770&&nx<830)ny=limit(ny,355,545);u.x=limit(nx,40,1560);u.y=limit(ny,50,850)}
