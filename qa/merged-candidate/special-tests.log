@@ -1,0 +1,33 @@
+✔ 120 active seconds at 60Hz make one day, five days exactly five settlements (1722.271416ms)
+✔ clock rounds remaining upward and progress represents elapsed fraction (0.210334ms)
+✔ prediction equals actual clamped normal settlement (0.507125ms)
+✔ prediction equals actual clamped zero settlement (0.222333ms)
+✔ prediction equals actual clamped shortage settlement (0.205542ms)
+✔ prediction equals actual clamped cap settlement (0.194167ms)
+✔ inactive and encounter freeze world time (0.645583ms)
+✔ pause causes have explicit descriptions (0.148833ms)
+✔ real UI RAF standing and overview advance, menus/pause/help/background freeze with no jump (52.114375ms)
+✔ repeat help close preserves operations and bar, updates prediction after settlement (13.887417ms)
+✔ saved progress survives normalization (0.243834ms)
+✔ cross-region travel preserves remaining time and north settles the shared day (1.079333ms)
+✔ actual deployment, battle and result views freeze day time (14.239334ms)
+✔ end today grants exactly one settlement and refuses an outstanding encounter (26.733458ms)
+✔ end today advances patrol danger and stops before reward when caught (0.358875ms)
+✔ end today confirmation cancels safely and detached confirm cannot settle twice (31.391584ms)
+✔ end today save failure locks repeated actions; retry saves once without second reward (31.315583ms)
+✔ actual event and receipt dialogs freeze clock and resume at same remaining value (26.036417ms)
+✔ camp toast is hidden throughout end-day confirmation (4.129291ms)
+✔ bounded slots increase density without scaling original patrol power (2.12925ms)
+✔ exact old save migration preserves pending fights, dead patrols and resources; no reroll on reload (1.931708ms)
+✔ scout victory has small bounded reward, cooldown survives reload, and duplicate receipts fail (29.990875ms)
+✔ camp cannot be captured, no active time means no farming, and resource consumption remains daily (26.467833ms)
+✔ north scouts renew with finite cooldown, stay away from player, and owning forts suppress them permanently (1.63525ms)
+✔ 32 seeds preserve deterministic bounded spawns, JSON resume and combat stats from trusted config (8.771334ms)
+ℹ tests 25
+ℹ suites 0
+ℹ pass 25
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1977.276667

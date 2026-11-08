@@ -1,0 +1,20 @@
+{
+  "device": "Mac Studio, Node v24.11.1",
+  "scope": "CPU model only, camp safe position, six patrol slots; no phone/browser-GPU claim",
+  "results": [
+    {
+      "region": "valley",
+      "runs": 30,
+      "p50ms": 22.64854200000002,
+      "p95ms": 25.15016700000001,
+      "maxms": 28.803790999999997
+    },
+    {
+      "region": "north",
+      "runs": 30,
+      "p50ms": 64.31595900000002,
+      "p95ms": 72.34799999999996,
+      "maxms": 76.97283400000015
+    }
+  ]
+}

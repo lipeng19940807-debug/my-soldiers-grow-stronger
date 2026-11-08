@@ -1,0 +1,78 @@
+{
+  "runtime": "v24.11.1",
+  "platform": "darwin",
+  "scope": "Node world simulation only. 60 active seconds, no browser paint, mobile thermal or TapTap validation. 10Hz pacing moves 15 world pixels per update; 60Hz moves 2.5 pixels. Faster rendering alone cannot interpolate old 10Hz positions.",
+  "referenceParent60Hz": {
+    "p50ms": 0.025,
+    "p95ms": 0.039,
+    "maxms": 0.51
+  },
+  "results": [
+    {
+      "hz": 10,
+      "scenario": "exploring",
+      "discovered": false,
+      "steps": 600,
+      "p50ms": 0.0467,
+      "p95ms": 0.0774,
+      "maxms": 0.7376,
+      "cpuMsPerSimulatedSecond": 0.538,
+      "nominalMovementPixelsPerStep": 15
+    },
+    {
+      "hz": 10,
+      "scenario": "full-fog",
+      "discovered": true,
+      "steps": 600,
+      "p50ms": 0.0771,
+      "p95ms": 0.1002,
+      "maxms": 0.207,
+      "cpuMsPerSimulatedSecond": 0.809,
+      "nominalMovementPixelsPerStep": 15
+    },
+    {
+      "hz": 10,
+      "scenario": "rock-route",
+      "discovered": false,
+      "steps": 600,
+      "p50ms": 0.0484,
+      "p95ms": 0.0714,
+      "maxms": 0.2939,
+      "cpuMsPerSimulatedSecond": 0.525,
+      "nominalMovementPixelsPerStep": 15
+    },
+    {
+      "hz": 60,
+      "scenario": "exploring",
+      "discovered": false,
+      "steps": 3600,
+      "p50ms": 0.047,
+      "p95ms": 0.0615,
+      "maxms": 0.1857,
+      "cpuMsPerSimulatedSecond": 2.938,
+      "nominalMovementPixelsPerStep": 2.5
+    },
+    {
+      "hz": 60,
+      "scenario": "full-fog",
+      "discovered": true,
+      "steps": 3600,
+      "p50ms": 0.073,
+      "p95ms": 0.0955,
+      "maxms": 0.2093,
+      "cpuMsPerSimulatedSecond": 4.619,
+      "nominalMovementPixelsPerStep": 2.5
+    },
+    {
+      "hz": 60,
+      "scenario": "rock-route",
+      "discovered": false,
+      "steps": 3600,
+      "p50ms": 0.0477,
+      "p95ms": 0.0595,
+      "maxms": 0.2108,
+      "cpuMsPerSimulatedSecond": 2.934,
+      "nominalMovementPixelsPerStep": 2.5
+    }
+  ]
+}
