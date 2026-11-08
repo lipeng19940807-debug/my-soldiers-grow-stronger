@@ -15,8 +15,11 @@ export function fieldAbility(type){
  return roles[role]||['近战突击','远程投石','护盾吸收部分远程伤害，耐久可耗尽','灵力穿透一半掩体减伤','高速远程连射','对远程兵伤害提高 35%','优先治疗附近受伤友军','攻击溅射附近敌军','每两次命中造成短暂硬直','重击敌方木掩体','架矛减轻冲锋伤害','携带 4 支投矛，用尽后近战','远程持续压制','快速远程射击'][type]||'按兵种基础属性作战';
 }
 export class FieldBattle {
- constructor({player=[],enemy=[],initialCap=200,terrain='plain',seed=1,profile=null}={}){
+ constructor({player=[],enemy=[],initialCap=500,playerCap,enemyCap,terrain='plain',seed=1,profile=null}={}){
   this.width=1600;this.height=900;this.seed=seed>>>0;this.terrain=terrain;this.initialCap=limit(Math.floor(initialCap)||200,1,500);this.phase='deploy';this.result=null;this.time=0;this.units=[];this.effects=[];this.covers=[];this.reserves=[[],[]];this.dead=[0,0];this.original=[[],[]];this.initial=[0,0];this.rally=null;this.cooldowns={rally:0,heal:0};this.nextId=1;this.aiClock=0;this.reinforceClock=0;this.lastDamage=0;this.profile=profile||{};this.research=civilizationLearned(this.profile);this.unitDefinitions=UNITS;
+  // Explicit side limits override the legacy shared cap; neither side borrows the other's limit.
+  this.playerCap=playerCap==null?this.initialCap:limit(Math.floor(playerCap)||1,1,500);
+  this.enemyCap=enemyCap==null?this.initialCap:limit(Math.floor(enemyCap)||1,1,500);
   for(const [side,rows]of [player,enemy].entries()){
    let total=0;
    for(const row of rows){if(!Number.isInteger(row.type)||!UNITS[row.type])continue;const count=limit(Math.floor(row.count)||0,0,1000-total),level=limit(Math.floor(row.level)||1,1,80);this.original[side].push({type:row.type,count,level,merc:Math.min(count,row.merc||0)});for(let i=0;i<count;i++)this.reserves[side].push({type:row.type,level,skill:row.skill||0,merc:i<(row.merc||0)});total+=count;if(total>=1000)break}
@@ -27,13 +30,14 @@ export class FieldBattle {
  }
  random(){this.seed=(Math.imul(this.seed,1664525)+1013904223)>>>0;return this.seed/4294967296}
  fill(side){
+  const cap=side?this.enemyCap:this.playerCap;
   let n=this.units.filter(u=>u.side===side&&u.hp>0).length;
-  while(n<this.initialCap&&this.reserves[side].length){
+  while(n<cap&&this.reserves[side].length){
    const row=this.reserves[side].shift(),base=UNITS[row.type],nodes=side?new Set():this.research;
    const c=side?base:treeStats(this.profile,base,civilizationStats(base,row.type,nodes));
    const upgradeIndex=base.upgrade??(row.type<3?row.type:row.type===3||row.type===6?1:row.type===4||row.type===7?2:0);
    const legacy=side?1:1+(this.profile.upgrades?.[upgradeIndex]||0)*.14+expeditionCommanderBonus(this.profile);
-   const scale=(1+(row.level-1)*.09)*legacy,slot=n++,rows=Math.min(22,Math.max(6,Math.ceil(Math.sqrt(Math.min(this.initialCap,this.initial[side]))))),col=Math.floor(slot/rows),r=slot%rows,spacing=Math.min(2.4,Math.max(1,Math.sqrt(100/Math.max(1,Math.min(this.initialCap,this.initial[side])))));
+   const scale=(1+(row.level-1)*.09)*legacy,slot=n++,rows=Math.min(22,Math.max(6,Math.ceil(Math.sqrt(Math.min(cap,this.initial[side]))))),col=Math.floor(slot/rows),r=slot%rows,spacing=Math.min(2.4,Math.max(1,Math.sqrt(100/Math.max(1,Math.min(cap,this.initial[side])))));
    const guard=row.type===2?100*(nodes.has('P06')?1.12:1)+(nodes.has('S15')?18:0):treeGuard(base,side?{}:this.profile);
    this.units.push({id:this.nextId++,...row,side,x:side?1430-col*16*spacing:170+col*16*spacing,y:450+(r-(rows-1)/2)*28*spacing,hp:c.hp*scale,maxHp:c.hp*scale,atk:c.atk*scale*(1+(row.skill||0)*.05),range:c.range>60?Math.min(240,c.range*.7):Math.max(19,c.range*.58),speed:Math.max(35,c.speed*.58),rate:c.rate,clock:this.random()*.7,targetId:null,flash:0,boost:0,kind:c.range>60?'ranged':guard>0?'shield':'melee',guard,guardMax:guard,ammo:row.type===11?4:null,stagger:0,walking:false,tactic:'advance',ranged:c.range>60});
   }

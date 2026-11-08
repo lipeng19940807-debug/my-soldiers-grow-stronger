@@ -1,0 +1,2026 @@
+{
+  "created": "2026-11-08T00:29:56.654Z",
+  "wallSeconds": 19.937613416,
+  "initialSeedOnlyFixture": true,
+  "assumptions": [
+    "Current fresh() fixes expedition seed at 7319; seeds 7320..7328 are initial-seed-only sensitivity fixtures, not naturally generated new save seeds.",
+    "Initial resources/army/positions unchanged; all later changes through actual game transactions, walking and battles.",
+    "Two pre-existing strategies only; ratios .75 and 1 use same strategy, skill policy, training and upgrade logic. No new strategy search.",
+    "Valley merchants are traded with only when affordable; otherwise choose leave, a general budget guard used in all runs."
+  ],
+  "summaries": [
+    {
+      "strategy": "combat",
+      "ratio": 0.75,
+      "runs": 10,
+      "wins": 0,
+      "firstFailures": {
+        "north-pass": 9,
+        "north-relay-west": 1
+      },
+      "winnerSurvivors": [],
+      "winnerMinSurvivors": null,
+      "winnerMaxSurvivors": null
+    },
+    {
+      "strategy": "combat",
+      "ratio": 1,
+      "runs": 10,
+      "wins": 10,
+      "firstFailures": {},
+      "winnerSurvivors": [
+        {
+          "seed": 7319,
+          "survivors": 164
+        },
+        {
+          "seed": 7320,
+          "survivors": 140
+        },
+        {
+          "seed": 7321,
+          "survivors": 182
+        },
+        {
+          "seed": 7322,
+          "survivors": 159
+        },
+        {
+          "seed": 7323,
+          "survivors": 153
+        },
+        {
+          "seed": 7324,
+          "survivors": 152
+        },
+        {
+          "seed": 7325,
+          "survivors": 139
+        },
+        {
+          "seed": 7326,
+          "survivors": 162
+        },
+        {
+          "seed": 7327,
+          "survivors": 188
+        },
+        {
+          "seed": 7328,
+          "survivors": 154
+        }
+      ],
+      "winnerMinSurvivors": 139,
+      "winnerMaxSurvivors": 188
+    },
+    {
+      "strategy": "mixed",
+      "ratio": 0.75,
+      "runs": 10,
+      "wins": 0,
+      "firstFailures": {
+        "north-pass": 9,
+        "north-relay-west": 1
+      },
+      "winnerSurvivors": [],
+      "winnerMinSurvivors": null,
+      "winnerMaxSurvivors": null
+    },
+    {
+      "strategy": "mixed",
+      "ratio": 1,
+      "runs": 10,
+      "wins": 3,
+      "firstFailures": {
+        "north-watch": 6,
+        "north-citadel": 1
+      },
+      "winnerSurvivors": [
+        {
+          "seed": 7319,
+          "survivors": 35
+        },
+        {
+          "seed": 7321,
+          "survivors": 27
+        },
+        {
+          "seed": 7327,
+          "survivors": 50
+        }
+      ],
+      "winnerMinSurvivors": 27,
+      "winnerMaxSurvivors": 50
+    }
+  ],
+  "rows": [
+    {
+      "seed": 7319,
+      "strategy": "combat",
+      "ratio": 0.75,
+      "seedOrigin": "initial-seed-only sensitivity fixture",
+      "ok": false,
+      "firstFailure": "north-pass",
+      "failedRegion": "north",
+      "entry": {
+        "army": 59,
+        "gold": 300,
+        "food": 214
+      },
+      "wind": {
+        "result": "lose",
+        "army": 81,
+        "enemy": 105,
+        "playerDead": 81,
+        "enemyDead": 82
+      },
+      "lastFight": {
+        "id": "north-pass",
+        "result": "lose",
+        "seed": 78590,
+        "initial": [
+          81,
+          105
+        ],
+        "dead": [
+          81,
+          82
+        ]
+      },
+      "final": {
+        "army": 0,
+        "gold": 0,
+        "food": 334,
+        "mainLevel": 5,
+        "mapSeconds": 62.75,
+        "battleSeconds": 155.90000000000154
+      },
+      "sourceHashes": {
+        "expedition.js": "1f32785cb8fb44f39d072d3aa954839e818c0eec08c93907dbe8fce835ad40da",
+        "region-north.js": "cc656104a85d7b0b43c1a16a475cf942676a8d0454f5213d24888fd75dc6fc37",
+        "field-battle.js": "6c520b8fe2f690af791ecd7fea3792a73b8d1ffec15d4678631bcaded4b4a9c8",
+        "expedition-ui.js": "ef2904117ad945554fd60c8856e99dbb1ed8a7612d79e24b47b840be97ac6554"
+      }
+    },
+    {
+      "seed": 7319,
+      "strategy": "combat",
+      "ratio": 1,
+      "seedOrigin": "initial-seed-only sensitivity fixture",
+      "ok": true,
+      "firstFailure": null,
+      "failedRegion": null,
+      "entry": {
+        "army": 68,
+        "gold": 300,
+        "food": 214
+      },
+      "wind": {
+        "result": "win",
+        "army": 98,
+        "enemy": 105,
+        "playerDead": 45,
+        "enemyDead": 105
+      },
+      "lastFight": {
+        "id": "north-citadel",
+        "result": "win",
+        "seed": 134023,
+        "initial": [
+          221,
+          180
+        ],
+        "dead": [
+          57,
+          180
+        ]
+      },
+      "final": {
+        "army": 164,
+        "gold": 4905,
+        "food": 981,
+        "mainLevel": 14,
+        "mapSeconds": 82.5,
+        "battleSeconds": 247.35000000000392
+      },
+      "sourceHashes": {
+        "expedition.js": "1f32785cb8fb44f39d072d3aa954839e818c0eec08c93907dbe8fce835ad40da",
+        "region-north.js": "cc656104a85d7b0b43c1a16a475cf942676a8d0454f5213d24888fd75dc6fc37",
+        "field-battle.js": "6c520b8fe2f690af791ecd7fea3792a73b8d1ffec15d4678631bcaded4b4a9c8",
+        "expedition-ui.js": "ef2904117ad945554fd60c8856e99dbb1ed8a7612d79e24b47b840be97ac6554"
+      }
+    },
+    {
+      "seed": 7319,
+      "strategy": "mixed",
+      "ratio": 0.75,
+      "seedOrigin": "initial-seed-only sensitivity fixture",
+      "ok": false,
+      "firstFailure": "north-pass",
+      "failedRegion": "north",
+      "entry": {
+        "army": 59,
+        "gold": 300,
+        "food": 214
+      },
+      "wind": {
+        "result": "lose",
+        "army": 81,
+        "enemy": 105,
+        "playerDead": 81,
+        "enemyDead": 82
+      },
+      "lastFight": {
+        "id": "north-pass",
+        "result": "lose",
+        "seed": 78590,
+        "initial": [
+          81,
+          105
+        ],
+        "dead": [
+          81,
+          82
+        ]
+      },
+      "final": {
+        "army": 0,
+        "gold": 0,
+        "food": 334,
+        "mainLevel": 5,
+        "mapSeconds": 62.75,
+        "battleSeconds": 155.90000000000154
+      },
+      "sourceHashes": {
+        "expedition.js": "1f32785cb8fb44f39d072d3aa954839e818c0eec08c93907dbe8fce835ad40da",
+        "region-north.js": "cc656104a85d7b0b43c1a16a475cf942676a8d0454f5213d24888fd75dc6fc37",
+        "field-battle.js": "6c520b8fe2f690af791ecd7fea3792a73b8d1ffec15d4678631bcaded4b4a9c8",
+        "expedition-ui.js": "ef2904117ad945554fd60c8856e99dbb1ed8a7612d79e24b47b840be97ac6554"
+      }
+    },
+    {
+      "seed": 7319,
+      "strategy": "mixed",
+      "ratio": 1,
+      "seedOrigin": "initial-seed-only sensitivity fixture",
+      "ok": true,
+      "firstFailure": null,
+      "failedRegion": null,
+      "entry": {
+        "army": 68,
+        "gold": 300,
+        "food": 214
+      },
+      "wind": {
+        "result": "win",
+        "army": 98,
+        "enemy": 105,
+        "playerDead": 45,
+        "enemyDead": 105
+      },
+      "lastFight": {
+        "id": "north-citadel",
+        "result": "win",
+        "seed": 118185,
+        "initial": [
+          135,
+          180
+        ],
+        "dead": [
+          100,
+          180
+        ]
+      },
+      "final": {
+        "army": 35,
+        "gold": 4200,
+        "food": 861,
+        "mainLevel": 13,
+        "mapSeconds": 79,
+        "battleSeconds": 231.88333333333603
+      },
+      "sourceHashes": {
+        "expedition.js": "1f32785cb8fb44f39d072d3aa954839e818c0eec08c93907dbe8fce835ad40da",
+        "region-north.js": "cc656104a85d7b0b43c1a16a475cf942676a8d0454f5213d24888fd75dc6fc37",
+        "field-battle.js": "6c520b8fe2f690af791ecd7fea3792a73b8d1ffec15d4678631bcaded4b4a9c8",
+        "expedition-ui.js": "ef2904117ad945554fd60c8856e99dbb1ed8a7612d79e24b47b840be97ac6554"
+      }
+    },
+    {
+      "seed": 7320,
+      "strategy": "combat",
+      "ratio": 0.75,
+      "seedOrigin": "initial-seed-only sensitivity fixture",
+      "ok": false,
+      "firstFailure": "north-pass",
+      "failedRegion": "north",
+      "entry": {
+        "army": 43,
+        "gold": 300,
+        "food": 250
+      },
+      "wind": {
+        "result": "lose",
+        "army": 53,
+        "enemy": 105,
+        "playerDead": 53,
+        "enemyDead": 46
+      },
+      "lastFight": {
+        "id": "north-pass",
+        "result": "lose",
+        "seed": 70672,
+        "initial": [
+          53,
+          105
+        ],
+        "dead": [
+          53,
+          46
+        ]
+      },
+      "final": {
+        "army": 0,
+        "gold": 0,
+        "food": 370,
+        "mainLevel": 5,
+        "mapSeconds": 62.75,
+        "battleSeconds": 147.18333333333422
+      },
+      "sourceHashes": {
+        "expedition.js": "1f32785cb8fb44f39d072d3aa954839e818c0eec08c93907dbe8fce835ad40da",
+        "region-north.js": "cc656104a85d7b0b43c1a16a475cf942676a8d0454f5213d24888fd75dc6fc37",
+        "field-battle.js": "6c520b8fe2f690af791ecd7fea3792a73b8d1ffec15d4678631bcaded4b4a9c8",
+        "expedition-ui.js": "ef2904117ad945554fd60c8856e99dbb1ed8a7612d79e24b47b840be97ac6554"
+      }
+    },
+    {
+      "seed": 7320,
+      "strategy": "combat",
+      "ratio": 1,
+      "seedOrigin": "initial-seed-only sensitivity fixture",
+      "ok": true,
+      "firstFailure": null,
+      "failedRegion": null,
+      "entry": {
+        "army": 62,
+        "gold": 300,
+        "food": 250
+      },
+      "wind": {
+        "result": "win",
+        "army": 92,
+        "enemy": 105,
+        "playerDead": 55,
+        "enemyDead": 105
+      },
+      "lastFight": {
+        "id": "north-citadel",
+        "result": "win",
+        "seed": 126105,
+        "initial": [
+          201,
+          180
+        ],
+        "dead": [
+          61,
+          180
+        ]
+      },
+      "final": {
+        "army": 140,
+        "gold": 4905,
+        "food": 1017,
+        "mainLevel": 14,
+        "mapSeconds": 82.5,
+        "battleSeconds": 240.4666666666703
+      },
+      "sourceHashes": {
+        "expedition.js": "1f32785cb8fb44f39d072d3aa954839e818c0eec08c93907dbe8fce835ad40da",
+        "region-north.js": "cc656104a85d7b0b43c1a16a475cf942676a8d0454f5213d24888fd75dc6fc37",
+        "field-battle.js": "6c520b8fe2f690af791ecd7fea3792a73b8d1ffec15d4678631bcaded4b4a9c8",
+        "expedition-ui.js": "ef2904117ad945554fd60c8856e99dbb1ed8a7612d79e24b47b840be97ac6554"
+      }
+    },
+    {
+      "seed": 7320,
+      "strategy": "mixed",
+      "ratio": 0.75,
+      "seedOrigin": "initial-seed-only sensitivity fixture",
+      "ok": false,
+      "firstFailure": "north-pass",
+      "failedRegion": "north",
+      "entry": {
+        "army": 43,
+        "gold": 300,
+        "food": 250
+      },
+      "wind": {
+        "result": "lose",
+        "army": 53,
+        "enemy": 105,
+        "playerDead": 53,
+        "enemyDead": 46
+      },
+      "lastFight": {
+        "id": "north-pass",
+        "result": "lose",
+        "seed": 70672,
+        "initial": [
+          53,
+          105
+        ],
+        "dead": [
+          53,
+          46
+        ]
+      },
+      "final": {
+        "army": 0,
+        "gold": 0,
+        "food": 370,
+        "mainLevel": 5,
+        "mapSeconds": 62.75,
+        "battleSeconds": 147.18333333333422
+      },
+      "sourceHashes": {
+        "expedition.js": "1f32785cb8fb44f39d072d3aa954839e818c0eec08c93907dbe8fce835ad40da",
+        "region-north.js": "cc656104a85d7b0b43c1a16a475cf942676a8d0454f5213d24888fd75dc6fc37",
+        "field-battle.js": "6c520b8fe2f690af791ecd7fea3792a73b8d1ffec15d4678631bcaded4b4a9c8",
+        "expedition-ui.js": "ef2904117ad945554fd60c8856e99dbb1ed8a7612d79e24b47b840be97ac6554"
+      }
+    },
+    {
+      "seed": 7320,
+      "strategy": "mixed",
+      "ratio": 1,
+      "seedOrigin": "initial-seed-only sensitivity fixture",
+      "ok": false,
+      "firstFailure": "north-watch",
+      "failedRegion": "north",
+      "entry": {
+        "army": 62,
+        "gold": 300,
+        "food": 250
+      },
+      "wind": {
+        "result": "win",
+        "army": 92,
+        "enemy": 105,
+        "playerDead": 55,
+        "enemyDead": 105
+      },
+      "lastFight": {
+        "id": "north-watch",
+        "result": "lose",
+        "seed": 94429,
+        "initial": [
+          97,
+          175
+        ],
+        "dead": [
+          97,
+          119
+        ]
+      },
+      "final": {
+        "army": 0,
+        "gold": 5,
+        "food": 494,
+        "mainLevel": 10,
+        "mapSeconds": 73.5,
+        "battleSeconds": 180.15000000000236
+      },
+      "sourceHashes": {
+        "expedition.js": "1f32785cb8fb44f39d072d3aa954839e818c0eec08c93907dbe8fce835ad40da",
+        "region-north.js": "cc656104a85d7b0b43c1a16a475cf942676a8d0454f5213d24888fd75dc6fc37",
+        "field-battle.js": "6c520b8fe2f690af791ecd7fea3792a73b8d1ffec15d4678631bcaded4b4a9c8",
+        "expedition-ui.js": "ef2904117ad945554fd60c8856e99dbb1ed8a7612d79e24b47b840be97ac6554"
+      }
+    },
+    {
+      "seed": 7321,
+      "strategy": "combat",
+      "ratio": 0.75,
+      "seedOrigin": "initial-seed-only sensitivity fixture",
+      "ok": false,
+      "firstFailure": "north-pass",
+      "failedRegion": "north",
+      "entry": {
+        "army": 54,
+        "gold": 305,
+        "food": 188
+      },
+      "wind": {
+        "result": "lose",
+        "army": 77,
+        "enemy": 105,
+        "playerDead": 77,
+        "enemyDead": 62
+      },
+      "lastFight": {
+        "id": "north-pass",
+        "result": "lose",
+        "seed": 78592,
+        "initial": [
+          77,
+          105
+        ],
+        "dead": [
+          77,
+          62
+        ]
+      },
+      "final": {
+        "army": 0,
+        "gold": 5,
+        "food": 308,
+        "mainLevel": 5,
+        "mapSeconds": 62.75,
+        "battleSeconds": 150.3833333333353
+      },
+      "sourceHashes": {
+        "expedition.js": "1f32785cb8fb44f39d072d3aa954839e818c0eec08c93907dbe8fce835ad40da",
+        "region-north.js": "cc656104a85d7b0b43c1a16a475cf942676a8d0454f5213d24888fd75dc6fc37",
+        "field-battle.js": "6c520b8fe2f690af791ecd7fea3792a73b8d1ffec15d4678631bcaded4b4a9c8",
+        "expedition-ui.js": "ef2904117ad945554fd60c8856e99dbb1ed8a7612d79e24b47b840be97ac6554"
+      }
+    },
+    {
+      "seed": 7321,
+      "strategy": "combat",
+      "ratio": 1,
+      "seedOrigin": "initial-seed-only sensitivity fixture",
+      "ok": true,
+      "firstFailure": null,
+      "failedRegion": null,
+      "entry": {
+        "army": 69,
+        "gold": 305,
+        "food": 188
+      },
+      "wind": {
+        "result": "win",
+        "army": 99,
+        "enemy": 105,
+        "playerDead": 42,
+        "enemyDead": 105
+      },
+      "lastFight": {
+        "id": "north-citadel",
+        "result": "win",
+        "seed": 134025,
+        "initial": [
+          235,
+          180
+        ],
+        "dead": [
+          53,
+          180
+        ]
+      },
+      "final": {
+        "army": 182,
+        "gold": 4900,
+        "food": 953,
+        "mainLevel": 14,
+        "mapSeconds": 82.5,
+        "battleSeconds": 239.6333333333375
+      },
+      "sourceHashes": {
+        "expedition.js": "1f32785cb8fb44f39d072d3aa954839e818c0eec08c93907dbe8fce835ad40da",
+        "region-north.js": "cc656104a85d7b0b43c1a16a475cf942676a8d0454f5213d24888fd75dc6fc37",
+        "field-battle.js": "6c520b8fe2f690af791ecd7fea3792a73b8d1ffec15d4678631bcaded4b4a9c8",
+        "expedition-ui.js": "ef2904117ad945554fd60c8856e99dbb1ed8a7612d79e24b47b840be97ac6554"
+      }
+    },
+    {
+      "seed": 7321,
+      "strategy": "mixed",
+      "ratio": 0.75,
+      "seedOrigin": "initial-seed-only sensitivity fixture",
+      "ok": false,
+      "firstFailure": "north-pass",
+      "failedRegion": "north",
+      "entry": {
+        "army": 54,
+        "gold": 305,
+        "food": 188
+      },
+      "wind": {
+        "result": "lose",
+        "army": 77,
+        "enemy": 105,
+        "playerDead": 77,
+        "enemyDead": 62
+      },
+      "lastFight": {
+        "id": "north-pass",
+        "result": "lose",
+        "seed": 78592,
+        "initial": [
+          77,
+          105
+        ],
+        "dead": [
+          77,
+          62
+        ]
+      },
+      "final": {
+        "army": 0,
+        "gold": 5,
+        "food": 308,
+        "mainLevel": 5,
+        "mapSeconds": 62.75,
+        "battleSeconds": 150.3833333333353
+      },
+      "sourceHashes": {
+        "expedition.js": "1f32785cb8fb44f39d072d3aa954839e818c0eec08c93907dbe8fce835ad40da",
+        "region-north.js": "cc656104a85d7b0b43c1a16a475cf942676a8d0454f5213d24888fd75dc6fc37",
+        "field-battle.js": "6c520b8fe2f690af791ecd7fea3792a73b8d1ffec15d4678631bcaded4b4a9c8",
+        "expedition-ui.js": "ef2904117ad945554fd60c8856e99dbb1ed8a7612d79e24b47b840be97ac6554"
+      }
+    },
+    {
+      "seed": 7321,
+      "strategy": "mixed",
+      "ratio": 1,
+      "seedOrigin": "initial-seed-only sensitivity fixture",
+      "ok": true,
+      "firstFailure": null,
+      "failedRegion": null,
+      "entry": {
+        "army": 69,
+        "gold": 305,
+        "food": 188
+      },
+      "wind": {
+        "result": "win",
+        "army": 99,
+        "enemy": 105,
+        "playerDead": 42,
+        "enemyDead": 105
+      },
+      "lastFight": {
+        "id": "north-citadel",
+        "result": "win",
+        "seed": 118187,
+        "initial": [
+          135,
+          180
+        ],
+        "dead": [
+          108,
+          180
+        ]
+      },
+      "final": {
+        "army": 27,
+        "gold": 4205,
+        "food": 835,
+        "mainLevel": 13,
+        "mapSeconds": 79,
+        "battleSeconds": 229.88333333333614
+      },
+      "sourceHashes": {
+        "expedition.js": "1f32785cb8fb44f39d072d3aa954839e818c0eec08c93907dbe8fce835ad40da",
+        "region-north.js": "cc656104a85d7b0b43c1a16a475cf942676a8d0454f5213d24888fd75dc6fc37",
+        "field-battle.js": "6c520b8fe2f690af791ecd7fea3792a73b8d1ffec15d4678631bcaded4b4a9c8",
+        "expedition-ui.js": "ef2904117ad945554fd60c8856e99dbb1ed8a7612d79e24b47b840be97ac6554"
+      }
+    },
+    {
+      "seed": 7322,
+      "strategy": "combat",
+      "ratio": 0.75,
+      "seedOrigin": "initial-seed-only sensitivity fixture",
+      "ok": false,
+      "firstFailure": "north-pass",
+      "failedRegion": "north",
+      "entry": {
+        "army": 48,
+        "gold": 305,
+        "food": 232
+      },
+      "wind": {
+        "result": "lose",
+        "army": 57,
+        "enemy": 105,
+        "playerDead": 57,
+        "enemyDead": 48
+      },
+      "lastFight": {
+        "id": "north-pass",
+        "result": "lose",
+        "seed": 78593,
+        "initial": [
+          57,
+          105
+        ],
+        "dead": [
+          57,
+          48
+        ]
+      },
+      "final": {
+        "army": 0,
+        "gold": 5,
+        "food": 352,
+        "mainLevel": 5,
+        "mapSeconds": 62.75,
+        "battleSeconds": 157.8333333333346
+      },
+      "sourceHashes": {
+        "expedition.js": "1f32785cb8fb44f39d072d3aa954839e818c0eec08c93907dbe8fce835ad40da",
+        "region-north.js": "cc656104a85d7b0b43c1a16a475cf942676a8d0454f5213d24888fd75dc6fc37",
+        "field-battle.js": "6c520b8fe2f690af791ecd7fea3792a73b8d1ffec15d4678631bcaded4b4a9c8",
+        "expedition-ui.js": "ef2904117ad945554fd60c8856e99dbb1ed8a7612d79e24b47b840be97ac6554"
+      }
+    },
+    {
+      "seed": 7322,
+      "strategy": "combat",
+      "ratio": 1,
+      "seedOrigin": "initial-seed-only sensitivity fixture",
+      "ok": true,
+      "firstFailure": null,
+      "failedRegion": null,
+      "entry": {
+        "army": 65,
+        "gold": 305,
+        "food": 232
+      },
+      "wind": {
+        "result": "win",
+        "army": 94,
+        "enemy": 105,
+        "playerDead": 50,
+        "enemyDead": 105
+      },
+      "lastFight": {
+        "id": "north-citadel",
+        "result": "win",
+        "seed": 134026,
+        "initial": [
+          217,
+          180
+        ],
+        "dead": [
+          58,
+          180
+        ]
+      },
+      "final": {
+        "army": 159,
+        "gold": 4900,
+        "food": 997,
+        "mainLevel": 14,
+        "mapSeconds": 82.5,
+        "battleSeconds": 250.90000000000393
+      },
+      "sourceHashes": {
+        "expedition.js": "1f32785cb8fb44f39d072d3aa954839e818c0eec08c93907dbe8fce835ad40da",
+        "region-north.js": "cc656104a85d7b0b43c1a16a475cf942676a8d0454f5213d24888fd75dc6fc37",
+        "field-battle.js": "6c520b8fe2f690af791ecd7fea3792a73b8d1ffec15d4678631bcaded4b4a9c8",
+        "expedition-ui.js": "ef2904117ad945554fd60c8856e99dbb1ed8a7612d79e24b47b840be97ac6554"
+      }
+    },
+    {
+      "seed": 7322,
+      "strategy": "mixed",
+      "ratio": 0.75,
+      "seedOrigin": "initial-seed-only sensitivity fixture",
+      "ok": false,
+      "firstFailure": "north-pass",
+      "failedRegion": "north",
+      "entry": {
+        "army": 48,
+        "gold": 305,
+        "food": 232
+      },
+      "wind": {
+        "result": "lose",
+        "army": 57,
+        "enemy": 105,
+        "playerDead": 57,
+        "enemyDead": 48
+      },
+      "lastFight": {
+        "id": "north-pass",
+        "result": "lose",
+        "seed": 78593,
+        "initial": [
+          57,
+          105
+        ],
+        "dead": [
+          57,
+          48
+        ]
+      },
+      "final": {
+        "army": 0,
+        "gold": 5,
+        "food": 352,
+        "mainLevel": 5,
+        "mapSeconds": 62.75,
+        "battleSeconds": 157.8333333333346
+      },
+      "sourceHashes": {
+        "expedition.js": "1f32785cb8fb44f39d072d3aa954839e818c0eec08c93907dbe8fce835ad40da",
+        "region-north.js": "cc656104a85d7b0b43c1a16a475cf942676a8d0454f5213d24888fd75dc6fc37",
+        "field-battle.js": "6c520b8fe2f690af791ecd7fea3792a73b8d1ffec15d4678631bcaded4b4a9c8",
+        "expedition-ui.js": "ef2904117ad945554fd60c8856e99dbb1ed8a7612d79e24b47b840be97ac6554"
+      }
+    },
+    {
+      "seed": 7322,
+      "strategy": "mixed",
+      "ratio": 1,
+      "seedOrigin": "initial-seed-only sensitivity fixture",
+      "ok": false,
+      "firstFailure": "north-citadel",
+      "failedRegion": "north",
+      "entry": {
+        "army": 65,
+        "gold": 305,
+        "food": 232
+      },
+      "wind": {
+        "result": "win",
+        "army": 94,
+        "enemy": 105,
+        "playerDead": 50,
+        "enemyDead": 105
+      },
+      "lastFight": {
+        "id": "north-citadel",
+        "result": "lose",
+        "seed": 118188,
+        "initial": [
+          120,
+          180
+        ],
+        "dead": [
+          120,
+          140
+        ]
+      },
+      "final": {
+        "army": 0,
+        "gold": 5,
+        "food": 519,
+        "mainLevel": 13,
+        "mapSeconds": 79,
+        "battleSeconds": 240.45000000000258
+      },
+      "sourceHashes": {
+        "expedition.js": "1f32785cb8fb44f39d072d3aa954839e818c0eec08c93907dbe8fce835ad40da",
+        "region-north.js": "cc656104a85d7b0b43c1a16a475cf942676a8d0454f5213d24888fd75dc6fc37",
+        "field-battle.js": "6c520b8fe2f690af791ecd7fea3792a73b8d1ffec15d4678631bcaded4b4a9c8",
+        "expedition-ui.js": "ef2904117ad945554fd60c8856e99dbb1ed8a7612d79e24b47b840be97ac6554"
+      }
+    },
+    {
+      "seed": 7323,
+      "strategy": "combat",
+      "ratio": 0.75,
+      "seedOrigin": "initial-seed-only sensitivity fixture",
+      "ok": false,
+      "firstFailure": "north-pass",
+      "failedRegion": "north",
+      "entry": {
+        "army": 61,
+        "gold": 300,
+        "food": 214
+      },
+      "wind": {
+        "result": "lose",
+        "army": 86,
+        "enemy": 105,
+        "playerDead": 86,
+        "enemyDead": 81
+      },
+      "lastFight": {
+        "id": "north-pass",
+        "result": "lose",
+        "seed": 78594,
+        "initial": [
+          86,
+          105
+        ],
+        "dead": [
+          86,
+          81
+        ]
+      },
+      "final": {
+        "army": 0,
+        "gold": 0,
+        "food": 334,
+        "mainLevel": 5,
+        "mapSeconds": 62.75,
+        "battleSeconds": 152.3000000000018
+      },
+      "sourceHashes": {
+        "expedition.js": "1f32785cb8fb44f39d072d3aa954839e818c0eec08c93907dbe8fce835ad40da",
+        "region-north.js": "cc656104a85d7b0b43c1a16a475cf942676a8d0454f5213d24888fd75dc6fc37",
+        "field-battle.js": "6c520b8fe2f690af791ecd7fea3792a73b8d1ffec15d4678631bcaded4b4a9c8",
+        "expedition-ui.js": "ef2904117ad945554fd60c8856e99dbb1ed8a7612d79e24b47b840be97ac6554"
+      }
+    },
+    {
+      "seed": 7323,
+      "strategy": "combat",
+      "ratio": 1,
+      "seedOrigin": "initial-seed-only sensitivity fixture",
+      "ok": true,
+      "firstFailure": null,
+      "failedRegion": null,
+      "entry": {
+        "army": 68,
+        "gold": 300,
+        "food": 214
+      },
+      "wind": {
+        "result": "win",
+        "army": 98,
+        "enemy": 105,
+        "playerDead": 49,
+        "enemyDead": 105
+      },
+      "lastFight": {
+        "id": "north-citadel",
+        "result": "win",
+        "seed": 134027,
+        "initial": [
+          214,
+          180
+        ],
+        "dead": [
+          61,
+          180
+        ]
+      },
+      "final": {
+        "army": 153,
+        "gold": 4905,
+        "food": 981,
+        "mainLevel": 14,
+        "mapSeconds": 82.5,
+        "battleSeconds": 248.71666666667068
+      },
+      "sourceHashes": {
+        "expedition.js": "1f32785cb8fb44f39d072d3aa954839e818c0eec08c93907dbe8fce835ad40da",
+        "region-north.js": "cc656104a85d7b0b43c1a16a475cf942676a8d0454f5213d24888fd75dc6fc37",
+        "field-battle.js": "6c520b8fe2f690af791ecd7fea3792a73b8d1ffec15d4678631bcaded4b4a9c8",
+        "expedition-ui.js": "ef2904117ad945554fd60c8856e99dbb1ed8a7612d79e24b47b840be97ac6554"
+      }
+    },
+    {
+      "seed": 7323,
+      "strategy": "mixed",
+      "ratio": 0.75,
+      "seedOrigin": "initial-seed-only sensitivity fixture",
+      "ok": false,
+      "firstFailure": "north-pass",
+      "failedRegion": "north",
+      "entry": {
+        "army": 61,
+        "gold": 300,
+        "food": 214
+      },
+      "wind": {
+        "result": "lose",
+        "army": 86,
+        "enemy": 105,
+        "playerDead": 86,
+        "enemyDead": 81
+      },
+      "lastFight": {
+        "id": "north-pass",
+        "result": "lose",
+        "seed": 78594,
+        "initial": [
+          86,
+          105
+        ],
+        "dead": [
+          86,
+          81
+        ]
+      },
+      "final": {
+        "army": 0,
+        "gold": 0,
+        "food": 334,
+        "mainLevel": 5,
+        "mapSeconds": 62.75,
+        "battleSeconds": 152.3000000000018
+      },
+      "sourceHashes": {
+        "expedition.js": "1f32785cb8fb44f39d072d3aa954839e818c0eec08c93907dbe8fce835ad40da",
+        "region-north.js": "cc656104a85d7b0b43c1a16a475cf942676a8d0454f5213d24888fd75dc6fc37",
+        "field-battle.js": "6c520b8fe2f690af791ecd7fea3792a73b8d1ffec15d4678631bcaded4b4a9c8",
+        "expedition-ui.js": "ef2904117ad945554fd60c8856e99dbb1ed8a7612d79e24b47b840be97ac6554"
+      }
+    },
+    {
+      "seed": 7323,
+      "strategy": "mixed",
+      "ratio": 1,
+      "seedOrigin": "initial-seed-only sensitivity fixture",
+      "ok": false,
+      "firstFailure": "north-watch",
+      "failedRegion": "north",
+      "entry": {
+        "army": 68,
+        "gold": 300,
+        "food": 214
+      },
+      "wind": {
+        "result": "win",
+        "army": 98,
+        "enemy": 105,
+        "playerDead": 49,
+        "enemyDead": 105
+      },
+      "lastFight": {
+        "id": "north-watch",
+        "result": "lose",
+        "seed": 102351,
+        "initial": [
+          111,
+          175
+        ],
+        "dead": [
+          111,
+          148
+        ]
+      },
+      "final": {
+        "army": 0,
+        "gold": 5,
+        "food": 458,
+        "mainLevel": 10,
+        "mapSeconds": 73.5,
+        "battleSeconds": 191.6500000000024
+      },
+      "sourceHashes": {
+        "expedition.js": "1f32785cb8fb44f39d072d3aa954839e818c0eec08c93907dbe8fce835ad40da",
+        "region-north.js": "cc656104a85d7b0b43c1a16a475cf942676a8d0454f5213d24888fd75dc6fc37",
+        "field-battle.js": "6c520b8fe2f690af791ecd7fea3792a73b8d1ffec15d4678631bcaded4b4a9c8",
+        "expedition-ui.js": "ef2904117ad945554fd60c8856e99dbb1ed8a7612d79e24b47b840be97ac6554"
+      }
+    },
+    {
+      "seed": 7324,
+      "strategy": "combat",
+      "ratio": 0.75,
+      "seedOrigin": "initial-seed-only sensitivity fixture",
+      "ok": false,
+      "firstFailure": "north-relay-west",
+      "failedRegion": "north",
+      "entry": {
+        "army": 39,
+        "gold": 300,
+        "food": 250
+      },
+      "wind": null,
+      "lastFight": {
+        "id": "north-relay-west",
+        "result": "lose",
+        "seed": 62757,
+        "initial": [
+          48,
+          60
+        ],
+        "dead": [
+          48,
+          53
+        ]
+      },
+      "final": {
+        "army": 0,
+        "gold": 60,
+        "food": 312,
+        "mainLevel": 4,
+        "mapSeconds": 49.5,
+        "battleSeconds": 126.76666666666753
+      },
+      "sourceHashes": {
+        "expedition.js": "1f32785cb8fb44f39d072d3aa954839e818c0eec08c93907dbe8fce835ad40da",
+        "region-north.js": "cc656104a85d7b0b43c1a16a475cf942676a8d0454f5213d24888fd75dc6fc37",
+        "field-battle.js": "6c520b8fe2f690af791ecd7fea3792a73b8d1ffec15d4678631bcaded4b4a9c8",
+        "expedition-ui.js": "ef2904117ad945554fd60c8856e99dbb1ed8a7612d79e24b47b840be97ac6554"
+      }
+    },
+    {
+      "seed": 7324,
+      "strategy": "combat",
+      "ratio": 1,
+      "seedOrigin": "initial-seed-only sensitivity fixture",
+      "ok": true,
+      "firstFailure": null,
+      "failedRegion": null,
+      "entry": {
+        "army": 62,
+        "gold": 300,
+        "food": 250
+      },
+      "wind": {
+        "result": "win",
+        "army": 91,
+        "enemy": 105,
+        "playerDead": 53,
+        "enemyDead": 105
+      },
+      "lastFight": {
+        "id": "north-citadel",
+        "result": "win",
+        "seed": 126109,
+        "initial": [
+          205,
+          180
+        ],
+        "dead": [
+          53,
+          180
+        ]
+      },
+      "final": {
+        "army": 152,
+        "gold": 4905,
+        "food": 1017,
+        "mainLevel": 14,
+        "mapSeconds": 82.5,
+        "battleSeconds": 244.51666666667046
+      },
+      "sourceHashes": {
+        "expedition.js": "1f32785cb8fb44f39d072d3aa954839e818c0eec08c93907dbe8fce835ad40da",
+        "region-north.js": "cc656104a85d7b0b43c1a16a475cf942676a8d0454f5213d24888fd75dc6fc37",
+        "field-battle.js": "6c520b8fe2f690af791ecd7fea3792a73b8d1ffec15d4678631bcaded4b4a9c8",
+        "expedition-ui.js": "ef2904117ad945554fd60c8856e99dbb1ed8a7612d79e24b47b840be97ac6554"
+      }
+    },
+    {
+      "seed": 7324,
+      "strategy": "mixed",
+      "ratio": 0.75,
+      "seedOrigin": "initial-seed-only sensitivity fixture",
+      "ok": false,
+      "firstFailure": "north-relay-west",
+      "failedRegion": "north",
+      "entry": {
+        "army": 39,
+        "gold": 300,
+        "food": 250
+      },
+      "wind": null,
+      "lastFight": {
+        "id": "north-relay-west",
+        "result": "lose",
+        "seed": 62757,
+        "initial": [
+          48,
+          60
+        ],
+        "dead": [
+          48,
+          53
+        ]
+      },
+      "final": {
+        "army": 0,
+        "gold": 60,
+        "food": 312,
+        "mainLevel": 4,
+        "mapSeconds": 49.5,
+        "battleSeconds": 126.76666666666753
+      },
+      "sourceHashes": {
+        "expedition.js": "1f32785cb8fb44f39d072d3aa954839e818c0eec08c93907dbe8fce835ad40da",
+        "region-north.js": "cc656104a85d7b0b43c1a16a475cf942676a8d0454f5213d24888fd75dc6fc37",
+        "field-battle.js": "6c520b8fe2f690af791ecd7fea3792a73b8d1ffec15d4678631bcaded4b4a9c8",
+        "expedition-ui.js": "ef2904117ad945554fd60c8856e99dbb1ed8a7612d79e24b47b840be97ac6554"
+      }
+    },
+    {
+      "seed": 7324,
+      "strategy": "mixed",
+      "ratio": 1,
+      "seedOrigin": "initial-seed-only sensitivity fixture",
+      "ok": false,
+      "firstFailure": "north-watch",
+      "failedRegion": "north",
+      "entry": {
+        "army": 62,
+        "gold": 300,
+        "food": 250
+      },
+      "wind": {
+        "result": "win",
+        "army": 91,
+        "enemy": 105,
+        "playerDead": 53,
+        "enemyDead": 105
+      },
+      "lastFight": {
+        "id": "north-watch",
+        "result": "lose",
+        "seed": 94433,
+        "initial": [
+          95,
+          175
+        ],
+        "dead": [
+          95,
+          111
+        ]
+      },
+      "final": {
+        "army": 0,
+        "gold": 5,
+        "food": 494,
+        "mainLevel": 10,
+        "mapSeconds": 73.5,
+        "battleSeconds": 180.88333333333588
+      },
+      "sourceHashes": {
+        "expedition.js": "1f32785cb8fb44f39d072d3aa954839e818c0eec08c93907dbe8fce835ad40da",
+        "region-north.js": "cc656104a85d7b0b43c1a16a475cf942676a8d0454f5213d24888fd75dc6fc37",
+        "field-battle.js": "6c520b8fe2f690af791ecd7fea3792a73b8d1ffec15d4678631bcaded4b4a9c8",
+        "expedition-ui.js": "ef2904117ad945554fd60c8856e99dbb1ed8a7612d79e24b47b840be97ac6554"
+      }
+    },
+    {
+      "seed": 7325,
+      "strategy": "combat",
+      "ratio": 0.75,
+      "seedOrigin": "initial-seed-only sensitivity fixture",
+      "ok": false,
+      "firstFailure": "north-pass",
+      "failedRegion": "north",
+      "entry": {
+        "army": 53,
+        "gold": 305,
+        "food": 188
+      },
+      "wind": {
+        "result": "lose",
+        "army": 75,
+        "enemy": 105,
+        "playerDead": 75,
+        "enemyDead": 62
+      },
+      "lastFight": {
+        "id": "north-pass",
+        "result": "lose",
+        "seed": 78596,
+        "initial": [
+          75,
+          105
+        ],
+        "dead": [
+          75,
+          62
+        ]
+      },
+      "final": {
+        "army": 0,
+        "gold": 5,
+        "food": 308,
+        "mainLevel": 5,
+        "mapSeconds": 62.75,
+        "battleSeconds": 149.5833333333351
+      },
+      "sourceHashes": {
+        "expedition.js": "1f32785cb8fb44f39d072d3aa954839e818c0eec08c93907dbe8fce835ad40da",
+        "region-north.js": "cc656104a85d7b0b43c1a16a475cf942676a8d0454f5213d24888fd75dc6fc37",
+        "field-battle.js": "6c520b8fe2f690af791ecd7fea3792a73b8d1ffec15d4678631bcaded4b4a9c8",
+        "expedition-ui.js": "ef2904117ad945554fd60c8856e99dbb1ed8a7612d79e24b47b840be97ac6554"
+      }
+    },
+    {
+      "seed": 7325,
+      "strategy": "combat",
+      "ratio": 1,
+      "seedOrigin": "initial-seed-only sensitivity fixture",
+      "ok": true,
+      "firstFailure": null,
+      "failedRegion": null,
+      "entry": {
+        "army": 59,
+        "gold": 305,
+        "food": 188
+      },
+      "wind": {
+        "result": "win",
+        "army": 87,
+        "enemy": 105,
+        "playerDead": 42,
+        "enemyDead": 105
+      },
+      "lastFight": {
+        "id": "north-citadel",
+        "result": "win",
+        "seed": 134029,
+        "initial": [
+          201,
+          180
+        ],
+        "dead": [
+          62,
+          180
+        ]
+      },
+      "final": {
+        "army": 139,
+        "gold": 4900,
+        "food": 953,
+        "mainLevel": 14,
+        "mapSeconds": 82.5,
+        "battleSeconds": 258.63333333333736
+      },
+      "sourceHashes": {
+        "expedition.js": "1f32785cb8fb44f39d072d3aa954839e818c0eec08c93907dbe8fce835ad40da",
+        "region-north.js": "cc656104a85d7b0b43c1a16a475cf942676a8d0454f5213d24888fd75dc6fc37",
+        "field-battle.js": "6c520b8fe2f690af791ecd7fea3792a73b8d1ffec15d4678631bcaded4b4a9c8",
+        "expedition-ui.js": "ef2904117ad945554fd60c8856e99dbb1ed8a7612d79e24b47b840be97ac6554"
+      }
+    },
+    {
+      "seed": 7325,
+      "strategy": "mixed",
+      "ratio": 0.75,
+      "seedOrigin": "initial-seed-only sensitivity fixture",
+      "ok": false,
+      "firstFailure": "north-pass",
+      "failedRegion": "north",
+      "entry": {
+        "army": 53,
+        "gold": 305,
+        "food": 188
+      },
+      "wind": {
+        "result": "lose",
+        "army": 75,
+        "enemy": 105,
+        "playerDead": 75,
+        "enemyDead": 62
+      },
+      "lastFight": {
+        "id": "north-pass",
+        "result": "lose",
+        "seed": 78596,
+        "initial": [
+          75,
+          105
+        ],
+        "dead": [
+          75,
+          62
+        ]
+      },
+      "final": {
+        "army": 0,
+        "gold": 5,
+        "food": 308,
+        "mainLevel": 5,
+        "mapSeconds": 62.75,
+        "battleSeconds": 149.5833333333351
+      },
+      "sourceHashes": {
+        "expedition.js": "1f32785cb8fb44f39d072d3aa954839e818c0eec08c93907dbe8fce835ad40da",
+        "region-north.js": "cc656104a85d7b0b43c1a16a475cf942676a8d0454f5213d24888fd75dc6fc37",
+        "field-battle.js": "6c520b8fe2f690af791ecd7fea3792a73b8d1ffec15d4678631bcaded4b4a9c8",
+        "expedition-ui.js": "ef2904117ad945554fd60c8856e99dbb1ed8a7612d79e24b47b840be97ac6554"
+      }
+    },
+    {
+      "seed": 7325,
+      "strategy": "mixed",
+      "ratio": 1,
+      "seedOrigin": "initial-seed-only sensitivity fixture",
+      "ok": false,
+      "firstFailure": "north-watch",
+      "failedRegion": "north",
+      "entry": {
+        "army": 59,
+        "gold": 305,
+        "food": 188
+      },
+      "wind": {
+        "result": "win",
+        "army": 87,
+        "enemy": 105,
+        "playerDead": 42,
+        "enemyDead": 105
+      },
+      "lastFight": {
+        "id": "north-watch",
+        "result": "lose",
+        "seed": 102353,
+        "initial": [
+          110,
+          175
+        ],
+        "dead": [
+          110,
+          129
+        ]
+      },
+      "final": {
+        "army": 0,
+        "gold": 0,
+        "food": 430,
+        "mainLevel": 10,
+        "mapSeconds": 73.5,
+        "battleSeconds": 193.0166666666695
+      },
+      "sourceHashes": {
+        "expedition.js": "1f32785cb8fb44f39d072d3aa954839e818c0eec08c93907dbe8fce835ad40da",
+        "region-north.js": "cc656104a85d7b0b43c1a16a475cf942676a8d0454f5213d24888fd75dc6fc37",
+        "field-battle.js": "6c520b8fe2f690af791ecd7fea3792a73b8d1ffec15d4678631bcaded4b4a9c8",
+        "expedition-ui.js": "ef2904117ad945554fd60c8856e99dbb1ed8a7612d79e24b47b840be97ac6554"
+      }
+    },
+    {
+      "seed": 7326,
+      "strategy": "combat",
+      "ratio": 0.75,
+      "seedOrigin": "initial-seed-only sensitivity fixture",
+      "ok": false,
+      "firstFailure": "north-pass",
+      "failedRegion": "north",
+      "entry": {
+        "army": 51,
+        "gold": 305,
+        "food": 232
+      },
+      "wind": {
+        "result": "lose",
+        "army": 72,
+        "enemy": 105,
+        "playerDead": 72,
+        "enemyDead": 59
+      },
+      "lastFight": {
+        "id": "north-pass",
+        "result": "lose",
+        "seed": 78597,
+        "initial": [
+          72,
+          105
+        ],
+        "dead": [
+          72,
+          59
+        ]
+      },
+      "final": {
+        "army": 0,
+        "gold": 5,
+        "food": 352,
+        "mainLevel": 5,
+        "mapSeconds": 62.75,
+        "battleSeconds": 152.00000000000153
+      },
+      "sourceHashes": {
+        "expedition.js": "1f32785cb8fb44f39d072d3aa954839e818c0eec08c93907dbe8fce835ad40da",
+        "region-north.js": "cc656104a85d7b0b43c1a16a475cf942676a8d0454f5213d24888fd75dc6fc37",
+        "field-battle.js": "6c520b8fe2f690af791ecd7fea3792a73b8d1ffec15d4678631bcaded4b4a9c8",
+        "expedition-ui.js": "ef2904117ad945554fd60c8856e99dbb1ed8a7612d79e24b47b840be97ac6554"
+      }
+    },
+    {
+      "seed": 7326,
+      "strategy": "combat",
+      "ratio": 1,
+      "seedOrigin": "initial-seed-only sensitivity fixture",
+      "ok": true,
+      "firstFailure": null,
+      "failedRegion": null,
+      "entry": {
+        "army": 68,
+        "gold": 305,
+        "food": 232
+      },
+      "wind": {
+        "result": "win",
+        "army": 98,
+        "enemy": 105,
+        "playerDead": 47,
+        "enemyDead": 105
+      },
+      "lastFight": {
+        "id": "north-citadel",
+        "result": "win",
+        "seed": 134030,
+        "initial": [
+          222,
+          180
+        ],
+        "dead": [
+          60,
+          180
+        ]
+      },
+      "final": {
+        "army": 162,
+        "gold": 4900,
+        "food": 997,
+        "mainLevel": 14,
+        "mapSeconds": 82.5,
+        "battleSeconds": 244.78333333333737
+      },
+      "sourceHashes": {
+        "expedition.js": "1f32785cb8fb44f39d072d3aa954839e818c0eec08c93907dbe8fce835ad40da",
+        "region-north.js": "cc656104a85d7b0b43c1a16a475cf942676a8d0454f5213d24888fd75dc6fc37",
+        "field-battle.js": "6c520b8fe2f690af791ecd7fea3792a73b8d1ffec15d4678631bcaded4b4a9c8",
+        "expedition-ui.js": "ef2904117ad945554fd60c8856e99dbb1ed8a7612d79e24b47b840be97ac6554"
+      }
+    },
+    {
+      "seed": 7326,
+      "strategy": "mixed",
+      "ratio": 0.75,
+      "seedOrigin": "initial-seed-only sensitivity fixture",
+      "ok": false,
+      "firstFailure": "north-pass",
+      "failedRegion": "north",
+      "entry": {
+        "army": 51,
+        "gold": 305,
+        "food": 232
+      },
+      "wind": {
+        "result": "lose",
+        "army": 72,
+        "enemy": 105,
+        "playerDead": 72,
+        "enemyDead": 59
+      },
+      "lastFight": {
+        "id": "north-pass",
+        "result": "lose",
+        "seed": 78597,
+        "initial": [
+          72,
+          105
+        ],
+        "dead": [
+          72,
+          59
+        ]
+      },
+      "final": {
+        "army": 0,
+        "gold": 5,
+        "food": 352,
+        "mainLevel": 5,
+        "mapSeconds": 62.75,
+        "battleSeconds": 152.00000000000153
+      },
+      "sourceHashes": {
+        "expedition.js": "1f32785cb8fb44f39d072d3aa954839e818c0eec08c93907dbe8fce835ad40da",
+        "region-north.js": "cc656104a85d7b0b43c1a16a475cf942676a8d0454f5213d24888fd75dc6fc37",
+        "field-battle.js": "6c520b8fe2f690af791ecd7fea3792a73b8d1ffec15d4678631bcaded4b4a9c8",
+        "expedition-ui.js": "ef2904117ad945554fd60c8856e99dbb1ed8a7612d79e24b47b840be97ac6554"
+      }
+    },
+    {
+      "seed": 7326,
+      "strategy": "mixed",
+      "ratio": 1,
+      "seedOrigin": "initial-seed-only sensitivity fixture",
+      "ok": false,
+      "firstFailure": "north-watch",
+      "failedRegion": "north",
+      "entry": {
+        "army": 68,
+        "gold": 305,
+        "food": 232
+      },
+      "wind": {
+        "result": "win",
+        "army": 98,
+        "enemy": 105,
+        "playerDead": 47,
+        "enemyDead": 105
+      },
+      "lastFight": {
+        "id": "north-watch",
+        "result": "lose",
+        "seed": 102354,
+        "initial": [
+          120,
+          175
+        ],
+        "dead": [
+          120,
+          161
+        ]
+      },
+      "final": {
+        "army": 0,
+        "gold": 0,
+        "food": 474,
+        "mainLevel": 10,
+        "mapSeconds": 73.5,
+        "battleSeconds": 192.6500000000025
+      },
+      "sourceHashes": {
+        "expedition.js": "1f32785cb8fb44f39d072d3aa954839e818c0eec08c93907dbe8fce835ad40da",
+        "region-north.js": "cc656104a85d7b0b43c1a16a475cf942676a8d0454f5213d24888fd75dc6fc37",
+        "field-battle.js": "6c520b8fe2f690af791ecd7fea3792a73b8d1ffec15d4678631bcaded4b4a9c8",
+        "expedition-ui.js": "ef2904117ad945554fd60c8856e99dbb1ed8a7612d79e24b47b840be97ac6554"
+      }
+    },
+    {
+      "seed": 7327,
+      "strategy": "combat",
+      "ratio": 0.75,
+      "seedOrigin": "initial-seed-only sensitivity fixture",
+      "ok": false,
+      "firstFailure": "north-pass",
+      "failedRegion": "north",
+      "entry": {
+        "army": 57,
+        "gold": 300,
+        "food": 214
+      },
+      "wind": {
+        "result": "lose",
+        "army": 79,
+        "enemy": 105,
+        "playerDead": 79,
+        "enemyDead": 73
+      },
+      "lastFight": {
+        "id": "north-pass",
+        "result": "lose",
+        "seed": 78598,
+        "initial": [
+          79,
+          105
+        ],
+        "dead": [
+          79,
+          73
+        ]
+      },
+      "final": {
+        "army": 0,
+        "gold": 0,
+        "food": 334,
+        "mainLevel": 5,
+        "mapSeconds": 62.75,
+        "battleSeconds": 151.4500000000017
+      },
+      "sourceHashes": {
+        "expedition.js": "1f32785cb8fb44f39d072d3aa954839e818c0eec08c93907dbe8fce835ad40da",
+        "region-north.js": "cc656104a85d7b0b43c1a16a475cf942676a8d0454f5213d24888fd75dc6fc37",
+        "field-battle.js": "6c520b8fe2f690af791ecd7fea3792a73b8d1ffec15d4678631bcaded4b4a9c8",
+        "expedition-ui.js": "ef2904117ad945554fd60c8856e99dbb1ed8a7612d79e24b47b840be97ac6554"
+      }
+    },
+    {
+      "seed": 7327,
+      "strategy": "combat",
+      "ratio": 1,
+      "seedOrigin": "initial-seed-only sensitivity fixture",
+      "ok": true,
+      "firstFailure": null,
+      "failedRegion": null,
+      "entry": {
+        "army": 70,
+        "gold": 300,
+        "food": 214
+      },
+      "wind": {
+        "result": "win",
+        "army": 100,
+        "enemy": 105,
+        "playerDead": 41,
+        "enemyDead": 105
+      },
+      "lastFight": {
+        "id": "north-citadel",
+        "result": "win",
+        "seed": 134031,
+        "initial": [
+          237,
+          180
+        ],
+        "dead": [
+          49,
+          180
+        ]
+      },
+      "final": {
+        "army": 188,
+        "gold": 4905,
+        "food": 981,
+        "mainLevel": 14,
+        "mapSeconds": 82.5,
+        "battleSeconds": 244.11666666667094
+      },
+      "sourceHashes": {
+        "expedition.js": "1f32785cb8fb44f39d072d3aa954839e818c0eec08c93907dbe8fce835ad40da",
+        "region-north.js": "cc656104a85d7b0b43c1a16a475cf942676a8d0454f5213d24888fd75dc6fc37",
+        "field-battle.js": "6c520b8fe2f690af791ecd7fea3792a73b8d1ffec15d4678631bcaded4b4a9c8",
+        "expedition-ui.js": "ef2904117ad945554fd60c8856e99dbb1ed8a7612d79e24b47b840be97ac6554"
+      }
+    },
+    {
+      "seed": 7327,
+      "strategy": "mixed",
+      "ratio": 0.75,
+      "seedOrigin": "initial-seed-only sensitivity fixture",
+      "ok": false,
+      "firstFailure": "north-pass",
+      "failedRegion": "north",
+      "entry": {
+        "army": 57,
+        "gold": 300,
+        "food": 214
+      },
+      "wind": {
+        "result": "lose",
+        "army": 79,
+        "enemy": 105,
+        "playerDead": 79,
+        "enemyDead": 73
+      },
+      "lastFight": {
+        "id": "north-pass",
+        "result": "lose",
+        "seed": 78598,
+        "initial": [
+          79,
+          105
+        ],
+        "dead": [
+          79,
+          73
+        ]
+      },
+      "final": {
+        "army": 0,
+        "gold": 0,
+        "food": 334,
+        "mainLevel": 5,
+        "mapSeconds": 62.75,
+        "battleSeconds": 151.4500000000017
+      },
+      "sourceHashes": {
+        "expedition.js": "1f32785cb8fb44f39d072d3aa954839e818c0eec08c93907dbe8fce835ad40da",
+        "region-north.js": "cc656104a85d7b0b43c1a16a475cf942676a8d0454f5213d24888fd75dc6fc37",
+        "field-battle.js": "6c520b8fe2f690af791ecd7fea3792a73b8d1ffec15d4678631bcaded4b4a9c8",
+        "expedition-ui.js": "ef2904117ad945554fd60c8856e99dbb1ed8a7612d79e24b47b840be97ac6554"
+      }
+    },
+    {
+      "seed": 7327,
+      "strategy": "mixed",
+      "ratio": 1,
+      "seedOrigin": "initial-seed-only sensitivity fixture",
+      "ok": true,
+      "firstFailure": null,
+      "failedRegion": null,
+      "entry": {
+        "army": 70,
+        "gold": 300,
+        "food": 214
+      },
+      "wind": {
+        "result": "win",
+        "army": 100,
+        "enemy": 105,
+        "playerDead": 41,
+        "enemyDead": 105
+      },
+      "lastFight": {
+        "id": "north-citadel",
+        "result": "win",
+        "seed": 118193,
+        "initial": [
+          149,
+          180
+        ],
+        "dead": [
+          99,
+          180
+        ]
+      },
+      "final": {
+        "army": 50,
+        "gold": 4200,
+        "food": 861,
+        "mainLevel": 13,
+        "mapSeconds": 79,
+        "battleSeconds": 227.58333333333644
+      },
+      "sourceHashes": {
+        "expedition.js": "1f32785cb8fb44f39d072d3aa954839e818c0eec08c93907dbe8fce835ad40da",
+        "region-north.js": "cc656104a85d7b0b43c1a16a475cf942676a8d0454f5213d24888fd75dc6fc37",
+        "field-battle.js": "6c520b8fe2f690af791ecd7fea3792a73b8d1ffec15d4678631bcaded4b4a9c8",
+        "expedition-ui.js": "ef2904117ad945554fd60c8856e99dbb1ed8a7612d79e24b47b840be97ac6554"
+      }
+    },
+    {
+      "seed": 7328,
+      "strategy": "combat",
+      "ratio": 0.75,
+      "seedOrigin": "initial-seed-only sensitivity fixture",
+      "ok": false,
+      "firstFailure": "north-pass",
+      "failedRegion": "north",
+      "entry": {
+        "army": 51,
+        "gold": 300,
+        "food": 250
+      },
+      "wind": {
+        "result": "lose",
+        "army": 63,
+        "enemy": 105,
+        "playerDead": 63,
+        "enemyDead": 53
+      },
+      "lastFight": {
+        "id": "north-pass",
+        "result": "lose",
+        "seed": 70680,
+        "initial": [
+          63,
+          105
+        ],
+        "dead": [
+          63,
+          53
+        ]
+      },
+      "final": {
+        "army": 0,
+        "gold": 0,
+        "food": 370,
+        "mainLevel": 5,
+        "mapSeconds": 62.75,
+        "battleSeconds": 141.13333333333463
+      },
+      "sourceHashes": {
+        "expedition.js": "1f32785cb8fb44f39d072d3aa954839e818c0eec08c93907dbe8fce835ad40da",
+        "region-north.js": "cc656104a85d7b0b43c1a16a475cf942676a8d0454f5213d24888fd75dc6fc37",
+        "field-battle.js": "6c520b8fe2f690af791ecd7fea3792a73b8d1ffec15d4678631bcaded4b4a9c8",
+        "expedition-ui.js": "ef2904117ad945554fd60c8856e99dbb1ed8a7612d79e24b47b840be97ac6554"
+      }
+    },
+    {
+      "seed": 7328,
+      "strategy": "combat",
+      "ratio": 1,
+      "seedOrigin": "initial-seed-only sensitivity fixture",
+      "ok": true,
+      "firstFailure": null,
+      "failedRegion": null,
+      "entry": {
+        "army": 61,
+        "gold": 300,
+        "food": 250
+      },
+      "wind": {
+        "result": "win",
+        "army": 88,
+        "enemy": 105,
+        "playerDead": 48,
+        "enemyDead": 105
+      },
+      "lastFight": {
+        "id": "north-citadel",
+        "result": "win",
+        "seed": 126113,
+        "initial": [
+          216,
+          180
+        ],
+        "dead": [
+          62,
+          180
+        ]
+      },
+      "final": {
+        "army": 154,
+        "gold": 4905,
+        "food": 1017,
+        "mainLevel": 14,
+        "mapSeconds": 82.5,
+        "battleSeconds": 238.43333333333683
+      },
+      "sourceHashes": {
+        "expedition.js": "1f32785cb8fb44f39d072d3aa954839e818c0eec08c93907dbe8fce835ad40da",
+        "region-north.js": "cc656104a85d7b0b43c1a16a475cf942676a8d0454f5213d24888fd75dc6fc37",
+        "field-battle.js": "6c520b8fe2f690af791ecd7fea3792a73b8d1ffec15d4678631bcaded4b4a9c8",
+        "expedition-ui.js": "ef2904117ad945554fd60c8856e99dbb1ed8a7612d79e24b47b840be97ac6554"
+      }
+    },
+    {
+      "seed": 7328,
+      "strategy": "mixed",
+      "ratio": 0.75,
+      "seedOrigin": "initial-seed-only sensitivity fixture",
+      "ok": false,
+      "firstFailure": "north-pass",
+      "failedRegion": "north",
+      "entry": {
+        "army": 51,
+        "gold": 300,
+        "food": 250
+      },
+      "wind": {
+        "result": "lose",
+        "army": 63,
+        "enemy": 105,
+        "playerDead": 63,
+        "enemyDead": 53
+      },
+      "lastFight": {
+        "id": "north-pass",
+        "result": "lose",
+        "seed": 70680,
+        "initial": [
+          63,
+          105
+        ],
+        "dead": [
+          63,
+          53
+        ]
+      },
+      "final": {
+        "army": 0,
+        "gold": 0,
+        "food": 370,
+        "mainLevel": 5,
+        "mapSeconds": 62.75,
+        "battleSeconds": 141.13333333333463
+      },
+      "sourceHashes": {
+        "expedition.js": "1f32785cb8fb44f39d072d3aa954839e818c0eec08c93907dbe8fce835ad40da",
+        "region-north.js": "cc656104a85d7b0b43c1a16a475cf942676a8d0454f5213d24888fd75dc6fc37",
+        "field-battle.js": "6c520b8fe2f690af791ecd7fea3792a73b8d1ffec15d4678631bcaded4b4a9c8",
+        "expedition-ui.js": "ef2904117ad945554fd60c8856e99dbb1ed8a7612d79e24b47b840be97ac6554"
+      }
+    },
+    {
+      "seed": 7328,
+      "strategy": "mixed",
+      "ratio": 1,
+      "seedOrigin": "initial-seed-only sensitivity fixture",
+      "ok": false,
+      "firstFailure": "north-watch",
+      "failedRegion": "north",
+      "entry": {
+        "army": 61,
+        "gold": 300,
+        "food": 250
+      },
+      "wind": {
+        "result": "win",
+        "army": 88,
+        "enemy": 105,
+        "playerDead": 48,
+        "enemyDead": 105
+      },
+      "lastFight": {
+        "id": "north-watch",
+        "result": "lose",
+        "seed": 94437,
+        "initial": [
+          98,
+          175
+        ],
+        "dead": [
+          98,
+          113
+        ]
+      },
+      "final": {
+        "army": 0,
+        "gold": 5,
+        "food": 494,
+        "mainLevel": 10,
+        "mapSeconds": 73.5,
+        "battleSeconds": 175.2333333333358
+      },
+      "sourceHashes": {
+        "expedition.js": "1f32785cb8fb44f39d072d3aa954839e818c0eec08c93907dbe8fce835ad40da",
+        "region-north.js": "cc656104a85d7b0b43c1a16a475cf942676a8d0454f5213d24888fd75dc6fc37",
+        "field-battle.js": "6c520b8fe2f690af791ecd7fea3792a73b8d1ffec15d4678631bcaded4b4a9c8",
+        "expedition-ui.js": "ef2904117ad945554fd60c8856e99dbb1ed8a7612d79e24b47b840be97ac6554"
+      }
+    }
+  ]
+}
