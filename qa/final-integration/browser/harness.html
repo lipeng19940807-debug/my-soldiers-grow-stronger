@@ -1,0 +1,7 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>最终构建 · 内存隔离验收</title><link rel="stylesheet" href="../../../dist/src/style.css"><link rel="stylesheet" href="../../../dist/src/tree.css"><link rel="stylesheet" href="../../../dist/src/expedition.css"><link rel="stylesheet" href="../../../dist/src/expedition-battle.css"><div id="app"></div><script type="module">
+import {mountExpedition} from '../../../dist/src/expedition-ui.js';
+import {normalizeProfile} from '../../../dist/src/profile.js';
+const scenario=new URLSearchParams(location.search).get('scenario')||'battle';if(!['battle','valley','north','danger'].includes(scenario))throw Error('Unknown fixture');
+let profile=normalizeProfile(await(await fetch('./'+scenario+'.json')).json()),frames=[];
+mountExpedition(document.querySelector('#app'),{getProfile:()=>profile,commit:p=>{profile=structuredClone(p);document.body.dataset.qaSave=JSON.stringify({day:p.expedition.day,progress:p.expedition.dayProgress,gold:p.gold,food:p.expedition.food,pending:!!p.expedition.pendingEncounter});return{ok:true}},onFrameStats:s=>{frames.push(s);if(frames.length>240)frames.shift();if(frames.length===240){let p=frames.map(s=>s.paintMs).sort((a,b)=>a-b),u=frames.map(s=>s.stepMs).sort((a,b)=>a-b);document.body.dataset.qaFrameStats=JSON.stringify({samples:240,mode:s.mode,paintP50:p[120],paintP95:p[228],stepP50:u[120],stepP95:u[228]})}}});
+</script></html>

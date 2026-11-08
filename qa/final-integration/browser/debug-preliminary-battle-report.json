@@ -1,0 +1,47 @@
+[
+  {
+    "w": 667,
+    "h": 375,
+    "text": [
+      {
+        "type": "text",
+        "text": "Error: Playwright selector deadline exceeded\nlocator.waitFor(visible) timed out for selector internal:text=\"8 秒\"s\nLocator diagnostics: {\"kind\":\"no_matches\",\"action\":\"waitFor\",\"locator\":\"internal:text=\\\"8 秒\\\"s\",\"matchCount\":0,\"matches\":[],\"visibleCount\":0,\"truncated\":false}"
+      },
+      {
+        "type": "text",
+        "text": "{\"initial\":\"我军 500 / 后备 0　敌军 500 / 后备 500\"}"
+      }
+    ],
+    "error": true
+  },
+  {
+    "w": 844,
+    "h": 390,
+    "text": [
+      {
+        "type": "text",
+        "text": "Error: Playwright selector deadline exceeded\nlocator.waitFor(visible) timed out for selector internal:text=\"8 秒\"s\nLocator diagnostics: {\"kind\":\"no_matches\",\"action\":\"waitFor\",\"locator\":\"internal:text=\\\"8 秒\\\"s\",\"matchCount\":0,\"matches\":[],\"visibleCount\":0,\"truncated\":false}"
+      },
+      {
+        "type": "text",
+        "text": "{\"initial\":\"我军 500 / 后备 0　敌军 500 / 后备 500\"}"
+      }
+    ],
+    "error": true
+  },
+  {
+    "w": 1280,
+    "h": 720,
+    "text": [
+      {
+        "type": "text",
+        "text": "Error: Playwright selector deadline exceeded\nlocator.waitFor(visible) timed out for selector internal:text=\"8 秒\"s\nLocator diagnostics: {\"kind\":\"no_matches\",\"action\":\"waitFor\",\"locator\":\"internal:text=\\\"8 秒\\\"s\",\"matchCount\":0,\"matches\":[],\"visibleCount\":0,\"truncated\":false}"
+      },
+      {
+        "type": "text",
+        "text": "{\"initial\":\"我军 500 / 后备 0　敌军 500 / 后备 500\"}"
+      }
+    ],
+    "error": true
+  }
+]

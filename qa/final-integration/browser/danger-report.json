@@ -1,0 +1,10 @@
+[
+  {
+    "type": "text",
+    "text": "Browser tab: 1978649033, Title: \"最终构建 · 内存隔离验收\", URL: \"http://127.0.0.1:4213/qa/final-integration/browser/harness.html?scenario=danger\".\n1 AXWebArea 最终构建 · 内存隔离验收, URL: 127.0.0.1:4213/qa/final-integration/browser/harness.html?scenario=danger\n\t2 container 战前布阵\n\t\t3 image 点击蓝色虚线区域放置木掩体\n\t\t4 container 战场镜头\n\t\t\t5 button (disabled) 缩小战场\n\t\t\t6 text 1.0×\n\t\t\t7 button 放大战场\n\t\t\t8 button 全景\n\t\t9 container\n\t\t\t10 text 阵\n\t\t\t11 heading 战前布阵, Value: 1\n\t\t\t\t12 text 战前布阵\n\t\t\t13 text 林地掩护 · 野外遭遇 · 敌军 1级\n\t\t14 container\n\t\t\t15 text 我军 24 / 后备 0　敌军 12 / 后备 0\n\t\t\t16 text 掩体 0/3\n\t\t17 button (collapsed) 敌军情报 · 12 人 · 3 种兵 查看编成与提示, Secondary Actions: Expand\n\t\t\t18 AXListMarker ▸ \n\t\t\t19 text 敌军情报 · 12 人 · 3 种兵\n\t\t\t20 text 查看编成与提示\n\t\t21 container\n\t\t\t22 text ① 双方各最多500人　② 蓝区放掩体　③ 开战 木掩体 260 耐久 · 最多 3 处，调整首发保留掩体。\n\t\t\t23 container 首发比例\n\t\t\t\t24 checkbox 首发 50%, Help: 按我军最多500人的首发额度调整，敌军不受影响；保留已放置掩体, Value: 0\n\t\t\t\t25 checkbox 首发 75%, Help: 按我军最多500人的首发额度调整，敌军不受影响；保留已放置掩体, Value: 0\n\t\t\t\t26 checkbox 最大首发, Help: 按我军最多500人的首发额度调整，敌军不受影响；保留已放置掩体, Value: 1\n\t\t\t27 button (disabled) 撤销掩体\n\t\t\t28 button 撤退\n\t\t\t29 button 开始战斗\n\nThe focused UI element is 1 AXWebArea 最终构建 · 内存隔离验收, URL: 127.0.0.1:4213/qa/final-integration/browser/harness.html?scenario=danger"
+  },
+  {
+    "type": "text",
+    "text": "{\"save\":\"{\\\"day\\\":14,\\\"progress\\\":40.7833,\\\"gold\\\":160,\\\"food\\\":100,\\\"pending\\\":true}\",\"errors\":[]}"
+  }
+]

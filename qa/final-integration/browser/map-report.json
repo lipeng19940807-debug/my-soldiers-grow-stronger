@@ -1,0 +1,20 @@
+[
+  {
+    "region": "valley",
+    "content": [
+      {
+        "type": "text",
+        "text": "Browser tab: 1978649033, Title: \"127.0.0.1:4213/qa/final-integration/browser/map-art.html\", URL: \"http://127.0.0.1:4213/qa/final-integration/browser/map-art.html\".\n1 AXWebArea 127.0.0.1:4213/qa/final-integration/browser/map-art.html\n\t2 container\n\t\t3 text 受控渲染验收：正式绘制函数，非玩家存档 \n\t\t4 button 切换北境, ID: region\n\t\t5 button 测600帧, ID: perf\n\t\t6 text {\"region\":\"valley\",\"viewport\":[844,390],\"frames\":600,\"p50\":0.09999996423721313,\"p95\":0.30000001192092896,\"max\":6.899999976158142}\n\nThe focused UI element is 5 button 测600帧, ID: perf"
+      }
+    ]
+  },
+  {
+    "region": "north",
+    "content": [
+      {
+        "type": "text",
+        "text": "Browser tab: 1978649033, Title: \"127.0.0.1:4213/qa/final-integration/browser/map-art.html\", URL: \"http://127.0.0.1:4213/qa/final-integration/browser/map-art.html\".\n1 AXWebArea 127.0.0.1:4213/qa/final-integration/browser/map-art.html\n\t2 container\n\t\t3 text 受控渲染验收：正式绘制函数，非玩家存档 \n\t\t4 button 切换河谷, ID: region\n\t\t5 button 测600帧, ID: perf\n\t\t6 text {\"region\":\"north\",\"viewport\":[667,375],\"frames\":600,\"p50\":0.10000002384185791,\"p95\":0.20000004768371582,\"max\":9.600000023841858}\n\nThe focused UI element is 5 button 测600帧, ID: perf"
+      }
+    ]
+  }
+]

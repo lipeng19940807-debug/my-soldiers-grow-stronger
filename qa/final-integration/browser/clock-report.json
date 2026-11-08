@@ -1,0 +1,98 @@
+[
+  {
+    "w": 667,
+    "h": 375,
+    "region": "valley",
+    "result": [
+      {
+        "type": "text",
+        "text": "Browser tab: 1978649033, Title: \"最终构建 · 内存隔离验收\", URL: \"http://127.0.0.1:4213/qa/final-integration/browser/harness.html?scenario=valley&size=667\".\n1 AXWebArea 最终构建 · 内存隔离验收, URL: 127.0.0.1:4213/qa/final-integration/browser/harness.html?scenario=valley&size=667\n\t2 container\n\t\t3 image 垂直俯视探索地图，点击地面行军\n\t\t4 container\n\t\t\t5 text 河谷远征\n\t\t\t6 text 粮 112\n\t\t\t7 text 金 160\n\t\t\t8 text 出征 24\n\t\t9 button 查看一天时间与日结说明\n\t\t\t10 text 第 15 日\n\t\t\t11 text 日结剩余 02:00\n\t\t\t12 text 说明 ›\n\t\t\t13 progress indicator Description: 当天已过时间, Value: 0, ID: exp-day-progress\n\t\t\t14 text 已暂停 · 点击继续\n\t\t\t15 text 预计粮 +12 / 金 +0\n\t\t16 text 第一步 · 寻找荒野补给\n\t\t17 text 向东找问号调查；收获后点「营地」返程，训练新兵\n\t\t18 text 已探索 7% · 据点 0/3 · 奇遇 0/4\n\t\t19 text 已保存 · 已暂停\n\t\t20 text 第 15 日已到 · 粮 +12 / 金 +0\n\t\t21 container 拖动摇杆移动队伍\n\t\t\t22 text ↑\n\t\t23 button 进入营地\n\t\t24 button 总览\n\t\t25 button 军队\n\t\t26 button 营地\n\t\t27 button 成长\n\t\t28 button 地区\n\t\t29 button 指引\n\t\t30 button 结束今日\n\t\t31 button 继续\n\nThe focused UI element is 1 AXWebArea 最终构建 · 内存隔离验收, URL: 127.0.0.1:4213/qa/final-integration/browser/harness.html?scenario=valley&size=667"
+      },
+      {
+        "type": "text",
+        "text": "{\"cancelDay\":\"第 14 日\"}{\"save\":\"{\\\"day\\\":15,\\\"progress\\\":0,\\\"gold\\\":160,\\\"food\\\":112,\\\"pending\\\":false}\"}"
+      }
+    ],
+    "error": false
+  },
+  {
+    "w": 667,
+    "h": 375,
+    "region": "north",
+    "result": [
+      {
+        "type": "text",
+        "text": "Browser tab: 1978649033, Title: \"最终构建 · 内存隔离验收\", URL: \"http://127.0.0.1:4213/qa/final-integration/browser/harness.html?scenario=north&size=667\".\n1 AXWebArea 最终构建 · 内存隔离验收, URL: 127.0.0.1:4213/qa/final-integration/browser/harness.html?scenario=north&size=667\n\t2 container\n\t\t3 image 垂直俯视探索地图，点击地面行军\n\t\t4 container\n\t\t\t5 text 北境驿路\n\t\t\t6 text 粮 112\n\t\t\t7 text 金 160\n\t\t\t8 text 出征 24\n\t\t9 button 查看一天时间与日结说明\n\t\t\t10 text 第 15 日\n\t\t\t11 text 日结剩余 02:00\n\t\t\t12 text 说明 ›\n\t\t\t13 progress indicator Description: 当天已过时间, Value: 0, ID: exp-day-progress\n\t\t\t14 text 已暂停 · 点击继续\n\t\t\t15 text 预计粮 +12 / 金 +0\n\t\t16 text 建立前线 · 连通第一处驿站\n\t\t17 text 沿路调查驿站，可付费修复或迎战；连通后可就地付费补兵\n\t\t18 text 已探索 7% · 连通驿站 0/3 · 关隘 0/3\n\t\t19 text 已保存 · 已暂停\n\t\t20 text 第 15 日已到 · 粮 +12 / 金 +0\n\t\t21 container 拖动摇杆移动队伍\n\t\t\t22 text ↑\n\t\t23 button 进入营地\n\t\t24 button 总览\n\t\t25 button 军队\n\t\t26 button 营地\n\t\t27 button 成长\n\t\t28 button 返回河谷\n\t\t29 button 指引\n\t\t30 button 结束今日\n\t\t31 button 继续\n\nThe focused UI element is 1 AXWebArea 最终构建 · 内存隔离验收, URL: 127.0.0.1:4213/qa/final-integration/browser/harness.html?scenario=north&size=667"
+      },
+      {
+        "type": "text",
+        "text": "{\"cancelDay\":\"第 14 日\"}{\"save\":\"{\\\"day\\\":15,\\\"progress\\\":0,\\\"gold\\\":160,\\\"food\\\":112,\\\"pending\\\":false}\"}"
+      }
+    ],
+    "error": false
+  },
+  {
+    "w": 844,
+    "h": 390,
+    "region": "valley",
+    "result": [
+      {
+        "type": "text",
+        "text": "Browser tab: 1978649033, Title: \"最终构建 · 内存隔离验收\", URL: \"http://127.0.0.1:4213/qa/final-integration/browser/harness.html?scenario=valley&size=844\".\n1 AXWebArea 最终构建 · 内存隔离验收, URL: 127.0.0.1:4213/qa/final-integration/browser/harness.html?scenario=valley&size=844\n\t2 container\n\t\t3 image 垂直俯视探索地图，点击地面行军\n\t\t4 container\n\t\t\t5 text 河谷远征\n\t\t\t6 text 粮 112\n\t\t\t7 text 金 160\n\t\t\t8 text 出征 24\n\t\t9 button 查看一天时间与日结说明\n\t\t\t10 text 第 15 日\n\t\t\t11 text 日结剩余 02:00\n\t\t\t12 text 说明 ›\n\t\t\t13 progress indicator Description: 当天已过时间, Value: 0, ID: exp-day-progress\n\t\t\t14 text 已暂停 · 点击继续\n\t\t\t15 text 预计粮 +12 / 金 +0\n\t\t16 text 第一步 · 寻找荒野补给\n\t\t17 text 向东找问号调查；收获后点「营地」返程，训练新兵\n\t\t18 text 已探索 7% · 据点 0/3 · 奇遇 0/4\n\t\t19 text 已保存 · 已暂停\n\t\t20 text 第 15 日已到 · 粮 +12 / 金 +0\n\t\t21 container 拖动摇杆移动队伍\n\t\t\t22 text ↑\n\t\t23 button 进入营地\n\t\t24 button 总览\n\t\t25 button 军队\n\t\t26 button 营地\n\t\t27 button 成长\n\t\t28 button 地区\n\t\t29 button 指引\n\t\t30 button 结束今日\n\t\t31 button 继续\n\nThe focused UI element is 1 AXWebArea 最终构建 · 内存隔离验收, URL: 127.0.0.1:4213/qa/final-integration/browser/harness.html?scenario=valley&size=844"
+      },
+      {
+        "type": "text",
+        "text": "{\"cancelDay\":\"第 14 日\"}{\"save\":\"{\\\"day\\\":15,\\\"progress\\\":0,\\\"gold\\\":160,\\\"food\\\":112,\\\"pending\\\":false}\"}"
+      }
+    ],
+    "error": false
+  },
+  {
+    "w": 844,
+    "h": 390,
+    "region": "north",
+    "result": [
+      {
+        "type": "text",
+        "text": "Browser tab: 1978649033, Title: \"最终构建 · 内存隔离验收\", URL: \"http://127.0.0.1:4213/qa/final-integration/browser/harness.html?scenario=north&size=844\".\n1 AXWebArea 最终构建 · 内存隔离验收, URL: 127.0.0.1:4213/qa/final-integration/browser/harness.html?scenario=north&size=844\n\t2 container\n\t\t3 image 垂直俯视探索地图，点击地面行军\n\t\t4 container\n\t\t\t5 text 北境驿路\n\t\t\t6 text 粮 112\n\t\t\t7 text 金 160\n\t\t\t8 text 出征 24\n\t\t9 button 查看一天时间与日结说明\n\t\t\t10 text 第 15 日\n\t\t\t11 text 日结剩余 02:00\n\t\t\t12 text 说明 ›\n\t\t\t13 progress indicator Description: 当天已过时间, Value: 0, ID: exp-day-progress\n\t\t\t14 text 已暂停 · 点击继续\n\t\t\t15 text 预计粮 +12 / 金 +0\n\t\t16 text 建立前线 · 连通第一处驿站\n\t\t17 text 沿路调查驿站，可付费修复或迎战；连通后可就地付费补兵\n\t\t18 text 已探索 7% · 连通驿站 0/3 · 关隘 0/3\n\t\t19 text 已保存 · 已暂停\n\t\t20 text 第 15 日已到 · 粮 +12 / 金 +0\n\t\t21 container 拖动摇杆移动队伍\n\t\t\t22 text ↑\n\t\t23 button 进入营地\n\t\t24 button 总览\n\t\t25 button 军队\n\t\t26 button 营地\n\t\t27 button 成长\n\t\t28 button 返回河谷\n\t\t29 button 指引\n\t\t30 button 结束今日\n\t\t31 button 继续\n\nThe focused UI element is 1 AXWebArea 最终构建 · 内存隔离验收, URL: 127.0.0.1:4213/qa/final-integration/browser/harness.html?scenario=north&size=844"
+      },
+      {
+        "type": "text",
+        "text": "{\"cancelDay\":\"第 14 日\"}{\"save\":\"{\\\"day\\\":15,\\\"progress\\\":0,\\\"gold\\\":160,\\\"food\\\":112,\\\"pending\\\":false}\"}"
+      }
+    ],
+    "error": false
+  },
+  {
+    "w": 1280,
+    "h": 720,
+    "region": "valley",
+    "result": [
+      {
+        "type": "text",
+        "text": "Browser tab: 1978649033, Title: \"最终构建 · 内存隔离验收\", URL: \"http://127.0.0.1:4213/qa/final-integration/browser/harness.html?scenario=valley&size=1280\".\n1 AXWebArea 最终构建 · 内存隔离验收, URL: 127.0.0.1:4213/qa/final-integration/browser/harness.html?scenario=valley&size=1280\n\t2 container\n\t\t3 image 垂直俯视探索地图，点击地面行军\n\t\t4 container\n\t\t\t5 text 河谷远征\n\t\t\t6 text 粮 112\n\t\t\t7 text 金 160\n\t\t\t8 text 出征 24\n\t\t9 button 查看一天时间与日结说明\n\t\t\t10 text 第 15 日\n\t\t\t11 text 日结剩余 02:00\n\t\t\t12 text 说明 ›\n\t\t\t13 progress indicator Description: 当天已过时间, Value: 0, ID: exp-day-progress\n\t\t\t14 text 已暂停 · 点击继续\n\t\t\t15 text 预计粮 +12 / 金 +0\n\t\t16 text 第一步 · 寻找荒野补给\n\t\t17 text 向东找问号调查；收获后点「营地」返程，训练新兵\n\t\t18 text 已探索 7% · 据点 0/3 · 奇遇 0/4\n\t\t19 text 已保存 · 已暂停\n\t\t20 text 第 15 日已到 · 粮 +12 / 金 +0\n\t\t21 container 拖动摇杆移动队伍\n\t\t\t22 text ↑\n\t\t23 button 进入营地\n\t\t24 button 总览\n\t\t25 button 军队\n\t\t26 button 营地\n\t\t27 button 成长\n\t\t28 button 地区\n\t\t29 button 指引\n\t\t30 button 结束今日\n\t\t31 button 继续\n\nThe focused UI element is 1 AXWebArea 最终构建 · 内存隔离验收, URL: 127.0.0.1:4213/qa/final-integration/browser/harness.html?scenario=valley&size=1280"
+      },
+      {
+        "type": "text",
+        "text": "{\"cancelDay\":\"第 14 日\"}{\"save\":\"{\\\"day\\\":15,\\\"progress\\\":0,\\\"gold\\\":160,\\\"food\\\":112,\\\"pending\\\":false}\"}"
+      }
+    ],
+    "error": false
+  },
+  {
+    "w": 1280,
+    "h": 720,
+    "region": "north",
+    "result": [
+      {
+        "type": "text",
+        "text": "Browser tab: 1978649033, Title: \"最终构建 · 内存隔离验收\", URL: \"http://127.0.0.1:4213/qa/final-integration/browser/harness.html?scenario=north&size=1280\".\n1 AXWebArea 最终构建 · 内存隔离验收, URL: 127.0.0.1:4213/qa/final-integration/browser/harness.html?scenario=north&size=1280\n\t2 container\n\t\t3 image 垂直俯视探索地图，点击地面行军\n\t\t4 container\n\t\t\t5 text 北境驿路\n\t\t\t6 text 粮 112\n\t\t\t7 text 金 160\n\t\t\t8 text 出征 24\n\t\t9 button 查看一天时间与日结说明\n\t\t\t10 text 第 15 日\n\t\t\t11 text 日结剩余 02:00\n\t\t\t12 text 说明 ›\n\t\t\t13 progress indicator Description: 当天已过时间, Value: 0, ID: exp-day-progress\n\t\t\t14 text 已暂停 · 点击继续\n\t\t\t15 text 预计粮 +12 / 金 +0\n\t\t16 text 建立前线 · 连通第一处驿站\n\t\t17 text 沿路调查驿站，可付费修复或迎战；连通后可就地付费补兵\n\t\t18 text 已探索 7% · 连通驿站 0/3 · 关隘 0/3\n\t\t19 text 已保存 · 已暂停\n\t\t20 text 第 15 日已到 · 粮 +12 / 金 +0\n\t\t21 container 拖动摇杆移动队伍\n\t\t\t22 text ↑\n\t\t23 button 进入营地\n\t\t24 button 总览\n\t\t25 button 军队\n\t\t26 button 营地\n\t\t27 button 成长\n\t\t28 button 返回河谷\n\t\t29 button 指引\n\t\t30 button 结束今日\n\t\t31 button 继续\n\nThe focused UI element is 1 AXWebArea 最终构建 · 内存隔离验收, URL: 127.0.0.1:4213/qa/final-integration/browser/harness.html?scenario=north&size=1280"
+      },
+      {
+        "type": "text",
+        "text": "{\"cancelDay\":\"第 14 日\"}{\"save\":\"{\\\"day\\\":15,\\\"progress\\\":0,\\\"gold\\\":160,\\\"food\\\":112,\\\"pending\\\":false}\"}"
+      }
+    ],
+    "error": false
+  }
+]
