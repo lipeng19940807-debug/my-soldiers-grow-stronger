@@ -1,0 +1,22 @@
+[
+  {
+    "terrain": "forest",
+    "snapshot": "- main:\n  - region \"交战中\":\n    - generic \"点击战场设置我军集结点\"\n    - navigation \"战场镜头\":\n      - button \"缩小战场\": −\n      - status: 1.6×\n      - button \"放大战场\": ＋\n      - button \"全景\"\n    - generic: 战\n    - heading \"战斗暂停\" [level=1]\n    - paragraph: 林地掩护 · 山口边境 · 敌军 46级\n    - generic: 我军 60 / 后备 0 敌军 499 / 后备 272\n    - generic: 29 秒\n    - generic: 我 军\n    - generic: 敌 军\n    - generic: 轻点集结 · 拖动镜头 · 双指或滚轮缩放\n    - generic: 阵亡后由后备自动补入，后备耗尽不再增援。\n    - button \"鼓舞：全军攻击与速度提升 7 秒，冷却 22 秒\" [disabled]: 鼓舞\n    - generic: 强化 7 秒 · 冷却 22 秒\n    - button \"治疗：恢复全军百分之二十二生命，冷却 24 秒\" [disabled]: 治疗\n    - generic: 恢复 22% · 冷却 24 秒\n    - text: 阵亡\n    - strong: \"440\"\n    - generic: 本战初始 500 人\n    - button \"继续战斗\"\n    - button \"撤退\"\n    - status: 已暂停 · 点击「继续战斗」恢复",
+    "performance": "{\"samples\":240,\"mode\":\"battle\",\"paintP50\":2.200000047683716,\"paintP95\":3.900000035762787,\"stepP50\":1.600000023841858,\"stepP95\":5.899999976158142}"
+  },
+  {
+    "terrain": "forest",
+    "phase": "18seconds",
+    "performance": "{\"samples\":240,\"mode\":\"battle\",\"paintP50\":2.600000023841858,\"paintP95\":4.700000047683716,\"stepP50\":1.800000011920929,\"stepP95\":10.299999952316284}"
+  },
+  {
+    "settlement": "- main:\n  - text: 远征战报 · 已保存\n  - heading \"队伍已撤回营地\" [level=1]\n  - button \"返回地图\"\n  - paragraph: 只保留幸存士兵。可在营地训练新兵或领取基础援助。\n  - paragraph: 本次没有新增战利品。\n  - generic: 参战 500\n  - generic: 幸存归队 13\n  - generic: 阵亡 487\n  - paragraph:\n    - text: 当前等级上限 70 · 全军 13 人 · 粮食 100 · 金币 1736\n    - text: 幸存者已归队，阵亡已扣除。没有无限补兵。\n  - button \"继续探索\"\n  - button \"整编军队\"\n  - button \"返回营地\"",
+    "memorySave": "{\"day\":1,\"progress\":0,\"gold\":1736,\"food\":100,\"pending\":false}"
+  },
+  {
+    "terrain": "bridge",
+    "snapshot": "- main:\n  - region \"交战中\":\n    - generic \"点击战场设置我军集结点\"\n    - navigation \"战场镜头\":\n      - button \"缩小战场\": −\n      - status: 1.6×\n      - button \"放大战场\": ＋\n      - button \"全景\"\n    - generic: 战\n    - heading \"战斗暂停\" [level=1]\n    - paragraph: 石桥争夺 · 山口边境 · 敌军 60级\n    - generic: 我军 73 / 后备 0 敌军 499 / 后备 336\n    - generic: 27 秒\n    - generic: 我 军\n    - generic: 敌 军\n    - text: 轻点集结 · 拖动镜头 · 双指或滚轮缩放\n    - generic: 阵亡后由后备自动补入，后备耗尽不再增援。\n    - button \"鼓舞：全军攻击与速度提升 7 秒，冷却 22 秒\" [disabled]: 鼓舞\n    - generic: 强化 7 秒 · 冷却 22 秒\n    - button \"治疗：恢复全军百分之二十二生命，冷却 24 秒\" [disabled]: 治疗\n    - generic: 恢复 22% · 冷却 24 秒\n    - text: 阵亡\n    - strong: \"427\"\n    - generic: 本战初始 500 人\n    - button \"继续战斗\"\n    - button \"撤退\"\n    - status: 已暂停 · 点击「继续战斗」恢复",
+    "performance18": "{\"samples\":240,\"mode\":\"battle\",\"paintP50\":2.799999952316284,\"paintP95\":4.5,\"stepP50\":1.899999976158142,\"stepP95\":11.399999976158142}",
+    "note": "Final touch CDP timeout; keyboard controls verified after reload."
+  }
+]

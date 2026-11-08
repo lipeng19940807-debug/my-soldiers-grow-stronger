@@ -15,3 +15,6 @@
 @media(max-width:740px){.exp-war-camera{top:12px}.exp-war-title{max-width:calc(100% - 220px)}.exp-war-title h1{letter-spacing:1px}.exp-war-title p{max-width:230px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}}
 /* Enemy intel remains separately operable below the fixed camera controls. */
 .exp-battle-scene .exp-battle-intel{top:76px;max-width:calc(100% - 32px)}.exp-battle-scene .exp-battle-intel[open]{max-height:calc(100% - 185px)}.exp-battle-scene .exp-battle-intel-body{max-height:calc(100vh - 245px)}
+
+/* Paused inspection keeps the central battlefield visible. */
+.exp-war-paused{left:auto;right:var(--war-right);top:76px;transform:none;max-width:220px;padding:5px 8px;font:11px system-ui;z-index:3}

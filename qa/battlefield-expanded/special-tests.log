@@ -1,0 +1,24 @@
+✔ expanded world is real simulation space with wide deployment and far-side reinforcements (1.493667ms)
+✔ expanded camera roundtrips new edges and remains clamped through pan/zoom (0.256042ms)
+✔ expanded bridge navigation reaches opposite bank without leaving its true corridor (2.750083ms)
+✔ rally can leave an in-range enemy and reach previously inaccessible south edge (1.390083ms)
+✔ far rally remains active beyond twelve seconds until unit physically reaches it (2.410458ms)
+✔ river rally snaps to reachable bridge corridor rather than stalling in water (0.109541ms)
+✔ large and ordinary bridge steps never cut through river corners (2.554ms)
+✔ real steps kite away from flanking and side threats for either army (2.976958ms)
+✔ real rescue moves a flanked casualty away without healing or attacks (2.09125ms)
+✔ real dispersed formation arrives before charging instead of timing out (1.191458ms)
+✔ failed formation has a short retry delay and stunned troops cannot join (0.286792ms)
+✔ unassisted wounded retreat has time/cooldown/action costs and remains vulnerable (1.023125ms)
+✔ expanded dimensions allow safe retreat beyond old right edge (0.369333ms)
+✔ real retreat at bridge edge stays within dynamic corridor and finite speed (0.835666ms)
+✔ bridge-corner rescue never snaps the casualty onto the bridge (1.159791ms)
+✔ escape paths retain exact continuous threat clearance across seeded flanks (9.406875ms)
+ℹ tests 16
+ℹ suites 0
+ℹ pass 16
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 68.6945

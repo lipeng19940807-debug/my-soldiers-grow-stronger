@@ -1,12 +1,13 @@
 // Presentation-only camera. Coordinates are CSS pixels, never backing-store/DPR pixels.
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
-export const createFieldCamera=()=>({zoom:1,x:800,y:450});
-export function constrainCamera(camera){camera.zoom=clamp(Number(camera.zoom)||1,1,4);camera.x=clamp(Number.isFinite(Number(camera.x))?Number(camera.x):800,800/camera.zoom,1600-800/camera.zoom);camera.y=clamp(Number.isFinite(Number(camera.y))?Number(camera.y):450,450/camera.zoom,900-450/camera.zoom);return camera}
-export function cameraProjection(base,camera){constrainCamera(camera);const scaleX=base.scaleX*camera.zoom,scaleY=base.scaleY*camera.zoom;return {...base,scale:scaleX,scaleX,scaleY,ox:base.ox+800*base.scaleX-camera.x*scaleX,oy:base.oy+450*base.scaleY-camera.y*scaleY}}
+const dimensions=b=>({width:b?.fieldWidth||b?.width||1600,height:b?.fieldHeight||b?.height||900});
+export const createFieldCamera=(field)=>{const {width,height}=dimensions(field);return {zoom:1,x:width/2,y:height/2,...(width!==1600||height!==900?{width,height}:{})}};
+export function constrainCamera(camera,field=camera){const {width,height}=dimensions(field);camera.zoom=clamp(Number(camera.zoom)||1,1,4);camera.x=clamp(Number.isFinite(Number(camera.x))?Number(camera.x):width/2,width/2/camera.zoom,width-width/2/camera.zoom);camera.y=clamp(Number.isFinite(Number(camera.y))?Number(camera.y):height/2,height/2/camera.zoom,height-height/2/camera.zoom);return camera}
+export function cameraProjection(base,camera){const {width,height}=dimensions(base);constrainCamera(camera,base);const scaleX=base.scaleX*camera.zoom,scaleY=base.scaleY*camera.zoom;return {...base,scale:scaleX,scaleX,scaleY,ox:base.ox+width/2*base.scaleX-camera.x*scaleX,oy:base.oy+height/2*base.scaleY-camera.y*scaleY}}
 export const fieldPoint=(p,x,y)=>({x:(x-p.ox)/p.scaleX,y:(y-p.oy)/p.scaleY});
-export const insideField=(base,x,y)=>x>=base.ox&&x<=base.ox+1600*base.scaleX&&y>=base.oy&&y<=base.oy+900*base.scaleY;
-export function zoomCamera(camera,base,zoom,x=base.ox+800*base.scaleX,y=base.oy+450*base.scaleY){const before=fieldPoint(cameraProjection(base,camera),x,y);camera.zoom=clamp(zoom,1,4);const after=fieldPoint(cameraProjection(base,camera),x,y);camera.x+=before.x-after.x;camera.y+=before.y-after.y;constrainCamera(camera)}
-export function panCamera(camera,base,dx,dy){camera.x-=dx/(base.scaleX*camera.zoom);camera.y-=dy/(base.scaleY*camera.zoom);constrainCamera(camera)}
+export const insideField=(base,x,y)=>{const {width,height}=dimensions(base);return x>=base.ox&&x<=base.ox+width*base.scaleX&&y>=base.oy&&y<=base.oy+height*base.scaleY};
+export function zoomCamera(camera,base,zoom,x=base.ox+dimensions(base).width/2*base.scaleX,y=base.oy+dimensions(base).height/2*base.scaleY){const before=fieldPoint(cameraProjection(base,camera),x,y);camera.zoom=clamp(zoom,1,4);const after=fieldPoint(cameraProjection(base,camera),x,y);camera.x+=before.x-after.x;camera.y+=before.y-after.y;constrainCamera(camera,base)}
+export function panCamera(camera,base,dx,dy){camera.x-=dx/(base.scaleX*camera.zoom);camera.y-=dy/(base.scaleY*camera.zoom);constrainCamera(camera,base)}
 /** A drag or any multi-touch gesture can never fall through to a ground command. */
 export function bindFieldCamera(canvas,root,camera,{base,enabled=()=>true,onTap=()=>{}}){
  const pointers=new Map(),listeners=[];let consumed=false,pinch=null;
@@ -20,6 +21,6 @@ export function bindFieldCamera(canvas,root,camera,{base,enabled=()=>true,onTap=
  on(canvas,'pointerup',e=>{const old=pointers.get(e.pointerId);if(!old)return;const p=point(e),tap=!consumed&&pointers.size===1&&Math.hypot(p.x-old.startX,p.y-old.startY)<=7;pointers.delete(e.pointerId);pinch=pair();if(canvas.hasPointerCapture(e.pointerId))canvas.releasePointerCapture(e.pointerId);if(tap&&enabled()&&insideField(base(),p.x,p.y))onTap(fieldPoint(cameraProjection(base(),camera),p.x,p.y));});
  for(const name of ['pointercancel','lostpointercapture'])on(canvas,name,e=>{if(pointers.has(e.pointerId))reset()});
  on(canvas,'wheel',e=>{const p=point(e);if(!enabled()||!insideField(base(),p.x,p.y))return;e.preventDefault();zoomCamera(camera,base(),camera.zoom*Math.exp(-clamp(e.deltaY,-100,100)*.003),p.x,p.y);hud()},{passive:false});
- for(const button of root.querySelectorAll('[data-camera]'))on(button,'click',e=>{e.preventDefault();e.stopPropagation();if(!enabled())return;reset();if(button.dataset.camera==='reset')Object.assign(camera,createFieldCamera());else zoomCamera(camera,base(),camera.zoom*(button.dataset.camera==='in'?1.25:.8));hud()});
+ for(const button of root.querySelectorAll('[data-camera]'))on(button,'click',e=>{e.preventDefault();e.stopPropagation();if(!enabled())return;reset();if(button.dataset.camera==='reset')Object.assign(camera,createFieldCamera(base()));else zoomCamera(camera,base(),camera.zoom*(button.dataset.camera==='in'?1.25:.8));hud()});
  hud();return {reset,dispose(){reset();listeners.forEach(fn=>fn())}};
 }

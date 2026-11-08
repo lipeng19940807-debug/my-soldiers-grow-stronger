@@ -1,0 +1,30 @@
+[
+  {
+    "terrain": "forest",
+    "width": 667,
+    "height": 375,
+    "snapshot": "- main:\n  - region \"战前布阵\":\n    - generic \"点击蓝色虚线区域放置低石墙\"\n    - navigation \"战场镜头\":\n      - button \"缩小战场\" [disabled]: −\n      - status: 1.0×\n      - button \"放大战场\": ＋\n      - button \"全景\"\n    - generic: 阵\n    - heading \"战前布阵\" [level=1]\n    - paragraph: 林地掩护 · 山口边境 · 敌军 46级\n    - generic: 我军 500 / 后备 0 敌军 500 / 后备 500\n    - generic: 掩体 0/3\n    - generic \"敌军情报 · 1000 人 · 3 种兵 查看编成与提示\":\n      - text: 敌军情报 · 1000 人 · 3 种兵\n      - generic: 查看编成与提示\n    - generic: 我 军\n    - generic: 敌 军\n    - text: ① 双方各最多500人 ② 蓝区放掩体 ③ 开战\n    - generic: 低石墙 336 耐久 · 最多 3 处，调整首发保留掩体。\n    - group \"首发比例\":\n      - button \"首发 50%\"\n      - button \"首发 75%\"\n      - button \"最大首发\" [pressed]\n    - button \"撤销掩体\" [disabled]\n    - button \"撤退\"\n    - button \"开始战斗\""
+  },
+  {
+    "terrain": "forest",
+    "width": 844,
+    "height": 390,
+    "snapshot": "- main:\n  - region \"战前布阵\":\n    - generic \"点击蓝色虚线区域放置低石墙\"\n    - navigation \"战场镜头\":\n      - button \"缩小战场\" [disabled]: −\n      - status: 1.0×\n      - button \"放大战场\": ＋\n      - button \"全景\"\n    - generic: 阵\n    - heading \"战前布阵\" [level=1]\n    - paragraph: 林地掩护 · 山口边境 · 敌军 46级\n    - generic: 我军 500 / 后备 0 敌军 500 / 后备 500\n    - generic: 掩体 0/3\n    - generic \"敌军情报 · 1000 人 · 3 种兵 查看编成与提示\":\n      - text: 敌军情报 · 1000 人 · 3 种兵\n      - generic: 查看编成与提示\n    - generic: 我 军\n    - generic: 敌 军\n    - generic: ① 双方各最多500人 ② 蓝区放掩体 ③ 开战\n    - generic: 低石墙 336 耐久 · 最多 3 处，调整首发保留掩体。\n    - group \"首发比例\":\n      - button \"首发 50%\"\n      - button \"首发 75%\"\n      - button \"最大首发\" [pressed]\n    - button \"撤销掩体\" [disabled]\n    - button \"撤退\"\n    - button \"开始战斗\""
+  },
+  {
+    "terrain": "forest",
+    "width": 1280,
+    "height": 720,
+    "snapshot": "- main:\n  - region \"战前布阵\":\n    - generic \"点击蓝色虚线区域放置低石墙\"\n    - navigation \"战场镜头\":\n      - button \"缩小战场\" [disabled]: −\n      - status: 1.0×\n      - button \"放大战场\": ＋\n      - button \"全景\"\n    - generic: 阵\n    - heading \"战前布阵\" [level=1]\n    - paragraph: 林地掩护 · 山口边境 · 敌军 46级\n    - generic: 我军 500 / 后备 0 敌军 500 / 后备 500\n    - generic: 掩体 0/3\n    - generic \"敌军情报 · 1000 人 · 3 种兵 查看编成与提示\":\n      - text: 敌军情报 · 1000 人 · 3 种兵\n      - generic: 查看编成与提示\n    - generic: 我 军\n    - generic: 敌 军\n    - generic: ① 双方各最多500人 ② 蓝区放掩体 ③ 开战\n    - generic: 低石墙 336 耐久 · 最多 3 处，调整首发保留掩体。\n    - group \"首发比例\":\n      - button \"首发 50%\"\n      - button \"首发 75%\"\n      - button \"最大首发\" [pressed]\n    - button \"撤销掩体\" [disabled]\n    - button \"撤退\"\n    - button \"开始战斗\""
+  },
+  {
+    "terrain": "forest",
+    "combat": "- main:\n  - region \"交战中\":\n    - generic \"点击战场设置我军集结点\"\n    - navigation \"战场镜头\":\n      - button \"缩小战场\": −\n      - status: 1.6×\n      - button \"放大战场\": ＋\n      - button \"全景\"\n    - generic: 战\n    - heading \"战斗暂停\" [level=1]\n    - paragraph: 林地掩护 · 山口边境 · 敌军 46级\n    - generic: 我军 375 / 后备 0 敌军 483 / 后备 442\n    - generic: 18 秒\n    - generic: 我 军\n    - generic: 敌 军\n    - generic: 轻点集结 · 拖动镜头 · 双指或滚轮缩放\n    - generic: 阵亡后由后备自动补入，后备耗尽不再增援。\n    - button \"鼓舞：全军攻击与速度提升 7 秒，冷却 22 秒\" [disabled]: 鼓舞\n    - generic: 强化 7 秒 · 冷却 22 秒\n    - button \"治疗：恢复全军百分之二十二生命，冷却 24 秒\" [disabled]: 治疗\n    - generic: 恢复 22% · 冷却 24 秒\n    - text: 阵亡\n    - strong: \"125\"\n    - generic: 本战初始 500 人\n    - button \"继续战斗\"\n    - button \"撤退\"\n    - status: 已暂停 · 点击「继续战斗」恢复",
+    "performance": "{\"samples\":240,\"mode\":\"battle\",\"paintP50\":2.699999988079071,\"paintP95\":4.600000023841858,\"stepP50\":1.5,\"stepP95\":20.80000001192093}"
+  },
+  {
+    "terrain": "plain",
+    "combat": "- main:\n  - region \"交战中\":\n    - generic \"点击战场设置我军集结点\"\n    - navigation \"战场镜头\":\n      - button \"缩小战场\" [disabled]: −\n      - status: 1.0×\n      - button \"放大战场\": ＋\n      - button \"全景\"\n    - generic: 战\n    - heading \"战斗暂停\" [level=1]\n    - paragraph: 河谷平原 · 山口边境 · 敌军 34级\n    - generic: 我军 254 / 后备 0 敌军 464 / 后备 0\n    - generic: 26 秒\n    - generic: 我 军\n    - generic: 敌 军\n    - generic: 轻点集结 · 拖动镜头 · 双指或滚轮缩放\n    - generic: 阵亡后由后备自动补入，后备耗尽不再增援。\n    - button \"鼓舞：全军攻击与速度提升 7 秒，冷却 22 秒\" [disabled]: 鼓舞\n    - generic: 强化 7 秒 · 冷却 22 秒\n    - button \"治疗：恢复全军百分之二十二生命，冷却 24 秒\" [disabled]: 治疗\n    - generic: 恢复 22% · 冷却 24 秒\n    - text: 阵亡\n    - strong: \"246\"\n    - generic: 本战初始 500 人\n    - button \"继续战斗\"\n    - button \"撤退\"\n    - status: 已暂停 · 点击「继续战斗」恢复",
+    "performance": "{\"samples\":240,\"mode\":\"battle\",\"paintP50\":2.600000023841858,\"paintP95\":4.699999988079071,\"stepP50\":1.800000011920929,\"stepP95\":14.300000011920929}"
+  }
+]

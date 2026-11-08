@@ -1,0 +1,15 @@
+✔ real steps kite away from flanking and side threats for either army (3.079625ms)
+✔ real rescue moves a flanked casualty away without healing or attacks (1.749125ms)
+✔ real dispersed formation arrives before charging instead of timing out (1.05575ms)
+✔ failed formation has a short retry delay and stunned troops cannot join (0.228708ms)
+✔ unassisted wounded retreat has time/cooldown/action costs and remains vulnerable (1.086125ms)
+✔ expanded dimensions allow safe retreat beyond old right edge (0.2965ms)
+✔ real retreat at bridge edge stays within dynamic corridor and finite speed (0.432125ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 49.886291
