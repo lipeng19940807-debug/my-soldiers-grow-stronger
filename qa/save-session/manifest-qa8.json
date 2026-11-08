@@ -1,0 +1,312 @@
+{
+  "version": "0.6.0-test.2",
+  "channel": "TapTap H5 self-test",
+  "orientation": "landscape",
+  "appId": 1038654,
+  "sourceCommit": "c82ae66a6fbc2036a4d1f45002fb5ce32c825230",
+  "archive": "/Users/lipeng1/Documents/Codex/2026-11-08/soldiers-region2/releases/my-soldiers-grow-stronger-0.6.0-test.2-taptap-h5-qa8.zip",
+  "bytes": 31670143,
+  "sha256": "79588af8991cb92c6f8f9b8f130aae77cab079717575c359ef571cef86418d1e",
+  "files": [
+    {
+      "file": "game/assets/battlefield.png",
+      "bytes": 2342189,
+      "sha256": "74bd61c015d6df87360d50e514e496a6505f5f8a85ada6343fd69e3e081eac38"
+    },
+    {
+      "file": "game/assets/equipment.png",
+      "bytes": 1762674,
+      "sha256": "3568b8be108776a16312e7bb396e0c4b458bf1b6d418c9380cb31a31044c3c2d"
+    },
+    {
+      "file": "game/assets/expedition/atlas.png",
+      "bytes": 2787119,
+      "sha256": "2a89907deb21291d8eb79b9c50cca665f6cb917ed786767882b0e5129469df59"
+    },
+    {
+      "file": "game/assets/expedition/battle-ground.png",
+      "bytes": 2992196,
+      "sha256": "7e2db00ba4180ee0bb6aeb9a52b364abadca1ffbb6bd1b93774a21761853bcd0"
+    },
+    {
+      "file": "game/assets/expedition/resources.png",
+      "bytes": 2565872,
+      "sha256": "5b5f461508104ef36aac3a0e03f9859e80ee2b9673620e69f19ea3967fcfc6ca"
+    },
+    {
+      "file": "game/assets/expedition/world-ground.png",
+      "bytes": 3761349,
+      "sha256": "24473cbed8b19129d6098456853e2adeaf53d18bf1b76ce7aa931763207737c6"
+    },
+    {
+      "file": "game/assets/modern-units.png",
+      "bytes": 1455861,
+      "sha256": "dc31ae3d0c4aac9419597218d4cf8a5db0cdb7fd506a33a71a7d0aa0b1e3bfb0"
+    },
+    {
+      "file": "game/assets/title-approved.png",
+      "bytes": 2088181,
+      "sha256": "17d7729c9650394608baac5186aff207c2da8f52c3030899d99f1b3c516dc5dd"
+    },
+    {
+      "file": "game/assets/tree/buildings.png",
+      "bytes": 1791281,
+      "sha256": "721396f57972cbe14d60374de68824baa3a55adc59623efb24d18d4cad908aae"
+    },
+    {
+      "file": "game/assets/tree/cultivation.png",
+      "bytes": 2157305,
+      "sha256": "9c6edb0566c12f6bd9660a59490f88dca8aa7f4a0490b0477886ffbe21a038f8"
+    },
+    {
+      "file": "game/assets/tree/panel.png",
+      "bytes": 2318914,
+      "sha256": "144591136cbc4fbe1110fa2a0395851b954872732ca48f3a15b59e9c9706901c"
+    },
+    {
+      "file": "game/assets/tree/paper.png",
+      "bytes": 1714663,
+      "sha256": "f2d7ac1523e555d56fd694f8fda276cdb0e99dc63116aa94e4ddedbbf721e219"
+    },
+    {
+      "file": "game/assets/tree/technology.png",
+      "bytes": 2036146,
+      "sha256": "62a811d38d6c07e7680ef337a4fa251222a0943bdb4900e5f93425bda031d673"
+    },
+    {
+      "file": "game/assets/tree/troops.png",
+      "bytes": 1549830,
+      "sha256": "670ce14653af289fa887b72dafe5554d2e088ebe6cfcdd1d2c9af693f0075a3e"
+    },
+    {
+      "file": "game/assets/units.png",
+      "bytes": 1464714,
+      "sha256": "03d508fce247eb0da38ebf8e8c84db395a79be4a46fc8d509c7e153d6da2d1c0"
+    },
+    {
+      "file": "game/index.html",
+      "bytes": 681,
+      "sha256": "ad94e3337076463ce93ac4fea711111878624bae4d96af742136dac5da0e5333"
+    },
+    {
+      "file": "game/src/art.js",
+      "bytes": 16416,
+      "sha256": "74b2658888ef0f259ac56b01833ca499785b4f32a07d074eb451ac6c6c1b631c"
+    },
+    {
+      "file": "game/src/civilization-battle.js",
+      "bytes": 3362,
+      "sha256": "2a15f06deed79eb75102071657d739b27301a1d654efff45525f210bb40dcaff"
+    },
+    {
+      "file": "game/src/civilization.js",
+      "bytes": 9048,
+      "sha256": "40224f9998fb48cf91a1de67a954149a20b59c7ae47b3c816035b9d33b983815"
+    },
+    {
+      "file": "game/src/expedition-army-ui.js",
+      "bytes": 5485,
+      "sha256": "877b373f804ed2c7f15075db3aeb71dc415ce6af2928c98f2ffa6002b861572f"
+    },
+    {
+      "file": "game/src/expedition-art.js",
+      "bytes": 10723,
+      "sha256": "d51756134cd2bde88feb7aacf596c22277c68e7fc08ac2af24f89cefadbb6d26"
+    },
+    {
+      "file": "game/src/expedition-assets.js",
+      "bytes": 1295,
+      "sha256": "c39e0cac894e7405a56007929411adb7ddceedcacd99cb8a654290f94d3e7e08"
+    },
+    {
+      "file": "game/src/expedition-battle-art.js",
+      "bytes": 7584,
+      "sha256": "275851f695102c8d851e8a10c2e65f41accd6e52a0c514bb15f1fc2bb15ea773"
+    },
+    {
+      "file": "game/src/expedition-battle-ui.js",
+      "bytes": 5652,
+      "sha256": "384fa662e7ee4eb74cdb52e02adb44d4ee850e13214f3be923e2f97adaf049c1"
+    },
+    {
+      "file": "game/src/expedition-battle.css",
+      "bytes": 5132,
+      "sha256": "aa87b9704096574d1a41878090e3e6a6d245feee3a79b398ce7b44d02321f6ef"
+    },
+    {
+      "file": "game/src/expedition-cloud-save.js",
+      "bytes": 9623,
+      "sha256": "ee86178f5354d2f050b52ebb3925d95043e8ba612fc96c27894bbf490d8aa616"
+    },
+    {
+      "file": "game/src/expedition-cloud-ui.js",
+      "bytes": 7381,
+      "sha256": "9f9b45f7c1901f5205eb065e92129fd74517f7e30e8ddb2fd82d94ee329c02cf"
+    },
+    {
+      "file": "game/src/expedition-growth-effects.js",
+      "bytes": 2324,
+      "sha256": "364199529eeacd120797a78d1350e699e5435a090c668cad0375836865aa3aba"
+    },
+    {
+      "file": "game/src/expedition-panels.js",
+      "bytes": 9479,
+      "sha256": "15e30c6484459d04c2e1c9b0c8cfbe2e0d2e49648005c3e5de9f7bf08ad60a2d"
+    },
+    {
+      "file": "game/src/expedition-restore.js",
+      "bytes": 1156,
+      "sha256": "72d9a4750b11df17f30a852ee603d1f9b0cb407f63a2eea4307b66b98bd625cc"
+    },
+    {
+      "file": "game/src/expedition-sound.js",
+      "bytes": 9807,
+      "sha256": "49e13213774cc80720d02587544664f00cfc537413dc2ea7c87404bfc4ac8253"
+    },
+    {
+      "file": "game/src/expedition-ui.js",
+      "bytes": 25720,
+      "sha256": "a10f2e606040ea74f83c6939763bbd6a6846ac2b53445433d5b0ee5b2f99b420"
+    },
+    {
+      "file": "game/src/expedition.css",
+      "bytes": 29542,
+      "sha256": "05c664df3f37221826a5ea0ffd953ed498ffa07ffbb050918603f1e8e6901ed4"
+    },
+    {
+      "file": "game/src/expedition.js",
+      "bytes": 33012,
+      "sha256": "1f32785cb8fb44f39d072d3aa954839e818c0eec08c93907dbe8fce835ad40da"
+    },
+    {
+      "file": "game/src/field-battle.js",
+      "bytes": 13608,
+      "sha256": "d3b1fad2dabfd5c2ea5a4326ce82f5647bd31c6488332553941495a0fe2e4cbb"
+    },
+    {
+      "file": "game/src/field-healing.js",
+      "bytes": 603,
+      "sha256": "98041850ef50deb4999951dc21307a5182e8af8baaf5d7eb36fa106d7a4fcbe3"
+    },
+    {
+      "file": "game/src/frontier-briefing.css",
+      "bytes": 5263,
+      "sha256": "4cb1f9524eb63ad54d138460822d846781e0cb6743e65d373b93aff8bbb97d92"
+    },
+    {
+      "file": "game/src/frontier-briefing.js",
+      "bytes": 4201,
+      "sha256": "58c3122915329dd5e72188427b759dd71235d003b8de2f1195e7c0e4205f8dd2"
+    },
+    {
+      "file": "game/src/frontier-intel.css",
+      "bytes": 2464,
+      "sha256": "29f8bc7ac51b313fc50ad0d6d6910e172f510a759dee9246da00b0620c6d5a80"
+    },
+    {
+      "file": "game/src/frontier-intel.js",
+      "bytes": 6685,
+      "sha256": "359cedfbbf4e04ce0b80fa1f6677d9c37765df1a2bf6db018851a82ba59f1d54"
+    },
+    {
+      "file": "game/src/game.js",
+      "bytes": 41538,
+      "sha256": "76b8a02d149a1bca5c2c6707f0e194cbce218d0955aa65bb2c567beac1c868ea"
+    },
+    {
+      "file": "game/src/growth-ui.js",
+      "bytes": 8064,
+      "sha256": "1b7970709215a175430a786edc58161aa233510f410a50d4f7feab0aca3208cd"
+    },
+    {
+      "file": "game/src/main.js",
+      "bytes": 28545,
+      "sha256": "09bb133d1b2bcf073c3779f33987c054c7acd7d406fdbd5437b2acedb5d262dc"
+    },
+    {
+      "file": "game/src/platform.js",
+      "bytes": 587,
+      "sha256": "46352aa9f1b9b5c2cd5043533eb662df313227fc5c0fa59eb5da10672fbb4079"
+    },
+    {
+      "file": "game/src/profile.js",
+      "bytes": 659,
+      "sha256": "483de4da7b473e3294649ce6946c535a7b1f0ce77f76bab3270ce02977489bb1"
+    },
+    {
+      "file": "game/src/progression.js",
+      "bytes": 5168,
+      "sha256": "07dbb7b5fd6ff1128de15716896b684c8f07d55e6e251b1709801f6774190909"
+    },
+    {
+      "file": "game/src/region-north-art.js",
+      "bytes": 5835,
+      "sha256": "72752540bb84ea218e466fc8be8518806c7daacc851178684236179162227c8a"
+    },
+    {
+      "file": "game/src/region-north.js",
+      "bytes": 22629,
+      "sha256": "cc656104a85d7b0b43c1a16a475cf942676a8d0454f5213d24888fd75dc6fc37"
+    },
+    {
+      "file": "game/src/region-save-migration.js",
+      "bytes": 12439,
+      "sha256": "509b91739cbd6977f7498a72a880bdc834540aef94c10ae0f915fead02ff5e83"
+    },
+    {
+      "file": "game/src/save-session.js",
+      "bytes": 3801,
+      "sha256": "8effa944866f007d1b0670f5c9b4a6a791ced9fa01314ca80bfa3e98a65050c6"
+    },
+    {
+      "file": "game/src/save.js",
+      "bytes": 7011,
+      "sha256": "d86088682b9cb2190d524746285224ee01404c4868ac3e279a3c8280163acc9d"
+    },
+    {
+      "file": "game/src/style.css",
+      "bytes": 13284,
+      "sha256": "fe94352254e1b7b3821855ad2f23e7d0c62ce1b9cd7f4d16aa5e15eab331f01d"
+    },
+    {
+      "file": "game/src/tree-art-frames.js",
+      "bytes": 2971,
+      "sha256": "97e7140e073216b36f0163dd6c4624452ce18f7a07b3a5918b0ceedb3e547fa5"
+    },
+    {
+      "file": "game/src/tree-art.js",
+      "bytes": 1173,
+      "sha256": "55cf44e647e55f85e202fea86267e9218ed7fb4b3084b82ad19d2749a64b14ce"
+    },
+    {
+      "file": "game/src/tree-battle.js",
+      "bytes": 7881,
+      "sha256": "6117d421a3fbcb9ee5388c9d5f3c906176bf7bed80d03eeb23282c6ac3ad9e78"
+    },
+    {
+      "file": "game/src/tree-data.js",
+      "bytes": 60905,
+      "sha256": "197ee7f8b24111fad707fa1facca3cd15976c7ca04b42d235fda3174319877a9"
+    },
+    {
+      "file": "game/src/tree-graph.js",
+      "bytes": 2518,
+      "sha256": "9dec5acbb84167335e0a3eb2079349928f308a0f79629f5d1f922e539e9ec0e9"
+    },
+    {
+      "file": "game/src/tree-progression.js",
+      "bytes": 4988,
+      "sha256": "aa877f089d0a8dd8a1a14c77d58b73adde6241d19354db33e2daacd866319899"
+    },
+    {
+      "file": "game/src/tree-ui.js",
+      "bytes": 23485,
+      "sha256": "2b137815ba21d3be5b56971c94014d9e441ac763cf811c20d2c696c1792395f6"
+    },
+    {
+      "file": "game/src/tree.css",
+      "bytes": 26490,
+      "sha256": "c94ca977be5197c3cac0d8cb2c40afdfe8e20925e25fc92329b89657a8039336"
+    }
+  ]
+}
