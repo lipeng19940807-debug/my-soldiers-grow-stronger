@@ -1,0 +1,6 @@
+{"seed":7319,"strategy":"upgrade","ok":true,"watch":{"initial":[138,175],"dead":[69,175]},"army":239}
+{"seed":7319,"strategy":"detour","ok":true,"watch":{"initial":[132,175],"dead":[69,175]},"army":195}
+{"seed":7320,"strategy":"upgrade","ok":false,"error":"Error: Lost north-watch","watch":{"initial":[116,175],"dead":[116,111]},"army":0}
+{"seed":7320,"strategy":"detour","ok":false,"error":"Error: Lost north-relay-ridge","army":0}
+{"seed":7321,"strategy":"upgrade","ok":true,"watch":{"initial":[147,175],"dead":[81,175]},"army":233}
+{"seed":7321,"strategy":"detour","ok":true,"watch":{"initial":[139,175],"dead":[65,175]},"army":221}

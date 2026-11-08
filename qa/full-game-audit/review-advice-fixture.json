@@ -1,0 +1,9 @@
+{
+  "scope": "Synthetic in-memory validator/UI contract fixture, not natural playthrough",
+  "levelCap": 3,
+  "level": 3,
+  "display": [
+    "主力棍棒勇士当前 3 级 / 战技 0 级：等级已达当前 3 级上限，推进据点后再提升；下一次战技 45 金。先比较升级与补兵预算，不必只堆人数或等级。"
+  ],
+  "upgrade": "已达当前等级上限，推进据点或边境可提升"
+}

@@ -1,0 +1,21 @@
+✔ receipt derives each original type and actual credited rewards once (2.742ms)
+✔ loss and retreat retain losses but never manufacture rewards (1.135125ms)
+✔ capped wallet receipt displays only actual newly received resources (0.676417ms)
+✔ old files with no receipt remain valid and never invent history (0.368875ms)
+✔ receipt survives serialization and thirty journal saves with bounded storage (2.763458ms)
+✔ failed or silent receipt writes preserve the previous pending battle (0.959167ms)
+✔ receipt validator rejects forged totals, duplicates, unsafe types and unbounded values (1.120625ms)
+✔ latest receipt replaces previous one without creating an unbounded history (0.410709ms)
+✔ reopened report has unit losses, current retraining estimate and no repeated award action (0.412625ms)
+✔ report remembers its battle region after traveling elsewhere (0.567708ms)
+✔ empty northern or finished army is directed to recovery before progression (0.5935ms)
+✔ two-region goals and progress stay honest about available research (0.322166ms)
+✔ report labels the full departure roster and never quotes an unavailable level upgrade (0.332208ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 13
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 62.509375

@@ -1,0 +1,196 @@
+{
+  "strategy": "custom",
+  "ratio": 1,
+  "ok": false,
+  "valley": {
+    "stage": "valley",
+    "region": "valley",
+    "position": {
+      "x": 1550.5657975287318,
+      "y": 198.32004303190965
+    },
+    "gold": 300,
+    "food": 222,
+    "materials": 236,
+    "xp": 366,
+    "army": 72,
+    "armyRows": [
+      {
+        "type": 0,
+        "trained": 60,
+        "merc": 0,
+        "deployed": 60,
+        "level": 1,
+        "skill": 0,
+        "count": 60,
+        "reserve": 0
+      },
+      {
+        "type": 1,
+        "trained": 6,
+        "merc": 0,
+        "deployed": 6,
+        "level": 1,
+        "skill": 0,
+        "count": 6,
+        "reserve": 0
+      },
+      {
+        "type": 2,
+        "trained": 6,
+        "merc": 0,
+        "deployed": 6,
+        "level": 1,
+        "skill": 0,
+        "count": 6,
+        "reserve": 0
+      }
+    ],
+    "day": 1,
+    "dayProgress": 45.75,
+    "forts": [
+      "fort1",
+      "fort2",
+      "fort3"
+    ],
+    "northForts": [],
+    "outposts": [],
+    "connected": [],
+    "events": [],
+    "retreat": "north-camp",
+    "mapSeconds": 45.75,
+    "battleSeconds": 196.60000000000036
+  },
+  "northEntry": {
+    "stage": "north",
+    "region": "north",
+    "position": {
+      "x": 170,
+      "y": 910
+    },
+    "gold": 300,
+    "food": 222,
+    "materials": 236,
+    "xp": 366,
+    "army": 72,
+    "armyRows": [
+      {
+        "type": 0,
+        "trained": 60,
+        "merc": 0,
+        "deployed": 60,
+        "level": 1,
+        "skill": 0,
+        "count": 60,
+        "reserve": 0
+      },
+      {
+        "type": 1,
+        "trained": 6,
+        "merc": 0,
+        "deployed": 6,
+        "level": 1,
+        "skill": 0,
+        "count": 6,
+        "reserve": 0
+      },
+      {
+        "type": 2,
+        "trained": 6,
+        "merc": 0,
+        "deployed": 6,
+        "level": 1,
+        "skill": 0,
+        "count": 6,
+        "reserve": 0
+      }
+    ],
+    "day": 1,
+    "dayProgress": 45.75,
+    "forts": [
+      "fort1",
+      "fort2",
+      "fort3"
+    ],
+    "northForts": [],
+    "outposts": [],
+    "connected": [],
+    "events": [],
+    "retreat": "north-camp",
+    "mapSeconds": 45.75,
+    "battleSeconds": 196.60000000000036
+  },
+  "final": {
+    "stage": "north",
+    "region": "north",
+    "position": {
+      "x": 170,
+      "y": 910
+    },
+    "gold": 0,
+    "food": 508,
+    "materials": 589,
+    "xp": 987,
+    "army": 0,
+    "armyRows": [
+      {
+        "type": 0,
+        "trained": 0,
+        "merc": 0,
+        "deployed": 0,
+        "level": 11,
+        "skill": 0,
+        "count": 0,
+        "reserve": 0
+      },
+      {
+        "type": 1,
+        "trained": 0,
+        "merc": 0,
+        "deployed": 0,
+        "level": 1,
+        "skill": 0,
+        "count": 0,
+        "reserve": 0
+      },
+      {
+        "type": 2,
+        "trained": 0,
+        "merc": 0,
+        "deployed": 0,
+        "level": 1,
+        "skill": 0,
+        "count": 0,
+        "reserve": 0
+      }
+    ],
+    "day": 1,
+    "dayProgress": 76.75,
+    "forts": [
+      "fort1",
+      "fort2",
+      "fort3"
+    ],
+    "northForts": [
+      "north-pass"
+    ],
+    "outposts": [
+      "north-relay-west",
+      "north-relay-east"
+    ],
+    "connected": [
+      "north-relay-west",
+      "north-relay-east"
+    ],
+    "events": [
+      "north-event-supply",
+      "north-event-cache",
+      "north-event-ambush"
+    ],
+    "retreat": "north-camp",
+    "mapSeconds": 76.75,
+    "battleSeconds": 415.69999999999817
+  },
+  "error": "Error: Lost north-watch\n    at fight (file:///Users/lipeng1/Documents/Codex/2026-11-08/soldiers-battlefield/source/qa/full-game-audit/audit-watch-input.mjs:17:1866)\n    at attack (file:///Users/lipeng1/Documents/Codex/2026-11-08/soldiers-battlefield/source/qa/full-game-audit/audit-watch-input.mjs:22:240)\n    at file:///Users/lipeng1/Documents/Codex/2026-11-08/soldiers-battlefield/source/qa/full-game-audit/audit-watch-input.mjs:28:115",
+  "output": "/Users/lipeng1/Documents/Codex/2026-11-08/soldiers-battlefield/source/qa/full-game-audit/watch-input-capture-1.json"
+}

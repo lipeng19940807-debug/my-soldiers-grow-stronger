@@ -1,0 +1,86 @@
+{
+  "note": "Isolated replay of identical natural failed pre-battle snapshot. Does not represent a fresh full route.",
+  "player": [
+    {
+      "type": 0,
+      "count": 112,
+      "merc": 0,
+      "level": 11,
+      "skill": 0
+    },
+    {
+      "type": 1,
+      "count": 6,
+      "merc": 0,
+      "level": 1,
+      "skill": 0
+    },
+    {
+      "type": 2,
+      "count": 4,
+      "merc": 0,
+      "level": 1,
+      "skill": 0
+    }
+  ],
+  "enemy": [
+    {
+      "type": 0,
+      "count": 97,
+      "level": 14
+    },
+    {
+      "type": 1,
+      "count": 43,
+      "level": 14
+    },
+    {
+      "type": 2,
+      "count": 35,
+      "level": 14
+    }
+  ],
+  "gold": 0,
+  "food": 508,
+  "results": [
+    {
+      "label": "old",
+      "initial": [
+        122,
+        175
+      ],
+      "dead": [
+        122,
+        131
+      ],
+      "result": "lose",
+      "time": 33.38333333333272
+    },
+    {
+      "label": "scaled",
+      "initial": [
+        122,
+        175
+      ],
+      "dead": [
+        122,
+        129
+      ],
+      "result": "lose",
+      "time": 32.76666666666609
+    },
+    {
+      "label": "none",
+      "initial": [
+        122,
+        175
+      ],
+      "dead": [
+        122,
+        131
+      ],
+      "result": "lose",
+      "time": 33.38333333333272
+    }
+  ]
+}

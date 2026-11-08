@@ -1,0 +1,2595 @@
+{
+  "profile": {
+    "schema": 1,
+    "revision": 0,
+    "gold": 800,
+    "xp": 446,
+    "cleared": [],
+    "wins": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "upgrades": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "tech": 0,
+    "items": {
+      "medkit": 2,
+      "crate": 1
+    },
+    "lastBattle": null,
+    "updated": 1794158329597,
+    "materials": 281,
+    "spirit": 108,
+    "progression": {
+      "learned": [
+        "P01"
+      ]
+    },
+    "tree": {
+      "version": 1,
+      "learned": [],
+      "blueprints": [],
+      "buildings": {},
+      "recruited": [],
+      "veteranUnits": [
+        0,
+        1,
+        2
+      ],
+      "migratedFrom": "0.3.0",
+      "legacyLearned": [
+        "P01"
+      ]
+    },
+    "branch": "none",
+    "loadout": [
+      0,
+      1,
+      2
+    ],
+    "expedition": {
+      "version": 2,
+      "currentRegion": "valley",
+      "north": {
+        "version": 1,
+        "player": {
+          "x": 170,
+          "y": 910
+        },
+        "explored": [
+          127,
+          128,
+          144,
+          145,
+          146,
+          147,
+          162,
+          163,
+          164,
+          165,
+          180,
+          181,
+          182
+        ],
+        "forts": [],
+        "events": [],
+        "outposts": [],
+        "patrols": [
+          {
+            "id": "north-patrol-pass",
+            "x": 720,
+            "y": 365,
+            "alive": true,
+            "mode": "patrol",
+            "lostSeconds": 0,
+            "routeIndex": 0
+          },
+          {
+            "id": "north-patrol-watch",
+            "x": 1295,
+            "y": 650,
+            "alive": true,
+            "mode": "patrol",
+            "lostSeconds": 0,
+            "routeIndex": 0
+          },
+          {
+            "id": "north-patrol-citadel",
+            "x": 1540,
+            "y": 285,
+            "alive": true,
+            "mode": "patrol",
+            "lostSeconds": 0,
+            "routeIndex": 0
+          },
+          {
+            "id": "north-scout-west",
+            "x": 410,
+            "y": 460,
+            "alive": true,
+            "mode": "patrol",
+            "lostSeconds": 0,
+            "routeIndex": 0
+          },
+          {
+            "id": "north-scout-south",
+            "x": 700,
+            "y": 780,
+            "alive": true,
+            "mode": "patrol",
+            "lostSeconds": 0,
+            "routeIndex": 0
+          },
+          {
+            "id": "north-scout-east",
+            "x": 1470,
+            "y": 860,
+            "alive": true,
+            "mode": "patrol",
+            "lostSeconds": 0,
+            "routeIndex": 0
+          }
+        ],
+        "retreatId": "north-camp",
+        "elapsed": 0
+      },
+      "seed": 7319,
+      "food": 402,
+      "army": {
+        "0": {
+          "trained": 43,
+          "merc": 0,
+          "deployed": 43,
+          "level": 1,
+          "skill": 0
+        },
+        "1": {
+          "trained": 6,
+          "merc": 0,
+          "deployed": 6,
+          "level": 1,
+          "skill": 0
+        },
+        "2": {
+          "trained": 6,
+          "merc": 0,
+          "deployed": 6,
+          "level": 1,
+          "skill": 0
+        }
+      },
+      "production": {
+        "farm": 1,
+        "shop": 0
+      },
+      "day": 1,
+      "dayProgress": 63.149999999997696,
+      "player": {
+        "x": 1525.022607056426,
+        "y": 212.63843971035953
+      },
+      "explored": [
+        14,
+        15,
+        23,
+        24,
+        25,
+        31,
+        32,
+        33,
+        34,
+        40,
+        41,
+        42,
+        43,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85,
+        86,
+        87,
+        92,
+        93,
+        94,
+        95,
+        96,
+        97,
+        98,
+        99,
+        100,
+        101,
+        102,
+        103,
+        104,
+        105,
+        109,
+        110,
+        111,
+        112,
+        113,
+        114,
+        115,
+        116,
+        117,
+        118,
+        119,
+        120,
+        121,
+        122,
+        123,
+        126,
+        127,
+        128,
+        129,
+        130,
+        131,
+        132,
+        133,
+        138,
+        139,
+        140,
+        141,
+        144,
+        145,
+        146,
+        147,
+        148,
+        149,
+        150,
+        156,
+        157,
+        158,
+        159,
+        162,
+        163,
+        164,
+        165,
+        175,
+        176,
+        177
+      ],
+      "forts": [
+        "fort1",
+        "fort2",
+        "fort3"
+      ],
+      "events": [
+        "event1",
+        "event2",
+        "event4"
+      ],
+      "patrols": [
+        {
+          "id": "patrol1",
+          "x": 518.0281697204374,
+          "y": 696.3435032753478,
+          "alive": false,
+          "respawnDay": 4
+        },
+        {
+          "id": "patrol2",
+          "x": 1072.3509564084663,
+          "y": 418.5199956310051,
+          "alive": false,
+          "respawnDay": 4
+        },
+        {
+          "id": "patrol3",
+          "x": 1452.5455511277785,
+          "y": 254.2883013753177,
+          "alive": false,
+          "respawnDay": 4
+        },
+        {
+          "id": "scout1",
+          "x": 608.4103825645611,
+          "y": 440.08895342180665,
+          "alive": false,
+          "respawnAt": 124.51666666666665
+        },
+        {
+          "id": "scout2",
+          "x": 688.4942982616864,
+          "y": 911.3346802260329,
+          "alive": true
+        },
+        {
+          "id": "scout3",
+          "x": 1405.8603008764835,
+          "y": 734.7442158717379,
+          "alive": false,
+          "respawnAt": 128.25000000000003
+        }
+      ],
+      "pendingEncounter": null,
+      "lastSettlement": {
+        "id": "exp-7319-10",
+        "result": "win"
+      },
+      "encounterSerial": 10,
+      "supportUsed": 0,
+      "frontierWins": 1
+    }
+  },
+  "mapTime": 63.149999999997696,
+  "battleTime": 226.79999999999995,
+  "logs": [
+    {
+      "kind": "training",
+      "count": 16,
+      "before": {
+        "mapSeconds": 0,
+        "battleSeconds": 0,
+        "idealSimulatedSeconds": 0,
+        "gold": 160,
+        "food": 100,
+        "army": 24,
+        "rows": [
+          {
+            "type": 0,
+            "count": 12,
+            "level": 1,
+            "skill": 0
+          },
+          {
+            "type": 1,
+            "count": 6,
+            "level": 1,
+            "skill": 0
+          },
+          {
+            "type": 2,
+            "count": 6,
+            "level": 1,
+            "skill": 0
+          }
+        ],
+        "xp": 0,
+        "materials": 0,
+        "spirit": 0,
+        "day": 1,
+        "forts": [],
+        "frontierWins": 0,
+        "tree": {
+          "version": 1,
+          "learned": [],
+          "blueprints": [],
+          "buildings": {},
+          "recruited": [],
+          "veteranUnits": [
+            0,
+            1,
+            2
+          ],
+          "migratedFrom": "0.3.0",
+          "legacyLearned": [
+            "P01"
+          ]
+        },
+        "production": {
+          "farm": 1,
+          "shop": 0
+        }
+      },
+      "after": {
+        "mapSeconds": 0,
+        "battleSeconds": 0,
+        "idealSimulatedSeconds": 0,
+        "gold": 0,
+        "food": 68,
+        "army": 40,
+        "rows": [
+          {
+            "type": 0,
+            "count": 28,
+            "level": 1,
+            "skill": 0
+          },
+          {
+            "type": 1,
+            "count": 6,
+            "level": 1,
+            "skill": 0
+          },
+          {
+            "type": 2,
+            "count": 6,
+            "level": 1,
+            "skill": 0
+          }
+        ],
+        "xp": 0,
+        "materials": 0,
+        "spirit": 0,
+        "day": 1,
+        "forts": [],
+        "frontierWins": 0,
+        "tree": {
+          "version": 1,
+          "learned": [],
+          "blueprints": [],
+          "buildings": {},
+          "recruited": [],
+          "veteranUnits": [
+            0,
+            1,
+            2
+          ],
+          "migratedFrom": "0.3.0",
+          "legacyLearned": [
+            "P01"
+          ]
+        },
+        "production": {
+          "farm": 1,
+          "shop": 0
+        }
+      }
+    },
+    {
+      "kind": "training",
+      "count": 1,
+      "before": {
+        "mapSeconds": 1.35,
+        "battleSeconds": 0,
+        "idealSimulatedSeconds": 1.35,
+        "gold": 15,
+        "food": 98,
+        "army": 40,
+        "rows": [
+          {
+            "type": 0,
+            "count": 28,
+            "level": 1,
+            "skill": 0
+          },
+          {
+            "type": 1,
+            "count": 6,
+            "level": 1,
+            "skill": 0
+          },
+          {
+            "type": 2,
+            "count": 6,
+            "level": 1,
+            "skill": 0
+          }
+        ],
+        "xp": 0,
+        "materials": 0,
+        "spirit": 0,
+        "day": 1,
+        "forts": [],
+        "frontierWins": 0,
+        "tree": {
+          "version": 1,
+          "learned": [],
+          "blueprints": [],
+          "buildings": {},
+          "recruited": [],
+          "veteranUnits": [
+            0,
+            1,
+            2
+          ],
+          "migratedFrom": "0.3.0",
+          "legacyLearned": [
+            "P01"
+          ]
+        },
+        "production": {
+          "farm": 1,
+          "shop": 0
+        }
+      },
+      "after": {
+        "mapSeconds": 1.35,
+        "battleSeconds": 0,
+        "idealSimulatedSeconds": 1.35,
+        "gold": 5,
+        "food": 96,
+        "army": 41,
+        "rows": [
+          {
+            "type": 0,
+            "count": 29,
+            "level": 1,
+            "skill": 0
+          },
+          {
+            "type": 1,
+            "count": 6,
+            "level": 1,
+            "skill": 0
+          },
+          {
+            "type": 2,
+            "count": 6,
+            "level": 1,
+            "skill": 0
+          }
+        ],
+        "xp": 0,
+        "materials": 0,
+        "spirit": 0,
+        "day": 1,
+        "forts": [],
+        "frontierWins": 0,
+        "tree": {
+          "version": 1,
+          "learned": [],
+          "blueprints": [],
+          "buildings": {},
+          "recruited": [],
+          "veteranUnits": [
+            0,
+            1,
+            2
+          ],
+          "migratedFrom": "0.3.0",
+          "legacyLearned": [
+            "P01"
+          ]
+        },
+        "production": {
+          "farm": 1,
+          "shop": 0
+        }
+      }
+    },
+    {
+      "kind": "battle",
+      "id": "patrol1",
+      "encounterDifficulty": 1,
+      "tier": null,
+      "before": {
+        "mapSeconds": 3.26666666666666,
+        "battleSeconds": 0,
+        "idealSimulatedSeconds": 3.26666666666666,
+        "gold": 5,
+        "food": 96,
+        "army": 41,
+        "rows": [
+          {
+            "type": 0,
+            "count": 29,
+            "level": 1,
+            "skill": 0
+          },
+          {
+            "type": 1,
+            "count": 6,
+            "level": 1,
+            "skill": 0
+          },
+          {
+            "type": 2,
+            "count": 6,
+            "level": 1,
+            "skill": 0
+          }
+        ],
+        "xp": 0,
+        "materials": 0,
+        "spirit": 0,
+        "day": 1,
+        "forts": [],
+        "frontierWins": 0,
+        "tree": {
+          "version": 1,
+          "learned": [],
+          "blueprints": [],
+          "buildings": {},
+          "recruited": [],
+          "veteranUnits": [
+            0,
+            1,
+            2
+          ],
+          "migratedFrom": "0.3.0",
+          "legacyLearned": [
+            "P01"
+          ]
+        },
+        "production": {
+          "farm": 1,
+          "shop": 0
+        }
+      },
+      "seed": 15238,
+      "deployment": {
+        "playerCap": 500,
+        "enemyCap": 500,
+        "active": [
+          41,
+          12
+        ],
+        "reserve": [
+          0,
+          0
+        ]
+      },
+      "result": "win",
+      "initial": [
+        41,
+        12
+      ],
+      "dead": [
+        1,
+        12
+      ],
+      "survivors": [
+        {
+          "type": 2,
+          "count": 6,
+          "merc": 0
+        },
+        {
+          "type": 1,
+          "count": 6,
+          "merc": 0
+        },
+        {
+          "type": 0,
+          "count": 28,
+          "merc": 0
+        }
+      ],
+      "battleSeconds": 22.533333333333335,
+      "loot": {
+        "gold": 50,
+        "food": 18,
+        "xp": 20,
+        "materials": 12,
+        "spirit": 4
+      },
+      "after": {
+        "mapSeconds": 3.26666666666666,
+        "battleSeconds": 22.533333333333335,
+        "idealSimulatedSeconds": 25.799999999999994,
+        "gold": 55,
+        "food": 114,
+        "army": 40,
+        "rows": [
+          {
+            "type": 0,
+            "count": 28,
+            "level": 1,
+            "skill": 0
+          },
+          {
+            "type": 1,
+            "count": 6,
+            "level": 1,
+            "skill": 0
+          },
+          {
+            "type": 2,
+            "count": 6,
+            "level": 1,
+            "skill": 0
+          }
+        ],
+        "xp": 20,
+        "materials": 12,
+        "spirit": 4,
+        "day": 1,
+        "forts": [],
+        "frontierWins": 0,
+        "tree": {
+          "version": 1,
+          "learned": [],
+          "blueprints": [],
+          "buildings": {},
+          "recruited": [],
+          "veteranUnits": [
+            0,
+            1,
+            2
+          ],
+          "migratedFrom": "0.3.0",
+          "legacyLearned": [
+            "P01"
+          ]
+        },
+        "production": {
+          "farm": 1,
+          "shop": 0
+        }
+      }
+    },
+    {
+      "kind": "battle",
+      "id": "fort1",
+      "encounterDifficulty": 1,
+      "tier": null,
+      "before": {
+        "mapSeconds": 3.7499999999999916,
+        "battleSeconds": 22.533333333333335,
+        "idealSimulatedSeconds": 26.283333333333328,
+        "gold": 55,
+        "food": 114,
+        "army": 40,
+        "rows": [
+          {
+            "type": 0,
+            "count": 28,
+            "level": 1,
+            "skill": 0
+          },
+          {
+            "type": 1,
+            "count": 6,
+            "level": 1,
+            "skill": 0
+          },
+          {
+            "type": 2,
+            "count": 6,
+            "level": 1,
+            "skill": 0
+          }
+        ],
+        "xp": 20,
+        "materials": 12,
+        "spirit": 4,
+        "day": 1,
+        "forts": [],
+        "frontierWins": 0,
+        "tree": {
+          "version": 1,
+          "learned": [],
+          "blueprints": [],
+          "buildings": {},
+          "recruited": [],
+          "veteranUnits": [
+            0,
+            1,
+            2
+          ],
+          "migratedFrom": "0.3.0",
+          "legacyLearned": [
+            "P01"
+          ]
+        },
+        "production": {
+          "farm": 1,
+          "shop": 0
+        }
+      },
+      "seed": 23157,
+      "deployment": {
+        "playerCap": 500,
+        "enemyCap": 500,
+        "active": [
+          40,
+          16
+        ],
+        "reserve": [
+          0,
+          0
+        ]
+      },
+      "result": "win",
+      "initial": [
+        40,
+        16
+      ],
+      "dead": [
+        2,
+        16
+      ],
+      "survivors": [
+        {
+          "type": 0,
+          "count": 26,
+          "merc": 0
+        },
+        {
+          "type": 2,
+          "count": 6,
+          "merc": 0
+        },
+        {
+          "type": 1,
+          "count": 6,
+          "merc": 0
+        }
+      ],
+      "battleSeconds": 22.89999999999998,
+      "loot": {
+        "gold": 100,
+        "food": 40,
+        "xp": 45,
+        "materials": 30,
+        "spirit": 12
+      },
+      "after": {
+        "mapSeconds": 3.7499999999999916,
+        "battleSeconds": 45.433333333333316,
+        "idealSimulatedSeconds": 49.18333333333331,
+        "gold": 155,
+        "food": 154,
+        "army": 38,
+        "rows": [
+          {
+            "type": 0,
+            "count": 26,
+            "level": 1,
+            "skill": 0
+          },
+          {
+            "type": 1,
+            "count": 6,
+            "level": 1,
+            "skill": 0
+          },
+          {
+            "type": 2,
+            "count": 6,
+            "level": 1,
+            "skill": 0
+          }
+        ],
+        "xp": 65,
+        "materials": 42,
+        "spirit": 16,
+        "day": 1,
+        "forts": [
+          "fort1"
+        ],
+        "frontierWins": 0,
+        "tree": {
+          "version": 1,
+          "learned": [],
+          "blueprints": [],
+          "buildings": {},
+          "recruited": [],
+          "veteranUnits": [
+            0,
+            1,
+            2
+          ],
+          "migratedFrom": "0.3.0",
+          "legacyLearned": [
+            "P01"
+          ]
+        },
+        "production": {
+          "farm": 1,
+          "shop": 0
+        }
+      }
+    },
+    {
+      "kind": "battle",
+      "id": "event2",
+      "encounterDifficulty": 1,
+      "tier": null,
+      "before": {
+        "mapSeconds": 6.649999999999982,
+        "battleSeconds": 45.433333333333316,
+        "idealSimulatedSeconds": 52.0833333333333,
+        "gold": 155,
+        "food": 154,
+        "army": 38,
+        "rows": [
+          {
+            "type": 0,
+            "count": 26,
+            "level": 1,
+            "skill": 0
+          },
+          {
+            "type": 1,
+            "count": 6,
+            "level": 1,
+            "skill": 0
+          },
+          {
+            "type": 2,
+            "count": 6,
+            "level": 1,
+            "skill": 0
+          }
+        ],
+        "xp": 65,
+        "materials": 42,
+        "spirit": 16,
+        "day": 1,
+        "forts": [
+          "fort1"
+        ],
+        "frontierWins": 0,
+        "tree": {
+          "version": 1,
+          "learned": [],
+          "blueprints": [],
+          "buildings": {},
+          "recruited": [],
+          "veteranUnits": [
+            0,
+            1,
+            2
+          ],
+          "migratedFrom": "0.3.0",
+          "legacyLearned": [
+            "P01"
+          ]
+        },
+        "production": {
+          "farm": 1,
+          "shop": 0
+        }
+      },
+      "seed": 31076,
+      "deployment": {
+        "playerCap": 500,
+        "enemyCap": 500,
+        "active": [
+          38,
+          10
+        ],
+        "reserve": [
+          0,
+          0
+        ]
+      },
+      "result": "win",
+      "initial": [
+        38,
+        10
+      ],
+      "dead": [
+        1,
+        10
+      ],
+      "survivors": [
+        {
+          "type": 2,
+          "count": 6,
+          "merc": 0
+        },
+        {
+          "type": 0,
+          "count": 25,
+          "merc": 0
+        },
+        {
+          "type": 1,
+          "count": 6,
+          "merc": 0
+        }
+      ],
+      "battleSeconds": 20.933333333333426,
+      "loot": {
+        "gold": 50,
+        "food": 18,
+        "xp": 20,
+        "materials": 12,
+        "spirit": 4
+      },
+      "after": {
+        "mapSeconds": 6.649999999999982,
+        "battleSeconds": 66.36666666666675,
+        "idealSimulatedSeconds": 73.01666666666672,
+        "gold": 205,
+        "food": 172,
+        "army": 37,
+        "rows": [
+          {
+            "type": 0,
+            "count": 25,
+            "level": 1,
+            "skill": 0
+          },
+          {
+            "type": 1,
+            "count": 6,
+            "level": 1,
+            "skill": 0
+          },
+          {
+            "type": 2,
+            "count": 6,
+            "level": 1,
+            "skill": 0
+          }
+        ],
+        "xp": 85,
+        "materials": 54,
+        "spirit": 20,
+        "day": 1,
+        "forts": [
+          "fort1"
+        ],
+        "frontierWins": 0,
+        "tree": {
+          "version": 1,
+          "learned": [],
+          "blueprints": [],
+          "buildings": {},
+          "recruited": [],
+          "veteranUnits": [
+            0,
+            1,
+            2
+          ],
+          "migratedFrom": "0.3.0",
+          "legacyLearned": [
+            "P01"
+          ]
+        },
+        "production": {
+          "farm": 1,
+          "shop": 0
+        }
+      }
+    },
+    {
+      "kind": "battle",
+      "id": "scout1",
+      "encounterDifficulty": 1,
+      "tier": null,
+      "before": {
+        "mapSeconds": 7.516666666666645,
+        "battleSeconds": 66.36666666666675,
+        "idealSimulatedSeconds": 73.8833333333334,
+        "gold": 205,
+        "food": 172,
+        "army": 37,
+        "rows": [
+          {
+            "type": 0,
+            "count": 25,
+            "level": 1,
+            "skill": 0
+          },
+          {
+            "type": 1,
+            "count": 6,
+            "level": 1,
+            "skill": 0
+          },
+          {
+            "type": 2,
+            "count": 6,
+            "level": 1,
+            "skill": 0
+          }
+        ],
+        "xp": 85,
+        "materials": 54,
+        "spirit": 20,
+        "day": 1,
+        "forts": [
+          "fort1"
+        ],
+        "frontierWins": 0,
+        "tree": {
+          "version": 1,
+          "learned": [],
+          "blueprints": [],
+          "buildings": {},
+          "recruited": [],
+          "veteranUnits": [
+            0,
+            1,
+            2
+          ],
+          "migratedFrom": "0.3.0",
+          "legacyLearned": [
+            "P01"
+          ]
+        },
+        "production": {
+          "farm": 1,
+          "shop": 0
+        }
+      },
+      "seed": 38995,
+      "deployment": {
+        "playerCap": 500,
+        "enemyCap": 500,
+        "active": [
+          37,
+          6
+        ],
+        "reserve": [
+          0,
+          0
+        ]
+      },
+      "result": "win",
+      "initial": [
+        37,
+        6
+      ],
+      "dead": [
+        1,
+        6
+      ],
+      "survivors": [
+        {
+          "type": 2,
+          "count": 6,
+          "merc": 0
+        },
+        {
+          "type": 0,
+          "count": 24,
+          "merc": 0
+        },
+        {
+          "type": 1,
+          "count": 6,
+          "merc": 0
+        }
+      ],
+      "battleSeconds": 20.41666666666679,
+      "loot": {
+        "gold": 20,
+        "food": 8,
+        "xp": 8,
+        "materials": 4,
+        "spirit": 1
+      },
+      "after": {
+        "mapSeconds": 7.516666666666645,
+        "battleSeconds": 86.78333333333353,
+        "idealSimulatedSeconds": 94.30000000000018,
+        "gold": 225,
+        "food": 180,
+        "army": 36,
+        "rows": [
+          {
+            "type": 0,
+            "count": 24,
+            "level": 1,
+            "skill": 0
+          },
+          {
+            "type": 1,
+            "count": 6,
+            "level": 1,
+            "skill": 0
+          },
+          {
+            "type": 2,
+            "count": 6,
+            "level": 1,
+            "skill": 0
+          }
+        ],
+        "xp": 93,
+        "materials": 58,
+        "spirit": 21,
+        "day": 1,
+        "forts": [
+          "fort1"
+        ],
+        "frontierWins": 0,
+        "tree": {
+          "version": 1,
+          "learned": [],
+          "blueprints": [],
+          "buildings": {},
+          "recruited": [],
+          "veteranUnits": [
+            0,
+            1,
+            2
+          ],
+          "migratedFrom": "0.3.0",
+          "legacyLearned": [
+            "P01"
+          ]
+        },
+        "production": {
+          "farm": 1,
+          "shop": 0
+        }
+      }
+    },
+    {
+      "kind": "training",
+      "count": 22,
+      "before": {
+        "mapSeconds": 11.166666666666801,
+        "battleSeconds": 86.78333333333353,
+        "idealSimulatedSeconds": 97.95000000000033,
+        "gold": 225,
+        "food": 180,
+        "army": 36,
+        "rows": [
+          {
+            "type": 0,
+            "count": 24,
+            "level": 1,
+            "skill": 0
+          },
+          {
+            "type": 1,
+            "count": 6,
+            "level": 1,
+            "skill": 0
+          },
+          {
+            "type": 2,
+            "count": 6,
+            "level": 1,
+            "skill": 0
+          }
+        ],
+        "xp": 93,
+        "materials": 58,
+        "spirit": 21,
+        "day": 1,
+        "forts": [
+          "fort1"
+        ],
+        "frontierWins": 0,
+        "tree": {
+          "version": 1,
+          "learned": [],
+          "blueprints": [],
+          "buildings": {},
+          "recruited": [],
+          "veteranUnits": [
+            0,
+            1,
+            2
+          ],
+          "migratedFrom": "0.3.0",
+          "legacyLearned": [
+            "P01"
+          ]
+        },
+        "production": {
+          "farm": 1,
+          "shop": 0
+        }
+      },
+      "after": {
+        "mapSeconds": 11.166666666666801,
+        "battleSeconds": 86.78333333333353,
+        "idealSimulatedSeconds": 97.95000000000033,
+        "gold": 5,
+        "food": 136,
+        "army": 58,
+        "rows": [
+          {
+            "type": 0,
+            "count": 46,
+            "level": 1,
+            "skill": 0
+          },
+          {
+            "type": 1,
+            "count": 6,
+            "level": 1,
+            "skill": 0
+          },
+          {
+            "type": 2,
+            "count": 6,
+            "level": 1,
+            "skill": 0
+          }
+        ],
+        "xp": 93,
+        "materials": 58,
+        "spirit": 21,
+        "day": 1,
+        "forts": [
+          "fort1"
+        ],
+        "frontierWins": 0,
+        "tree": {
+          "version": 1,
+          "learned": [],
+          "blueprints": [],
+          "buildings": {},
+          "recruited": [],
+          "veteranUnits": [
+            0,
+            1,
+            2
+          ],
+          "migratedFrom": "0.3.0",
+          "legacyLearned": [
+            "P01"
+          ]
+        },
+        "production": {
+          "farm": 1,
+          "shop": 0
+        }
+      }
+    },
+    {
+      "kind": "battle",
+      "id": "fort2",
+      "encounterDifficulty": 2,
+      "tier": null,
+      "before": {
+        "mapSeconds": 17.80000000000027,
+        "battleSeconds": 86.78333333333353,
+        "idealSimulatedSeconds": 104.5833333333338,
+        "gold": 5,
+        "food": 136,
+        "army": 58,
+        "rows": [
+          {
+            "type": 0,
+            "count": 46,
+            "level": 1,
+            "skill": 0
+          },
+          {
+            "type": 1,
+            "count": 6,
+            "level": 1,
+            "skill": 0
+          },
+          {
+            "type": 2,
+            "count": 6,
+            "level": 1,
+            "skill": 0
+          }
+        ],
+        "xp": 93,
+        "materials": 58,
+        "spirit": 21,
+        "day": 1,
+        "forts": [
+          "fort1"
+        ],
+        "frontierWins": 0,
+        "tree": {
+          "version": 1,
+          "learned": [],
+          "blueprints": [],
+          "buildings": {},
+          "recruited": [],
+          "veteranUnits": [
+            0,
+            1,
+            2
+          ],
+          "migratedFrom": "0.3.0",
+          "legacyLearned": [
+            "P01"
+          ]
+        },
+        "production": {
+          "farm": 1,
+          "shop": 0
+        }
+      },
+      "seed": 46914,
+      "deployment": {
+        "playerCap": 500,
+        "enemyCap": 500,
+        "active": [
+          58,
+          30
+        ],
+        "reserve": [
+          0,
+          0
+        ]
+      },
+      "result": "win",
+      "initial": [
+        58,
+        30
+      ],
+      "dead": [
+        6,
+        30
+      ],
+      "survivors": [
+        {
+          "type": 0,
+          "count": 40,
+          "merc": 0
+        },
+        {
+          "type": 1,
+          "count": 6,
+          "merc": 0
+        },
+        {
+          "type": 2,
+          "count": 6,
+          "merc": 0
+        }
+      ],
+      "battleSeconds": 23.21666666666663,
+      "loot": {
+        "gold": 200,
+        "food": 40,
+        "xp": 90,
+        "materials": 60,
+        "spirit": 24
+      },
+      "after": {
+        "mapSeconds": 17.80000000000027,
+        "battleSeconds": 110.00000000000016,
+        "idealSimulatedSeconds": 127.80000000000042,
+        "gold": 205,
+        "food": 176,
+        "army": 52,
+        "rows": [
+          {
+            "type": 0,
+            "count": 40,
+            "level": 1,
+            "skill": 0
+          },
+          {
+            "type": 1,
+            "count": 6,
+            "level": 1,
+            "skill": 0
+          },
+          {
+            "type": 2,
+            "count": 6,
+            "level": 1,
+            "skill": 0
+          }
+        ],
+        "xp": 183,
+        "materials": 118,
+        "spirit": 45,
+        "day": 1,
+        "forts": [
+          "fort1",
+          "fort2"
+        ],
+        "frontierWins": 0,
+        "tree": {
+          "version": 1,
+          "learned": [],
+          "blueprints": [],
+          "buildings": {},
+          "recruited": [],
+          "veteranUnits": [
+            0,
+            1,
+            2
+          ],
+          "migratedFrom": "0.3.0",
+          "legacyLearned": [
+            "P01"
+          ]
+        },
+        "production": {
+          "farm": 1,
+          "shop": 0
+        }
+      }
+    },
+    {
+      "kind": "battle",
+      "id": "patrol2",
+      "encounterDifficulty": 1,
+      "tier": null,
+      "before": {
+        "mapSeconds": 17.816666666666936,
+        "battleSeconds": 110.00000000000016,
+        "idealSimulatedSeconds": 127.81666666666709,
+        "gold": 205,
+        "food": 176,
+        "army": 52,
+        "rows": [
+          {
+            "type": 0,
+            "count": 40,
+            "level": 1,
+            "skill": 0
+          },
+          {
+            "type": 1,
+            "count": 6,
+            "level": 1,
+            "skill": 0
+          },
+          {
+            "type": 2,
+            "count": 6,
+            "level": 1,
+            "skill": 0
+          }
+        ],
+        "xp": 183,
+        "materials": 118,
+        "spirit": 45,
+        "day": 1,
+        "forts": [
+          "fort1",
+          "fort2"
+        ],
+        "frontierWins": 0,
+        "tree": {
+          "version": 1,
+          "learned": [],
+          "blueprints": [],
+          "buildings": {},
+          "recruited": [],
+          "veteranUnits": [
+            0,
+            1,
+            2
+          ],
+          "migratedFrom": "0.3.0",
+          "legacyLearned": [
+            "P01"
+          ]
+        },
+        "production": {
+          "farm": 1,
+          "shop": 0
+        }
+      },
+      "seed": 54833,
+      "deployment": {
+        "playerCap": 500,
+        "enemyCap": 500,
+        "active": [
+          52,
+          12
+        ],
+        "reserve": [
+          0,
+          0
+        ]
+      },
+      "result": "win",
+      "initial": [
+        52,
+        12
+      ],
+      "dead": [
+        1,
+        12
+      ],
+      "survivors": [
+        {
+          "type": 0,
+          "count": 39,
+          "merc": 0
+        },
+        {
+          "type": 2,
+          "count": 6,
+          "merc": 0
+        },
+        {
+          "type": 1,
+          "count": 6,
+          "merc": 0
+        }
+      ],
+      "battleSeconds": 20.750000000000103,
+      "loot": {
+        "gold": 50,
+        "food": 18,
+        "xp": 20,
+        "materials": 12,
+        "spirit": 4
+      },
+      "after": {
+        "mapSeconds": 17.816666666666936,
+        "battleSeconds": 130.75000000000026,
+        "idealSimulatedSeconds": 148.5666666666672,
+        "gold": 255,
+        "food": 194,
+        "army": 51,
+        "rows": [
+          {
+            "type": 0,
+            "count": 39,
+            "level": 1,
+            "skill": 0
+          },
+          {
+            "type": 1,
+            "count": 6,
+            "level": 1,
+            "skill": 0
+          },
+          {
+            "type": 2,
+            "count": 6,
+            "level": 1,
+            "skill": 0
+          }
+        ],
+        "xp": 203,
+        "materials": 130,
+        "spirit": 49,
+        "day": 1,
+        "forts": [
+          "fort1",
+          "fort2"
+        ],
+        "frontierWins": 0,
+        "tree": {
+          "version": 1,
+          "learned": [],
+          "blueprints": [],
+          "buildings": {},
+          "recruited": [],
+          "veteranUnits": [
+            0,
+            1,
+            2
+          ],
+          "migratedFrom": "0.3.0",
+          "legacyLearned": [
+            "P01"
+          ]
+        },
+        "production": {
+          "farm": 1,
+          "shop": 0
+        }
+      }
+    },
+    {
+      "kind": "battle",
+      "id": "scout3",
+      "encounterDifficulty": 1,
+      "tier": null,
+      "before": {
+        "mapSeconds": 22.250000000000018,
+        "battleSeconds": 130.75000000000026,
+        "idealSimulatedSeconds": 153.00000000000028,
+        "gold": 270,
+        "food": 224,
+        "army": 51,
+        "rows": [
+          {
+            "type": 0,
+            "count": 39,
+            "level": 1,
+            "skill": 0
+          },
+          {
+            "type": 1,
+            "count": 6,
+            "level": 1,
+            "skill": 0
+          },
+          {
+            "type": 2,
+            "count": 6,
+            "level": 1,
+            "skill": 0
+          }
+        ],
+        "xp": 203,
+        "materials": 130,
+        "spirit": 49,
+        "day": 1,
+        "forts": [
+          "fort1",
+          "fort2"
+        ],
+        "frontierWins": 0,
+        "tree": {
+          "version": 1,
+          "learned": [],
+          "blueprints": [],
+          "buildings": {},
+          "recruited": [],
+          "veteranUnits": [
+            0,
+            1,
+            2
+          ],
+          "migratedFrom": "0.3.0",
+          "legacyLearned": [
+            "P01"
+          ]
+        },
+        "production": {
+          "farm": 1,
+          "shop": 0
+        }
+      },
+      "seed": 62752,
+      "deployment": {
+        "playerCap": 500,
+        "enemyCap": 500,
+        "active": [
+          51,
+          12
+        ],
+        "reserve": [
+          0,
+          0
+        ]
+      },
+      "result": "win",
+      "initial": [
+        51,
+        12
+      ],
+      "dead": [
+        0,
+        12
+      ],
+      "survivors": [
+        {
+          "type": 2,
+          "count": 6,
+          "merc": 0
+        },
+        {
+          "type": 0,
+          "count": 39,
+          "merc": 0
+        },
+        {
+          "type": 1,
+          "count": 6,
+          "merc": 0
+        }
+      ],
+      "battleSeconds": 21.11666666666675,
+      "loot": {
+        "gold": 20,
+        "food": 8,
+        "xp": 8,
+        "materials": 4,
+        "spirit": 1
+      },
+      "after": {
+        "mapSeconds": 22.250000000000018,
+        "battleSeconds": 151.86666666666702,
+        "idealSimulatedSeconds": 174.11666666666704,
+        "gold": 290,
+        "food": 232,
+        "army": 51,
+        "rows": [
+          {
+            "type": 0,
+            "count": 39,
+            "level": 1,
+            "skill": 0
+          },
+          {
+            "type": 1,
+            "count": 6,
+            "level": 1,
+            "skill": 0
+          },
+          {
+            "type": 2,
+            "count": 6,
+            "level": 1,
+            "skill": 0
+          }
+        ],
+        "xp": 211,
+        "materials": 134,
+        "spirit": 50,
+        "day": 1,
+        "forts": [
+          "fort1",
+          "fort2"
+        ],
+        "frontierWins": 0,
+        "tree": {
+          "version": 1,
+          "learned": [],
+          "blueprints": [],
+          "buildings": {},
+          "recruited": [],
+          "veteranUnits": [
+            0,
+            1,
+            2
+          ],
+          "migratedFrom": "0.3.0",
+          "legacyLearned": [
+            "P01"
+          ]
+        },
+        "production": {
+          "farm": 1,
+          "shop": 0
+        }
+      }
+    },
+    {
+      "kind": "battle",
+      "id": "patrol3",
+      "encounterDifficulty": 1,
+      "tier": null,
+      "before": {
+        "mapSeconds": 25.28333333333318,
+        "battleSeconds": 151.86666666666702,
+        "idealSimulatedSeconds": 177.1500000000002,
+        "gold": 290,
+        "food": 232,
+        "army": 51,
+        "rows": [
+          {
+            "type": 0,
+            "count": 39,
+            "level": 1,
+            "skill": 0
+          },
+          {
+            "type": 1,
+            "count": 6,
+            "level": 1,
+            "skill": 0
+          },
+          {
+            "type": 2,
+            "count": 6,
+            "level": 1,
+            "skill": 0
+          }
+        ],
+        "xp": 211,
+        "materials": 134,
+        "spirit": 50,
+        "day": 1,
+        "forts": [
+          "fort1",
+          "fort2"
+        ],
+        "frontierWins": 0,
+        "tree": {
+          "version": 1,
+          "learned": [],
+          "blueprints": [],
+          "buildings": {},
+          "recruited": [],
+          "veteranUnits": [
+            0,
+            1,
+            2
+          ],
+          "migratedFrom": "0.3.0",
+          "legacyLearned": [
+            "P01"
+          ]
+        },
+        "production": {
+          "farm": 1,
+          "shop": 0
+        }
+      },
+      "seed": 70671,
+      "deployment": {
+        "playerCap": 500,
+        "enemyCap": 500,
+        "active": [
+          51,
+          12
+        ],
+        "reserve": [
+          0,
+          0
+        ]
+      },
+      "result": "win",
+      "initial": [
+        51,
+        12
+      ],
+      "dead": [
+        1,
+        12
+      ],
+      "survivors": [
+        {
+          "type": 0,
+          "count": 38,
+          "merc": 0
+        },
+        {
+          "type": 1,
+          "count": 6,
+          "merc": 0
+        },
+        {
+          "type": 2,
+          "count": 6,
+          "merc": 0
+        }
+      ],
+      "battleSeconds": 20.816666666666766,
+      "loot": {
+        "gold": 50,
+        "food": 18,
+        "xp": 20,
+        "materials": 12,
+        "spirit": 4
+      },
+      "after": {
+        "mapSeconds": 25.28333333333318,
+        "battleSeconds": 172.6833333333338,
+        "idealSimulatedSeconds": 197.96666666666698,
+        "gold": 340,
+        "food": 250,
+        "army": 50,
+        "rows": [
+          {
+            "type": 0,
+            "count": 38,
+            "level": 1,
+            "skill": 0
+          },
+          {
+            "type": 1,
+            "count": 6,
+            "level": 1,
+            "skill": 0
+          },
+          {
+            "type": 2,
+            "count": 6,
+            "level": 1,
+            "skill": 0
+          }
+        ],
+        "xp": 231,
+        "materials": 146,
+        "spirit": 54,
+        "day": 1,
+        "forts": [
+          "fort1",
+          "fort2"
+        ],
+        "frontierWins": 0,
+        "tree": {
+          "version": 1,
+          "learned": [],
+          "blueprints": [],
+          "buildings": {},
+          "recruited": [],
+          "veteranUnits": [
+            0,
+            1,
+            2
+          ],
+          "migratedFrom": "0.3.0",
+          "legacyLearned": [
+            "P01"
+          ]
+        },
+        "production": {
+          "farm": 1,
+          "shop": 0
+        }
+      }
+    },
+    {
+      "kind": "training",
+      "count": 34,
+      "before": {
+        "mapSeconds": 34.56666666666599,
+        "battleSeconds": 172.6833333333338,
+        "idealSimulatedSeconds": 207.24999999999977,
+        "gold": 340,
+        "food": 250,
+        "army": 50,
+        "rows": [
+          {
+            "type": 0,
+            "count": 38,
+            "level": 1,
+            "skill": 0
+          },
+          {
+            "type": 1,
+            "count": 6,
+            "level": 1,
+            "skill": 0
+          },
+          {
+            "type": 2,
+            "count": 6,
+            "level": 1,
+            "skill": 0
+          }
+        ],
+        "xp": 231,
+        "materials": 146,
+        "spirit": 54,
+        "day": 1,
+        "forts": [
+          "fort1",
+          "fort2"
+        ],
+        "frontierWins": 0,
+        "tree": {
+          "version": 1,
+          "learned": [],
+          "blueprints": [],
+          "buildings": {},
+          "recruited": [],
+          "veteranUnits": [
+            0,
+            1,
+            2
+          ],
+          "migratedFrom": "0.3.0",
+          "legacyLearned": [
+            "P01"
+          ]
+        },
+        "production": {
+          "farm": 1,
+          "shop": 0
+        }
+      },
+      "after": {
+        "mapSeconds": 34.56666666666599,
+        "battleSeconds": 172.6833333333338,
+        "idealSimulatedSeconds": 207.24999999999977,
+        "gold": 0,
+        "food": 182,
+        "army": 84,
+        "rows": [
+          {
+            "type": 0,
+            "count": 72,
+            "level": 1,
+            "skill": 0
+          },
+          {
+            "type": 1,
+            "count": 6,
+            "level": 1,
+            "skill": 0
+          },
+          {
+            "type": 2,
+            "count": 6,
+            "level": 1,
+            "skill": 0
+          }
+        ],
+        "xp": 231,
+        "materials": 146,
+        "spirit": 54,
+        "day": 1,
+        "forts": [
+          "fort1",
+          "fort2"
+        ],
+        "frontierWins": 0,
+        "tree": {
+          "version": 1,
+          "learned": [],
+          "blueprints": [],
+          "buildings": {},
+          "recruited": [],
+          "veteranUnits": [
+            0,
+            1,
+            2
+          ],
+          "migratedFrom": "0.3.0",
+          "legacyLearned": [
+            "P01"
+          ]
+        },
+        "production": {
+          "farm": 1,
+          "shop": 0
+        }
+      }
+    },
+    {
+      "kind": "battle",
+      "id": "fort3",
+      "encounterDifficulty": 3,
+      "tier": null,
+      "before": {
+        "mapSeconds": 44.083333333332114,
+        "battleSeconds": 172.6833333333338,
+        "idealSimulatedSeconds": 216.7666666666659,
+        "gold": 0,
+        "food": 182,
+        "army": 84,
+        "rows": [
+          {
+            "type": 0,
+            "count": 72,
+            "level": 1,
+            "skill": 0
+          },
+          {
+            "type": 1,
+            "count": 6,
+            "level": 1,
+            "skill": 0
+          },
+          {
+            "type": 2,
+            "count": 6,
+            "level": 1,
+            "skill": 0
+          }
+        ],
+        "xp": 231,
+        "materials": 146,
+        "spirit": 54,
+        "day": 1,
+        "forts": [
+          "fort1",
+          "fort2"
+        ],
+        "frontierWins": 0,
+        "tree": {
+          "version": 1,
+          "learned": [],
+          "blueprints": [],
+          "buildings": {},
+          "recruited": [],
+          "veteranUnits": [
+            0,
+            1,
+            2
+          ],
+          "migratedFrom": "0.3.0",
+          "legacyLearned": [
+            "P01"
+          ]
+        },
+        "production": {
+          "farm": 1,
+          "shop": 0
+        }
+      },
+      "seed": 78590,
+      "deployment": {
+        "playerCap": 500,
+        "enemyCap": 500,
+        "active": [
+          84,
+          52
+        ],
+        "reserve": [
+          0,
+          0
+        ]
+      },
+      "result": "win",
+      "initial": [
+        84,
+        52
+      ],
+      "dead": [
+        16,
+        52
+      ],
+      "survivors": [
+        {
+          "type": 0,
+          "count": 56,
+          "merc": 0
+        },
+        {
+          "type": 2,
+          "count": 6,
+          "merc": 0
+        },
+        {
+          "type": 1,
+          "count": 6,
+          "merc": 0
+        }
+      ],
+      "battleSeconds": 24.516666666666556,
+      "loot": {
+        "gold": 300,
+        "food": 40,
+        "xp": 135,
+        "materials": 90,
+        "spirit": 36
+      },
+      "after": {
+        "mapSeconds": 44.083333333332114,
+        "battleSeconds": 197.20000000000036,
+        "idealSimulatedSeconds": 241.28333333333248,
+        "gold": 300,
+        "food": 222,
+        "army": 68,
+        "rows": [
+          {
+            "type": 0,
+            "count": 56,
+            "level": 1,
+            "skill": 0
+          },
+          {
+            "type": 1,
+            "count": 6,
+            "level": 1,
+            "skill": 0
+          },
+          {
+            "type": 2,
+            "count": 6,
+            "level": 1,
+            "skill": 0
+          }
+        ],
+        "xp": 366,
+        "materials": 236,
+        "spirit": 90,
+        "day": 1,
+        "forts": [
+          "fort1",
+          "fort2",
+          "fort3"
+        ],
+        "frontierWins": 0,
+        "tree": {
+          "version": 1,
+          "learned": [],
+          "blueprints": [],
+          "buildings": {},
+          "recruited": [],
+          "veteranUnits": [
+            0,
+            1,
+            2
+          ],
+          "migratedFrom": "0.3.0",
+          "legacyLearned": [
+            "P01"
+          ]
+        },
+        "production": {
+          "farm": 1,
+          "shop": 0
+        }
+      }
+    },
+    {
+      "kind": "training",
+      "count": 30,
+      "before": {
+        "mapSeconds": 53.616666666664905,
+        "battleSeconds": 197.20000000000036,
+        "idealSimulatedSeconds": 250.81666666666527,
+        "gold": 300,
+        "food": 222,
+        "army": 68,
+        "rows": [
+          {
+            "type": 0,
+            "count": 56,
+            "level": 1,
+            "skill": 0
+          },
+          {
+            "type": 1,
+            "count": 6,
+            "level": 1,
+            "skill": 0
+          },
+          {
+            "type": 2,
+            "count": 6,
+            "level": 1,
+            "skill": 0
+          }
+        ],
+        "xp": 366,
+        "materials": 236,
+        "spirit": 90,
+        "day": 1,
+        "forts": [
+          "fort1",
+          "fort2",
+          "fort3"
+        ],
+        "frontierWins": 0,
+        "tree": {
+          "version": 1,
+          "learned": [],
+          "blueprints": [],
+          "buildings": {},
+          "recruited": [],
+          "veteranUnits": [
+            0,
+            1,
+            2
+          ],
+          "migratedFrom": "0.3.0",
+          "legacyLearned": [
+            "P01"
+          ]
+        },
+        "production": {
+          "farm": 1,
+          "shop": 0
+        }
+      },
+      "after": {
+        "mapSeconds": 53.616666666664905,
+        "battleSeconds": 197.20000000000036,
+        "idealSimulatedSeconds": 250.81666666666527,
+        "gold": 0,
+        "food": 162,
+        "army": 98,
+        "rows": [
+          {
+            "type": 0,
+            "count": 86,
+            "level": 1,
+            "skill": 0
+          },
+          {
+            "type": 1,
+            "count": 6,
+            "level": 1,
+            "skill": 0
+          },
+          {
+            "type": 2,
+            "count": 6,
+            "level": 1,
+            "skill": 0
+          }
+        ],
+        "xp": 366,
+        "materials": 236,
+        "spirit": 90,
+        "day": 1,
+        "forts": [
+          "fort1",
+          "fort2",
+          "fort3"
+        ],
+        "frontierWins": 0,
+        "tree": {
+          "version": 1,
+          "learned": [],
+          "blueprints": [],
+          "buildings": {},
+          "recruited": [],
+          "veteranUnits": [
+            0,
+            1,
+            2
+          ],
+          "migratedFrom": "0.3.0",
+          "legacyLearned": [
+            "P01"
+          ]
+        },
+        "production": {
+          "farm": 1,
+          "shop": 0
+        }
+      }
+    },
+    {
+      "kind": "battle",
+      "id": "frontier",
+      "encounterDifficulty": 3,
+      "tier": 1,
+      "before": {
+        "mapSeconds": 63.149999999997696,
+        "battleSeconds": 197.20000000000036,
+        "idealSimulatedSeconds": 260.34999999999803,
+        "gold": 0,
+        "food": 162,
+        "army": 98,
+        "rows": [
+          {
+            "type": 0,
+            "count": 86,
+            "level": 1,
+            "skill": 0
+          },
+          {
+            "type": 1,
+            "count": 6,
+            "level": 1,
+            "skill": 0
+          },
+          {
+            "type": 2,
+            "count": 6,
+            "level": 1,
+            "skill": 0
+          }
+        ],
+        "xp": 366,
+        "materials": 236,
+        "spirit": 90,
+        "day": 1,
+        "forts": [
+          "fort1",
+          "fort2",
+          "fort3"
+        ],
+        "frontierWins": 0,
+        "tree": {
+          "version": 1,
+          "learned": [],
+          "blueprints": [],
+          "buildings": {},
+          "recruited": [],
+          "veteranUnits": [
+            0,
+            1,
+            2
+          ],
+          "migratedFrom": "0.3.0",
+          "legacyLearned": [
+            "P01"
+          ]
+        },
+        "production": {
+          "farm": 1,
+          "shop": 0
+        }
+      },
+      "seed": 86509,
+      "deployment": {
+        "playerCap": 500,
+        "enemyCap": 500,
+        "active": [
+          98,
+          80
+        ],
+        "reserve": [
+          0,
+          0
+        ]
+      },
+      "result": "win",
+      "initial": [
+        98,
+        80
+      ],
+      "dead": [
+        43,
+        80
+      ],
+      "survivors": [
+        {
+          "type": 0,
+          "count": 43,
+          "merc": 0
+        },
+        {
+          "type": 2,
+          "count": 6,
+          "merc": 0
+        },
+        {
+          "type": 1,
+          "count": 6,
+          "merc": 0
+        }
+      ],
+      "battleSeconds": 29.5999999999996,
+      "loot": {
+        "gold": 800,
+        "food": 240,
+        "xp": 80,
+        "materials": 45,
+        "spirit": 18
+      },
+      "after": {
+        "mapSeconds": 63.149999999997696,
+        "battleSeconds": 226.79999999999995,
+        "idealSimulatedSeconds": 289.94999999999766,
+        "gold": 800,
+        "food": 402,
+        "army": 55,
+        "rows": [
+          {
+            "type": 0,
+            "count": 43,
+            "level": 1,
+            "skill": 0
+          },
+          {
+            "type": 1,
+            "count": 6,
+            "level": 1,
+            "skill": 0
+          },
+          {
+            "type": 2,
+            "count": 6,
+            "level": 1,
+            "skill": 0
+          }
+        ],
+        "xp": 446,
+        "materials": 281,
+        "spirit": 108,
+        "day": 1,
+        "forts": [
+          "fort1",
+          "fort2",
+          "fort3"
+        ],
+        "frontierWins": 1,
+        "tree": {
+          "version": 1,
+          "learned": [],
+          "blueprints": [],
+          "buildings": {},
+          "recruited": [],
+          "veteranUnits": [
+            0,
+            1,
+            2
+          ],
+          "migratedFrom": "0.3.0",
+          "legacyLearned": [
+            "P01"
+          ]
+        },
+        "production": {
+          "farm": 1,
+          "shop": 0
+        }
+      }
+    }
+  ]
+}

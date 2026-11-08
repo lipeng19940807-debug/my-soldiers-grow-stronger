@@ -1,0 +1,524 @@
+{
+  "schema": 1,
+  "revision": 0,
+  "gold": 0,
+  "xp": 987,
+  "cleared": [],
+  "wins": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "upgrades": [
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "tech": 0,
+  "items": {
+    "medkit": 2,
+    "crate": 1
+  },
+  "lastBattle": null,
+  "updated": 1794158448013,
+  "materials": 589,
+  "spirit": 200,
+  "progression": {
+    "learned": [
+      "P01"
+    ]
+  },
+  "tree": {
+    "version": 1,
+    "learned": [],
+    "blueprints": [],
+    "buildings": {},
+    "recruited": [],
+    "veteranUnits": [
+      0,
+      1,
+      2
+    ],
+    "migratedFrom": "0.3.0",
+    "legacyLearned": [
+      "P01"
+    ]
+  },
+  "branch": "none",
+  "loadout": [
+    0,
+    1,
+    2
+  ],
+  "expedition": {
+    "version": 2,
+    "currentRegion": "north",
+    "north": {
+      "version": 1,
+      "player": {
+        "x": 1392.6030041284314,
+        "y": 664.8779312822295
+      },
+      "explored": [
+        23,
+        24,
+        25,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        93,
+        94,
+        95,
+        96,
+        97,
+        98,
+        99,
+        100,
+        101,
+        102,
+        103,
+        104,
+        110,
+        111,
+        112,
+        113,
+        114,
+        115,
+        116,
+        117,
+        118,
+        119,
+        120,
+        121,
+        122,
+        123,
+        127,
+        128,
+        129,
+        130,
+        131,
+        132,
+        133,
+        134,
+        135,
+        136,
+        137,
+        138,
+        139,
+        140,
+        141,
+        144,
+        145,
+        146,
+        147,
+        148,
+        149,
+        150,
+        151,
+        152,
+        153,
+        154,
+        155,
+        156,
+        157,
+        162,
+        163,
+        164,
+        165,
+        166,
+        167,
+        168,
+        169,
+        170,
+        171,
+        172,
+        173,
+        180,
+        181,
+        182
+      ],
+      "forts": [
+        "north-pass"
+      ],
+      "events": [
+        "north-event-supply",
+        "north-event-cache",
+        "north-event-ambush"
+      ],
+      "outposts": [
+        "north-relay-west",
+        "north-relay-east"
+      ],
+      "patrols": [
+        {
+          "id": "north-patrol-pass",
+          "x": 1029.7049665590805,
+          "y": 425.340808326936,
+          "alive": false,
+          "mode": "return",
+          "lostSeconds": 0,
+          "routeIndex": 3
+        },
+        {
+          "id": "north-patrol-watch",
+          "x": 1256.4683215142672,
+          "y": 669.0869000383018,
+          "alive": false,
+          "mode": "return",
+          "lostSeconds": 0,
+          "routeIndex": 0
+        },
+        {
+          "id": "north-patrol-citadel",
+          "x": 1606.964281659838,
+          "y": 160.20676649050912,
+          "alive": true,
+          "mode": "patrol",
+          "lostSeconds": 0,
+          "routeIndex": 2
+        },
+        {
+          "id": "north-scout-west",
+          "x": 536.3231464470108,
+          "y": 427.691774535073,
+          "alive": false,
+          "mode": "return",
+          "lostSeconds": 0,
+          "routeIndex": 1,
+          "respawnAt": 116
+        },
+        {
+          "id": "north-scout-south",
+          "x": 662.28481674928,
+          "y": 665.1700687329326,
+          "alive": false,
+          "mode": "return",
+          "lostSeconds": 0,
+          "routeIndex": 0,
+          "respawnAt": 106
+        },
+        {
+          "id": "north-scout-east",
+          "x": 1640,
+          "y": 887.5,
+          "alive": true,
+          "mode": "patrol",
+          "lostSeconds": 0,
+          "routeIndex": 2
+        }
+      ],
+      "retreatId": "north-camp",
+      "elapsed": 31
+    },
+    "seed": 7319,
+    "food": 508,
+    "army": {
+      "0": {
+        "trained": 112,
+        "merc": 0,
+        "deployed": 112,
+        "level": 11,
+        "skill": 0
+      },
+      "1": {
+        "trained": 6,
+        "merc": 0,
+        "deployed": 6,
+        "level": 1,
+        "skill": 0
+      },
+      "2": {
+        "trained": 4,
+        "merc": 0,
+        "deployed": 4,
+        "level": 1,
+        "skill": 0
+      }
+    },
+    "production": {
+      "farm": 1,
+      "shop": 0
+    },
+    "day": 1,
+    "dayProgress": 76.75,
+    "player": {
+      "x": 1550.5657975287318,
+      "y": 198.32004303190965
+    },
+    "explored": [
+      14,
+      15,
+      16,
+      22,
+      23,
+      24,
+      25,
+      31,
+      32,
+      33,
+      34,
+      39,
+      40,
+      41,
+      42,
+      43,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50,
+      51,
+      52,
+      56,
+      57,
+      58,
+      59,
+      60,
+      61,
+      63,
+      64,
+      65,
+      66,
+      67,
+      68,
+      69,
+      70,
+      74,
+      75,
+      76,
+      77,
+      78,
+      79,
+      80,
+      81,
+      82,
+      83,
+      84,
+      85,
+      86,
+      87,
+      91,
+      92,
+      93,
+      94,
+      95,
+      96,
+      97,
+      98,
+      99,
+      100,
+      101,
+      102,
+      103,
+      104,
+      105,
+      109,
+      110,
+      111,
+      112,
+      113,
+      114,
+      115,
+      116,
+      117,
+      118,
+      119,
+      120,
+      121,
+      122,
+      123,
+      126,
+      127,
+      128,
+      129,
+      130,
+      131,
+      132,
+      133,
+      138,
+      139,
+      140,
+      141,
+      144,
+      145,
+      146,
+      147,
+      148,
+      149,
+      150,
+      156,
+      157,
+      158,
+      159,
+      162,
+      163,
+      164,
+      165,
+      175,
+      176,
+      177
+    ],
+    "forts": [
+      "fort1",
+      "fort2",
+      "fort3"
+    ],
+    "events": [
+      "event1",
+      "event2",
+      "event4"
+    ],
+    "patrols": [
+      {
+        "id": "patrol1",
+        "x": 506.60322057697374,
+        "y": 713.1328739328109,
+        "alive": false,
+        "respawnDay": 4
+      },
+      {
+        "id": "patrol2",
+        "x": 1075.7657470269487,
+        "y": 391.1449027756772,
+        "alive": false,
+        "respawnDay": 4
+      },
+      {
+        "id": "patrol3",
+        "x": 1451.1714519992377,
+        "y": 264.6679955126021,
+        "alive": false,
+        "respawnDay": 4
+      },
+      {
+        "id": "scout1",
+        "x": 545.7175848461303,
+        "y": 625.7657223174278,
+        "alive": false,
+        "respawnAt": 136.25
+      },
+      {
+        "id": "scout2",
+        "x": 724.3609311210334,
+        "y": 911.077694260381,
+        "alive": true
+      },
+      {
+        "id": "scout3",
+        "x": 1275.7452705499245,
+        "y": 661.3586905792417,
+        "alive": false,
+        "respawnAt": 96.75
+      }
+    ],
+    "pendingEncounter": {
+      "region": "north",
+      "contentVersion": 1,
+      "name": "东路军寨",
+      "id": "exp-7319-17",
+      "kind": "fort",
+      "targetId": "north-watch",
+      "terrain": "forest",
+      "seed": 141942,
+      "army": [
+        {
+          "type": 0,
+          "count": 112,
+          "merc": 0,
+          "level": 11,
+          "skill": 0
+        },
+        {
+          "type": 1,
+          "count": 6,
+          "merc": 0,
+          "level": 1,
+          "skill": 0
+        },
+        {
+          "type": 2,
+          "count": 4,
+          "merc": 0,
+          "level": 1,
+          "skill": 0
+        }
+      ],
+      "enemyCount": 175,
+      "difficulty": 14
+    },
+    "lastSettlement": {
+      "id": "exp-7319-16",
+      "result": "win",
+      "report": {
+        "version": 1,
+        "region": "north",
+        "kind": "patrol",
+        "targetId": "north-patrol-watch",
+        "day": 1,
+        "enemyCount": 100,
+        "difficulty": 10,
+        "terrain": "forest",
+        "initial": 133,
+        "survivors": 109,
+        "loot": {
+          "gold": 480,
+          "food": 65,
+          "xp": 95,
+          "materials": 45,
+          "spirit": 16
+        },
+        "rows": [
+          {
+            "type": 0,
+            "initial": 123,
+            "survivors": 99
+          },
+          {
+            "type": 1,
+            "initial": 6,
+            "survivors": 6
+          },
+          {
+            "type": 2,
+            "initial": 4,
+            "survivors": 4
+          }
+        ]
+      }
+    },
+    "encounterSerial": 17,
+    "supportUsed": 0
+  }
+}
