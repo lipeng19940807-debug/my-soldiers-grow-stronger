@@ -98,3 +98,5 @@
  .exp-formation-extra button{font-size:11px;min-height:44px}
  .exp-army-groups{padding-bottom:5px}
 }
+/* Save failures must remain fully actionable on short landscape screens. */
+.exp-block{inset:auto;left:50%;top:50%;transform:translate(-50%,-50%);width:min(520px,calc(100% - 32px));max-height:calc(100% - 24px);overflow:auto;box-sizing:border-box;padding:20px;box-shadow:0 0 0 100vmax #29251bc9;border-radius:10px;touch-action:pan-y}.exp-block h2{margin:0 0 10px;font-size:22px}.exp-block p{font-size:14px;line-height:1.65;margin:0 0 12px}.exp-block button{margin:0 10px 0 0;min-height:44px}

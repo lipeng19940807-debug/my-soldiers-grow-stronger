@@ -9,5 +9,5 @@ test('briefing escapes names and disables battle when no units are deployed',()=
 
 test('completed region allows honest replays without an invented next-stage button',()=>{
  const p=normalizeExpeditionProfile(fresh());p.expedition.forts=FORTS.map(f=>f.id);p.expedition.frontierWins=8;
- const html=frontierBriefingMarkup(p,frontierStatus(p));assert.match(html,/河谷远征已完成/);assert.match(html,/没有下一张地图/);assert.doesNotMatch(html,/data-choice="fight"/);assert.match(html,/重战 1 阶/);
+ const html=frontierBriefingMarkup(p,frontierStatus(p));assert.match(html,/河谷远征已完成/);assert.match(html,/北境驿路/);assert.doesNotMatch(html,/data-choice="fight"/);assert.match(html,/重战 1 阶/);
 });

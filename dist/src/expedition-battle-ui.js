@@ -11,7 +11,7 @@ export function battleMarkup({battle,mode=battle.phase,paused=false,initialRatio
  const deploy=mode==='deploy',s=battle.summary(),title=encounter?.name||(encounter?.kind==='fort'?'据点攻坚':encounter?.kind==='frontier'?'山口边境':'野外遭遇');
  return `<section class="exp-battle-scene ${deploy?'is-deploy':'is-combat'}" aria-label="${deploy?'战前布阵':'交战中'}">
  <canvas class="exp-field" aria-label="${deploy?'点击蓝色虚线区域放置'+(battle.coverMaterial()==='stone'?'低石墙':'木掩体'):'点击战场设置我军集结点'}"></canvas>
- <header class="exp-war-title"><span class="exp-war-seal">${deploy?'阵':'战'}</span><div><h1>${deploy?'战前布阵':paused?'战斗暂停':'两军交锋'}</h1><p>${escape(terrainName[battle.terrain])} · ${escape(title)}${encounter?.difficulty?' · 敌军 '+encounter.difficulty+'级':''}</p></div></header>
+ <header class="exp-war-title"><span class="exp-war-seal">${deploy?'阵':'战'}</span><div><h1>${deploy?'战前布阵':paused?'战斗暂停':'两军交锋'}</h1><p>${escape(encounter.region==='north'&&battle.terrain==='plain'?'北境平原':terrainName[battle.terrain])} · ${escape(title)}${encounter?.difficulty?' · 敌军 '+encounter.difficulty+'级':''}</p></div></header>
  <div class="exp-war-score" aria-live="off"><span id="exp-battle-count">我军 ${s.active[0]} / 后备 ${s.reserve[0]}　敌军 ${s.active[1]} / 后备 ${s.reserve[1]}</span><span id="exp-battle-time">${deploy?`掩体 ${battle.covers.length}/3`:'0 秒'}</span></div>
  ${deploy?battleIntelMarkup(battle,encounter):''}
  <div class="exp-war-flags" aria-hidden="true"><span>我 军</span><span>敌 军</span></div>
