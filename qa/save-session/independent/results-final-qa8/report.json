@@ -1,0 +1,197 @@
+{
+  "date": "2026-11-08T01:34:54.216Z",
+  "source": "/tmp/soldiers-region-save-audit.qJG63o/final-qa8/game",
+  "oldZip": "/Users/lipeng1/Documents/Codex/2026-11-07/soldiers-world-feedback/releases/my-soldiers-grow-stronger-0.5.3-test.1-taptap-h5-qa6.zip",
+  "oldZipSha256": "a57e782e7eac399b68249046297a1a9b4184a835c953b6deab61b8c79d5e8551",
+  "gitHead": null,
+  "sourceHashes": {
+    "save.js": "d86088682b9cb2190d524746285224ee01404c4868ac3e279a3c8280163acc9d",
+    "profile.js": "483de4da7b473e3294649ce6946c535a7b1f0ce77f76bab3270ce02977489bb1",
+    "expedition.js": "1f32785cb8fb44f39d072d3aa954839e818c0eec08c93907dbe8fce835ad40da",
+    "region-save-migration.js": "509b91739cbd6977f7498a72a880bdc834540aef94c10ae0f915fead02ff5e83",
+    "region-north.js": "cc656104a85d7b0b43c1a16a475cf942676a8d0454f5213d24888fd75dc6fc37",
+    "save-session.js": "8effa944866f007d1b0670f5c9b4a6a791ced9fa01314ca80bfa3e98a65050c6",
+    "expedition-restore.js": "72d9a4750b11df17f30a852ee603d1f9b0cb407f63a2eea4307b66b98bd625cc",
+    "main.js": "09bb133d1b2bcf073c3779f33987c054c7acd7d406fdbd5437b2acedb5d262dc",
+    "tree-progression.js": "aa877f089d0a8dd8a1a14c77d58b73adde6241d19354db33e2daacd866319899",
+    "tree-data.js": "197ee7f8b24111fad707fa1facca3cd15976c7ca04b42d235fda3174319877a9"
+  },
+  "tests": [
+    {
+      "name": "real old-package full-journal migration preserves all prior fields and bytes",
+      "status": "PASS"
+    },
+    {
+      "name": "upgrade during pending tier-8 battle continues once without duplicated loot",
+      "status": "PASS"
+    },
+    {
+      "name": "30 full-retention saves plus reload preserve progress within tight quota",
+      "status": "PASS",
+      "iterations": 30,
+      "quotaUtf16": 136520,
+      "retainedUtf16": 136264,
+      "peakUtf16": 136308,
+      "additionalFullRecordUtf16": 15002,
+      "keys": 9
+    },
+    {
+      "name": "genuine insufficient quota leaves all raw journals and input unchanged",
+      "status": "PASS",
+      "quotaUtf16": 136264,
+      "attemptedPeakUtf16": 136308
+    },
+    {
+      "name": "record QuotaExceededError failure never reports saved or discards prior commit",
+      "status": "PASS",
+      "statusMessage": "网页存储配额不足，请导出进度"
+    },
+    {
+      "name": "head QuotaExceededError failure never reports saved or discards prior commit",
+      "status": "PASS",
+      "statusMessage": "网页存储配额不足，请导出进度"
+    },
+    {
+      "name": "record SecurityError failure never reports saved or discards prior commit",
+      "status": "PASS",
+      "statusMessage": "浏览器不允许保存，请导出进度"
+    },
+    {
+      "name": "head SecurityError failure never reports saved or discards prior commit",
+      "status": "PASS",
+      "statusMessage": "浏览器不允许保存，请导出进度"
+    },
+    {
+      "name": "record UnknownError failure never reports saved or discards prior commit",
+      "status": "PASS",
+      "statusMessage": "UnknownError"
+    },
+    {
+      "name": "head UnknownError failure never reports saved or discards prior commit",
+      "status": "PASS",
+      "statusMessage": "UnknownError"
+    },
+    {
+      "name": "record silent failure never reports saved or discards prior commit",
+      "status": "PASS",
+      "statusMessage": "存档未写入"
+    },
+    {
+      "name": "head silent failure never reports saved or discards prior commit",
+      "status": "PASS",
+      "statusMessage": "提交未成功"
+    },
+    {
+      "name": "silent finalize after verified head keeps head-readable save and source intact",
+      "status": "PASS",
+      "note": "A later simultaneous head loss would leave the newest finalized predecessor, not the unfinalized current, eligible for generic scan. Region startup blocks instead of silently rolling back."
+    },
+    {
+      "name": "new corrupt/missing index blocks startup without overwriting or fallback",
+      "status": "PASS"
+    },
+    {
+      "name": "scan recovery source protected against all failed saves and restores",
+      "status": "PASS"
+    },
+    {
+      "name": "explicit import repairs corrupt index and preserves last valid recovery slot",
+      "status": "PASS"
+    },
+    {
+      "name": "sole surviving record is retained when index broken and all writes rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "migration backup refusal protects all old bytes",
+      "status": "PASS"
+    },
+    {
+      "name": "migration record refusal protects all old bytes",
+      "status": "PASS"
+    },
+    {
+      "name": "migration head refusal protects all old bytes",
+      "status": "PASS"
+    },
+    {
+      "name": "migration peak quota boundary never consumes legacy or immutable backup",
+      "status": "PASS",
+      "quotaUtf16": 91240,
+      "attemptedPeakUtf16": 106276
+    },
+    {
+      "name": "legacy damaged head recovers highest committed slot with exact-byte archive",
+      "status": "PASS"
+    },
+    {
+      "name": "same-pointer ABA stale tab and stale imports rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "old page writes remain isolated after migration and are never re-imported",
+      "status": "PASS"
+    },
+    {
+      "name": "same-session reentrant commit during candidate staging is rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "storage read denied blocks entry without any writes",
+      "status": "PASS"
+    },
+    {
+      "name": "unknown or invalid legacy schemas cannot be normalized into fresh gameplay",
+      "status": "PASS"
+    },
+    {
+      "name": "same-session reentrant double commit at previous race window is rejected",
+      "status": "PASS",
+      "bSaved": false,
+      "note": "Both objects share one actually acquired session. Reentrancy is rejected; independent two-page acquire is tested separately."
+    },
+    {
+      "name": "fully explored north and valley survive 30 more tight-quota saves",
+      "status": "PASS",
+      "iterations": 30,
+      "serializedUtf8": 6548,
+      "retainedUtf16": 132568,
+      "peakUtf16": 132612,
+      "quotaUtf16": 132824
+    }
+  ],
+  "limitations": [
+    "Node isolated synthetic Storage only. No real player browser storage read; no real iOS/TapTap host, IndexedDB mirror, cloud roundtrip, or final ZIP launch verified here.",
+    "Storage quota counts UTF-16 key+value bytes for conservative repeatable injection. Browser-specific physical accounting, eviction, write-ahead/disk overhead and actual capacity are not measured.",
+    "Top-level schema remains 1. Regional expedition version is 2, not top-level schema 2.",
+    "Region startup intentionally blocks on any existing corrupt/missing current head; explicit user-confirmed import is necessary. No automatic rollback to an earlier new/legacy record.",
+    "Fixed Date.now exercises same timestamps. Fixtures are synthesized by extracted old modules and validated by old package, not a real customer exported save.",
+    "Ordinary journals are bounded at three slots. Repeated all-corrupt explicit imports archive timestamped .damaged records without a retention cap; no repeated-corruption stress guarantee.",
+    "This updated artifact obtains an actual acquireSaveSession capability through a synthetic Web Locks manager. Multiple store objects are same-session, not two independently granted writers."
+  ],
+  "fixture": {
+    "schema": 1,
+    "expeditionVersion": 1,
+    "frontierWins": 8,
+    "treeNodes": 80,
+    "buildings": 16,
+    "unitTypes": 30,
+    "soldiers": 1000,
+    "unitLevel": 80,
+    "skill": 10,
+    "explored": 198,
+    "pendingEncounter": "frontier-repeat-8",
+    "serializedUtf8": 6932,
+    "serializedUtf16": 13864,
+    "oldJournalUtf16": 41720,
+    "newProfileUtf8": 7472,
+    "newProfileUtf16": 14944,
+    "immutableMigrationBackupUtf16": 49520,
+    "postMigrationUtf16": 106280,
+    "migrationPeakUtf16": 106324
+  },
+  "summary": {
+    "passed": 29,
+    "failed": 0
+  }
+}

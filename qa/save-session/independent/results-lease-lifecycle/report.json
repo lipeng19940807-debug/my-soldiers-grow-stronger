@@ -1,0 +1,80 @@
+{
+  "source": "/Users/lipeng1/Documents/Codex/2026-11-08/soldiers-region2/source",
+  "time": "2026-11-08T01:33:19.820Z",
+  "hashes": {
+    "save-session.js": "8effa944866f007d1b0670f5c9b4a6a791ced9fa01314ca80bfa3e98a65050c6",
+    "save.js": "d86088682b9cb2190d524746285224ee01404c4868ac3e279a3c8280163acc9d",
+    "region-save-migration.js": "509b91739cbd6977f7498a72a880bdc834540aef94c10ae0f915fead02ff5e83",
+    "expedition-restore.js": "72d9a4750b11df17f30a852ee603d1f9b0cb407f63a2eea4307b66b98bd625cc",
+    "main.js": "09bb133d1b2bcf073c3779f33987c054c7acd7d406fdbd5437b2acedb5d262dc"
+  },
+  "summary": {
+    "passed": 13,
+    "failed": 0
+  },
+  "tests": [
+    {
+      "name": "absent denied invalid and unresponsive locks never write or expose gameplay",
+      "status": "PASS"
+    },
+    {
+      "name": "a second actual acquire is busy and cannot migrate save restore import or cloud-backup",
+      "status": "PASS"
+    },
+    {
+      "name": "closing A permits B; all old A objects and delayed import callbacks stay inert",
+      "status": "PASS"
+    },
+    {
+      "name": "missing forged wrong-prefix and closed capabilities preserve raw legacy and corruption",
+      "status": "PASS"
+    },
+    {
+      "name": "all save read/write boundaries reject a separate actual lease and same-session reentrancy",
+      "status": "PASS",
+      "operationBoundaries": 13,
+      "cases": 26
+    },
+    {
+      "name": "release at every save boundary keeps native lock until commit finishes then rejects old owner",
+      "status": "PASS",
+      "operationBoundaries": 13,
+      "cases": 26
+    },
+    {
+      "name": "damaged restore archive is protected against release and reentrant successors",
+      "status": "PASS"
+    },
+    {
+      "name": "pre-migration release blocks even immutable backup and keeps old bytes",
+      "status": "PASS"
+    },
+    {
+      "name": "source normalization releasing ownership cannot create a new region head",
+      "status": "PASS"
+    },
+    {
+      "name": "save quota security and silent head interruption remain recoverable after owner exit",
+      "status": "PASS"
+    },
+    {
+      "name": "migration backup record and head failures preserve legacy after session handover",
+      "status": "PASS"
+    },
+    {
+      "name": "manager lifetime rejection invalidates granted lease without data mutation",
+      "status": "PASS"
+    },
+    {
+      "name": "pagehide-before-grant and BFcache integration guards exist in actual entrypoint",
+      "status": "PASS",
+      "coverage": "Static entrypoint contract only; real BFcache navigation was not exercised by this script."
+    }
+  ],
+  "limitations": [
+    "FakeLockManager models Web Locks lifetime; acquireSaveSession, SaveStore, migration, restore production APIs are unmodified. No fabricated active capabilities used for accepted writes.",
+    "No actual TapTap/iOS host or production cloud roundtrip tested. Parent separately reports real Chrome duplicate-page busy / close-owner / reload training persistence.",
+    "Only participating versions using the same origin and lock key are covered. Arbitrary direct Storage writers and old unlocked 0.6 developer pages are outside the guarantee.",
+    "BFcache and pagehide-before-grant browser event integration checked statically, not through a real BFcache navigation."
+  ]
+}

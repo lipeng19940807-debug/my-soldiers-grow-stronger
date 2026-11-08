@@ -1,0 +1,35 @@
+{
+  "version": "0.6.0-test.2",
+  "runtimeCommit": "c82ae66",
+  "zip": "my-soldiers-grow-stronger-0.6.0-test.2-taptap-h5-qa8.zip",
+  "sha256": "79588af8991cb92c6f8f9b8f130aae77cab079717575c359ef571cef86418d1e",
+  "sizeBytes": 31670143,
+  "zipIntegrity": true,
+  "allSourceModulesByteMatch": true,
+  "compatibilityAndQuota": {
+    "passed": 29,
+    "failed": 0
+  },
+  "leaseLifecycle": {
+    "passed": 13,
+    "failed": 0
+  },
+  "sourceHashes": {
+    "save.js": "d86088682b9cb2190d524746285224ee01404c4868ac3e279a3c8280163acc9d",
+    "profile.js": "483de4da7b473e3294649ce6946c535a7b1f0ce77f76bab3270ce02977489bb1",
+    "expedition.js": "1f32785cb8fb44f39d072d3aa954839e818c0eec08c93907dbe8fce835ad40da",
+    "region-save-migration.js": "509b91739cbd6977f7498a72a880bdc834540aef94c10ae0f915fead02ff5e83",
+    "region-north.js": "cc656104a85d7b0b43c1a16a475cf942676a8d0454f5213d24888fd75dc6fc37",
+    "save-session.js": "8effa944866f007d1b0670f5c9b4a6a791ced9fa01314ca80bfa3e98a65050c6",
+    "expedition-restore.js": "72d9a4750b11df17f30a852ee603d1f9b0cb407f63a2eea4307b66b98bd625cc",
+    "main.js": "09bb133d1b2bcf073c3779f33987c054c7acd7d406fdbd5437b2acedb5d262dc",
+    "tree-progression.js": "aa877f089d0a8dd8a1a14c77d58b73adde6241d19354db33e2daacd866319899",
+    "tree-data.js": "197ee7f8b24111fad707fa1facca3cd15976c7ca04b42d235fda3174319877a9"
+  },
+  "remaining": [
+    "Actual TapTap/iOS Web Locks capability not verified",
+    "Actual cloud roundtrip / IndexedDB mirror / physical quota not verified",
+    "Chrome back-navigation does not prove BFcache",
+    "Legacy unlocked development QA7 page close not confirmed; only participating same-lock versions protected"
+  ]
+}

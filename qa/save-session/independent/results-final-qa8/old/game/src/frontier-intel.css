@@ -1,0 +1,19 @@
+/* Frontier intel follows design/frontier-intel-blueprint.png: parchment,
+   enemy-red facts and player-blue roster. Never replace the overworld. */
+.exp-battle-intel{position:absolute;z-index:3;right:var(--war-right);top:16px;width:min(340px,42vw);color:#493a29;background:#f3e4c7f5;border:2px double #997849;border-radius:5px;box-shadow:0 3px 12px #493a2940;font:12px/1.45 system-ui}
+.exp-battle-intel>summary{padding:9px 12px;min-height:44px;box-sizing:border-box;cursor:pointer;color:#843c2c;font-weight:700;touch-action:manipulation}
+.exp-battle-intel>summary span{display:block;margin-left:14px;font-size:10px;font-weight:400;color:#655238}
+.exp-battle-intel[open]{max-height:calc(100% - 150px)}
+.exp-battle-intel-body{max-height:calc(100vh - 218px);overflow:auto;overscroll-behavior:contain;touch-action:pan-y;padding:0 11px 10px}
+.exp-battle-intel h2{font:700 16px 'Songti SC',serif;margin:0 0 7px;color:#843c2c}
+.exp-intel-roster{list-style:none;padding:0;margin:0;display:grid;gap:6px}
+.exp-intel-roster li{border:1px solid #bfa374;border-left:3px solid #9b5140;border-radius:3px;background:#fff5df85;padding:7px 9px}
+.exp-intel-roster li>div{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.exp-intel-roster b{font-size:13px}.exp-intel-roster strong{margin-left:auto;color:#913f2e}.exp-intel-roster small{font-size:10px;color:#6c573c}
+.exp-intel-roster p{font-size:11px;line-height:1.5;margin:3px 0 0;color:#66543c}
+.exp-intel-own{color:#365f7b;border-top:1px solid #bda174;padding-top:8px;font-size:11px;line-height:1.6}
+.exp-intel-fact{border:1px solid #b99d70;background:#e8d5ac66;padding:7px 9px;margin:7px 0;border-radius:3px}
+.exp-intel-fact>b{color:#843c2c;font-size:12px}.exp-intel-fact p{font-size:11px;margin:4px 0}.exp-intel-fact small{display:block;font-size:10px;line-height:1.5;color:#66543c}
+.exp-intel-note{color:#705a40;font-size:10px;line-height:1.5;margin:8px 0 0}
+@media(max-height:500px){.exp-battle-intel{top:13px;width:min(290px,39vw);font-size:11px}.exp-battle-intel>summary{padding:6px 9px}.exp-battle-intel>summary span{font-size:9px}.exp-battle-intel-body{max-height:calc(100vh - 190px);padding:0 8px 7px}.exp-intel-roster li{padding:5px 7px}.exp-intel-roster b{font-size:12px}.exp-intel-roster p{font-size:10px}.exp-intel-fact{margin:5px 0;padding:5px 7px}}
+@media(max-width:740px){.exp-battle-intel{width:38vw;min-width:210px}.exp-battle-intel>summary{font-size:10px}.exp-battle-intel>summary span{font-size:9px}}
