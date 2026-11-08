@@ -1,0 +1,6 @@
+{
+  "environment": "Mac Studio, Node; fresh valley profile; 30 runs; not phone performance",
+  "medianMs": 19.014542000000006,
+  "p95Ms": 22.73775,
+  "maxMs": 25.151291999999998
+}

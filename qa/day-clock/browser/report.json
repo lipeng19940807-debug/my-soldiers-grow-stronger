@@ -1,0 +1,2431 @@
+[
+  {
+    "size": [
+      844,
+      390
+    ],
+    "name": "valley",
+    "errors": [],
+    "before": {
+      ".exp-map-info": {
+        "x": 50,
+        "y": 7,
+        "w": 340,
+        "h": 192.5,
+        "right": 390,
+        "bottom": 199.5,
+        "text": "河谷远征\n粮 100\n金 160\n出征 24\n第 14 日\n日结剩余 01:20\n说明 ›\n已暂停 · 点击继续\n预计粮 +12 / 金 +0\n第一步 · 寻找荒野补给\n向东找问号调查；收获后点「营地」返程，训练新兵\n已探索 7% · 据点 0/3 · 奇遇 0/4\n本地进度 · 已暂停",
+        "clientH": 193,
+        "scrollH": 193
+      },
+      ".exp-day-clock": {
+        "x": 50,
+        "y": 49,
+        "w": 340,
+        "h": 73.5,
+        "right": 390,
+        "bottom": 122.5,
+        "text": "第 14 日\n日结剩余 01:20\n说明 ›\n已暂停 · 点击继续\n预计粮 +12 / 金 +0",
+        "clientH": 72,
+        "scrollH": 72
+      },
+      ".exp-objective": {
+        "x": 50,
+        "y": 126.5,
+        "w": 340,
+        "h": 56,
+        "right": 390,
+        "bottom": 182.5,
+        "text": "第一步 · 寻找荒野补给\n向东找问号调查；收获后点「营地」返程，训练新兵\n已探索 7% · 据点 0/3 · 奇遇 0/4",
+        "clientH": 56,
+        "scrollH": 56
+      },
+      ".exp-day-result": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0,
+        "right": 0,
+        "bottom": 0,
+        "text": "",
+        "clientH": 0,
+        "scrollH": 0
+      },
+      ".exp-joystick": {
+        "x": 50,
+        "y": 279,
+        "w": 93,
+        "h": 93,
+        "right": 143,
+        "bottom": 372,
+        "text": "",
+        "clientH": 87,
+        "scrollH": 87
+      },
+      ".exp-nav": {
+        "x": 399,
+        "y": 328,
+        "w": 405,
+        "h": 44,
+        "right": 804,
+        "bottom": 372,
+        "text": "总览\n军队\n营地\n成长\n地区\n指引\n结束今日\n继续",
+        "clientH": 44,
+        "scrollH": 44
+      },
+      ".exp-toast": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0,
+        "right": 0,
+        "bottom": 0,
+        "text": "",
+        "clientH": 0,
+        "scrollH": 0
+      },
+      ".exp-camp-illustration": null,
+      ".exp-camp-illustration>div": null,
+      ".exp-clock-help": null,
+      "[data-exp=\"clock-close\"]": null,
+      "[data-exp=\"confirm-end-day\"]": null
+    },
+    "nav": [
+      {
+        "text": "总览",
+        "x": 399,
+        "y": 328,
+        "w": 44,
+        "h": 44,
+        "right": 443,
+        "bottom": 372
+      },
+      {
+        "text": "军队",
+        "x": 448,
+        "y": 328,
+        "w": 44,
+        "h": 44,
+        "right": 492,
+        "bottom": 372
+      },
+      {
+        "text": "营地",
+        "x": 497,
+        "y": 328,
+        "w": 44,
+        "h": 44,
+        "right": 541,
+        "bottom": 372
+      },
+      {
+        "text": "成长",
+        "x": 546,
+        "y": 328,
+        "w": 44,
+        "h": 44,
+        "right": 590,
+        "bottom": 372
+      },
+      {
+        "text": "地区",
+        "x": 595,
+        "y": 328,
+        "w": 44,
+        "h": 44,
+        "right": 639,
+        "bottom": 372
+      },
+      {
+        "text": "指引",
+        "x": 644,
+        "y": 328,
+        "w": 44,
+        "h": 44,
+        "right": 688,
+        "bottom": 372
+      },
+      {
+        "text": "结束今日",
+        "x": 693,
+        "y": 328,
+        "w": 62,
+        "h": 44,
+        "right": 755,
+        "bottom": 372
+      },
+      {
+        "text": "继续",
+        "x": 760,
+        "y": 328,
+        "w": 44,
+        "h": 44,
+        "right": 804,
+        "bottom": 372
+      }
+    ],
+    "confirm": {
+      ".exp-map-info": {
+        "x": 50,
+        "y": 7,
+        "w": 340,
+        "h": 192.5,
+        "right": 390,
+        "bottom": 199.5,
+        "text": "河谷远征\n粮 100\n金 160\n出征 24\n第 14 日\n日结剩余 01:20\n说明 ›\n已暂停 · 处理当前事件\n预计粮 +12 / 金 +0\n第一步 · 寻找荒野补给\n向东找问号调查；收获后点「营地」返程，训练新兵\n已探索 7% · 据点 0/3 · 奇遇 0/4\n本地进度 · 已暂停",
+        "clientH": 193,
+        "scrollH": 193
+      },
+      ".exp-day-clock": {
+        "x": 50,
+        "y": 49,
+        "w": 340,
+        "h": 73.5,
+        "right": 390,
+        "bottom": 122.5,
+        "text": "第 14 日\n日结剩余 01:20\n说明 ›\n已暂停 · 处理当前事件\n预计粮 +12 / 金 +0",
+        "clientH": 72,
+        "scrollH": 72
+      },
+      ".exp-objective": {
+        "x": 50,
+        "y": 126.5,
+        "w": 340,
+        "h": 56,
+        "right": 390,
+        "bottom": 182.5,
+        "text": "第一步 · 寻找荒野补给\n向东找问号调查；收获后点「营地」返程，训练新兵\n已探索 7% · 据点 0/3 · 奇遇 0/4",
+        "clientH": 56,
+        "scrollH": 56
+      },
+      ".exp-day-result": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0,
+        "right": 0,
+        "bottom": 0,
+        "text": "",
+        "clientH": 0,
+        "scrollH": 0
+      },
+      ".exp-joystick": {
+        "x": 50,
+        "y": 279,
+        "w": 93,
+        "h": 93,
+        "right": 143,
+        "bottom": 372,
+        "text": "",
+        "clientH": 87,
+        "scrollH": 87
+      },
+      ".exp-nav": {
+        "x": 399,
+        "y": 328,
+        "w": 405,
+        "h": 44,
+        "right": 804,
+        "bottom": 372,
+        "text": "总览\n军队\n营地\n成长\n地区\n指引\n结束今日\n继续",
+        "clientH": 44,
+        "scrollH": 44
+      },
+      ".exp-toast": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0,
+        "right": 0,
+        "bottom": 0,
+        "text": "",
+        "clientH": 0,
+        "scrollH": 0
+      },
+      ".exp-camp-illustration": null,
+      ".exp-camp-illustration>div": null,
+      ".exp-clock-help": {
+        "x": 182,
+        "y": 46.421875,
+        "w": 480,
+        "h": 297.15625,
+        "right": 662,
+        "bottom": 343.578125,
+        "text": "日时钟与结束今日\n\n第 14 日 · 日结剩余 01:20。横条表示当天已过时间，满条后结算并开始下一日。\n\n在地图上累计探索 120 秒为一天，站立和总览也计时。营地、军队、成长、指引、战斗、弹窗、暂停和后台不计时。河谷与北境共用同一天。\n\n预告按当前兵力和建筑计算，以日结时实际变化为准。粮食和金币最低归零，军饷不足不会欠债或减兵。\n\n结束今日：原地等待至下一次日结，预计粮 +12 / 金 +0。若途中遇敌，立即停止等待并进入布阵，不会跳过战斗。\n\n返回地图\n确认结束今日",
+        "clientH": 293,
+        "scrollH": 293
+      },
+      "[data-exp=\"clock-close\"]": {
+        "x": 454,
+        "y": 275.578125,
+        "w": 78,
+        "h": 44,
+        "right": 532,
+        "bottom": 319.578125,
+        "text": "返回地图",
+        "clientH": 42,
+        "scrollH": 42
+      },
+      "[data-exp=\"confirm-end-day\"]": {
+        "x": 542,
+        "y": 275.578125,
+        "w": 104,
+        "h": 44,
+        "right": 646,
+        "bottom": 319.578125,
+        "text": "确认结束今日",
+        "clientH": 42,
+        "scrollH": 42
+      }
+    },
+    "dayBefore": "第 14 日",
+    "progressBefore": 40.0334,
+    "cancelDay": "第 14 日",
+    "cancelProgress": 40.0334,
+    "dayAfter": "第 15 日",
+    "after": {
+      ".exp-map-info": {
+        "x": 50,
+        "y": 7,
+        "w": 340,
+        "h": 220.5,
+        "right": 390,
+        "bottom": 227.5,
+        "text": "河谷远征\n粮 112\n金 160\n出征 24\n第 15 日\n日结剩余 02:00\n说明 ›\n已暂停 · 点击继续\n预计粮 +12 / 金 +0\n第一步 · 寻找荒野补给\n向东找问号调查；收获后点「营地」返程，训练新兵\n已探索 7% · 据点 0/3 · 奇遇 0/4\n已保存 · 已暂停\n第 15 日已到 · 粮 +12 / 金 +0",
+        "clientH": 221,
+        "scrollH": 221
+      },
+      ".exp-day-clock": {
+        "x": 50,
+        "y": 49,
+        "w": 340,
+        "h": 73.5,
+        "right": 390,
+        "bottom": 122.5,
+        "text": "第 15 日\n日结剩余 02:00\n说明 ›\n已暂停 · 点击继续\n预计粮 +12 / 金 +0",
+        "clientH": 72,
+        "scrollH": 72
+      },
+      ".exp-objective": {
+        "x": 50,
+        "y": 126.5,
+        "w": 340,
+        "h": 56,
+        "right": 390,
+        "bottom": 182.5,
+        "text": "第一步 · 寻找荒野补给\n向东找问号调查；收获后点「营地」返程，训练新兵\n已探索 7% · 据点 0/3 · 奇遇 0/4",
+        "clientH": 56,
+        "scrollH": 56
+      },
+      ".exp-day-result": {
+        "x": 50,
+        "y": 203.5,
+        "w": 340,
+        "h": 24,
+        "right": 390,
+        "bottom": 227.5,
+        "text": "第 15 日已到 · 粮 +12 / 金 +0",
+        "clientH": 24,
+        "scrollH": 24
+      },
+      ".exp-joystick": {
+        "x": 50,
+        "y": 279,
+        "w": 93,
+        "h": 93,
+        "right": 143,
+        "bottom": 372,
+        "text": "",
+        "clientH": 87,
+        "scrollH": 87
+      },
+      ".exp-nav": {
+        "x": 399,
+        "y": 328,
+        "w": 405,
+        "h": 44,
+        "right": 804,
+        "bottom": 372,
+        "text": "总览\n军队\n营地\n成长\n地区\n指引\n结束今日\n继续",
+        "clientH": 44,
+        "scrollH": 44
+      },
+      ".exp-toast": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0,
+        "right": 0,
+        "bottom": 0,
+        "text": "",
+        "clientH": 0,
+        "scrollH": 0
+      },
+      ".exp-camp-illustration": null,
+      ".exp-camp-illustration>div": null,
+      ".exp-clock-help": null,
+      "[data-exp=\"clock-close\"]": null,
+      "[data-exp=\"confirm-end-day\"]": null
+    },
+    "camp": {
+      ".exp-map-info": null,
+      ".exp-day-clock": null,
+      ".exp-objective": null,
+      ".exp-day-result": null,
+      ".exp-joystick": null,
+      ".exp-nav": null,
+      ".exp-toast": {
+        "x": 340,
+        "y": 55,
+        "w": 164,
+        "h": 34,
+        "right": 504,
+        "bottom": 89,
+        "text": "营地休整，最低口粮已补足",
+        "clientH": 34,
+        "scrollH": 34
+      },
+      ".exp-camp-illustration": {
+        "x": 50,
+        "y": 148,
+        "w": 271.4375,
+        "h": 199,
+        "right": 321.4375,
+        "bottom": 347,
+        "text": "第 15 日 · 安全休整\n\n此页时间暂停，不扣粮食军饷。\n\n整编军队\n进阶解锁",
+        "clientH": 193,
+        "scrollH": 193
+      },
+      ".exp-camp-illustration>div": {
+        "x": 131.71875,
+        "y": 269,
+        "w": 108,
+        "h": 44,
+        "right": 239.71875,
+        "bottom": 313,
+        "text": "整编军队\n进阶解锁",
+        "clientH": 44,
+        "scrollH": 44
+      },
+      ".exp-clock-help": null,
+      "[data-exp=\"clock-close\"]": null,
+      "[data-exp=\"confirm-end-day\"]": null
+    }
+  },
+  {
+    "size": [
+      844,
+      390
+    ],
+    "name": "north",
+    "errors": [],
+    "before": {
+      ".exp-map-info": {
+        "x": 50,
+        "y": 7,
+        "w": 340,
+        "h": 192.5,
+        "right": 390,
+        "bottom": 199.5,
+        "text": "北境驿路\n粮 100\n金 160\n出征 24\n第 14 日\n日结剩余 01:20\n说明 ›\n已暂停 · 点击继续\n预计粮 +12 / 金 +0\n建立前线 · 连通第一处驿站\n沿路调查驿站，可付费修复或迎战；连通后可就地付费补兵\n已探索 7% · 连通驿站 0/3 · 关隘 0/3\n本地进度 · 已暂停",
+        "clientH": 193,
+        "scrollH": 193
+      },
+      ".exp-day-clock": {
+        "x": 50,
+        "y": 49,
+        "w": 340,
+        "h": 73.5,
+        "right": 390,
+        "bottom": 122.5,
+        "text": "第 14 日\n日结剩余 01:20\n说明 ›\n已暂停 · 点击继续\n预计粮 +12 / 金 +0",
+        "clientH": 72,
+        "scrollH": 72
+      },
+      ".exp-objective": {
+        "x": 50,
+        "y": 126.5,
+        "w": 340,
+        "h": 56,
+        "right": 390,
+        "bottom": 182.5,
+        "text": "建立前线 · 连通第一处驿站\n沿路调查驿站，可付费修复或迎战；连通后可就地付费补兵\n已探索 7% · 连通驿站 0/3 · 关隘 0/3",
+        "clientH": 56,
+        "scrollH": 56
+      },
+      ".exp-day-result": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0,
+        "right": 0,
+        "bottom": 0,
+        "text": "",
+        "clientH": 0,
+        "scrollH": 0
+      },
+      ".exp-joystick": {
+        "x": 50,
+        "y": 279,
+        "w": 93,
+        "h": 93,
+        "right": 143,
+        "bottom": 372,
+        "text": "",
+        "clientH": 87,
+        "scrollH": 87
+      },
+      ".exp-nav": {
+        "x": 381,
+        "y": 328,
+        "w": 423,
+        "h": 44,
+        "right": 804,
+        "bottom": 372,
+        "text": "总览\n军队\n营地\n成长\n返回河谷\n指引\n结束今日\n继续",
+        "clientH": 44,
+        "scrollH": 44
+      },
+      ".exp-toast": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0,
+        "right": 0,
+        "bottom": 0,
+        "text": "",
+        "clientH": 0,
+        "scrollH": 0
+      },
+      ".exp-camp-illustration": null,
+      ".exp-camp-illustration>div": null,
+      ".exp-clock-help": null,
+      "[data-exp=\"clock-close\"]": null,
+      "[data-exp=\"confirm-end-day\"]": null
+    },
+    "nav": [
+      {
+        "text": "总览",
+        "x": 381,
+        "y": 328,
+        "w": 44,
+        "h": 44,
+        "right": 425,
+        "bottom": 372
+      },
+      {
+        "text": "军队",
+        "x": 430,
+        "y": 328,
+        "w": 44,
+        "h": 44,
+        "right": 474,
+        "bottom": 372
+      },
+      {
+        "text": "营地",
+        "x": 479,
+        "y": 328,
+        "w": 44,
+        "h": 44,
+        "right": 523,
+        "bottom": 372
+      },
+      {
+        "text": "成长",
+        "x": 528,
+        "y": 328,
+        "w": 44,
+        "h": 44,
+        "right": 572,
+        "bottom": 372
+      },
+      {
+        "text": "返回河谷",
+        "x": 577,
+        "y": 328,
+        "w": 62,
+        "h": 44,
+        "right": 639,
+        "bottom": 372
+      },
+      {
+        "text": "指引",
+        "x": 644,
+        "y": 328,
+        "w": 44,
+        "h": 44,
+        "right": 688,
+        "bottom": 372
+      },
+      {
+        "text": "结束今日",
+        "x": 693,
+        "y": 328,
+        "w": 62,
+        "h": 44,
+        "right": 755,
+        "bottom": 372
+      },
+      {
+        "text": "继续",
+        "x": 760,
+        "y": 328,
+        "w": 44,
+        "h": 44,
+        "right": 804,
+        "bottom": 372
+      }
+    ],
+    "confirm": {
+      ".exp-map-info": {
+        "x": 50,
+        "y": 7,
+        "w": 340,
+        "h": 192.5,
+        "right": 390,
+        "bottom": 199.5,
+        "text": "北境驿路\n粮 100\n金 160\n出征 24\n第 14 日\n日结剩余 01:20\n说明 ›\n已暂停 · 处理当前事件\n预计粮 +12 / 金 +0\n建立前线 · 连通第一处驿站\n沿路调查驿站，可付费修复或迎战；连通后可就地付费补兵\n已探索 7% · 连通驿站 0/3 · 关隘 0/3\n本地进度 · 已暂停",
+        "clientH": 193,
+        "scrollH": 193
+      },
+      ".exp-day-clock": {
+        "x": 50,
+        "y": 49,
+        "w": 340,
+        "h": 73.5,
+        "right": 390,
+        "bottom": 122.5,
+        "text": "第 14 日\n日结剩余 01:20\n说明 ›\n已暂停 · 处理当前事件\n预计粮 +12 / 金 +0",
+        "clientH": 72,
+        "scrollH": 72
+      },
+      ".exp-objective": {
+        "x": 50,
+        "y": 126.5,
+        "w": 340,
+        "h": 56,
+        "right": 390,
+        "bottom": 182.5,
+        "text": "建立前线 · 连通第一处驿站\n沿路调查驿站，可付费修复或迎战；连通后可就地付费补兵\n已探索 7% · 连通驿站 0/3 · 关隘 0/3",
+        "clientH": 56,
+        "scrollH": 56
+      },
+      ".exp-day-result": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0,
+        "right": 0,
+        "bottom": 0,
+        "text": "",
+        "clientH": 0,
+        "scrollH": 0
+      },
+      ".exp-joystick": {
+        "x": 50,
+        "y": 279,
+        "w": 93,
+        "h": 93,
+        "right": 143,
+        "bottom": 372,
+        "text": "",
+        "clientH": 87,
+        "scrollH": 87
+      },
+      ".exp-nav": {
+        "x": 381,
+        "y": 328,
+        "w": 423,
+        "h": 44,
+        "right": 804,
+        "bottom": 372,
+        "text": "总览\n军队\n营地\n成长\n返回河谷\n指引\n结束今日\n继续",
+        "clientH": 44,
+        "scrollH": 44
+      },
+      ".exp-toast": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0,
+        "right": 0,
+        "bottom": 0,
+        "text": "",
+        "clientH": 0,
+        "scrollH": 0
+      },
+      ".exp-camp-illustration": null,
+      ".exp-camp-illustration>div": null,
+      ".exp-clock-help": {
+        "x": 182,
+        "y": 46.421875,
+        "w": 480,
+        "h": 297.15625,
+        "right": 662,
+        "bottom": 343.578125,
+        "text": "日时钟与结束今日\n\n第 14 日 · 日结剩余 01:20。横条表示当天已过时间，满条后结算并开始下一日。\n\n在地图上累计探索 120 秒为一天，站立和总览也计时。营地、军队、成长、指引、战斗、弹窗、暂停和后台不计时。河谷与北境共用同一天。\n\n预告按当前兵力和建筑计算，以日结时实际变化为准。粮食和金币最低归零，军饷不足不会欠债或减兵。\n\n结束今日：原地等待至下一次日结，预计粮 +12 / 金 +0。若途中遇敌，立即停止等待并进入布阵，不会跳过战斗。\n\n返回地图\n确认结束今日",
+        "clientH": 293,
+        "scrollH": 293
+      },
+      "[data-exp=\"clock-close\"]": {
+        "x": 454,
+        "y": 275.578125,
+        "w": 78,
+        "h": 44,
+        "right": 532,
+        "bottom": 319.578125,
+        "text": "返回地图",
+        "clientH": 42,
+        "scrollH": 42
+      },
+      "[data-exp=\"confirm-end-day\"]": {
+        "x": 542,
+        "y": 275.578125,
+        "w": 104,
+        "h": 44,
+        "right": 646,
+        "bottom": 319.578125,
+        "text": "确认结束今日",
+        "clientH": 42,
+        "scrollH": 42
+      }
+    },
+    "dayBefore": "第 14 日",
+    "progressBefore": 40.0167,
+    "cancelDay": "第 14 日",
+    "cancelProgress": 40.0167,
+    "dayAfter": "第 15 日",
+    "after": {
+      ".exp-map-info": {
+        "x": 50,
+        "y": 7,
+        "w": 340,
+        "h": 220.5,
+        "right": 390,
+        "bottom": 227.5,
+        "text": "北境驿路\n粮 112\n金 160\n出征 24\n第 15 日\n日结剩余 02:00\n说明 ›\n已暂停 · 点击继续\n预计粮 +12 / 金 +0\n建立前线 · 连通第一处驿站\n沿路调查驿站，可付费修复或迎战；连通后可就地付费补兵\n已探索 7% · 连通驿站 0/3 · 关隘 0/3\n已保存 · 已暂停\n第 15 日已到 · 粮 +12 / 金 +0",
+        "clientH": 221,
+        "scrollH": 221
+      },
+      ".exp-day-clock": {
+        "x": 50,
+        "y": 49,
+        "w": 340,
+        "h": 73.5,
+        "right": 390,
+        "bottom": 122.5,
+        "text": "第 15 日\n日结剩余 02:00\n说明 ›\n已暂停 · 点击继续\n预计粮 +12 / 金 +0",
+        "clientH": 72,
+        "scrollH": 72
+      },
+      ".exp-objective": {
+        "x": 50,
+        "y": 126.5,
+        "w": 340,
+        "h": 56,
+        "right": 390,
+        "bottom": 182.5,
+        "text": "建立前线 · 连通第一处驿站\n沿路调查驿站，可付费修复或迎战；连通后可就地付费补兵\n已探索 7% · 连通驿站 0/3 · 关隘 0/3",
+        "clientH": 56,
+        "scrollH": 56
+      },
+      ".exp-day-result": {
+        "x": 50,
+        "y": 203.5,
+        "w": 340,
+        "h": 24,
+        "right": 390,
+        "bottom": 227.5,
+        "text": "第 15 日已到 · 粮 +12 / 金 +0",
+        "clientH": 24,
+        "scrollH": 24
+      },
+      ".exp-joystick": {
+        "x": 50,
+        "y": 279,
+        "w": 93,
+        "h": 93,
+        "right": 143,
+        "bottom": 372,
+        "text": "",
+        "clientH": 87,
+        "scrollH": 87
+      },
+      ".exp-nav": {
+        "x": 381,
+        "y": 328,
+        "w": 423,
+        "h": 44,
+        "right": 804,
+        "bottom": 372,
+        "text": "总览\n军队\n营地\n成长\n返回河谷\n指引\n结束今日\n继续",
+        "clientH": 44,
+        "scrollH": 44
+      },
+      ".exp-toast": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0,
+        "right": 0,
+        "bottom": 0,
+        "text": "",
+        "clientH": 0,
+        "scrollH": 0
+      },
+      ".exp-camp-illustration": null,
+      ".exp-camp-illustration>div": null,
+      ".exp-clock-help": null,
+      "[data-exp=\"clock-close\"]": null,
+      "[data-exp=\"confirm-end-day\"]": null
+    },
+    "camp": {
+      ".exp-map-info": null,
+      ".exp-day-clock": null,
+      ".exp-objective": null,
+      ".exp-day-result": null,
+      ".exp-joystick": null,
+      ".exp-nav": null,
+      ".exp-toast": {
+        "x": 318,
+        "y": 55,
+        "w": 208,
+        "h": 34,
+        "right": 526,
+        "bottom": 89,
+        "text": "已在前线补给点，可付费训练或雇佣",
+        "clientH": 34,
+        "scrollH": 34
+      },
+      ".exp-camp-illustration": null,
+      ".exp-camp-illustration>div": null,
+      ".exp-clock-help": null,
+      "[data-exp=\"clock-close\"]": null,
+      "[data-exp=\"confirm-end-day\"]": null
+    }
+  },
+  {
+    "size": [
+      740,
+      390
+    ],
+    "name": "valley",
+    "errors": [],
+    "before": {
+      ".exp-map-info": {
+        "x": 50,
+        "y": 7,
+        "w": 300,
+        "h": 186.5,
+        "right": 350,
+        "bottom": 193.5,
+        "text": "河谷远征\n粮 100\n金 160\n出征 24\n第 14 日\n日结剩余 01:20\n说明 ›\n已暂停 · 点击继续\n预计粮 +12 / 金 +0\n第一步 · 寻找荒野补给\n向东找问号调查；收获后点「营地」返程，训练新兵\n已探索 7% · 据点 0/3 · 奇遇 0/4\n本地进度 · 已暂停",
+        "clientH": 187,
+        "scrollH": 187
+      },
+      ".exp-day-clock": {
+        "x": 50,
+        "y": 45,
+        "w": 300,
+        "h": 71.5,
+        "right": 350,
+        "bottom": 116.5,
+        "text": "第 14 日\n日结剩余 01:20\n说明 ›\n已暂停 · 点击继续\n预计粮 +12 / 金 +0",
+        "clientH": 70,
+        "scrollH": 70
+      },
+      ".exp-objective": {
+        "x": 50,
+        "y": 120.5,
+        "w": 300,
+        "h": 56,
+        "right": 350,
+        "bottom": 176.5,
+        "text": "第一步 · 寻找荒野补给\n向东找问号调查；收获后点「营地」返程，训练新兵\n已探索 7% · 据点 0/3 · 奇遇 0/4",
+        "clientH": 56,
+        "scrollH": 56
+      },
+      ".exp-day-result": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0,
+        "right": 0,
+        "bottom": 0,
+        "text": "",
+        "clientH": 0,
+        "scrollH": 0
+      },
+      ".exp-joystick": {
+        "x": 50,
+        "y": 279,
+        "w": 93,
+        "h": 93,
+        "right": 143,
+        "bottom": 372,
+        "text": "",
+        "clientH": 87,
+        "scrollH": 87
+      },
+      ".exp-nav": {
+        "x": 299,
+        "y": 328,
+        "w": 401,
+        "h": 44,
+        "right": 700,
+        "bottom": 372,
+        "text": "总览\n军队\n营地\n成长\n地区\n指引\n结束今日\n继续",
+        "clientH": 44,
+        "scrollH": 44
+      },
+      ".exp-toast": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0,
+        "right": 0,
+        "bottom": 0,
+        "text": "",
+        "clientH": 0,
+        "scrollH": 0
+      },
+      ".exp-camp-illustration": null,
+      ".exp-camp-illustration>div": null,
+      ".exp-clock-help": null,
+      "[data-exp=\"clock-close\"]": null,
+      "[data-exp=\"confirm-end-day\"]": null
+    },
+    "nav": [
+      {
+        "text": "总览",
+        "x": 299,
+        "y": 328,
+        "w": 44,
+        "h": 44,
+        "right": 343,
+        "bottom": 372
+      },
+      {
+        "text": "军队",
+        "x": 348,
+        "y": 328,
+        "w": 44,
+        "h": 44,
+        "right": 392,
+        "bottom": 372
+      },
+      {
+        "text": "营地",
+        "x": 397,
+        "y": 328,
+        "w": 44,
+        "h": 44,
+        "right": 441,
+        "bottom": 372
+      },
+      {
+        "text": "成长",
+        "x": 446,
+        "y": 328,
+        "w": 44,
+        "h": 44,
+        "right": 490,
+        "bottom": 372
+      },
+      {
+        "text": "地区",
+        "x": 495,
+        "y": 328,
+        "w": 44,
+        "h": 44,
+        "right": 539,
+        "bottom": 372
+      },
+      {
+        "text": "指引",
+        "x": 544,
+        "y": 328,
+        "w": 44,
+        "h": 44,
+        "right": 588,
+        "bottom": 372
+      },
+      {
+        "text": "结束今日",
+        "x": 593,
+        "y": 328,
+        "w": 58,
+        "h": 44,
+        "right": 651,
+        "bottom": 372
+      },
+      {
+        "text": "继续",
+        "x": 656,
+        "y": 328,
+        "w": 44,
+        "h": 44,
+        "right": 700,
+        "bottom": 372
+      }
+    ],
+    "confirm": {
+      ".exp-map-info": {
+        "x": 50,
+        "y": 7,
+        "w": 300,
+        "h": 186.5,
+        "right": 350,
+        "bottom": 193.5,
+        "text": "河谷远征\n粮 100\n金 160\n出征 24\n第 14 日\n日结剩余 01:20\n说明 ›\n已暂停 · 处理当前事件\n预计粮 +12 / 金 +0\n第一步 · 寻找荒野补给\n向东找问号调查；收获后点「营地」返程，训练新兵\n已探索 7% · 据点 0/3 · 奇遇 0/4\n本地进度 · 已暂停",
+        "clientH": 187,
+        "scrollH": 187
+      },
+      ".exp-day-clock": {
+        "x": 50,
+        "y": 45,
+        "w": 300,
+        "h": 71.5,
+        "right": 350,
+        "bottom": 116.5,
+        "text": "第 14 日\n日结剩余 01:20\n说明 ›\n已暂停 · 处理当前事件\n预计粮 +12 / 金 +0",
+        "clientH": 70,
+        "scrollH": 70
+      },
+      ".exp-objective": {
+        "x": 50,
+        "y": 120.5,
+        "w": 300,
+        "h": 56,
+        "right": 350,
+        "bottom": 176.5,
+        "text": "第一步 · 寻找荒野补给\n向东找问号调查；收获后点「营地」返程，训练新兵\n已探索 7% · 据点 0/3 · 奇遇 0/4",
+        "clientH": 56,
+        "scrollH": 56
+      },
+      ".exp-day-result": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0,
+        "right": 0,
+        "bottom": 0,
+        "text": "",
+        "clientH": 0,
+        "scrollH": 0
+      },
+      ".exp-joystick": {
+        "x": 50,
+        "y": 279,
+        "w": 93,
+        "h": 93,
+        "right": 143,
+        "bottom": 372,
+        "text": "",
+        "clientH": 87,
+        "scrollH": 87
+      },
+      ".exp-nav": {
+        "x": 299,
+        "y": 328,
+        "w": 401,
+        "h": 44,
+        "right": 700,
+        "bottom": 372,
+        "text": "总览\n军队\n营地\n成长\n地区\n指引\n结束今日\n继续",
+        "clientH": 44,
+        "scrollH": 44
+      },
+      ".exp-toast": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0,
+        "right": 0,
+        "bottom": 0,
+        "text": "",
+        "clientH": 0,
+        "scrollH": 0
+      },
+      ".exp-camp-illustration": null,
+      ".exp-camp-illustration>div": null,
+      ".exp-clock-help": {
+        "x": 130,
+        "y": 46.421875,
+        "w": 480,
+        "h": 297.15625,
+        "right": 610,
+        "bottom": 343.578125,
+        "text": "日时钟与结束今日\n\n第 14 日 · 日结剩余 01:20。横条表示当天已过时间，满条后结算并开始下一日。\n\n在地图上累计探索 120 秒为一天，站立和总览也计时。营地、军队、成长、指引、战斗、弹窗、暂停和后台不计时。河谷与北境共用同一天。\n\n预告按当前兵力和建筑计算，以日结时实际变化为准。粮食和金币最低归零，军饷不足不会欠债或减兵。\n\n结束今日：原地等待至下一次日结，预计粮 +12 / 金 +0。若途中遇敌，立即停止等待并进入布阵，不会跳过战斗。\n\n返回地图\n确认结束今日",
+        "clientH": 293,
+        "scrollH": 293
+      },
+      "[data-exp=\"clock-close\"]": {
+        "x": 402,
+        "y": 275.578125,
+        "w": 78,
+        "h": 44,
+        "right": 480,
+        "bottom": 319.578125,
+        "text": "返回地图",
+        "clientH": 42,
+        "scrollH": 42
+      },
+      "[data-exp=\"confirm-end-day\"]": {
+        "x": 490,
+        "y": 275.578125,
+        "w": 104,
+        "h": 44,
+        "right": 594,
+        "bottom": 319.578125,
+        "text": "确认结束今日",
+        "clientH": 42,
+        "scrollH": 42
+      }
+    },
+    "dayBefore": "第 14 日",
+    "progressBefore": 40.033334,
+    "cancelDay": "第 14 日",
+    "cancelProgress": 40.033334,
+    "dayAfter": "第 15 日",
+    "after": {
+      ".exp-map-info": {
+        "x": 50,
+        "y": 7,
+        "w": 300,
+        "h": 214.5,
+        "right": 350,
+        "bottom": 221.5,
+        "text": "河谷远征\n粮 112\n金 160\n出征 24\n第 15 日\n日结剩余 02:00\n说明 ›\n已暂停 · 点击继续\n预计粮 +12 / 金 +0\n第一步 · 寻找荒野补给\n向东找问号调查；收获后点「营地」返程，训练新兵\n已探索 7% · 据点 0/3 · 奇遇 0/4\n已保存 · 已暂停\n第 15 日已到 · 粮 +12 / 金 +0",
+        "clientH": 215,
+        "scrollH": 215
+      },
+      ".exp-day-clock": {
+        "x": 50,
+        "y": 45,
+        "w": 300,
+        "h": 71.5,
+        "right": 350,
+        "bottom": 116.5,
+        "text": "第 15 日\n日结剩余 02:00\n说明 ›\n已暂停 · 点击继续\n预计粮 +12 / 金 +0",
+        "clientH": 70,
+        "scrollH": 70
+      },
+      ".exp-objective": {
+        "x": 50,
+        "y": 120.5,
+        "w": 300,
+        "h": 56,
+        "right": 350,
+        "bottom": 176.5,
+        "text": "第一步 · 寻找荒野补给\n向东找问号调查；收获后点「营地」返程，训练新兵\n已探索 7% · 据点 0/3 · 奇遇 0/4",
+        "clientH": 56,
+        "scrollH": 56
+      },
+      ".exp-day-result": {
+        "x": 50,
+        "y": 197.5,
+        "w": 300,
+        "h": 24,
+        "right": 350,
+        "bottom": 221.5,
+        "text": "第 15 日已到 · 粮 +12 / 金 +0",
+        "clientH": 24,
+        "scrollH": 24
+      },
+      ".exp-joystick": {
+        "x": 50,
+        "y": 279,
+        "w": 93,
+        "h": 93,
+        "right": 143,
+        "bottom": 372,
+        "text": "",
+        "clientH": 87,
+        "scrollH": 87
+      },
+      ".exp-nav": {
+        "x": 299,
+        "y": 328,
+        "w": 401,
+        "h": 44,
+        "right": 700,
+        "bottom": 372,
+        "text": "总览\n军队\n营地\n成长\n地区\n指引\n结束今日\n继续",
+        "clientH": 44,
+        "scrollH": 44
+      },
+      ".exp-toast": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0,
+        "right": 0,
+        "bottom": 0,
+        "text": "",
+        "clientH": 0,
+        "scrollH": 0
+      },
+      ".exp-camp-illustration": null,
+      ".exp-camp-illustration>div": null,
+      ".exp-clock-help": null,
+      "[data-exp=\"clock-close\"]": null,
+      "[data-exp=\"confirm-end-day\"]": null
+    },
+    "camp": {
+      ".exp-map-info": null,
+      ".exp-day-clock": null,
+      ".exp-objective": null,
+      ".exp-day-result": null,
+      ".exp-joystick": null,
+      ".exp-nav": null,
+      ".exp-toast": {
+        "x": 288,
+        "y": 55,
+        "w": 164,
+        "h": 34,
+        "right": 452,
+        "bottom": 89,
+        "text": "营地休整，最低口粮已补足",
+        "clientH": 34,
+        "scrollH": 34
+      },
+      ".exp-camp-illustration": {
+        "x": 50,
+        "y": 148,
+        "w": 195,
+        "h": 199,
+        "right": 245,
+        "bottom": 347,
+        "text": "第 15 日 · 安全休整\n\n此页时间暂停，不扣粮食军饷。\n\n整编军队\n进阶解锁",
+        "clientH": 193,
+        "scrollH": 193
+      },
+      ".exp-camp-illustration>div": {
+        "x": 93.5,
+        "y": 265,
+        "w": 108,
+        "h": 44,
+        "right": 201.5,
+        "bottom": 309,
+        "text": "整编军队\n进阶解锁",
+        "clientH": 44,
+        "scrollH": 44
+      },
+      ".exp-clock-help": null,
+      "[data-exp=\"clock-close\"]": null,
+      "[data-exp=\"confirm-end-day\"]": null
+    }
+  },
+  {
+    "size": [
+      740,
+      390
+    ],
+    "name": "north",
+    "errors": [],
+    "before": {
+      ".exp-map-info": {
+        "x": 50,
+        "y": 7,
+        "w": 300,
+        "h": 186.5,
+        "right": 350,
+        "bottom": 193.5,
+        "text": "北境驿路\n粮 100\n金 160\n出征 24\n第 14 日\n日结剩余 01:20\n说明 ›\n已暂停 · 点击继续\n预计粮 +12 / 金 +0\n建立前线 · 连通第一处驿站\n沿路调查驿站，可付费修复或迎战；连通后可就地付费补兵\n已探索 7% · 连通驿站 0/3 · 关隘 0/3\n本地进度 · 已暂停",
+        "clientH": 187,
+        "scrollH": 187
+      },
+      ".exp-day-clock": {
+        "x": 50,
+        "y": 45,
+        "w": 300,
+        "h": 71.5,
+        "right": 350,
+        "bottom": 116.5,
+        "text": "第 14 日\n日结剩余 01:20\n说明 ›\n已暂停 · 点击继续\n预计粮 +12 / 金 +0",
+        "clientH": 70,
+        "scrollH": 70
+      },
+      ".exp-objective": {
+        "x": 50,
+        "y": 120.5,
+        "w": 300,
+        "h": 56,
+        "right": 350,
+        "bottom": 176.5,
+        "text": "建立前线 · 连通第一处驿站\n沿路调查驿站，可付费修复或迎战；连通后可就地付费补兵\n已探索 7% · 连通驿站 0/3 · 关隘 0/3",
+        "clientH": 56,
+        "scrollH": 56
+      },
+      ".exp-day-result": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0,
+        "right": 0,
+        "bottom": 0,
+        "text": "",
+        "clientH": 0,
+        "scrollH": 0
+      },
+      ".exp-joystick": {
+        "x": 50,
+        "y": 279,
+        "w": 93,
+        "h": 93,
+        "right": 143,
+        "bottom": 372,
+        "text": "",
+        "clientH": 87,
+        "scrollH": 87
+      },
+      ".exp-nav": {
+        "x": 285,
+        "y": 328,
+        "w": 415,
+        "h": 44,
+        "right": 700,
+        "bottom": 372,
+        "text": "总览\n军队\n营地\n成长\n返回河谷\n指引\n结束今日\n继续",
+        "clientH": 44,
+        "scrollH": 44
+      },
+      ".exp-toast": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0,
+        "right": 0,
+        "bottom": 0,
+        "text": "",
+        "clientH": 0,
+        "scrollH": 0
+      },
+      ".exp-camp-illustration": null,
+      ".exp-camp-illustration>div": null,
+      ".exp-clock-help": null,
+      "[data-exp=\"clock-close\"]": null,
+      "[data-exp=\"confirm-end-day\"]": null
+    },
+    "nav": [
+      {
+        "text": "总览",
+        "x": 285,
+        "y": 328,
+        "w": 44,
+        "h": 44,
+        "right": 329,
+        "bottom": 372
+      },
+      {
+        "text": "军队",
+        "x": 334,
+        "y": 328,
+        "w": 44,
+        "h": 44,
+        "right": 378,
+        "bottom": 372
+      },
+      {
+        "text": "营地",
+        "x": 383,
+        "y": 328,
+        "w": 44,
+        "h": 44,
+        "right": 427,
+        "bottom": 372
+      },
+      {
+        "text": "成长",
+        "x": 432,
+        "y": 328,
+        "w": 44,
+        "h": 44,
+        "right": 476,
+        "bottom": 372
+      },
+      {
+        "text": "返回河谷",
+        "x": 481,
+        "y": 328,
+        "w": 58,
+        "h": 44,
+        "right": 539,
+        "bottom": 372
+      },
+      {
+        "text": "指引",
+        "x": 544,
+        "y": 328,
+        "w": 44,
+        "h": 44,
+        "right": 588,
+        "bottom": 372
+      },
+      {
+        "text": "结束今日",
+        "x": 593,
+        "y": 328,
+        "w": 58,
+        "h": 44,
+        "right": 651,
+        "bottom": 372
+      },
+      {
+        "text": "继续",
+        "x": 656,
+        "y": 328,
+        "w": 44,
+        "h": 44,
+        "right": 700,
+        "bottom": 372
+      }
+    ],
+    "confirm": {
+      ".exp-map-info": {
+        "x": 50,
+        "y": 7,
+        "w": 300,
+        "h": 186.5,
+        "right": 350,
+        "bottom": 193.5,
+        "text": "北境驿路\n粮 100\n金 160\n出征 24\n第 14 日\n日结剩余 01:20\n说明 ›\n已暂停 · 处理当前事件\n预计粮 +12 / 金 +0\n建立前线 · 连通第一处驿站\n沿路调查驿站，可付费修复或迎战；连通后可就地付费补兵\n已探索 7% · 连通驿站 0/3 · 关隘 0/3\n本地进度 · 已暂停",
+        "clientH": 187,
+        "scrollH": 187
+      },
+      ".exp-day-clock": {
+        "x": 50,
+        "y": 45,
+        "w": 300,
+        "h": 71.5,
+        "right": 350,
+        "bottom": 116.5,
+        "text": "第 14 日\n日结剩余 01:20\n说明 ›\n已暂停 · 处理当前事件\n预计粮 +12 / 金 +0",
+        "clientH": 70,
+        "scrollH": 70
+      },
+      ".exp-objective": {
+        "x": 50,
+        "y": 120.5,
+        "w": 300,
+        "h": 56,
+        "right": 350,
+        "bottom": 176.5,
+        "text": "建立前线 · 连通第一处驿站\n沿路调查驿站，可付费修复或迎战；连通后可就地付费补兵\n已探索 7% · 连通驿站 0/3 · 关隘 0/3",
+        "clientH": 56,
+        "scrollH": 56
+      },
+      ".exp-day-result": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0,
+        "right": 0,
+        "bottom": 0,
+        "text": "",
+        "clientH": 0,
+        "scrollH": 0
+      },
+      ".exp-joystick": {
+        "x": 50,
+        "y": 279,
+        "w": 93,
+        "h": 93,
+        "right": 143,
+        "bottom": 372,
+        "text": "",
+        "clientH": 87,
+        "scrollH": 87
+      },
+      ".exp-nav": {
+        "x": 285,
+        "y": 328,
+        "w": 415,
+        "h": 44,
+        "right": 700,
+        "bottom": 372,
+        "text": "总览\n军队\n营地\n成长\n返回河谷\n指引\n结束今日\n继续",
+        "clientH": 44,
+        "scrollH": 44
+      },
+      ".exp-toast": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0,
+        "right": 0,
+        "bottom": 0,
+        "text": "",
+        "clientH": 0,
+        "scrollH": 0
+      },
+      ".exp-camp-illustration": null,
+      ".exp-camp-illustration>div": null,
+      ".exp-clock-help": {
+        "x": 130,
+        "y": 46.421875,
+        "w": 480,
+        "h": 297.15625,
+        "right": 610,
+        "bottom": 343.578125,
+        "text": "日时钟与结束今日\n\n第 14 日 · 日结剩余 01:20。横条表示当天已过时间，满条后结算并开始下一日。\n\n在地图上累计探索 120 秒为一天，站立和总览也计时。营地、军队、成长、指引、战斗、弹窗、暂停和后台不计时。河谷与北境共用同一天。\n\n预告按当前兵力和建筑计算，以日结时实际变化为准。粮食和金币最低归零，军饷不足不会欠债或减兵。\n\n结束今日：原地等待至下一次日结，预计粮 +12 / 金 +0。若途中遇敌，立即停止等待并进入布阵，不会跳过战斗。\n\n返回地图\n确认结束今日",
+        "clientH": 293,
+        "scrollH": 293
+      },
+      "[data-exp=\"clock-close\"]": {
+        "x": 402,
+        "y": 275.578125,
+        "w": 78,
+        "h": 44,
+        "right": 480,
+        "bottom": 319.578125,
+        "text": "返回地图",
+        "clientH": 42,
+        "scrollH": 42
+      },
+      "[data-exp=\"confirm-end-day\"]": {
+        "x": 490,
+        "y": 275.578125,
+        "w": 104,
+        "h": 44,
+        "right": 594,
+        "bottom": 319.578125,
+        "text": "确认结束今日",
+        "clientH": 42,
+        "scrollH": 42
+      }
+    },
+    "dayBefore": "第 14 日",
+    "progressBefore": 40.033333999999996,
+    "cancelDay": "第 14 日",
+    "cancelProgress": 40.033333999999996,
+    "dayAfter": "第 15 日",
+    "after": {
+      ".exp-map-info": {
+        "x": 50,
+        "y": 7,
+        "w": 300,
+        "h": 214.5,
+        "right": 350,
+        "bottom": 221.5,
+        "text": "北境驿路\n粮 112\n金 160\n出征 24\n第 15 日\n日结剩余 02:00\n说明 ›\n已暂停 · 点击继续\n预计粮 +12 / 金 +0\n建立前线 · 连通第一处驿站\n沿路调查驿站，可付费修复或迎战；连通后可就地付费补兵\n已探索 7% · 连通驿站 0/3 · 关隘 0/3\n已保存 · 已暂停\n第 15 日已到 · 粮 +12 / 金 +0",
+        "clientH": 215,
+        "scrollH": 215
+      },
+      ".exp-day-clock": {
+        "x": 50,
+        "y": 45,
+        "w": 300,
+        "h": 71.5,
+        "right": 350,
+        "bottom": 116.5,
+        "text": "第 15 日\n日结剩余 02:00\n说明 ›\n已暂停 · 点击继续\n预计粮 +12 / 金 +0",
+        "clientH": 70,
+        "scrollH": 70
+      },
+      ".exp-objective": {
+        "x": 50,
+        "y": 120.5,
+        "w": 300,
+        "h": 56,
+        "right": 350,
+        "bottom": 176.5,
+        "text": "建立前线 · 连通第一处驿站\n沿路调查驿站，可付费修复或迎战；连通后可就地付费补兵\n已探索 7% · 连通驿站 0/3 · 关隘 0/3",
+        "clientH": 56,
+        "scrollH": 56
+      },
+      ".exp-day-result": {
+        "x": 50,
+        "y": 197.5,
+        "w": 300,
+        "h": 24,
+        "right": 350,
+        "bottom": 221.5,
+        "text": "第 15 日已到 · 粮 +12 / 金 +0",
+        "clientH": 24,
+        "scrollH": 24
+      },
+      ".exp-joystick": {
+        "x": 50,
+        "y": 279,
+        "w": 93,
+        "h": 93,
+        "right": 143,
+        "bottom": 372,
+        "text": "",
+        "clientH": 87,
+        "scrollH": 87
+      },
+      ".exp-nav": {
+        "x": 285,
+        "y": 328,
+        "w": 415,
+        "h": 44,
+        "right": 700,
+        "bottom": 372,
+        "text": "总览\n军队\n营地\n成长\n返回河谷\n指引\n结束今日\n继续",
+        "clientH": 44,
+        "scrollH": 44
+      },
+      ".exp-toast": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0,
+        "right": 0,
+        "bottom": 0,
+        "text": "",
+        "clientH": 0,
+        "scrollH": 0
+      },
+      ".exp-camp-illustration": null,
+      ".exp-camp-illustration>div": null,
+      ".exp-clock-help": null,
+      "[data-exp=\"clock-close\"]": null,
+      "[data-exp=\"confirm-end-day\"]": null
+    },
+    "camp": {
+      ".exp-map-info": null,
+      ".exp-day-clock": null,
+      ".exp-objective": null,
+      ".exp-day-result": null,
+      ".exp-joystick": null,
+      ".exp-nav": null,
+      ".exp-toast": {
+        "x": 266,
+        "y": 55,
+        "w": 208,
+        "h": 34,
+        "right": 474,
+        "bottom": 89,
+        "text": "已在前线补给点，可付费训练或雇佣",
+        "clientH": 34,
+        "scrollH": 34
+      },
+      ".exp-camp-illustration": null,
+      ".exp-camp-illustration>div": null,
+      ".exp-clock-help": null,
+      "[data-exp=\"clock-close\"]": null,
+      "[data-exp=\"confirm-end-day\"]": null
+    }
+  },
+  {
+    "size": [
+      667,
+      375
+    ],
+    "name": "valley",
+    "errors": [],
+    "before": {
+      ".exp-map-info": {
+        "x": 50,
+        "y": 7,
+        "w": 300,
+        "h": 186.5,
+        "right": 350,
+        "bottom": 193.5,
+        "text": "河谷远征\n粮 100\n金 160\n出征 24\n第 14 日\n日结剩余 01:20\n说明 ›\n已暂停 · 点击继续\n预计粮 +12 / 金 +0\n第一步 · 寻找荒野补给\n向东找问号调查；收获后点「营地」返程，训练新兵\n已探索 7% · 据点 0/3 · 奇遇 0/4\n本地进度 · 已暂停",
+        "clientH": 187,
+        "scrollH": 187
+      },
+      ".exp-day-clock": {
+        "x": 50,
+        "y": 45,
+        "w": 300,
+        "h": 71.5,
+        "right": 350,
+        "bottom": 116.5,
+        "text": "第 14 日\n日结剩余 01:20\n说明 ›\n已暂停 · 点击继续\n预计粮 +12 / 金 +0",
+        "clientH": 70,
+        "scrollH": 70
+      },
+      ".exp-objective": {
+        "x": 50,
+        "y": 120.5,
+        "w": 300,
+        "h": 56,
+        "right": 350,
+        "bottom": 176.5,
+        "text": "第一步 · 寻找荒野补给\n向东找问号调查；收获后点「营地」返程，训练新兵\n已探索 7% · 据点 0/3 · 奇遇 0/4",
+        "clientH": 56,
+        "scrollH": 56
+      },
+      ".exp-day-result": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0,
+        "right": 0,
+        "bottom": 0,
+        "text": "",
+        "clientH": 0,
+        "scrollH": 0
+      },
+      ".exp-joystick": {
+        "x": 50,
+        "y": 264,
+        "w": 93,
+        "h": 93,
+        "right": 143,
+        "bottom": 357,
+        "text": "",
+        "clientH": 87,
+        "scrollH": 87
+      },
+      ".exp-nav": {
+        "x": 226,
+        "y": 313,
+        "w": 401,
+        "h": 44,
+        "right": 627,
+        "bottom": 357,
+        "text": "总览\n军队\n营地\n成长\n地区\n指引\n结束今日\n继续",
+        "clientH": 44,
+        "scrollH": 44
+      },
+      ".exp-toast": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0,
+        "right": 0,
+        "bottom": 0,
+        "text": "",
+        "clientH": 0,
+        "scrollH": 0
+      },
+      ".exp-camp-illustration": null,
+      ".exp-camp-illustration>div": null,
+      ".exp-clock-help": null,
+      "[data-exp=\"clock-close\"]": null,
+      "[data-exp=\"confirm-end-day\"]": null
+    },
+    "nav": [
+      {
+        "text": "总览",
+        "x": 226,
+        "y": 313,
+        "w": 44,
+        "h": 44,
+        "right": 270,
+        "bottom": 357
+      },
+      {
+        "text": "军队",
+        "x": 275,
+        "y": 313,
+        "w": 44,
+        "h": 44,
+        "right": 319,
+        "bottom": 357
+      },
+      {
+        "text": "营地",
+        "x": 324,
+        "y": 313,
+        "w": 44,
+        "h": 44,
+        "right": 368,
+        "bottom": 357
+      },
+      {
+        "text": "成长",
+        "x": 373,
+        "y": 313,
+        "w": 44,
+        "h": 44,
+        "right": 417,
+        "bottom": 357
+      },
+      {
+        "text": "地区",
+        "x": 422,
+        "y": 313,
+        "w": 44,
+        "h": 44,
+        "right": 466,
+        "bottom": 357
+      },
+      {
+        "text": "指引",
+        "x": 471,
+        "y": 313,
+        "w": 44,
+        "h": 44,
+        "right": 515,
+        "bottom": 357
+      },
+      {
+        "text": "结束今日",
+        "x": 520,
+        "y": 313,
+        "w": 58,
+        "h": 44,
+        "right": 578,
+        "bottom": 357
+      },
+      {
+        "text": "继续",
+        "x": 583,
+        "y": 313,
+        "w": 44,
+        "h": 44,
+        "right": 627,
+        "bottom": 357
+      }
+    ],
+    "confirm": {
+      ".exp-map-info": {
+        "x": 50,
+        "y": 7,
+        "w": 300,
+        "h": 186.5,
+        "right": 350,
+        "bottom": 193.5,
+        "text": "河谷远征\n粮 100\n金 160\n出征 24\n第 14 日\n日结剩余 01:20\n说明 ›\n已暂停 · 处理当前事件\n预计粮 +12 / 金 +0\n第一步 · 寻找荒野补给\n向东找问号调查；收获后点「营地」返程，训练新兵\n已探索 7% · 据点 0/3 · 奇遇 0/4\n本地进度 · 已暂停",
+        "clientH": 187,
+        "scrollH": 187
+      },
+      ".exp-day-clock": {
+        "x": 50,
+        "y": 45,
+        "w": 300,
+        "h": 71.5,
+        "right": 350,
+        "bottom": 116.5,
+        "text": "第 14 日\n日结剩余 01:20\n说明 ›\n已暂停 · 处理当前事件\n预计粮 +12 / 金 +0",
+        "clientH": 70,
+        "scrollH": 70
+      },
+      ".exp-objective": {
+        "x": 50,
+        "y": 120.5,
+        "w": 300,
+        "h": 56,
+        "right": 350,
+        "bottom": 176.5,
+        "text": "第一步 · 寻找荒野补给\n向东找问号调查；收获后点「营地」返程，训练新兵\n已探索 7% · 据点 0/3 · 奇遇 0/4",
+        "clientH": 56,
+        "scrollH": 56
+      },
+      ".exp-day-result": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0,
+        "right": 0,
+        "bottom": 0,
+        "text": "",
+        "clientH": 0,
+        "scrollH": 0
+      },
+      ".exp-joystick": {
+        "x": 50,
+        "y": 264,
+        "w": 93,
+        "h": 93,
+        "right": 143,
+        "bottom": 357,
+        "text": "",
+        "clientH": 87,
+        "scrollH": 87
+      },
+      ".exp-nav": {
+        "x": 226,
+        "y": 313,
+        "w": 401,
+        "h": 44,
+        "right": 627,
+        "bottom": 357,
+        "text": "总览\n军队\n营地\n成长\n地区\n指引\n结束今日\n继续",
+        "clientH": 44,
+        "scrollH": 44
+      },
+      ".exp-toast": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0,
+        "right": 0,
+        "bottom": 0,
+        "text": "",
+        "clientH": 0,
+        "scrollH": 0
+      },
+      ".exp-camp-illustration": null,
+      ".exp-camp-illustration>div": null,
+      ".exp-clock-help": {
+        "x": 93.5,
+        "y": 38.921875,
+        "w": 480,
+        "h": 297.15625,
+        "right": 573.5,
+        "bottom": 336.078125,
+        "text": "日时钟与结束今日\n\n第 14 日 · 日结剩余 01:20。横条表示当天已过时间，满条后结算并开始下一日。\n\n在地图上累计探索 120 秒为一天，站立和总览也计时。营地、军队、成长、指引、战斗、弹窗、暂停和后台不计时。河谷与北境共用同一天。\n\n预告按当前兵力和建筑计算，以日结时实际变化为准。粮食和金币最低归零，军饷不足不会欠债或减兵。\n\n结束今日：原地等待至下一次日结，预计粮 +12 / 金 +0。若途中遇敌，立即停止等待并进入布阵，不会跳过战斗。\n\n返回地图\n确认结束今日",
+        "clientH": 293,
+        "scrollH": 293
+      },
+      "[data-exp=\"clock-close\"]": {
+        "x": 365.5,
+        "y": 268.078125,
+        "w": 78,
+        "h": 44,
+        "right": 443.5,
+        "bottom": 312.078125,
+        "text": "返回地图",
+        "clientH": 42,
+        "scrollH": 42
+      },
+      "[data-exp=\"confirm-end-day\"]": {
+        "x": 453.5,
+        "y": 268.078125,
+        "w": 104,
+        "h": 44,
+        "right": 557.5,
+        "bottom": 312.078125,
+        "text": "确认结束今日",
+        "clientH": 42,
+        "scrollH": 42
+      }
+    },
+    "dayBefore": "第 14 日",
+    "progressBefore": 40.0166,
+    "cancelDay": "第 14 日",
+    "cancelProgress": 40.0166,
+    "dayAfter": "第 15 日",
+    "after": {
+      ".exp-map-info": {
+        "x": 50,
+        "y": 7,
+        "w": 300,
+        "h": 214.5,
+        "right": 350,
+        "bottom": 221.5,
+        "text": "河谷远征\n粮 112\n金 160\n出征 24\n第 15 日\n日结剩余 02:00\n说明 ›\n已暂停 · 点击继续\n预计粮 +12 / 金 +0\n第一步 · 寻找荒野补给\n向东找问号调查；收获后点「营地」返程，训练新兵\n已探索 7% · 据点 0/3 · 奇遇 0/4\n已保存 · 已暂停\n第 15 日已到 · 粮 +12 / 金 +0",
+        "clientH": 215,
+        "scrollH": 215
+      },
+      ".exp-day-clock": {
+        "x": 50,
+        "y": 45,
+        "w": 300,
+        "h": 71.5,
+        "right": 350,
+        "bottom": 116.5,
+        "text": "第 15 日\n日结剩余 02:00\n说明 ›\n已暂停 · 点击继续\n预计粮 +12 / 金 +0",
+        "clientH": 70,
+        "scrollH": 70
+      },
+      ".exp-objective": {
+        "x": 50,
+        "y": 120.5,
+        "w": 300,
+        "h": 56,
+        "right": 350,
+        "bottom": 176.5,
+        "text": "第一步 · 寻找荒野补给\n向东找问号调查；收获后点「营地」返程，训练新兵\n已探索 7% · 据点 0/3 · 奇遇 0/4",
+        "clientH": 56,
+        "scrollH": 56
+      },
+      ".exp-day-result": {
+        "x": 50,
+        "y": 197.5,
+        "w": 300,
+        "h": 24,
+        "right": 350,
+        "bottom": 221.5,
+        "text": "第 15 日已到 · 粮 +12 / 金 +0",
+        "clientH": 24,
+        "scrollH": 24
+      },
+      ".exp-joystick": {
+        "x": 50,
+        "y": 264,
+        "w": 93,
+        "h": 93,
+        "right": 143,
+        "bottom": 357,
+        "text": "",
+        "clientH": 87,
+        "scrollH": 87
+      },
+      ".exp-nav": {
+        "x": 226,
+        "y": 313,
+        "w": 401,
+        "h": 44,
+        "right": 627,
+        "bottom": 357,
+        "text": "总览\n军队\n营地\n成长\n地区\n指引\n结束今日\n继续",
+        "clientH": 44,
+        "scrollH": 44
+      },
+      ".exp-toast": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0,
+        "right": 0,
+        "bottom": 0,
+        "text": "",
+        "clientH": 0,
+        "scrollH": 0
+      },
+      ".exp-camp-illustration": null,
+      ".exp-camp-illustration>div": null,
+      ".exp-clock-help": null,
+      "[data-exp=\"clock-close\"]": null,
+      "[data-exp=\"confirm-end-day\"]": null
+    },
+    "camp": {
+      ".exp-map-info": null,
+      ".exp-day-clock": null,
+      ".exp-objective": null,
+      ".exp-day-result": null,
+      ".exp-joystick": null,
+      ".exp-nav": null,
+      ".exp-toast": {
+        "x": 251.5,
+        "y": 55,
+        "w": 164,
+        "h": 34,
+        "right": 415.5,
+        "bottom": 89,
+        "text": "营地休整，最低口粮已补足",
+        "clientH": 34,
+        "scrollH": 34
+      },
+      ".exp-camp-illustration": {
+        "x": 50,
+        "y": 148,
+        "w": 173.09375,
+        "h": 184,
+        "right": 223.09375,
+        "bottom": 332,
+        "text": "第 15 日 · 安全休整\n\n此页时间暂停，不扣粮食军饷。\n\n整编军队\n进阶解锁",
+        "clientH": 178,
+        "scrollH": 178
+      },
+      ".exp-camp-illustration>div": {
+        "x": 82.546875,
+        "y": 265,
+        "w": 108,
+        "h": 44,
+        "right": 190.546875,
+        "bottom": 309,
+        "text": "整编军队\n进阶解锁",
+        "clientH": 44,
+        "scrollH": 44
+      },
+      ".exp-clock-help": null,
+      "[data-exp=\"clock-close\"]": null,
+      "[data-exp=\"confirm-end-day\"]": null
+    }
+  },
+  {
+    "size": [
+      667,
+      375
+    ],
+    "name": "north",
+    "errors": [],
+    "before": {
+      ".exp-map-info": {
+        "x": 50,
+        "y": 7,
+        "w": 300,
+        "h": 186.5,
+        "right": 350,
+        "bottom": 193.5,
+        "text": "北境驿路\n粮 100\n金 160\n出征 24\n第 14 日\n日结剩余 01:20\n说明 ›\n已暂停 · 点击继续\n预计粮 +12 / 金 +0\n建立前线 · 连通第一处驿站\n沿路调查驿站，可付费修复或迎战；连通后可就地付费补兵\n已探索 7% · 连通驿站 0/3 · 关隘 0/3\n本地进度 · 已暂停",
+        "clientH": 187,
+        "scrollH": 187
+      },
+      ".exp-day-clock": {
+        "x": 50,
+        "y": 45,
+        "w": 300,
+        "h": 71.5,
+        "right": 350,
+        "bottom": 116.5,
+        "text": "第 14 日\n日结剩余 01:20\n说明 ›\n已暂停 · 点击继续\n预计粮 +12 / 金 +0",
+        "clientH": 70,
+        "scrollH": 70
+      },
+      ".exp-objective": {
+        "x": 50,
+        "y": 120.5,
+        "w": 300,
+        "h": 56,
+        "right": 350,
+        "bottom": 176.5,
+        "text": "建立前线 · 连通第一处驿站\n沿路调查驿站，可付费修复或迎战；连通后可就地付费补兵\n已探索 7% · 连通驿站 0/3 · 关隘 0/3",
+        "clientH": 56,
+        "scrollH": 56
+      },
+      ".exp-day-result": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0,
+        "right": 0,
+        "bottom": 0,
+        "text": "",
+        "clientH": 0,
+        "scrollH": 0
+      },
+      ".exp-joystick": {
+        "x": 50,
+        "y": 264,
+        "w": 93,
+        "h": 93,
+        "right": 143,
+        "bottom": 357,
+        "text": "",
+        "clientH": 87,
+        "scrollH": 87
+      },
+      ".exp-nav": {
+        "x": 212,
+        "y": 313,
+        "w": 415,
+        "h": 44,
+        "right": 627,
+        "bottom": 357,
+        "text": "总览\n军队\n营地\n成长\n返回河谷\n指引\n结束今日\n继续",
+        "clientH": 44,
+        "scrollH": 44
+      },
+      ".exp-toast": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0,
+        "right": 0,
+        "bottom": 0,
+        "text": "",
+        "clientH": 0,
+        "scrollH": 0
+      },
+      ".exp-camp-illustration": null,
+      ".exp-camp-illustration>div": null,
+      ".exp-clock-help": null,
+      "[data-exp=\"clock-close\"]": null,
+      "[data-exp=\"confirm-end-day\"]": null
+    },
+    "nav": [
+      {
+        "text": "总览",
+        "x": 212,
+        "y": 313,
+        "w": 44,
+        "h": 44,
+        "right": 256,
+        "bottom": 357
+      },
+      {
+        "text": "军队",
+        "x": 261,
+        "y": 313,
+        "w": 44,
+        "h": 44,
+        "right": 305,
+        "bottom": 357
+      },
+      {
+        "text": "营地",
+        "x": 310,
+        "y": 313,
+        "w": 44,
+        "h": 44,
+        "right": 354,
+        "bottom": 357
+      },
+      {
+        "text": "成长",
+        "x": 359,
+        "y": 313,
+        "w": 44,
+        "h": 44,
+        "right": 403,
+        "bottom": 357
+      },
+      {
+        "text": "返回河谷",
+        "x": 408,
+        "y": 313,
+        "w": 58,
+        "h": 44,
+        "right": 466,
+        "bottom": 357
+      },
+      {
+        "text": "指引",
+        "x": 471,
+        "y": 313,
+        "w": 44,
+        "h": 44,
+        "right": 515,
+        "bottom": 357
+      },
+      {
+        "text": "结束今日",
+        "x": 520,
+        "y": 313,
+        "w": 58,
+        "h": 44,
+        "right": 578,
+        "bottom": 357
+      },
+      {
+        "text": "继续",
+        "x": 583,
+        "y": 313,
+        "w": 44,
+        "h": 44,
+        "right": 627,
+        "bottom": 357
+      }
+    ],
+    "confirm": {
+      ".exp-map-info": {
+        "x": 50,
+        "y": 7,
+        "w": 300,
+        "h": 186.5,
+        "right": 350,
+        "bottom": 193.5,
+        "text": "北境驿路\n粮 100\n金 160\n出征 24\n第 14 日\n日结剩余 01:20\n说明 ›\n已暂停 · 处理当前事件\n预计粮 +12 / 金 +0\n建立前线 · 连通第一处驿站\n沿路调查驿站，可付费修复或迎战；连通后可就地付费补兵\n已探索 7% · 连通驿站 0/3 · 关隘 0/3\n本地进度 · 已暂停",
+        "clientH": 187,
+        "scrollH": 187
+      },
+      ".exp-day-clock": {
+        "x": 50,
+        "y": 45,
+        "w": 300,
+        "h": 71.5,
+        "right": 350,
+        "bottom": 116.5,
+        "text": "第 14 日\n日结剩余 01:20\n说明 ›\n已暂停 · 处理当前事件\n预计粮 +12 / 金 +0",
+        "clientH": 70,
+        "scrollH": 70
+      },
+      ".exp-objective": {
+        "x": 50,
+        "y": 120.5,
+        "w": 300,
+        "h": 56,
+        "right": 350,
+        "bottom": 176.5,
+        "text": "建立前线 · 连通第一处驿站\n沿路调查驿站，可付费修复或迎战；连通后可就地付费补兵\n已探索 7% · 连通驿站 0/3 · 关隘 0/3",
+        "clientH": 56,
+        "scrollH": 56
+      },
+      ".exp-day-result": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0,
+        "right": 0,
+        "bottom": 0,
+        "text": "",
+        "clientH": 0,
+        "scrollH": 0
+      },
+      ".exp-joystick": {
+        "x": 50,
+        "y": 264,
+        "w": 93,
+        "h": 93,
+        "right": 143,
+        "bottom": 357,
+        "text": "",
+        "clientH": 87,
+        "scrollH": 87
+      },
+      ".exp-nav": {
+        "x": 212,
+        "y": 313,
+        "w": 415,
+        "h": 44,
+        "right": 627,
+        "bottom": 357,
+        "text": "总览\n军队\n营地\n成长\n返回河谷\n指引\n结束今日\n继续",
+        "clientH": 44,
+        "scrollH": 44
+      },
+      ".exp-toast": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0,
+        "right": 0,
+        "bottom": 0,
+        "text": "",
+        "clientH": 0,
+        "scrollH": 0
+      },
+      ".exp-camp-illustration": null,
+      ".exp-camp-illustration>div": null,
+      ".exp-clock-help": {
+        "x": 93.5,
+        "y": 38.921875,
+        "w": 480,
+        "h": 297.15625,
+        "right": 573.5,
+        "bottom": 336.078125,
+        "text": "日时钟与结束今日\n\n第 14 日 · 日结剩余 01:20。横条表示当天已过时间，满条后结算并开始下一日。\n\n在地图上累计探索 120 秒为一天，站立和总览也计时。营地、军队、成长、指引、战斗、弹窗、暂停和后台不计时。河谷与北境共用同一天。\n\n预告按当前兵力和建筑计算，以日结时实际变化为准。粮食和金币最低归零，军饷不足不会欠债或减兵。\n\n结束今日：原地等待至下一次日结，预计粮 +12 / 金 +0。若途中遇敌，立即停止等待并进入布阵，不会跳过战斗。\n\n返回地图\n确认结束今日",
+        "clientH": 293,
+        "scrollH": 293
+      },
+      "[data-exp=\"clock-close\"]": {
+        "x": 365.5,
+        "y": 268.078125,
+        "w": 78,
+        "h": 44,
+        "right": 443.5,
+        "bottom": 312.078125,
+        "text": "返回地图",
+        "clientH": 42,
+        "scrollH": 42
+      },
+      "[data-exp=\"confirm-end-day\"]": {
+        "x": 453.5,
+        "y": 268.078125,
+        "w": 104,
+        "h": 44,
+        "right": 557.5,
+        "bottom": 312.078125,
+        "text": "确认结束今日",
+        "clientH": 42,
+        "scrollH": 42
+      }
+    },
+    "dayBefore": "第 14 日",
+    "progressBefore": 40.033334,
+    "cancelDay": "第 14 日",
+    "cancelProgress": 40.033334,
+    "dayAfter": "第 15 日",
+    "after": {
+      ".exp-map-info": {
+        "x": 50,
+        "y": 7,
+        "w": 300,
+        "h": 214.5,
+        "right": 350,
+        "bottom": 221.5,
+        "text": "北境驿路\n粮 112\n金 160\n出征 24\n第 15 日\n日结剩余 02:00\n说明 ›\n已暂停 · 点击继续\n预计粮 +12 / 金 +0\n建立前线 · 连通第一处驿站\n沿路调查驿站，可付费修复或迎战；连通后可就地付费补兵\n已探索 7% · 连通驿站 0/3 · 关隘 0/3\n已保存 · 已暂停\n第 15 日已到 · 粮 +12 / 金 +0",
+        "clientH": 215,
+        "scrollH": 215
+      },
+      ".exp-day-clock": {
+        "x": 50,
+        "y": 45,
+        "w": 300,
+        "h": 71.5,
+        "right": 350,
+        "bottom": 116.5,
+        "text": "第 15 日\n日结剩余 02:00\n说明 ›\n已暂停 · 点击继续\n预计粮 +12 / 金 +0",
+        "clientH": 70,
+        "scrollH": 70
+      },
+      ".exp-objective": {
+        "x": 50,
+        "y": 120.5,
+        "w": 300,
+        "h": 56,
+        "right": 350,
+        "bottom": 176.5,
+        "text": "建立前线 · 连通第一处驿站\n沿路调查驿站，可付费修复或迎战；连通后可就地付费补兵\n已探索 7% · 连通驿站 0/3 · 关隘 0/3",
+        "clientH": 56,
+        "scrollH": 56
+      },
+      ".exp-day-result": {
+        "x": 50,
+        "y": 197.5,
+        "w": 300,
+        "h": 24,
+        "right": 350,
+        "bottom": 221.5,
+        "text": "第 15 日已到 · 粮 +12 / 金 +0",
+        "clientH": 24,
+        "scrollH": 24
+      },
+      ".exp-joystick": {
+        "x": 50,
+        "y": 264,
+        "w": 93,
+        "h": 93,
+        "right": 143,
+        "bottom": 357,
+        "text": "",
+        "clientH": 87,
+        "scrollH": 87
+      },
+      ".exp-nav": {
+        "x": 212,
+        "y": 313,
+        "w": 415,
+        "h": 44,
+        "right": 627,
+        "bottom": 357,
+        "text": "总览\n军队\n营地\n成长\n返回河谷\n指引\n结束今日\n继续",
+        "clientH": 44,
+        "scrollH": 44
+      },
+      ".exp-toast": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0,
+        "right": 0,
+        "bottom": 0,
+        "text": "",
+        "clientH": 0,
+        "scrollH": 0
+      },
+      ".exp-camp-illustration": null,
+      ".exp-camp-illustration>div": null,
+      ".exp-clock-help": null,
+      "[data-exp=\"clock-close\"]": null,
+      "[data-exp=\"confirm-end-day\"]": null
+    },
+    "camp": {
+      ".exp-map-info": null,
+      ".exp-day-clock": null,
+      ".exp-objective": null,
+      ".exp-day-result": null,
+      ".exp-joystick": null,
+      ".exp-nav": null,
+      ".exp-toast": {
+        "x": 229.5,
+        "y": 55,
+        "w": 208,
+        "h": 34,
+        "right": 437.5,
+        "bottom": 89,
+        "text": "已在前线补给点，可付费训练或雇佣",
+        "clientH": 34,
+        "scrollH": 34
+      },
+      ".exp-camp-illustration": null,
+      ".exp-camp-illustration>div": null,
+      ".exp-clock-help": null,
+      "[data-exp=\"clock-close\"]": null,
+      "[data-exp=\"confirm-end-day\"]": null
+    }
+  },
+  {
+    "name": "danger",
+    "text": "阵\n战前布阵\n\n林地掩护 · 野外遭遇 · 敌军 1级\n\n我军 24 / 后备 0　敌军 12 / 后备 0\n掩体 0/3\n敌军情报 · 12 人 · 3 种兵\n查看编成与提示\n我 军\n敌 军\n① 双方各最多500人　② 蓝区放掩体　③ 开战\n木掩体 260 耐久 · 最多 3 处，调整首发保留掩体。\n首发 50%\n首发 75%\n最大首发\n撤销掩体\n撤退\n开始战斗",
+    "storage": {
+      "dadao.regions.test.save.migration-backup": "{\"format\":\"dadao.regions.migration-backup\",\"version\":1,\"legacyPrefix\":\"dadao.test.save\",\"head\":null,\"slots\":[null,null,null]}",
+      "dadao.regions.test.save.slot0": "{\"schema\":1,\"revision\":1,\"gold\":160,\"xp\":0,\"cleared\":[],\"wins\":[0,0,0,0,0,0,0,0,0,0],\"upgrades\":[0,0,0,0,0],\"tech\":0,\"items\":{\"medkit\":2,\"crate\":1},\"lastBattle\":null,\"updated\":1794107701847,\"materials\":0,\"spirit\":0,\"progression\":{\"learned\":[\"P01\"]},\"tree\":{\"version\":1,\"learned\":[],\"blueprints\":[],\"buildings\":{},\"recruited\":[],\"veteranUnits\":[0,1,2],\"migratedFrom\":\"0.3.0\",\"legacyLearned\":[\"P01\"]},\"branch\":\"none\",\"loadout\":[0,1,2],\"expedition\":{\"version\":2,\"currentRegion\":\"valley\",\"north\":{\"version\":1,\"player\":{\"x\":170,\"y\":910},\"explored\":[127,128,144,145,146,147,162,163,164,165,180,181,182],\"forts\":[],\"events\":[],\"outposts\":[],\"patrols\":[{\"id\":\"north-patrol-pass\",\"x\":720,\"y\":365,\"alive\":true,\"mode\":\"patrol\",\"lostSeconds\":0,\"routeIndex\":0},{\"id\":\"north-patrol-watch\",\"x\":1295,\"y\":650,\"alive\":true,\"mode\":\"patrol\",\"lostSeconds\":0,\"routeIndex\":0},{\"id\":\"north-patrol-citadel\",\"x\":1540,\"y\":285,\"alive\":true,\"mode\":\"patrol\",\"lostSeconds\":0,\"routeIndex\":0}],\"retreatId\":\"north-camp\",\"elapsed\":0},\"seed\":7319,\"food\":100,\"army\":{\"0\":{\"trained\":12,\"merc\":0,\"deployed\":12,\"level\":1,\"skill\":0},\"1\":{\"trained\":6,\"merc\":0,\"deployed\":6,\"level\":1,\"skill\":0},\"2\":{\"trained\":6,\"merc\":0,\"deployed\":6,\"level\":1,\"skill\":0}},\"production\":{\"farm\":1,\"shop\":0},\"day\":1,\"dayProgress\":0,\"player\":{\"x\":180,\"y\":820},\"explored\":[109,110,126,127,128,129,144,145,146,147,162,163,164],\"forts\":[],\"events\":[],\"patrols\":[{\"id\":\"patrol1\",\"x\":600,\"y\":580,\"alive\":true},{\"id\":\"patrol2\",\"x\":1230,\"y\":470,\"alive\":true},{\"id\":\"patrol3\",\"x\":1470,\"y\":250,\"alive\":true}],\"pendingEncounter\":null,\"lastSettlement\":null,\"encounterSerial\":0,\"supportUsed\":0}}",
+      "dadao.regions.test.save.slot2": "{\"schema\":1,\"revision\":3,\"gold\":160,\"xp\":0,\"cleared\":[],\"wins\":[0,0,0,0,0,0,0,0,0,0],\"upgrades\":[0,0,0,0,0],\"tech\":0,\"items\":{\"medkit\":2,\"crate\":1},\"lastBattle\":null,\"updated\":1794107702135,\"materials\":0,\"spirit\":0,\"progression\":{\"learned\":[\"P01\"]},\"tree\":{\"version\":1,\"learned\":[],\"blueprints\":[],\"buildings\":{},\"recruited\":[],\"veteranUnits\":[0,1,2],\"migratedFrom\":\"0.3.0\",\"legacyLearned\":[\"P01\"]},\"branch\":\"none\",\"loadout\":[0,1,2],\"expedition\":{\"version\":2,\"currentRegion\":\"valley\",\"north\":{\"version\":1,\"player\":{\"x\":170,\"y\":910},\"explored\":[127,128,144,145,146,147,162,163,164,165,180,181,182],\"forts\":[],\"events\":[],\"outposts\":[],\"patrols\":[{\"id\":\"north-patrol-pass\",\"x\":720,\"y\":365,\"alive\":true,\"mode\":\"patrol\",\"lostSeconds\":0,\"routeIndex\":0},{\"id\":\"north-patrol-watch\",\"x\":1295,\"y\":650,\"alive\":true,\"mode\":\"patrol\",\"lostSeconds\":0,\"routeIndex\":0},{\"id\":\"north-patrol-citadel\",\"x\":1540,\"y\":285,\"alive\":true,\"mode\":\"patrol\",\"lostSeconds\":0,\"routeIndex\":0}],\"retreatId\":\"north-camp\",\"elapsed\":0},\"seed\":7319,\"food\":100,\"army\":{\"0\":{\"trained\":12,\"merc\":0,\"deployed\":12,\"level\":1,\"skill\":0},\"1\":{\"trained\":6,\"merc\":0,\"deployed\":6,\"level\":1,\"skill\":0},\"2\":{\"trained\":6,\"merc\":0,\"deployed\":6,\"level\":1,\"skill\":0}},\"production\":{\"farm\":1,\"shop\":0},\"day\":14,\"dayProgress\":41.0167,\"player\":{\"x\":500,\"y\":580},\"explored\":[76,77,93,94,95,96,109,110,111,112,113,114,126,127,128,129,130,131,144,145,146,147,162,163,164],\"forts\":[],\"events\":[],\"patrols\":[{\"id\":\"patrol1\",\"x\":518.664,\"y\":580,\"alive\":true},{\"id\":\"patrol2\",\"x\":1229.104367936014,\"y\":448.5519589802219,\"alive\":true},{\"id\":\"patrol3\",\"x\":1487.5639921297318,\"y\":237.65792558575149,\"alive\":true}],\"pendingEncounter\":{\"id\":\"exp-7319-1\",\"kind\":\"patrol\",\"targetId\":\"patrol1\",\"terrain\":\"forest\",\"seed\":15238,\"army\":[{\"type\":0,\"count\":12,\"merc\":0,\"level\":1,\"skill\":0},{\"type\":1,\"count\":6,\"merc\":0,\"level\":1,\"skill\":0},{\"type\":2,\"count\":6,\"merc\":0,\"level\":1,\"skill\":0}],\"enemyCount\":12,\"difficulty\":1},\"lastSettlement\":null,\"encounterSerial\":1,\"supportUsed\":0}}",
+      "dadao.regions.test.save.head": "2",
+      "dadao.regions.test.save.slot1": "{\"schema\":1,\"revision\":2,\"gold\":160,\"xp\":0,\"cleared\":[],\"wins\":[0,0,0,0,0,0,0,0,0,0],\"upgrades\":[0,0,0,0,0],\"tech\":0,\"items\":{\"medkit\":2,\"crate\":1},\"lastBattle\":null,\"updated\":1794107701915,\"materials\":0,\"spirit\":0,\"progression\":{\"learned\":[\"P01\"]},\"tree\":{\"version\":1,\"learned\":[],\"blueprints\":[],\"buildings\":{},\"recruited\":[],\"veteranUnits\":[0,1,2],\"migratedFrom\":\"0.3.0\",\"legacyLearned\":[\"P01\"]},\"branch\":\"none\",\"loadout\":[0,1,2],\"expedition\":{\"version\":2,\"currentRegion\":\"valley\",\"north\":{\"version\":1,\"player\":{\"x\":170,\"y\":910},\"explored\":[127,128,144,145,146,147,162,163,164,165,180,181,182],\"forts\":[],\"events\":[],\"outposts\":[],\"patrols\":[{\"id\":\"north-patrol-pass\",\"x\":720,\"y\":365,\"alive\":true,\"mode\":\"patrol\",\"lostSeconds\":0,\"routeIndex\":0},{\"id\":\"north-patrol-watch\",\"x\":1295,\"y\":650,\"alive\":true,\"mode\":\"patrol\",\"lostSeconds\":0,\"routeIndex\":0},{\"id\":\"north-patrol-citadel\",\"x\":1540,\"y\":285,\"alive\":true,\"mode\":\"patrol\",\"lostSeconds\":0,\"routeIndex\":0}],\"retreatId\":\"north-camp\",\"elapsed\":0},\"seed\":7319,\"food\":100,\"army\":{\"0\":{\"trained\":12,\"merc\":0,\"deployed\":12,\"level\":1,\"skill\":0},\"1\":{\"trained\":6,\"merc\":0,\"deployed\":6,\"level\":1,\"skill\":0},\"2\":{\"trained\":6,\"merc\":0,\"deployed\":6,\"level\":1,\"skill\":0}},\"production\":{\"farm\":1,\"shop\":0},\"day\":14,\"dayProgress\":40,\"player\":{\"x\":500,\"y\":580},\"explored\":[109,110,126,127,128,129,144,145,146,147,162,163,164],\"forts\":[],\"events\":[],\"patrols\":[{\"id\":\"patrol1\",\"x\":600,\"y\":580,\"alive\":true},{\"id\":\"patrol2\",\"x\":1230,\"y\":470,\"alive\":true},{\"id\":\"patrol3\",\"x\":1470,\"y\":250,\"alive\":true}],\"pendingEncounter\":null,\"lastSettlement\":null,\"encounterSerial\":0,\"supportUsed\":0}}"
+    }
+  }
+]

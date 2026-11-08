@@ -1,0 +1,26 @@
+✔ 120 active seconds at 60Hz make one day, five days exactly five settlements (1397.377708ms)
+✔ clock rounds remaining upward and progress represents elapsed fraction (0.162667ms)
+✔ prediction equals actual clamped normal settlement (0.473875ms)
+✔ prediction equals actual clamped zero settlement (0.2ms)
+✔ prediction equals actual clamped shortage settlement (0.186833ms)
+✔ prediction equals actual clamped cap settlement (0.145834ms)
+✔ inactive and encounter freeze world time (0.377541ms)
+✔ pause causes have explicit descriptions (0.116083ms)
+✔ real UI RAF standing and overview advance, menus/pause/help/background freeze with no jump (48.73325ms)
+✔ repeat help close preserves operations and bar, updates prediction after settlement (12.435292ms)
+✔ saved progress survives normalization (0.16275ms)
+✔ cross-region travel preserves remaining time and north settles the shared day (0.901875ms)
+✔ actual deployment, battle and result views freeze day time (13.606291ms)
+✔ end today grants exactly one settlement and refuses an outstanding encounter (22.083291ms)
+✔ end today advances patrol danger and stops before reward when caught (0.365625ms)
+✔ end today confirmation cancels safely and detached confirm cannot settle twice (26.754375ms)
+✔ end today save failure locks repeated actions; retry saves once without second reward (26.237041ms)
+✔ actual event and receipt dialogs freeze clock and resume at same remaining value (21.236375ms)
+ℹ tests 18
+ℹ suites 0
+ℹ pass 18
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1624.487584
