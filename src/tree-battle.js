@@ -57,10 +57,10 @@ export function treeTick(b,dt){
   u.treeNow=b.time;const role=b.unitDefinitions[u.type]?.treeRole;if(u.side)continue;
   if(h('X05')&&b.time-(u.lastThreat||0)>3)u.guard=Math.min(u.guardMax,u.guard+dt*3);
   if(role==='qiGuard'&&['rally','shout','charge'].includes(u.tactic)&&(u.qiReady||0)<=b.time){u.qiUntil=b.time+3+(h('X07')?1:0);u.qiSourceUntil=u.qiUntil;u.qiReady=b.time+12;b.event('aegis',u)}
-  if(role==='talisman'&&(u.qiReady||0)<=b.time){const ally=live.find(v=>!v.side&&v!==u&&['retreat','cover'].includes(v.tactic)&&dist(v,u)<(h('X17')?230:160));if(ally){ally.qiUntil=b.time+3+(h('X07')?1:0);ally.qiSourceUntil=ally.qiUntil;u.qiReady=b.time+5;b.event('aegis',ally)}}
+  if(role==='talisman'&&(u.qiReady||0)<=b.time){const ally=live.find(v=>!v.side&&v!==u&&['retreat','cover','wounded','rescue','kite','ambush'].includes(v.tactic)&&dist(v,u)<(h('X17')?230:160));if(ally){ally.qiUntil=b.time+3+(h('X07')?1:0);ally.qiSourceUntil=ally.qiUntil;u.qiReady=b.time+5;b.event('aegis',ally)}}
   if(h('X10')&&u.qiSourceUntil>b.time){for(const v of live)if(!v.side&&v!==u&&dist(v,u)<(h('X16')?100:65))v.qiUntil=Math.max(v.qiUntil||0,Math.min(u.qiSourceUntil,b.time+.18))}
   if(role==='qiSword'&&(u.dashReady||0)<=b.time){const ally=live.find(v=>!v.side&&v!==u&&b.time-(v.lastThreat||-99)<1&&dist(v,u)>50&&dist(v,u)<190);if(ally){u.escortId=ally.id;u.escortUntil=b.time+1.2;u.treeSupport=ally.id;u.dashReady=b.time+8;b.event('assist',u)}}
-  if(role==='bronzeShield'&&(u.swapReady||0)<=b.time&&u.guard>u.guardMax*.65){const ally=live.find(v=>!v.side&&v!==u&&v.guardMax&&v.guard<v.guardMax*.25&&dist(v,u)<64);if(ally&&!b.covers.some(c=>c.hp>0&&dist(c,u)<42)){[u.x,ally.x]=[ally.x,u.x];[u.y,ally.y]=[ally.y,u.y];u.swapReady=ally.swapReady=b.time+8;b.event('swap',u)}}
+  if(role==='bronzeShield'&&(u.swapReady||0)<=b.time&&u.guard>u.guardMax*.65&&u.rescueId==null&&u.rescuerId==null){const ally=live.find(v=>!v.side&&v!==u&&v.guardMax&&v.rescueId==null&&v.rescuerId==null&&v.guard<v.guardMax*.25&&dist(v,u)<64);if(ally&&!b.covers.some(c=>c.hp>0&&dist(c,u)<42)){[u.x,ally.x]=[ally.x,u.x];[u.y,ally.y]=[ally.y,u.y];u.swapReady=ally.swapReady=b.time+8;b.event('swap',u)}}
   if(role==='cavalry'){if(u.tactic==='charge')u.treeCharged=true;else if(u.treeCharged&&u.tactic==='advance'){u.treeCharged=false;u.waypoint={x:Math.max(110,u.x-70),y:u.rallyCenter?.y||u.y};b.event('reform',u)}}
  }
 }
@@ -68,7 +68,7 @@ export function treeHealingTarget(b,u){
  const role=b.unitDefinitions[u.type]?.treeRole;
  if(!['herbalist','spiritMedic'].includes(role))return null;
  if(role==='herbalist'&&!b.covers.some(c=>c.hp>0&&dist(c,u)<85))return null;
- const radius=role==='spiritMedic'?250:190;let best=null,score=-Infinity;for(const v of b.units){if(v===u||v.side!==u.side||v.hp<=0||v.maxHp-v.hp<8||(v.x-u.x)**2+(v.y-u.y)**2>=radius*radius)continue;const value=(v.tactic==='retreat'?2:0)+(1-v.hp/v.maxHp);if(value>score){score=value;best=v}}return best;
+ const radius=role==='spiritMedic'?250:190;let best=null,score=-Infinity;for(const v of b.units){if(v===u||v.side!==u.side||v.hp<=0||v.maxHp-v.hp<8||(v.x-u.x)**2+(v.y-u.y)**2>=radius*radius)continue;const value=(['retreat','wounded'].includes(v.tactic)?2:0)+(1-v.hp/v.maxHp);if(value>score){score=value;best=v}}return best;
 }
 export function treeHealAmount(b,u){const r=b.unitDefinitions[u.type]?.treeRole;return (r==='spiritMedic'?42:r==='herbalist'?22:25)*(!u.side&&treeHas(b.profile,'X09')?1.15:1)}
 export function treeAfterHeal(b,source,target){if(!source.side&&treeHas(b.profile,'X15')||b.unitDefinitions[source.type]?.treeRole==='spiritMedic'){target.qiUntil=b.time+2;b.event('aegis',target)}}
