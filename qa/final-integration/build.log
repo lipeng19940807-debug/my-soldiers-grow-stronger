@@ -1,0 +1,5 @@
+
+> dadao-mvp@0.6.1-test.3 build
+> node scripts/build.mjs
+
+Built dist — static browser H5, no external runtime dependencies

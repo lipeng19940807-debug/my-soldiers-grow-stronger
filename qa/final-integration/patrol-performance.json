@@ -1,0 +1,1245 @@
+{
+  "scope": "18 sequential real FieldBattle probes using fresh gold/food and only affordable real purchases; survivors/resources carried forward, no skills or recovery, positions set at targets to isolate combat (NOT a natural travel/playthrough). CPU runs include six patrol slots, clone/validation/day accounting; no browser rendering or mobile GPU.",
+  "results": [
+    {
+      "investment": "initial",
+      "seed": 1,
+      "start": {
+        "gold": 160,
+        "food": 100,
+        "army": 24
+      },
+      "fights": [
+        {
+          "id": "scout1",
+          "result": "win",
+          "survivors": 23,
+          "loot": {
+            "gold": 20,
+            "food": 8,
+            "xp": 8,
+            "materials": 4,
+            "spirit": 1
+          },
+          "seconds": 14.7
+        },
+        {
+          "id": "scout2",
+          "result": "win",
+          "survivors": 23,
+          "loot": {
+            "gold": 20,
+            "food": 8,
+            "xp": 8,
+            "materials": 4,
+            "spirit": 1
+          },
+          "seconds": 15.17
+        },
+        {
+          "id": "fort1",
+          "result": "win",
+          "survivors": 14,
+          "loot": {
+            "gold": 100,
+            "food": 40,
+            "xp": 45,
+            "materials": 30,
+            "spirit": 12
+          },
+          "seconds": 20.83
+        },
+        {
+          "id": "scout3",
+          "result": "win",
+          "survivors": 10,
+          "loot": {
+            "gold": 20,
+            "food": 8,
+            "xp": 8,
+            "materials": 4,
+            "spirit": 1
+          },
+          "seconds": 23.77
+        }
+      ],
+      "end": {
+        "gold": 320,
+        "food": 164,
+        "army": 10
+      }
+    },
+    {
+      "investment": "initial",
+      "seed": 7,
+      "start": {
+        "gold": 160,
+        "food": 100,
+        "army": 24
+      },
+      "fights": [
+        {
+          "id": "scout1",
+          "result": "win",
+          "survivors": 24,
+          "loot": {
+            "gold": 20,
+            "food": 8,
+            "xp": 8,
+            "materials": 4,
+            "spirit": 1
+          },
+          "seconds": 14.6
+        },
+        {
+          "id": "scout2",
+          "result": "win",
+          "survivors": 23,
+          "loot": {
+            "gold": 20,
+            "food": 8,
+            "xp": 8,
+            "materials": 4,
+            "spirit": 1
+          },
+          "seconds": 15.12
+        },
+        {
+          "id": "fort1",
+          "result": "win",
+          "survivors": 13,
+          "loot": {
+            "gold": 100,
+            "food": 40,
+            "xp": 45,
+            "materials": 30,
+            "spirit": 12
+          },
+          "seconds": 22.15
+        },
+        {
+          "id": "scout3",
+          "result": "win",
+          "survivors": 8,
+          "loot": {
+            "gold": 20,
+            "food": 8,
+            "xp": 8,
+            "materials": 4,
+            "spirit": 1
+          },
+          "seconds": 26.23
+        }
+      ],
+      "end": {
+        "gold": 320,
+        "food": 164,
+        "army": 8
+      }
+    },
+    {
+      "investment": "initial",
+      "seed": 31,
+      "start": {
+        "gold": 160,
+        "food": 100,
+        "army": 24
+      },
+      "fights": [
+        {
+          "id": "scout1",
+          "result": "win",
+          "survivors": 23,
+          "loot": {
+            "gold": 20,
+            "food": 8,
+            "xp": 8,
+            "materials": 4,
+            "spirit": 1
+          },
+          "seconds": 14.42
+        },
+        {
+          "id": "scout2",
+          "result": "win",
+          "survivors": 23,
+          "loot": {
+            "gold": 20,
+            "food": 8,
+            "xp": 8,
+            "materials": 4,
+            "spirit": 1
+          },
+          "seconds": 14.82
+        },
+        {
+          "id": "fort1",
+          "result": "win",
+          "survivors": 15,
+          "loot": {
+            "gold": 100,
+            "food": 40,
+            "xp": 45,
+            "materials": 30,
+            "spirit": 12
+          },
+          "seconds": 21.32
+        },
+        {
+          "id": "scout3",
+          "result": "win",
+          "survivors": 10,
+          "loot": {
+            "gold": 20,
+            "food": 8,
+            "xp": 8,
+            "materials": 4,
+            "spirit": 1
+          },
+          "seconds": 23.1
+        }
+      ],
+      "end": {
+        "gold": 320,
+        "food": 164,
+        "army": 10
+      }
+    },
+    {
+      "investment": "initial",
+      "seed": 97,
+      "start": {
+        "gold": 160,
+        "food": 100,
+        "army": 24
+      },
+      "fights": [
+        {
+          "id": "scout1",
+          "result": "win",
+          "survivors": 24,
+          "loot": {
+            "gold": 20,
+            "food": 8,
+            "xp": 8,
+            "materials": 4,
+            "spirit": 1
+          },
+          "seconds": 14.08
+        },
+        {
+          "id": "scout2",
+          "result": "win",
+          "survivors": 23,
+          "loot": {
+            "gold": 20,
+            "food": 8,
+            "xp": 8,
+            "materials": 4,
+            "spirit": 1
+          },
+          "seconds": 15.33
+        },
+        {
+          "id": "fort1",
+          "result": "win",
+          "survivors": 17,
+          "loot": {
+            "gold": 100,
+            "food": 40,
+            "xp": 45,
+            "materials": 30,
+            "spirit": 12
+          },
+          "seconds": 19.35
+        },
+        {
+          "id": "scout3",
+          "result": "win",
+          "survivors": 12,
+          "loot": {
+            "gold": 20,
+            "food": 8,
+            "xp": 8,
+            "materials": 4,
+            "spirit": 1
+          },
+          "seconds": 22.42
+        }
+      ],
+      "end": {
+        "gold": 320,
+        "food": 164,
+        "army": 12
+      }
+    },
+    {
+      "investment": "initial",
+      "seed": 7319,
+      "start": {
+        "gold": 160,
+        "food": 100,
+        "army": 24
+      },
+      "fights": [
+        {
+          "id": "scout1",
+          "result": "win",
+          "survivors": 23,
+          "loot": {
+            "gold": 20,
+            "food": 8,
+            "xp": 8,
+            "materials": 4,
+            "spirit": 1
+          },
+          "seconds": 15.23
+        },
+        {
+          "id": "scout2",
+          "result": "win",
+          "survivors": 23,
+          "loot": {
+            "gold": 20,
+            "food": 8,
+            "xp": 8,
+            "materials": 4,
+            "spirit": 1
+          },
+          "seconds": 15.5
+        },
+        {
+          "id": "fort1",
+          "result": "win",
+          "survivors": 15,
+          "loot": {
+            "gold": 100,
+            "food": 40,
+            "xp": 45,
+            "materials": 30,
+            "spirit": 12
+          },
+          "seconds": 20.22
+        },
+        {
+          "id": "scout3",
+          "result": "win",
+          "survivors": 12,
+          "loot": {
+            "gold": 20,
+            "food": 8,
+            "xp": 8,
+            "materials": 4,
+            "spirit": 1
+          },
+          "seconds": 22.4
+        }
+      ],
+      "end": {
+        "gold": 320,
+        "food": 164,
+        "army": 12
+      }
+    },
+    {
+      "investment": "initial",
+      "seed": 9001,
+      "start": {
+        "gold": 160,
+        "food": 100,
+        "army": 24
+      },
+      "fights": [
+        {
+          "id": "scout1",
+          "result": "win",
+          "survivors": 24,
+          "loot": {
+            "gold": 20,
+            "food": 8,
+            "xp": 8,
+            "materials": 4,
+            "spirit": 1
+          },
+          "seconds": 14.6
+        },
+        {
+          "id": "scout2",
+          "result": "win",
+          "survivors": 23,
+          "loot": {
+            "gold": 20,
+            "food": 8,
+            "xp": 8,
+            "materials": 4,
+            "spirit": 1
+          },
+          "seconds": 15.17
+        },
+        {
+          "id": "fort1",
+          "result": "win",
+          "survivors": 16,
+          "loot": {
+            "gold": 100,
+            "food": 40,
+            "xp": 45,
+            "materials": 30,
+            "spirit": 12
+          },
+          "seconds": 20.03
+        },
+        {
+          "id": "scout3",
+          "result": "win",
+          "survivors": 11,
+          "loot": {
+            "gold": 20,
+            "food": 8,
+            "xp": 8,
+            "materials": 4,
+            "spirit": 1
+          },
+          "seconds": 22.8
+        }
+      ],
+      "end": {
+        "gold": 320,
+        "food": 164,
+        "army": 11
+      }
+    },
+    {
+      "investment": "train-six",
+      "seed": 1,
+      "start": {
+        "gold": 100,
+        "food": 88,
+        "army": 30
+      },
+      "fights": [
+        {
+          "id": "scout1",
+          "result": "win",
+          "survivors": 30,
+          "loot": {
+            "gold": 20,
+            "food": 8,
+            "xp": 8,
+            "materials": 4,
+            "spirit": 1
+          },
+          "seconds": 14.22
+        },
+        {
+          "id": "scout2",
+          "result": "win",
+          "survivors": 30,
+          "loot": {
+            "gold": 20,
+            "food": 8,
+            "xp": 8,
+            "materials": 4,
+            "spirit": 1
+          },
+          "seconds": 14.87
+        },
+        {
+          "id": "fort1",
+          "result": "win",
+          "survivors": 25,
+          "loot": {
+            "gold": 100,
+            "food": 40,
+            "xp": 45,
+            "materials": 30,
+            "spirit": 12
+          },
+          "seconds": 17.43
+        },
+        {
+          "id": "scout3",
+          "result": "win",
+          "survivors": 22,
+          "loot": {
+            "gold": 20,
+            "food": 8,
+            "xp": 8,
+            "materials": 4,
+            "spirit": 1
+          },
+          "seconds": 17.28
+        }
+      ],
+      "end": {
+        "gold": 260,
+        "food": 152,
+        "army": 22
+      }
+    },
+    {
+      "investment": "train-six",
+      "seed": 7,
+      "start": {
+        "gold": 100,
+        "food": 88,
+        "army": 30
+      },
+      "fights": [
+        {
+          "id": "scout1",
+          "result": "win",
+          "survivors": 30,
+          "loot": {
+            "gold": 20,
+            "food": 8,
+            "xp": 8,
+            "materials": 4,
+            "spirit": 1
+          },
+          "seconds": 13.68
+        },
+        {
+          "id": "scout2",
+          "result": "win",
+          "survivors": 28,
+          "loot": {
+            "gold": 20,
+            "food": 8,
+            "xp": 8,
+            "materials": 4,
+            "spirit": 1
+          },
+          "seconds": 15.23
+        },
+        {
+          "id": "fort1",
+          "result": "win",
+          "survivors": 23,
+          "loot": {
+            "gold": 100,
+            "food": 40,
+            "xp": 45,
+            "materials": 30,
+            "spirit": 12
+          },
+          "seconds": 17.55
+        },
+        {
+          "id": "scout3",
+          "result": "win",
+          "survivors": 20,
+          "loot": {
+            "gold": 20,
+            "food": 8,
+            "xp": 8,
+            "materials": 4,
+            "spirit": 1
+          },
+          "seconds": 17.32
+        }
+      ],
+      "end": {
+        "gold": 260,
+        "food": 152,
+        "army": 20
+      }
+    },
+    {
+      "investment": "train-six",
+      "seed": 31,
+      "start": {
+        "gold": 100,
+        "food": 88,
+        "army": 30
+      },
+      "fights": [
+        {
+          "id": "scout1",
+          "result": "win",
+          "survivors": 30,
+          "loot": {
+            "gold": 20,
+            "food": 8,
+            "xp": 8,
+            "materials": 4,
+            "spirit": 1
+          },
+          "seconds": 14.22
+        },
+        {
+          "id": "scout2",
+          "result": "win",
+          "survivors": 29,
+          "loot": {
+            "gold": 20,
+            "food": 8,
+            "xp": 8,
+            "materials": 4,
+            "spirit": 1
+          },
+          "seconds": 14.9
+        },
+        {
+          "id": "fort1",
+          "result": "win",
+          "survivors": 25,
+          "loot": {
+            "gold": 100,
+            "food": 40,
+            "xp": 45,
+            "materials": 30,
+            "spirit": 12
+          },
+          "seconds": 17.62
+        },
+        {
+          "id": "scout3",
+          "result": "win",
+          "survivors": 21,
+          "loot": {
+            "gold": 20,
+            "food": 8,
+            "xp": 8,
+            "materials": 4,
+            "spirit": 1
+          },
+          "seconds": 17.42
+        }
+      ],
+      "end": {
+        "gold": 260,
+        "food": 152,
+        "army": 21
+      }
+    },
+    {
+      "investment": "train-six",
+      "seed": 97,
+      "start": {
+        "gold": 100,
+        "food": 88,
+        "army": 30
+      },
+      "fights": [
+        {
+          "id": "scout1",
+          "result": "win",
+          "survivors": 30,
+          "loot": {
+            "gold": 20,
+            "food": 8,
+            "xp": 8,
+            "materials": 4,
+            "spirit": 1
+          },
+          "seconds": 14.25
+        },
+        {
+          "id": "scout2",
+          "result": "win",
+          "survivors": 29,
+          "loot": {
+            "gold": 20,
+            "food": 8,
+            "xp": 8,
+            "materials": 4,
+            "spirit": 1
+          },
+          "seconds": 15.38
+        },
+        {
+          "id": "fort1",
+          "result": "win",
+          "survivors": 25,
+          "loot": {
+            "gold": 100,
+            "food": 40,
+            "xp": 45,
+            "materials": 30,
+            "spirit": 12
+          },
+          "seconds": 17.87
+        },
+        {
+          "id": "scout3",
+          "result": "win",
+          "survivors": 23,
+          "loot": {
+            "gold": 20,
+            "food": 8,
+            "xp": 8,
+            "materials": 4,
+            "spirit": 1
+          },
+          "seconds": 16.63
+        }
+      ],
+      "end": {
+        "gold": 260,
+        "food": 152,
+        "army": 23
+      }
+    },
+    {
+      "investment": "train-six",
+      "seed": 7319,
+      "start": {
+        "gold": 100,
+        "food": 88,
+        "army": 30
+      },
+      "fights": [
+        {
+          "id": "scout1",
+          "result": "win",
+          "survivors": 29,
+          "loot": {
+            "gold": 20,
+            "food": 8,
+            "xp": 8,
+            "materials": 4,
+            "spirit": 1
+          },
+          "seconds": 14.38
+        },
+        {
+          "id": "scout2",
+          "result": "win",
+          "survivors": 29,
+          "loot": {
+            "gold": 20,
+            "food": 8,
+            "xp": 8,
+            "materials": 4,
+            "spirit": 1
+          },
+          "seconds": 15.4
+        },
+        {
+          "id": "fort1",
+          "result": "win",
+          "survivors": 24,
+          "loot": {
+            "gold": 100,
+            "food": 40,
+            "xp": 45,
+            "materials": 30,
+            "spirit": 12
+          },
+          "seconds": 17.27
+        },
+        {
+          "id": "scout3",
+          "result": "win",
+          "survivors": 20,
+          "loot": {
+            "gold": 20,
+            "food": 8,
+            "xp": 8,
+            "materials": 4,
+            "spirit": 1
+          },
+          "seconds": 17.3
+        }
+      ],
+      "end": {
+        "gold": 260,
+        "food": 152,
+        "army": 20
+      }
+    },
+    {
+      "investment": "train-six",
+      "seed": 9001,
+      "start": {
+        "gold": 100,
+        "food": 88,
+        "army": 30
+      },
+      "fights": [
+        {
+          "id": "scout1",
+          "result": "win",
+          "survivors": 30,
+          "loot": {
+            "gold": 20,
+            "food": 8,
+            "xp": 8,
+            "materials": 4,
+            "spirit": 1
+          },
+          "seconds": 14.1
+        },
+        {
+          "id": "scout2",
+          "result": "win",
+          "survivors": 29,
+          "loot": {
+            "gold": 20,
+            "food": 8,
+            "xp": 8,
+            "materials": 4,
+            "spirit": 1
+          },
+          "seconds": 14.83
+        },
+        {
+          "id": "fort1",
+          "result": "win",
+          "survivors": 25,
+          "loot": {
+            "gold": 100,
+            "food": 40,
+            "xp": 45,
+            "materials": 30,
+            "spirit": 12
+          },
+          "seconds": 17.4
+        },
+        {
+          "id": "scout3",
+          "result": "win",
+          "survivors": 21,
+          "loot": {
+            "gold": 20,
+            "food": 8,
+            "xp": 8,
+            "materials": 4,
+            "spirit": 1
+          },
+          "seconds": 16.62
+        }
+      ],
+      "end": {
+        "gold": 260,
+        "food": 152,
+        "army": 21
+      }
+    },
+    {
+      "investment": "upgrade-club",
+      "seed": 1,
+      "start": {
+        "gold": 125,
+        "food": 100,
+        "army": 24
+      },
+      "fights": [
+        {
+          "id": "scout1",
+          "result": "win",
+          "survivors": 23,
+          "loot": {
+            "gold": 20,
+            "food": 8,
+            "xp": 8,
+            "materials": 4,
+            "spirit": 1
+          },
+          "seconds": 14.55
+        },
+        {
+          "id": "scout2",
+          "result": "win",
+          "survivors": 23,
+          "loot": {
+            "gold": 20,
+            "food": 8,
+            "xp": 8,
+            "materials": 4,
+            "spirit": 1
+          },
+          "seconds": 14.95
+        },
+        {
+          "id": "fort1",
+          "result": "win",
+          "survivors": 17,
+          "loot": {
+            "gold": 100,
+            "food": 40,
+            "xp": 45,
+            "materials": 30,
+            "spirit": 12
+          },
+          "seconds": 20.15
+        },
+        {
+          "id": "scout3",
+          "result": "win",
+          "survivors": 12,
+          "loot": {
+            "gold": 20,
+            "food": 8,
+            "xp": 8,
+            "materials": 4,
+            "spirit": 1
+          },
+          "seconds": 22.47
+        }
+      ],
+      "end": {
+        "gold": 285,
+        "food": 164,
+        "army": 12
+      }
+    },
+    {
+      "investment": "upgrade-club",
+      "seed": 7,
+      "start": {
+        "gold": 125,
+        "food": 100,
+        "army": 24
+      },
+      "fights": [
+        {
+          "id": "scout1",
+          "result": "win",
+          "survivors": 24,
+          "loot": {
+            "gold": 20,
+            "food": 8,
+            "xp": 8,
+            "materials": 4,
+            "spirit": 1
+          },
+          "seconds": 14.35
+        },
+        {
+          "id": "scout2",
+          "result": "win",
+          "survivors": 24,
+          "loot": {
+            "gold": 20,
+            "food": 8,
+            "xp": 8,
+            "materials": 4,
+            "spirit": 1
+          },
+          "seconds": 14.42
+        },
+        {
+          "id": "fort1",
+          "result": "win",
+          "survivors": 16,
+          "loot": {
+            "gold": 100,
+            "food": 40,
+            "xp": 45,
+            "materials": 30,
+            "spirit": 12
+          },
+          "seconds": 20.18
+        },
+        {
+          "id": "scout3",
+          "result": "win",
+          "survivors": 12,
+          "loot": {
+            "gold": 20,
+            "food": 8,
+            "xp": 8,
+            "materials": 4,
+            "spirit": 1
+          },
+          "seconds": 21.9
+        }
+      ],
+      "end": {
+        "gold": 285,
+        "food": 164,
+        "army": 12
+      }
+    },
+    {
+      "investment": "upgrade-club",
+      "seed": 31,
+      "start": {
+        "gold": 125,
+        "food": 100,
+        "army": 24
+      },
+      "fights": [
+        {
+          "id": "scout1",
+          "result": "win",
+          "survivors": 24,
+          "loot": {
+            "gold": 20,
+            "food": 8,
+            "xp": 8,
+            "materials": 4,
+            "spirit": 1
+          },
+          "seconds": 14.25
+        },
+        {
+          "id": "scout2",
+          "result": "win",
+          "survivors": 23,
+          "loot": {
+            "gold": 20,
+            "food": 8,
+            "xp": 8,
+            "materials": 4,
+            "spirit": 1
+          },
+          "seconds": 15.48
+        },
+        {
+          "id": "fort1",
+          "result": "win",
+          "survivors": 17,
+          "loot": {
+            "gold": 100,
+            "food": 40,
+            "xp": 45,
+            "materials": 30,
+            "spirit": 12
+          },
+          "seconds": 20
+        },
+        {
+          "id": "scout3",
+          "result": "win",
+          "survivors": 12,
+          "loot": {
+            "gold": 20,
+            "food": 8,
+            "xp": 8,
+            "materials": 4,
+            "spirit": 1
+          },
+          "seconds": 22.15
+        }
+      ],
+      "end": {
+        "gold": 285,
+        "food": 164,
+        "army": 12
+      }
+    },
+    {
+      "investment": "upgrade-club",
+      "seed": 97,
+      "start": {
+        "gold": 125,
+        "food": 100,
+        "army": 24
+      },
+      "fights": [
+        {
+          "id": "scout1",
+          "result": "win",
+          "survivors": 24,
+          "loot": {
+            "gold": 20,
+            "food": 8,
+            "xp": 8,
+            "materials": 4,
+            "spirit": 1
+          },
+          "seconds": 14.53
+        },
+        {
+          "id": "scout2",
+          "result": "win",
+          "survivors": 24,
+          "loot": {
+            "gold": 20,
+            "food": 8,
+            "xp": 8,
+            "materials": 4,
+            "spirit": 1
+          },
+          "seconds": 15.37
+        },
+        {
+          "id": "fort1",
+          "result": "win",
+          "survivors": 17,
+          "loot": {
+            "gold": 100,
+            "food": 40,
+            "xp": 45,
+            "materials": 30,
+            "spirit": 12
+          },
+          "seconds": 19.78
+        },
+        {
+          "id": "scout3",
+          "result": "win",
+          "survivors": 12,
+          "loot": {
+            "gold": 20,
+            "food": 8,
+            "xp": 8,
+            "materials": 4,
+            "spirit": 1
+          },
+          "seconds": 21.7
+        }
+      ],
+      "end": {
+        "gold": 285,
+        "food": 164,
+        "army": 12
+      }
+    },
+    {
+      "investment": "upgrade-club",
+      "seed": 7319,
+      "start": {
+        "gold": 125,
+        "food": 100,
+        "army": 24
+      },
+      "fights": [
+        {
+          "id": "scout1",
+          "result": "win",
+          "survivors": 23,
+          "loot": {
+            "gold": 20,
+            "food": 8,
+            "xp": 8,
+            "materials": 4,
+            "spirit": 1
+          },
+          "seconds": 14.55
+        },
+        {
+          "id": "scout2",
+          "result": "win",
+          "survivors": 23,
+          "loot": {
+            "gold": 20,
+            "food": 8,
+            "xp": 8,
+            "materials": 4,
+            "spirit": 1
+          },
+          "seconds": 15.45
+        },
+        {
+          "id": "fort1",
+          "result": "win",
+          "survivors": 17,
+          "loot": {
+            "gold": 100,
+            "food": 40,
+            "xp": 45,
+            "materials": 30,
+            "spirit": 12
+          },
+          "seconds": 19.93
+        },
+        {
+          "id": "scout3",
+          "result": "win",
+          "survivors": 12,
+          "loot": {
+            "gold": 20,
+            "food": 8,
+            "xp": 8,
+            "materials": 4,
+            "spirit": 1
+          },
+          "seconds": 22.48
+        }
+      ],
+      "end": {
+        "gold": 285,
+        "food": 164,
+        "army": 12
+      }
+    },
+    {
+      "investment": "upgrade-club",
+      "seed": 9001,
+      "start": {
+        "gold": 125,
+        "food": 100,
+        "army": 24
+      },
+      "fights": [
+        {
+          "id": "scout1",
+          "result": "win",
+          "survivors": 24,
+          "loot": {
+            "gold": 20,
+            "food": 8,
+            "xp": 8,
+            "materials": 4,
+            "spirit": 1
+          },
+          "seconds": 14.53
+        },
+        {
+          "id": "scout2",
+          "result": "win",
+          "survivors": 24,
+          "loot": {
+            "gold": 20,
+            "food": 8,
+            "xp": 8,
+            "materials": 4,
+            "spirit": 1
+          },
+          "seconds": 15.6
+        },
+        {
+          "id": "fort1",
+          "result": "win",
+          "survivors": 19,
+          "loot": {
+            "gold": 100,
+            "food": 40,
+            "xp": 45,
+            "materials": 30,
+            "spirit": 12
+          },
+          "seconds": 19.28
+        },
+        {
+          "id": "scout3",
+          "result": "win",
+          "survivors": 15,
+          "loot": {
+            "gold": 20,
+            "food": 8,
+            "xp": 8,
+            "materials": 4,
+            "spirit": 1
+          },
+          "seconds": 20.2
+        }
+      ],
+      "end": {
+        "gold": 285,
+        "food": 164,
+        "army": 15
+      }
+    }
+  ],
+  "cpu": [
+    {
+      "region": "valley",
+      "steps": 3600,
+      "p50ms": 0.0442920000000413,
+      "p95ms": 0.0584999999999809,
+      "maxms": 0.5359169999999267
+    },
+    {
+      "region": "north",
+      "steps": 3600,
+      "p50ms": 0.1291670000000522,
+      "p95ms": 0.20633399999996982,
+      "maxms": 2.0552079999999933
+    }
+  ]
+}
