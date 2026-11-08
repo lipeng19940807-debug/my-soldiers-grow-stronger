@@ -1,0 +1,27 @@
+✔ ordinary browser reports unavailable without touching local progress (1.038167ms)
+✔ missing/throwing file APIs fail safely (0.105375ms)
+✔ explicit confirmation is mandatory and cancellation writes nothing (1.953958ms)
+✔ immutable snapshot is listed, confirmed, uploaded and read back (0.734583ms)
+✔ callback and Promise host APIs both work (0.313166ms)
+✔ 61 second gate, including separate controller instances sharing the host (0.640166ms)
+✔ same-controller and same-host concurrent confirmation cannot double upload (2.137459ms)
+✔ list and filesystem failures prevent upload and hide raw host messages (0.599417ms)
+✔ readback mismatch/timeout are uncertain and cannot be blindly retried (21.196ms)
+✔ unknown private fields and malformed profiles are refused before any host call (0.638042ms)
+✔ snapshot count includes legacy, regional and mixed backups without deletion (0.510583ms)
+✔ unrelated or malformed names do not crash or consume this game snapshot quota (0.324167ms)
+✔ invalid download format is never restored (0.108125ms)
+✔ mock cloud roundtrip retains north progress and pending encounter without local restore (1.355708ms)
+✔ region snapshots cannot enter the stable legacy client list or overwrite legacy archives (0.356583ms)
+✔ strict regional reader refuses old names before requesting legacy cloud content (0.131209ms)
+✔ region envelope, version and expedition v2 must match on both upload and read (0.530708ms)
+✔ mock cloud roundtrip retains a real settled report and scout respawn deadline (0.94525ms)
+✔ report cloud allowlist still rejects nested unrelated fields before transmission (0.918375ms)
+ℹ tests 19
+ℹ suites 0
+ℹ pass 19
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 81.289625

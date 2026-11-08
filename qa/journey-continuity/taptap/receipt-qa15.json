@@ -1,0 +1,21 @@
+{
+  "version": "0.6.2-test.2",
+  "build": "qa15",
+  "platformVersionId": 452787,
+  "h5PackageId": 166846,
+  "appId": 1038654,
+  "miniappId": "tapmcc4wtcfchdhcty",
+  "library_file_id": "libfile_fde3_f-a3704fc38d08819193352ad3e7fbd7db_a561f4ff881c819199e23f3417b6311c",
+  "qrcodePayload": "https://www.taptap.cn/qrcode/miniapp?id=tapmcc4wtcfchdhcty&type=develop&version_id=452787",
+  "sourceCommit": "d0e54ded9d9e203e5ac53daad0d9ee04ac6451c4",
+  "archiveSha256": "24ea5a096e44adad63462507167bba6514fafab95894da81aa4e9c3f1548585f",
+  "bytes": 33189191,
+  "channel": "self-test only",
+  "orientation": "landscape",
+  "minimumRuntime": "2.4.0",
+  "permissionsChanged": false,
+  "formalSubmission": false,
+  "published": false,
+  "deviceAndRealCloudValidated": false,
+  "supersedesUndeliveredTest": 452776
+}
