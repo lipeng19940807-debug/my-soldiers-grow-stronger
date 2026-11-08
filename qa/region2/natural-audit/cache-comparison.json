@@ -1,0 +1,52 @@
+[
+  {
+    "route": "capture-upgrades-1",
+    "identicalGameplay": true,
+    "sourceHashes": {
+      "expedition.js": "1f32785cb8fb44f39d072d3aa954839e818c0eec08c93907dbe8fce835ad40da",
+      "region-north.js": "cc656104a85d7b0b43c1a16a475cf942676a8d0454f5213d24888fd75dc6fc37",
+      "field-battle.js": "6c520b8fe2f690af791ecd7fea3792a73b8d1ffec15d4678631bcaded4b4a9c8",
+      "expedition-ui.js": "ef2904117ad945554fd60c8856e99dbb1ed8a7612d79e24b47b840be97ac6554"
+    }
+  },
+  {
+    "route": "capture-mixed-repair-1",
+    "identicalGameplay": true,
+    "sourceHashes": {
+      "expedition.js": "1f32785cb8fb44f39d072d3aa954839e818c0eec08c93907dbe8fce835ad40da",
+      "region-north.js": "cc656104a85d7b0b43c1a16a475cf942676a8d0454f5213d24888fd75dc6fc37",
+      "field-battle.js": "6c520b8fe2f690af791ecd7fea3792a73b8d1ffec15d4678631bcaded4b4a9c8",
+      "expedition-ui.js": "ef2904117ad945554fd60c8856e99dbb1ed8a7612d79e24b47b840be97ac6554"
+    }
+  },
+  {
+    "route": "capture-exit-1",
+    "identicalGameplay": true,
+    "sourceHashes": {
+      "expedition.js": "1f32785cb8fb44f39d072d3aa954839e818c0eec08c93907dbe8fce835ad40da",
+      "region-north.js": "cc656104a85d7b0b43c1a16a475cf942676a8d0454f5213d24888fd75dc6fc37",
+      "field-battle.js": "6c520b8fe2f690af791ecd7fea3792a73b8d1ffec15d4678631bcaded4b4a9c8",
+      "expedition-ui.js": "ef2904117ad945554fd60c8856e99dbb1ed8a7612d79e24b47b840be97ac6554"
+    }
+  },
+  {
+    "route": "natural-loss-recovery-1",
+    "identicalGameplay": true,
+    "sourceHashes": {
+      "expedition.js": "1f32785cb8fb44f39d072d3aa954839e818c0eec08c93907dbe8fce835ad40da",
+      "region-north.js": "cc656104a85d7b0b43c1a16a475cf942676a8d0454f5213d24888fd75dc6fc37",
+      "field-battle.js": "6c520b8fe2f690af791ecd7fea3792a73b8d1ffec15d4678631bcaded4b4a9c8",
+      "expedition-ui.js": "ef2904117ad945554fd60c8856e99dbb1ed8a7612d79e24b47b840be97ac6554"
+    }
+  },
+  {
+    "route": "default-reactive-0.75",
+    "identicalGameplay": true,
+    "sourceHashes": {
+      "expedition.js": "1f32785cb8fb44f39d072d3aa954839e818c0eec08c93907dbe8fce835ad40da",
+      "region-north.js": "cc656104a85d7b0b43c1a16a475cf942676a8d0454f5213d24888fd75dc6fc37",
+      "field-battle.js": "6c520b8fe2f690af791ecd7fea3792a73b8d1ffec15d4678631bcaded4b4a9c8",
+      "expedition-ui.js": "ef2904117ad945554fd60c8856e99dbb1ed8a7612d79e24b47b840be97ac6554"
+    }
+  }
+]

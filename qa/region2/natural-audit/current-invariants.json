@@ -1,0 +1,8 @@
+{
+  "ok": true,
+  "files": 15,
+  "trainingAtRealSupplyChecks": 166,
+  "battlesWithIndependentActualHeadcountChecks": 198,
+  "allFinalProfilesValidate": true,
+  "exactPostWinTrainingArithmetic": true
+}

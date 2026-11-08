@@ -1,0 +1,47 @@
+{
+  "capture-upgrades-1": {
+    "gameplaySha256": "58b4a33bb3a6d6d1b8451ee79752073ccafde08a800e53f04dc4efce5cf9d5d3",
+    "sourceHashes": {
+      "expedition.js": "1f32785cb8fb44f39d072d3aa954839e818c0eec08c93907dbe8fce835ad40da",
+      "region-north.js": "cc656104a85d7b0b43c1a16a475cf942676a8d0454f5213d24888fd75dc6fc37",
+      "field-battle.js": "6c520b8fe2f690af791ecd7fea3792a73b8d1ffec15d4678631bcaded4b4a9c8",
+      "expedition-ui.js": "ef2904117ad945554fd60c8856e99dbb1ed8a7612d79e24b47b840be97ac6554"
+    }
+  },
+  "capture-mixed-repair-1": {
+    "gameplaySha256": "d42543b2c5693a8edc1262686c3eac41037ff99205f6ef145f355aadc2e23bbc",
+    "sourceHashes": {
+      "expedition.js": "1f32785cb8fb44f39d072d3aa954839e818c0eec08c93907dbe8fce835ad40da",
+      "region-north.js": "cc656104a85d7b0b43c1a16a475cf942676a8d0454f5213d24888fd75dc6fc37",
+      "field-battle.js": "6c520b8fe2f690af791ecd7fea3792a73b8d1ffec15d4678631bcaded4b4a9c8",
+      "expedition-ui.js": "ef2904117ad945554fd60c8856e99dbb1ed8a7612d79e24b47b840be97ac6554"
+    }
+  },
+  "capture-exit-1": {
+    "gameplaySha256": "43f4c773c5b55fd126058fd0d9991421beaaff2ffd7acaf58f1da369a567c6ad",
+    "sourceHashes": {
+      "expedition.js": "1f32785cb8fb44f39d072d3aa954839e818c0eec08c93907dbe8fce835ad40da",
+      "region-north.js": "cc656104a85d7b0b43c1a16a475cf942676a8d0454f5213d24888fd75dc6fc37",
+      "field-battle.js": "6c520b8fe2f690af791ecd7fea3792a73b8d1ffec15d4678631bcaded4b4a9c8",
+      "expedition-ui.js": "ef2904117ad945554fd60c8856e99dbb1ed8a7612d79e24b47b840be97ac6554"
+    }
+  },
+  "natural-loss-recovery-1": {
+    "gameplaySha256": "e502a7e3687250ea04ee21bff19b4f8a76d8e2c15625fc07f8699db16901207f",
+    "sourceHashes": {
+      "expedition.js": "1f32785cb8fb44f39d072d3aa954839e818c0eec08c93907dbe8fce835ad40da",
+      "region-north.js": "cc656104a85d7b0b43c1a16a475cf942676a8d0454f5213d24888fd75dc6fc37",
+      "field-battle.js": "6c520b8fe2f690af791ecd7fea3792a73b8d1ffec15d4678631bcaded4b4a9c8",
+      "expedition-ui.js": "ef2904117ad945554fd60c8856e99dbb1ed8a7612d79e24b47b840be97ac6554"
+    }
+  },
+  "default-reactive-0.75": {
+    "gameplaySha256": "388abc0953008f13a782b5fe685fd9e7554b1138f4ed4f086fec1f7234020ae8",
+    "sourceHashes": {
+      "expedition.js": "1f32785cb8fb44f39d072d3aa954839e818c0eec08c93907dbe8fce835ad40da",
+      "region-north.js": "cc656104a85d7b0b43c1a16a475cf942676a8d0454f5213d24888fd75dc6fc37",
+      "field-battle.js": "6c520b8fe2f690af791ecd7fea3792a73b8d1ffec15d4678631bcaded4b4a9c8",
+      "expedition-ui.js": "ef2904117ad945554fd60c8856e99dbb1ed8a7612d79e24b47b840be97ac6554"
+    }
+  }
+}

@@ -1,0 +1,46 @@
+✔ v1 migration preserves pending battle and every original army/resource field (1.685625ms)
+✔ region travel gates fort progress and physical exits, never teleports on invalid request (0.562208ms)
+✔ round trips keep separate region progress and one global army and balance (1.651708ms)
+✔ paid relay repair charges once and only connected supply permits training (0.914459ms)
+✔ insufficient repair resources do not occupy or charge partial fees (0.193417ms)
+✔ remote paid repair and unconnected retreat selections are refused (0.234917ms)
+✔ regional fort victory changes only north, weakens boss and removes a real patrol source (0.6345ms)
+✔ fighting relay guards occupies without repair costs and cannot reward twice (0.314375ms)
+✔ pending encounters block switching, repair and training; snapshot cannot change regions (0.497875ms)
+✔ retreat uses connected selected supply, preserves finite survivors and no victory loot (0.562834ms)
+✔ north merchant receipt is paid, capped, accurate and single-use (0.265208ms)
+✔ regional exploration shares exactly one global day settlement and preserves valley position (1.034166ms)
+✔ old level-80 entitlement is not lowered by a fresh second region (0.1775ms)
+✔ new journal failed save leaves authoritative profile unchanged and retries a switch once (0.520083ms)
+✔ north defaults are valid, independent, and contain no army/resources/day counter (0.905292ms)
+✔ north validation rejects future versions, impassable positions, duplicate and fabricated progress (0.83825ms)
+✔ all landmarks and patrol route nodes are reachable through the shared navigation graph (4.100958ms)
+✔ drawn road segments agree with collision geometry and form two crossings plus links (0.120916ms)
+✔ fixed-step movement completes both whole routes and returns without wall crossings (77.365208ms)
+✔ click navigation detours around the river and every rock at 60Hz in both directions (124.294583ms)
+✔ manual motion cannot tunnel through narrow banks or rocks even with giant dt (3.055125ms)
+✔ simulation is pure, inactive/invalid dt does nothing, and delta is capped (0.41475ms)
+✔ fog is monotonic and its indices follow region dimensions (4.314208ms)
+✔ occupied but disconnected outposts do not offer supply or retreat (0.389209ms)
+✔ both permanent gate choices can connect the ridge without forcing one route (0.256625ms)
+✔ repair exposes exact cost at any distance, mutates no resources, and is once only (0.189459ms)
+✔ fort kind resolves outpost defenders, while world entities remain outposts (0.235375ms)
+✔ target configs are stable, cloned, finite and cover every settlement resource (0.223125ms)
+✔ side fort victories visibly reduce boss force and permanently disable only matching origins (15.087ms)
+✔ patrol discovers, pursues, and returns along walkable ground at a fixed timestep (12.04775ms)
+✔ patrol never discovers or captures across a river wall (0.737958ms)
+✔ lost sight and leash both cause explicit return instead of endless pursuit (1.60475ms)
+✔ entrance and connected supply safe zones prevent immediate ambush and release pursuit (0.425542ms)
+✔ encounter output is a target only and zero deployed troops never begin a patrol fight (0.18025ms)
+✔ permanent event and patrol completion is idempotent and patrol IDs survive array reorder (0.199209ms)
+✔ cached navigation exactly matches reference Dijkstra for moving, reversed, and reused endpoints (153.656583ms)
+✔ endpoint cache cannot be poisoned by returned paths, reused objects, or cache eviction (66.302125ms)
+✔ fixed-step pursuit replay is identical despite unrelated cache queries and JSON reloads (296.119417ms)
+ℹ tests 38
+ℹ suites 0
+ℹ pass 38
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 816.147
