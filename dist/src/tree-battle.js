@@ -47,7 +47,7 @@ export function treeDamage(b,a,t,damage){
  const role=b.unitDefinitions[t.type]?.treeRole,ar=b.unitDefinitions[a.type]?.treeRole;
  if(t.qiUntil>b.time)damage*=.78;
  if(role==='bronzeSword'&&!a.ranged&&(t.parryReady||0)<=b.time){damage*=.65;t.parryReady=b.time+5;t.clock=0;b.event('parry',t)}
- if(['spear','ironSpear'].includes(role)&&!t.walking&&a.tactic==='charge'&&(a.x-t.x)*(t.side?-1:1)>0){damage*=role==='ironSpear'?.5:.7;const live=b.units.find(u=>u.id===a.id);if(live){live.stagger=treeStagger(b,live,.55);live.tactic='advance'}b.event('brace',t)}
+ if(['spear','ironSpear'].includes(role)&&!t.walking&&a.tactic==='charge'&&(a.x-t.x)*(t.side?-1:1)>0){damage*=role==='ironSpear'?.5:.7;const live=b.units.find(u=>u.id===a.id);if(live){live.stagger=treeStagger(b,live,.55);live.tactic='advance';live.chargeBurst=false}b.event('brace',t)}
  if(ar==='crossbow'&&t.guard>0){t.guard=Math.max(0,t.guard-18);damage*=1.12}
  if(ar==='axe'){t.poise=(t.poise||0)+5;if(t.poise>=10){t.stagger=treeStagger(b,t,.35);t.poise=0;b.event('stagger',t)}}
  if(ar==='cavalry'&&a.tactic==='charge')damage*=1.35;

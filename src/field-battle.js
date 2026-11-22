@@ -20,9 +20,12 @@ export function fieldAbility(type){
  const roles={handgun:'短射程高单发，0.1秒弹道后命中，慢速换弹',grenadier:'0.36秒爆弹越低掩体，落点半径42内最多3敌；副目标35%伤害',goldGuard:'接敌时每战一次保护自己和70内最多3友军；8秒内首次达到最大生命12%的重击减伤20%，同战只受护一次',flameTalisman:'0.65秒后落点半径45内最多3敌；副目标30%伤害，可走位躲避；燃烧每秒8%攻击、持续2秒，全来源只保留一层',axe:'每两次命中造成短暂硬直',sling:'远程持续压制',qiGuard:'鼓舞时触发短时护气',herbalist:'在掩体附近治疗受伤友军',spear:'架矛减轻冲锋伤害',hammer:'重击敌方木掩体',bow:'快速远程射击',qiSword:'短冲支援附近受伤友军',bronzeSword:'格挡近战并加速反击',bronzeShield:'与低护盾友军换位',crossbow:'削减护盾并对护盾目标增伤',talisman:'为掩体附近的队友施加护气',ironSpear:'架枪抵挡冲锋并造成硬直',cavalry:'鼓舞期间冲锋增伤',flyingSword:'飞剑无视低掩体',spiritMedic:'治疗附近单个友军并施加护气；同一目标2秒内连续受疗递减，最低25%' };
  return roles[role]||['近战突击','远程投石','护盾吸收部分远程伤害，耐久可耗尽','灵力穿透一半掩体减伤','高速远程连射','对远程兵伤害提高 35%','优先治疗附近受伤友军','攻击溅射附近敌军','每两次命中造成短暂硬直','重击敌方木掩体','架矛减轻冲锋伤害','携带 4 支投矛，用尽后近战','远程持续压制','快速远程射击'][type]||'按兵种基础属性作战';
 }
+export const HIGHLIGHT_CAP=48;
+export const AUDIO_QUEUE_CAP=16;
+export const CHARGE_BURST_MULTIPLIER=1.5;
 export class FieldBattle {
  constructor({player=[],enemy=[],initialCap=500,playerCap,enemyCap,terrain='plain',seed=1,profile=null,width,height,scenicField=false,wideField=false}={}){
-  const geometry=fieldGeometry({width,height,wideField});this.width=geometry.width;this.height=geometry.height;this.seed=seed>>>0;this.terrain=terrain;this.initialCap=limit(Math.floor(initialCap)||200,1,500);this.phase='deploy';this.result=null;this.time=0;this.units=[];this.effects=[];this.damageNumbers=[];this.covers=[];this.reserves=[[],[]];this.dead=[0,0];this.participatingTypes=new Set();this.original=[[],[]];this.initial=[0,0];this.rally=null;this.cooldowns={rally:0,heal:0};this.nextId=1;this.aiClock=0;this.reinforceClock=0;this.lastDamage=0;this.profile=profile||{};this.research=civilizationLearned(this.profile);this.unitDefinitions=UNITS;this.chapter5Enabled=[...player,...enemy].some(r=>r.type>=30&&r.type<=33);
+  const geometry=fieldGeometry({width,height,wideField});this.width=geometry.width;this.height=geometry.height;this.seed=seed>>>0;this.terrain=terrain;this.initialCap=limit(Math.floor(initialCap)||200,1,500);this.phase='deploy';this.result=null;this.time=0;this.units=[];this.effects=[];this.highlights=[];this.audioQueue=[];this.shake={time:0,duration:0,power:0};this.squadLoss=new Map();this.squadPeaks=new Map();this.damageNumbers=[];this.covers=[];this.reserves=[[],[]];this.dead=[0,0];this.participatingTypes=new Set();this.original=[[],[]];this.initial=[0,0];this.rally=null;this.cooldowns={rally:0,heal:0};this.nextId=1;this.highlightSeq=1;this.aiClock=0;this.reinforceClock=0;this.lastDamage=0;this.profile=profile||{};this.research=civilizationLearned(this.profile);this.unitDefinitions=UNITS;this.chapter5Enabled=[...player,...enemy].some(r=>r.type>=30&&r.type<=33);
   this.scenicField=scenicField;
   this.wideField=wideField;
   // Explicit side limits override the legacy shared cap; neither side borrows the other's limit.
@@ -120,17 +123,73 @@ export class FieldBattle {
   }
  }
  event(kind,u){if(this.effects.length<75)this.effects.push({kind,x:u.x,y:u.y,life:.4})}
+ // Bounded presentation-only channels; never touch battle.random().
+ pushHighlight(entry){
+  if(!entry)return;
+  if(entry.kind==='coverHit'){
+   const existing=this.highlights.find(h=>h.kind==='coverHit'&&h.coverId===entry.coverId);
+   if(existing){
+    existing.hp=entry.hp;existing.maxHp=entry.maxHp;existing.life=entry.duration;existing.hitY=entry.hitY;existing.fromSide=entry.fromSide;
+    existing.hits=(existing.hits||1)+1;
+    return;
+   }
+  }
+  if(this.highlights.length>=HIGHLIGHT_CAP){
+   const drop=this.highlights.findIndex(h=>h.kind==='death');
+   this.highlights.splice(drop>=0?drop:0,1);
+  }
+  this.highlights.push({seq:this.highlightSeq++,...entry});
+ }
+ pushAudio(kind,intensity=1){
+  if(this.audioQueue.length>=AUDIO_QUEUE_CAP)return;
+  const existing=this.audioQueue.find(e=>e.kind===kind);
+  if(existing){existing.intensity=Math.max(existing.intensity,intensity);return}
+  this.audioQueue.push({kind,intensity});
+ }
+ drainAudio(){const list=this.audioQueue;this.audioQueue=[];return list}
+ triggerShake(power=2,duration=.11){
+  if(power>=this.shake.power||this.shake.time<=0){
+   this.shake={time:duration,duration,power:Math.min(4.5,power)};
+  }
+ }
  hit(u,t,multiplier=1,options={}){
   if(!t||t.hp<=0||t.side===u.side)return;
-  let damage=u.atk*multiplier*(u.boost>0?1.3:1);
+  const chargeBurst=Boolean(!options.burn&&!u.ranged&&u.chargeBurst&&u.tactic==='charge');
+  let damage=u.atk*multiplier*(u.boost>0?1.3:1)*(chargeBurst?CHARGE_BURST_MULTIPLIER:1);
   if(u.type===5&&t.ranged)damage*=1.35;
-  if(u.ranged&&t.guard>0){const absorb=Math.min(t.guard,damage*.25);t.guard-=absorb;damage-=absorb}
+  if(u.ranged&&t.guard>0){const absorb=Math.min(t.guard,damage*.25);t.guard-=absorb;damage-=absorb;if(absorb>0)this.pushAudio('block',.6)}
   if(u.ranged&&this.terrain==='forest'&&t.y<this.height/3)damage*=.65;
   const cover=!options.skipCover&&!options.burn&&u.ranged&&UNITS[u.type].treeRole!=='flyingSword'&&this.covers.find(c=>protectedBy(c,u,t));
-  if(cover){const absorb=Math.min(cover.hp,damage*(u.type===3?.225:.45));cover.hp-=absorb;damage-=absorb}
+  if(cover){
+   const beforeCover=cover.hp;
+   const absorb=Math.min(cover.hp,damage*(u.type===3?.225:.45));
+   cover.hp-=absorb;damage-=absorb;
+   if(absorb>0){
+    this.pushHighlight({kind:'coverHit',coverId:cover.id,x:cover.x,y:cover.y,hitY:limit(t.y,cover.y-34,cover.y+34),fromSide:u.side,hp:cover.hp,maxHp:cover.maxHp,material:cover.material,life:1.1,duration:1.1});
+    this.pushAudio('block',.85);
+   }
+   if(beforeCover>0&&cover.hp<=0){
+    this.pushHighlight({kind:'coverBreak',x:cover.x,y:cover.y,material:cover.material,life:.95,duration:.95});
+    this.triggerShake(3,.14);
+    this.pushAudio('shatter',1);
+   }
+  }
   if([8,14].includes(u.type)&&!UNITS[u.type].treeRole){t.poise=(t.poise||0)+5;if(t.poise>=10){t.stagger=treeStagger(this,t,.35);t.poise=0}}
   if(t.type===10&&!t.walking&&u.tactic==='charge')damage*=.8;
-  damage=treeDamage(this,u,t,damage);damage=chapter5GuardDamage(this,t,damage);const hpBefore=t.hp;t.hp-=damage;recordDamage(this,t,Math.max(0,hpBefore-Math.max(0,t.hp)));t.flash=.1;t.lastThreat=this.time;this.lastDamage=this.time;
+  damage=treeDamage(this,u,t,damage);
+  const realBurst=chargeBurst&&u.chargeBurst;
+  if(realBurst){
+   u.chargeBurst=false;
+   this.pushHighlight({kind:'chargeStrike',x:t.x,y:t.y,side:u.side,life:.42,duration:.42});
+   this.triggerShake(1.8,.08);
+  }
+  damage=chapter5GuardDamage(this,t,damage);
+  const hpBefore=t.hp;t.hp-=damage;
+  const dealt=Math.max(0,hpBefore-Math.max(0,t.hp));
+  const critical=Boolean(realBurst||options.blast||(dealt>=25&&dealt>=t.maxHp*.28));
+  recordDamage(this,t,dealt,{critical});
+  t.flash=.14;t.lastThreat=this.time;this.lastDamage=this.time;
+  if(!options.burn)this.pushAudio(u.ranged?'volley':'clash',critical?1:.65);
  }
  support(u){
   if(u.clock>0)return false;
@@ -193,13 +252,56 @@ export class FieldBattle {
   if(this.aiClock<=0){this.updateTargets();treeTick(this,.2);decideTactics(this);this.aiClock=.2}
   for(const u of this.units){if(u.hp<=0)continue;u.clock-=dt;u.flash=Math.max(0,u.flash-dt);u.boost=Math.max(0,u.boost-dt);u.stagger=Math.max(0,u.stagger-dt);if(u.stagger>0){u.walking=false;continue}if(tacticalMove(this,u,dt))continue;if(!u.side&&this.rally&&!u.rallyArrived){const goal={x:this.rally.x+(u.id%5-2)*12,y:this.rally.y+(Math.floor(u.id/5)%5-2)*12};enforceFieldBounds(this,goal);if(dist(u,goal)<24)u.rallyArrived=true;else{moveFieldUnit(this,u,goal,dt,u.speed*(u.boost>0?1.2:1));continue}}if(this.support(u))continue;if(u.ammo===0){u.range=20;u.ranged=false;u.kind='melee'}let t=this.byId?.get(u.targetId);if(t?.hp<=0)t=null;const d=t?dist(u,t):Infinity;
    const demolition=([9].includes(u.type)||UNITS[u.type].treeRole==='hammer')&&this.covers.find(c=>c.hp>0&&c.owner!==u.side&&c.material!=='stone'&&dist(u,c)<55);
-   if(demolition&&u.clock<=0){demolition.hp=Math.max(0,demolition.hp-u.atk*1.7);u.clock=u.rate;u.walking=false;this.event('hit',u);continue}
-   if(t&&d<=u.range){u.walking=false;if(u.clock<=0){const delayed=chapter5Attack(this,u,t);if(!delayed)this.hit(u,t);if(u.type===7)for(const v of this.units)if(v!==t&&v.side!==u.side&&v.hp>0&&dist(v,t)<65)this.hit(u,v,.45);if(u.ammo>0)u.ammo--;u.clock=u.rate;u.lastAttack=this.time;u.attackTarget={x:t.x,y:t.y};if(!delayed&&this.effects.length<75)this.effects.push(attackVisual(u,t));}continue}
+   if(demolition&&u.clock<=0){
+    const beforeCover=demolition.hp;
+    demolition.hp=Math.max(0,demolition.hp-u.atk*1.7);u.clock=u.rate;u.walking=false;this.event('hit',u);
+    this.pushHighlight({kind:'coverHit',coverId:demolition.id,x:demolition.x,y:demolition.y,hitY:demolition.y,fromSide:u.side,hp:demolition.hp,maxHp:demolition.maxHp,material:demolition.material,life:1.1,duration:1.1});
+    if(beforeCover>0&&demolition.hp<=0){this.pushHighlight({kind:'coverBreak',x:demolition.x,y:demolition.y,material:demolition.material,life:.95,duration:.95});this.triggerShake(3,.14);this.pushAudio('shatter',1)}else this.pushAudio('block',.9);
+    continue;
+   }
+   if(t&&d<=u.range){u.walking=false;if(u.clock<=0){const delayed=chapter5Attack(this,u,t);if(!delayed)this.hit(u,t,1,{blast:u.type===7});if(u.type===7){for(const v of this.units)if(v!==t&&v.side!==u.side&&v.hp>0&&dist(v,t)<65)this.hit(u,v,.45);this.pushHighlight({kind:'blast',x:t.x,y:t.y,radius:65,side:u.side,flame:false,life:.42,duration:.42});this.triggerShake(2,.1);this.pushAudio('blast',.9)}if(u.ammo>0)u.ammo--;u.clock=u.rate;u.lastAttack=this.time;u.attackTarget={x:t.x,y:t.y};if(!delayed&&this.effects.length<75)this.effects.push(attackVisual(u,t));}continue}
    if(u.tactic==='ambush'){u.walking=false;continue}
    let goal=t||this.centers?.[1-u.side]||{x:u.side?150:this.width-150,y:this.height/2};if(!u.side&&this.rally&&!t)goal=this.rally;if(u.escortUntil>this.time){const ally=this.byId?.get(u.escortId);if(ally?.hp>0)goal=ally}if(u.waypoint){if(dist(u,u.waypoint)<22)u.waypoint=null;else goal=u.waypoint}
    const speed=u.speed*(u.escortUntil>this.time?1.6:1)*(u.boost>0?1.2:u.tactic==='charge'?1.15:1)*(this.terrain==='forest'&&u.y<this.height/3?.75:1);moveFieldUnit(this,u,goal,dt,speed,t?u.range*.85:0);
   }
-  this.units=this.units.filter(u=>{if(u.hp<=0){this.dead[u.side]++;return false}return true});this.effects=this.effects.filter(e=>(e.life-=dt)>0);this.damageNumbers=this.damageNumbers.filter(e=>(e.life-=dt)>0);
+  const squadAlive=new Map(),fallenSquads=new Map();
+  for(const u of this.units){
+   const key=u.squad!=null?`${u.side}:${u.squad}`:null;
+   if(u.hp>0&&key){
+    const count=(squadAlive.get(key)||0)+1;
+    squadAlive.set(key,count);
+    if(count>(this.squadPeaks.get(key)||0))this.squadPeaks.set(key,count);
+   }
+  }
+  this.units=this.units.filter(u=>{
+   if(u.hp<=0){
+    this.dead[u.side]++;
+    this.pushHighlight({kind:'death',x:u.x,y:u.y,side:u.side,life:.42,duration:.42});
+    if(u.squad!=null){
+     const key=`${u.side}:${u.squad}`;
+     const info=fallenSquads.get(key)||{count:0,x:0,y:0,side:u.side};
+     info.count++;info.x+=u.x;info.y+=u.y;
+     fallenSquads.set(key,info);
+    }
+    return false;
+   }
+   return true;
+  });
+  for(const [key,info]of fallenSquads){
+   const prev=this.squadLoss.get(key);
+   this.squadLoss.set(key,{delta:(prev&&prev.until>this.time?prev.delta:0)+info.count,until:this.time+.65});
+   if(!squadAlive.has(key)&&(this.squadPeaks.get(key)||0)>=3){
+    this.squadPeaks.set(key,0);
+    this.pushHighlight({kind:'squadWipe',x:info.x/info.count,y:info.y/info.count,side:info.side,life:1.15,duration:1.15});
+    this.triggerShake(3.4,.15);
+    this.pushAudio('shatter',1);
+   }
+  }
+  for(const [key,val]of this.squadLoss)if(val.until<=this.time)this.squadLoss.delete(key);
+  this.effects=this.effects.filter(e=>(e.life-=dt)>0);
+  this.highlights=this.highlights.filter(h=>(h.life-=dt)>0);
+  this.damageNumbers=this.damageNumbers.filter(e=>(e.life-=dt)>0);
+  if(this.shake.time>0)this.shake.time=Math.max(0,this.shake.time-dt);
   if(this.reinforceClock<=0){this.fill(0);this.fill(1);this.reinforceClock=1}
   this.checkResult();
  }

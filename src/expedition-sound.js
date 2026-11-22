@@ -1,6 +1,7 @@
 /** Quiet, procedural feedback only. This module never reads or writes game saves. */
 export const SOUND_STORAGE_KEY = 'soldiers-world:sound:v1';
 export const SOUND_CUES = Object.freeze(['click', 'confirm', 'reward', 'error', 'battleStart', 'win', 'loss', 'heal', 'rally']);
+export const COMBAT_SOUND_CUES = Object.freeze(['clash', 'volley', 'block', 'blast', 'charge', 'shatter']);
 export const SOUND_LIMITS = Object.freeze({ volume: 0.14, cooldownMs: 60, maxCues: 3, maxVoices: 8 });
 
 // [frequency Hz, delay seconds, duration seconds, oscillator type]. No samples or music.
@@ -14,6 +15,16 @@ const cues = {
   loss: { cooldown: 1000, notes: [[293.66, 0, 0.23, 'sine'], [246.94, 0.15, 0.26, 'sine'], [196, 0.3, 0.32, 'sine']] },
   heal: { cooldown: 450, notes: [[523.25, 0, 0.18, 'sine'], [783.99, 0.1, 0.25, 'sine']] },
   rally: { cooldown: 450, notes: [[261.63, 0, 0.13, 'triangle'], [392, 0.1, 0.16, 'triangle'], [523.25, 0.2, 0.2, 'sine']] },
+};
+
+// [startFreq, endFreq, delay, duration, type, peakGain]. Procedural combat feedback.
+const combatCues = {
+  clash: { cooldown: 130, notes: [[680, 240, 0, 0.075, 'triangle', 0.17], [1120, 420, 0.01, 0.055, 'sine', 0.12]] },
+  volley: { cooldown: 160, notes: [[980, 390, 0, 0.09, 'sine', 0.11]] },
+  block: { cooldown: 140, notes: [[210, 115, 0, 0.085, 'triangle', 0.2], [430, 290, 0.008, 0.055, 'sine', 0.11]] },
+  blast: { cooldown: 180, notes: [[165, 58, 0, 0.19, 'triangle', 0.24], [310, 92, 0.015, 0.14, 'sine', 0.16]] },
+  charge: { cooldown: 420, notes: [[220, 261.63, 0, 0.13, 'triangle', 0.19], [329.63, 392, 0.09, 0.17, 'triangle', 0.18]] },
+  shatter: { cooldown: 320, notes: [[290, 120, 0, 0.15, 'triangle', 0.22], [587.33, 440, 0.03, 0.14, 'sine', 0.16], [783.99, 659.25, 0.07, 0.16, 'sine', 0.14]] },
 };
 
 function browserStorage() {
@@ -56,6 +67,8 @@ export class ExpeditionSound {
     this._voices = new Set();
     this._groups = new Set();
     this._lastCue = new Map();
+    this._lastCombat = new Map();
+    this._combatSeq = 0;
     this._lastPlay = -Infinity;
     this._onPointer = event => { void this.unlock(event); };
     this._onVisibility = () => { if (this._hidden()) this._pause(); };
@@ -162,6 +175,49 @@ export class ExpeditionSound {
     }
   }
 
+  playCombat(name, intensity = 1) {
+    const cue = Object.hasOwn(combatCues, name) ? combatCues[name] : null;
+    const context = this._context;
+    if (!cue || !this._enabled || !this.unlocked || this._hidden()) return false;
+    let now;
+    try { now = this._now(); } catch { return false; }
+    if (!Number.isFinite(now) || now - (this._lastCombat.get(name) ?? -Infinity) < cue.cooldown) return false;
+    if (this._groups.size >= SOUND_LIMITS.maxCues + 2 || this._voices.size + cue.notes.length > SOUND_LIMITS.maxVoices + 4) return false;
+    const group = { voices: new Set() };
+    this._groups.add(group);
+    const scale = Math.max(0.4, Math.min(1, Number(intensity) || 1));
+    // Deterministic slight pitch variation keeps dense battle audio natural without randomness.
+    const detune = 0.96 + (this._combatSeq++ % 5) * 0.02;
+    try {
+      const origin = context.currentTime + 0.005;
+      for (const [startFreq, endFreq, delay, duration, type, peak] of cue.notes) {
+        const voice = { oscillator: context.createOscillator(), gain: null, group };
+        this._voices.add(voice);
+        group.voices.add(voice);
+        voice.gain = context.createGain();
+        const start = origin + delay, end = start + duration;
+        voice.oscillator.type = type;
+        voice.oscillator.frequency.setValueAtTime(startFreq * detune, start);
+        voice.oscillator.frequency.exponentialRampToValueAtTime(Math.max(40, endFreq * detune), end);
+        voice.gain.gain.setValueAtTime(0, start);
+        voice.gain.gain.linearRampToValueAtTime(peak * scale, start + 0.01);
+        voice.gain.gain.exponentialRampToValueAtTime(0.0001, end - 0.006);
+        voice.gain.gain.linearRampToValueAtTime(0, end);
+        voice.oscillator.connect(voice.gain);
+        voice.gain.connect(this._master);
+        voice.oscillator.onended = () => this._release(voice);
+        voice.oscillator.start(start);
+        voice.oscillator.stop(end);
+      }
+      this._lastCombat.set(name, now);
+      return true;
+    } catch {
+      for (const voice of [...group.voices]) this._release(voice, true);
+      this._groups.delete(group);
+      return false;
+    }
+  }
+
   _release(voice, stop = false) {
     if (!this._voices.delete(voice)) return;
     voice.oscillator.onended = null;
@@ -198,6 +254,7 @@ export class ExpeditionSound {
     safely(() => this._context?.close());
     this._master = this._context = null;
     this._lastCue.clear();
+    this._lastCombat.clear();
     this._storage = this._document = this._eventTarget = this._lifecycleTarget = null;
   }
 }

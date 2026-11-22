@@ -227,6 +227,9 @@ export function mountExpedition(app,{getProfile,commit,onGrowth,onSettings,onFra
   if(mode==='battle'&&active){
    const started=onFrameStats?performance.now():0;
    battle.advance(dt,BATTLE_SPEEDS[battleSpeedIndex]);
+   const audioPriority={shatter:5,blast:4,charge:3,block:2,clash:1,volley:1};
+   const audioBatch=battle.drainAudio?.().sort((a,b)=>(audioPriority[b.kind]||0)-(audioPriority[a.kind]||0)).slice(0,2)||[];
+   for(const ev of audioBatch)sound?.playCombat?.(ev.kind,ev.intensity);
    if(battle.result&&!blocked)finishBattle();
    if(onFrameStats)stepMs=performance.now()-started;
   }

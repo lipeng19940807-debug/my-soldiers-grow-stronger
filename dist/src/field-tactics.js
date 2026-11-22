@@ -35,7 +35,7 @@ export function protectedBy(cover,from,to){
  const t=(cover.x-from.x)/(to.x-from.x);
  return t>0&&t<1&&Math.abs(from.y+(to.y-from.y)*t-cover.y)<=45&&distance(cover,to)<100;
 }
-function reset(u){u.tactic='advance';u.tacticalGoal=null;u.tacticalUntil=0;u.rescueId=null;u.rescuerId=null}
+function reset(u){u.tactic='advance';u.tacticalGoal=null;u.tacticalUntil=0;u.rescueId=null;u.rescuerId=null;u.chargeBurst=false}
 function release(b,u){const v=b.byId?.get(u.rescueId??u.rescuerId);reset(u);if(v)reset(v)}
 export function decideTactics(b){
  const bins=new Map();
@@ -43,11 +43,19 @@ export function decideTactics(b){
  const nearby=(u,side=u.side)=>{const result=[],x=u.x/96|0,y=u.y/96|0;for(const [dx,dy]of [[0,0],[1,0],[-1,0],[0,1],[0,-1],[1,1],[-1,1],[1,-1],[-1,-1]]){for(const v of bins.get(`${side}:${x+dx}:${y+dy}`)||[]){if(v!==u)result.push(v);if(result.length>=FIELD_TACTICS.neighbors)return result}}return result};
  const threats=u=>{const near=nearby(u,1-u.side),t=b.byId.get(u.targetId);if(t?.hp>0&&!near.includes(t))near.push(t);return near};
  const readyGroups=new Map();for(const u of b.units)if(u.hp>0&&u.stagger<=0&&u.tactic==='form'&&u.tacticalGoal&&distance(u,u.tacticalGoal)<20)readyGroups.set(u.formationId,(readyGroups.get(u.formationId)||0)+1);
+ const announcedCharges=new Set();
  b.tacticalCounts={form:0,charge:0,rescue:0,ambush:0,kite:0,retreat:0};
  for(const u of b.units){if(u.hp<=0)continue;
   if(u.rescueId!=null||u.rescuerId!=null){const v=b.byId.get(u.rescueId??u.rescuerId);if(!v||v.hp<=0||u.stagger>0||v.stagger>0||b.time>=u.tacticalUntil)release(b,u);else continue}
   if(u.tacticalUntil&&u.tacticalUntil<=b.time){
-   if(u.tactic==='form'&&distance(u,u.tacticalGoal)<20&&(readyGroups.get(u.formationId)||0)>=3){u.tactic='charge';u.tacticalUntil=b.time+2;u.chargeReady=b.time+10;u.tacticalGoal=null}else {if(u.tactic==='form')u.chargeReady=b.time+2;reset(u);}
+   if(u.tactic==='form'&&distance(u,u.tacticalGoal)<20&&(readyGroups.get(u.formationId)||0)>=3){
+    u.tactic='charge';u.tacticalUntil=b.time+2;u.chargeReady=b.time+10;u.tacticalGoal=null;u.chargeBurst=true;
+    if(!announcedCharges.has(u.formationId)){
+     announcedCharges.add(u.formationId);
+     b.pushHighlight?.({kind:'charge',x:u.x,y:u.y,side:u.side,life:.65,duration:.65});
+     b.pushAudio?.('charge',u.side?.65:1);
+    }
+   }else {if(u.tactic==='form')u.chargeReady=b.time+2;reset(u);}
   }
   if(!u.tacticalUntil)u.tactic=u.boost>0?'charge':'advance';
   if(u.tactic==='ambush'){const t=b.byId.get(u.targetId),c=b.covers.find(c=>c.id===u.tacticalCover);if(!t||!protectedBy(c,t,u.tacticalGoal))reset(u)}

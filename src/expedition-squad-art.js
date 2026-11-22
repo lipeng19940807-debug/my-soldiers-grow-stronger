@@ -42,16 +42,40 @@ function pennant(c,x,y,side,size){
  c.closePath();c.fill();c.stroke();
 }
 
-function strength(c,x,y,count,side){
+function strength(c,x,y,count,side,loss=null){
  const colors=side?RED:BLUE,text=count.toLocaleString('zh-CN')+' 人';
+ const hit=Boolean(loss&&loss.delta>0);
+ const lift=hit?-2:0;
  c.font='700 12px system-ui';c.textBaseline='middle';c.textAlign='center';
- const w=c.measureText(text).width+13,h=18,l=x-w/2,r=x+w/2,t=y-h/2,b=y+h/2;
+ const w=c.measureText(text).width+13,h=18,l=x-w/2,r=x+w/2,t=y+lift-h/2,b=y+lift+h/2;
  c.shadowColor='#191b1590';c.shadowOffsetY=2;c.shadowBlur=3;
- c.fillStyle=colors.surface;c.strokeStyle=colors.edge;c.lineWidth=1;
+ c.fillStyle=hit?(side?'#9c2f24':'#57332a'):colors.surface;
+ c.strokeStyle=hit?'#ff9c78':colors.edge;
+ c.lineWidth=hit?1.6:1;
  c.beginPath();c.moveTo(l+4,t);c.lineTo(r-4,t);c.lineTo(r,t+4);
  c.lineTo(r,b-4);c.lineTo(r-4,b);c.lineTo(l+4,b);c.lineTo(l,b-4);c.lineTo(l,t+4);
  c.closePath();c.fill();c.shadowBlur=0;c.shadowOffsetY=0;c.stroke();
- c.fillStyle='#fff3d6';c.fillText(text,x,y+.5);
+ c.fillStyle='#fff3d6';c.fillText(text,x,y+lift+.5);
+ if(hit){
+  c.font='800 10px system-ui';c.textAlign='left';
+  c.lineWidth=2.4;c.strokeStyle='#2a1612';c.fillStyle='#ff8a6b';
+  c.strokeText(`−${loss.delta}`,r+4,y+lift);
+  c.fillText(`−${loss.delta}`,r+4,y+lift);
+ }
+}
+function tacticBubble(c,x,y,text,kind){
+ c.save();
+ c.font='700 10px system-ui';c.textAlign='center';c.textBaseline='middle';
+ const w=Math.max(36,c.measureText(text).width+12),h=17,l=x-w/2,t=y-h/2;
+ const accent=kind==='charge'?'#f3c969':kind==='rescue'||kind==='ambush'?'#75dfd2':'#d4c28f';
+ c.fillStyle='#1f2c2de6';c.strokeStyle=accent;c.lineWidth=1.1;
+ c.beginPath();
+ if(c.roundRect)c.roundRect(l,t,w,h,4);else c.rect(l,t,w,h);
+ c.fill();c.stroke();
+ c.beginPath();c.moveTo(x-4,t+h);c.lineTo(x+4,t+h);c.lineTo(x,t+h+4.5);c.closePath();
+ c.fill();c.stroke();
+ c.fillStyle='#fff4d6';c.fillText(text,x,y+.5);
+ c.restore();
 }
 
 export function drawPreviewSquad(c,group,cell,p,getArt,side){
@@ -79,12 +103,13 @@ function bridgePosition(point,part,p,bridge){
  return point;
 }
 
-const tactics={form:'结阵',charge:'冲锋',rescue:'援护',ambush:'掩护',kite:'拉开',retreat:'后撤'};
+const tactics={form:'结阵',charge:'冲锋',rescue:'援护',ambush:'掩护',kite:'拉开',retreat:'后撤',wounded:'撤向掩体'};
 function squadTactic(members){
  const counts={};
  for(const unit of members)if(tactics[unit.tactic])counts[unit.tactic]=(counts[unit.tactic]||0)+1;
  const top=Object.entries(counts).sort((a,b)=>b[1]-a[1])[0];
- return top&&top[1]>=Math.max(1,members.length*.4)?tactics[top[0]]:'';
+ const minCount=top&&['rescue','wounded','charge'].includes(top[0])?1:Math.max(1,members.length*.28);
+ return top&&top[1]>=minCount?{kind:top[0],label:tactics[top[0]]}:null;
 }
 
 export function drawCombatSquads(c,battle,p,base,zoom,getArt){
@@ -125,19 +150,41 @@ export function drawCombatSquads(c,battle,p,base,zoom,getArt){
     highest=Math.min(highest,y-height);
     figures.push({unit,x:x+recoil,y:y-pose*scale,pose,height,flip:unit.side?direction>0:direction<0});
    }
-   if(!marker)marker={x:center.x,y:highest-9,count:group.count,side:group.side,pennant:group.count>=7,
-    tactic:squadTactic(part.members),
-    bannerY:center.y-height*.45,bannerX:center.x+(group.side?1:-1)*height*1.18,height};
+   if(!marker){
+    const tac=squadTactic(part.members);
+    const lossKey=group.slot!=null?`${group.side}:${group.slot}`:null;
+    const loss=lossKey?battle.squadLoss?.get(lossKey)??null:null;
+    marker={x:center.x,y:highest-9,count:group.count,side:group.side,pennant:group.count>=7,
+     tactic:tac?.label||'',tacticKind:tac?.kind||'',loss,
+     bannerY:center.y-height*.45,bannerX:center.x+(group.side?1:-1)*height*1.18,height};
+   }
   }
   if(marker)markers.push(marker);
  }
  for(const marker of markers)if(marker.pennant)pennant(c,marker.bannerX,marker.bannerY,marker.side,marker.height*.66);
  figures.sort((a,b)=>a.y-b.y);
  for(const {unit,x,y,pose,height,flip} of figures){
-  drawTrooper(c,getArt(unit.side,unit.kind,pose,unit.type),x,y,height,flip);
-  if(unit.boost>0||unit.flash>0){
-   c.strokeStyle=unit.flash>0?'#ffe4a3aa':'#f5c255bb';c.lineWidth=1;
-   c.beginPath();c.ellipse(x,y,height*.32,height*.10,0,0,Math.PI*2);c.stroke();
+  const hitShake=unit.flash>0?Math.sin(unit.flash*55)*2.2:0;
+  const drawX=x+hitShake;
+  if(unit.tactic==='charge'||unit.boost>0){
+   c.save();
+   c.strokeStyle=unit.chargeBurst?'#ffd966':'#f5c255bb';
+   c.lineWidth=unit.chargeBurst?1.8:1.2;
+   c.beginPath();c.ellipse(drawX,y,height*.34,height*.12,0,0,Math.PI*2);c.stroke();
+   c.restore();
+  }else if(unit.tactic==='form'||unit.tactic==='rescue'||unit.tactic==='ambush'){
+   c.save();
+   c.strokeStyle='#6be0d0cc';c.lineWidth=1.4;
+   c.beginPath();c.ellipse(drawX,y,height*.32,height*.11,0,0,Math.PI*2);c.stroke();
+   c.restore();
+  }
+  drawTrooper(c,getArt(unit.side,unit.kind,pose,unit.type),drawX,y,height,flip);
+  if(unit.flash>0){
+   c.save();
+   c.globalAlpha=Math.min(.65,unit.flash/.14*.6);
+   c.fillStyle='#fff6d2';
+   c.beginPath();c.ellipse(drawX,y-height*.48,height*.24,height*.36,0,0,Math.PI*2);c.fill();
+   c.restore();
   }
  }
  return markers;
@@ -161,18 +208,16 @@ export function drawSquadStrength(c,markers,p){
    c.strokeStyle=(marker.side?RED:BLUE).edge;c.lineWidth=.85;c.beginPath();
    c.moveTo(x,y+9);c.lineTo(marker.x,marker.y+10);c.stroke();
   }
-  strength(c,x,y,marker.count,marker.side);
+  strength(c,x,y,marker.count,marker.side,marker.loss);
   labels.push({x,y});
  }
  let shown=0;
  for(const marker of markers){
-  if(!marker.tactic||shown>=3)continue;
-  const x=marker.x,y=marker.bannerY+marker.height*.93;
-  if(x<ox+16||x>right-16||y<oy||y>bottom-7||
-     labels.some(label=>Math.abs(label.x-x)<38&&Math.abs(label.y-y)<16))continue;
-  c.font='700 10px system-ui';c.textAlign='center';c.textBaseline='middle';
-  c.lineWidth=2.8;c.strokeStyle='#272d25';c.fillStyle='#fff0bd';
-  c.strokeText(marker.tactic,x,y);c.fillText(marker.tactic,x,y);
+  if(!marker.tactic||shown>=5)continue;
+  const x=marker.x,y=marker.bannerY+marker.height*.98;
+  if(x<ox+24||x>right-24||y<oy+14||y>bottom-12||
+     labels.some(label=>Math.abs(label.x-x)<46&&Math.abs(label.y-y)<20))continue;
+  tacticBubble(c,x,y,marker.tactic,marker.tacticKind);
   labels.push({x,y});
   shown++;
  }

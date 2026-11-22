@@ -57,7 +57,10 @@ export function chapter5Tick(b,dt=0){
   const radius=type===31?42:45,targets=[];
   if(target.hp>0&&target.side!==source.side&&(target.x-cast.x)**2+(target.y-cast.y)**2<=radius*radius)targets.push(target);
   targets.push(...chapter5Nearby(b,1-source.side,cast,radius,3-targets.length,target));
-  for(const victim of targets){b.hit(attack,victim,victim===target?1:type===31?.35:.3,{skipCover:type===31});if(type===33)ignite(b,source,victim,attack)}
+  for(const victim of targets){b.hit(attack,victim,victim===target?1:type===31?.35:.3,{skipCover:type===31,blast:victim===target});if(type===33)ignite(b,source,victim,attack)}
+  b.pushHighlight?.({kind:'blast',x:cast.x,y:cast.y,radius,side:source.side,flame:type===33,life:.46,duration:.46});
+  b.triggerShake?.(2.2,.11);
+  b.pushAudio?.('blast',1);
   if(type===33&&targets.length&&!source.side&&treeHas(b.profile,'X30'))source.clock=Math.max(.25+dt,source.clock-.15);
  }
  b.chapter5Pending=waiting;

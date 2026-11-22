@@ -85,6 +85,108 @@ function drawFallbackWideField(c,battle,ground){
   }
  }
 }
+function drawTacticalTrails(c,battle,p){
+ let shown=0;
+ c.save();
+ c.strokeStyle='#f3cb63';c.fillStyle='#f3cb63';c.lineWidth=2;c.setLineDash([5,4]);
+ for(const u of battle.units){
+  if(u.hp<=0||shown>=6)continue;
+  if(!['retreat','wounded','rescue'].includes(u.tactic)||!u.tacticalGoal)continue;
+  const sx=p.ox+u.x*p.scaleX,sy=p.oy+u.y*p.scaleY;
+  const tx=p.ox+u.tacticalGoal.x*p.scaleX,ty=p.oy+u.tacticalGoal.y*p.scaleY;
+  if(Math.hypot(tx-sx,ty-sy)<12)continue;
+  c.globalAlpha=.85;
+  c.beginPath();c.moveTo(sx,sy);c.quadraticCurveTo((sx+tx)/2,(sy+ty)/2+10,tx,ty);c.stroke();
+  const a=Math.atan2(ty-sy,tx-sx);
+  c.setLineDash([]);
+  c.beginPath();c.moveTo(tx,ty);c.lineTo(tx-Math.cos(a-.5)*6,ty-Math.sin(a-.5)*6);c.lineTo(tx-Math.cos(a+.5)*6,ty-Math.sin(a+.5)*6);c.closePath();c.fill();
+  c.setLineDash([5,4]);
+  shown++;
+ }
+ c.restore();
+}
+function drawHighlights(c,battle,p,base,zoom){
+ const list=battle.highlights;
+ if(!list?.length)return;
+ const vs=Math.min(1.8,Math.sqrt(zoom||1));
+ c.save();
+ for(const h of list){
+  const progress=Math.min(1,Math.max(0,1-h.life/(h.duration||.4)));
+  const fade=1-progress;
+  const x=p.ox+h.x*p.scaleX,y=p.oy+h.y*p.scaleY;
+  if(x<base.ox-90||x>base.ox+base.fieldWidth*base.scaleX+90||y<base.oy-90||y>base.oy+base.fieldHeight*base.scaleY+90)continue;
+  if(h.kind==='death'){
+   c.globalAlpha=fade*.58;
+   const r=(5+progress*12)*vs;
+   c.fillStyle=h.side?'#b58f74':'#8ea1a8';
+   c.beginPath();c.ellipse(x,y+2*vs,r,r*.48,0,0,Math.PI*2);c.fill();
+   c.strokeStyle='#efe0c0';c.lineWidth=1.1;
+   c.beginPath();c.ellipse(x,y-progress*6*vs,r*.65,r*.3,0,0,Math.PI*2);c.stroke();
+  }else if(h.kind==='charge'){
+   const r=(14+progress*42)*vs;
+   c.globalAlpha=fade*.82;
+   c.strokeStyle=h.side?'#f29b63':'#f7d06b';c.lineWidth=2.6;
+   c.beginPath();c.ellipse(x,y,r,r*.45,0,0,Math.PI*2);c.stroke();
+   c.globalAlpha=fade*.24;c.fillStyle='#ffe48f';c.fill();
+  }else if(h.kind==='chargeStrike'){
+   const r=(10+progress*26)*vs;
+   c.globalAlpha=fade*.92;
+   c.strokeStyle='#ffe48a';c.lineWidth=2.4;
+   c.beginPath();c.arc(x,y,r*.7,0,Math.PI*2);c.stroke();
+   for(let i=0;i<6;i++){
+    const a=i*Math.PI/3+(h.seq%3)*.25;
+    c.beginPath();c.moveTo(x+Math.cos(a)*r*.35,y+Math.sin(a)*r*.35);c.lineTo(x+Math.cos(a)*r*1.15,y+Math.sin(a)*r*1.15);c.stroke();
+   }
+  }else if(h.kind==='blast'){
+   const rx=(h.radius||45)*p.scaleX*(.4+.75*progress),ry=(h.radius||45)*p.scaleY*(.4+.75*progress);
+   c.globalAlpha=fade*.38;c.fillStyle=h.flame?'#f5933b':'#f2c56b';
+   c.beginPath();c.ellipse(x,y,rx,ry,0,0,Math.PI*2);c.fill();
+   c.globalAlpha=fade*.92;c.strokeStyle=h.flame?'#ffe294':'#fff3c7';c.lineWidth=2.6;
+   c.beginPath();c.ellipse(x,y,rx,ry,0,0,Math.PI*2);c.stroke();
+  }else if(h.kind==='coverHit'){
+   const hy=p.oy+(h.hitY??h.y)*p.scaleY,dir=h.fromSide?1:-1;
+   c.globalAlpha=Math.min(1,h.life/.3);
+   // Embedded arrow & wood/stone impact spark on cover face.
+   c.strokeStyle='#6d4d2c';c.lineWidth=1.8;
+   c.beginPath();c.moveTo(x+dir*5*vs,hy);c.lineTo(x+dir*18*vs,hy-4*vs);c.stroke();
+   c.strokeStyle='#ffe9a8';c.lineWidth=1.6;
+   for(let i=0;i<3;i++){const a=(i-1)*.7+(dir>0?0:Math.PI);c.beginPath();c.moveTo(x+dir*5*vs,hy);c.lineTo(x+dir*5*vs+Math.cos(a)*9*vs,hy+Math.sin(a)*9*vs);c.stroke()}
+   // Consolidated shield/cover absorb badge matching v0.2 design.
+   const label=`掩体吸收 ${Math.max(0,Math.ceil(h.hp))}/${h.maxHp}`;
+   c.font='700 11px system-ui';c.textAlign='center';c.textBaseline='middle';
+   const bw=c.measureText(label).width+16,bh=24,bx=x-bw/2,by=y-54*vs-bh;
+   c.fillStyle='#1f2c2de8';c.strokeStyle='#d6ba78';c.lineWidth=1.1;
+   c.beginPath();if(c.roundRect)c.roundRect(bx,by,bw,bh,5);else c.rect(bx,by,bw,bh);c.fill();c.stroke();
+   c.fillStyle='#fff4d6';c.fillText(label,x,by+9);
+   const ratio=Math.max(0,Math.min(1,h.hp/Math.max(1,h.maxHp)));
+   c.fillStyle='#4a3c2a';c.fillRect(bx+8,by+17,bw-16,3.5);
+   c.fillStyle='#e5be5f';c.fillRect(bx+8,by+17,(bw-16)*ratio,3.5);
+  }else if(h.kind==='coverBreak'){
+   c.globalAlpha=fade*.95;
+   c.fillStyle=h.material==='stone'?'#8a8778':'#b08248';c.strokeStyle='#3c2f22';c.lineWidth=1;
+   for(let i=0;i<6;i++){
+    const a=i*Math.PI/3+.3,dist=(10+progress*36)*vs;
+    const px=x+Math.cos(a)*dist,py=y+Math.sin(a)*dist*.65-Math.sin(progress*Math.PI)*12*vs;
+    c.fillRect(px-3*vs,py-2*vs,6*vs,4*vs);c.strokeRect(px-3*vs,py-2*vs,6*vs,4*vs);
+   }
+   c.font='800 12px system-ui';c.textAlign='center';c.textBaseline='middle';
+   c.lineWidth=3;c.strokeStyle='#2a1d14';c.fillStyle='#ffd078';
+   c.strokeText('掩体崩毁',x,y-22*vs-progress*18);c.fillText('掩体崩毁',x,y-22*vs-progress*18);
+  }else if(h.kind==='squadWipe'){
+   const lift=progress*22,pop=progress<.16?1+Math.sin(progress/.16*Math.PI)*.25:1;
+   const text=h.side?'破阵！':'小队覆没';
+   c.globalAlpha=Math.min(1,h.life/.32);
+   c.font=`900 ${Math.round(14*pop)}px system-ui`;c.textAlign='center';c.textBaseline='middle';
+   const bw=c.measureText(text).width+20,bh=24,bx=x-bw/2,by=y-28*vs-lift-bh/2;
+   c.fillStyle=h.side?'#233c39f0':'#59251ff0';
+   c.strokeStyle=h.side?'#f3cc6c':'#f29b7c';c.lineWidth=1.5;
+   c.beginPath();if(c.roundRect)c.roundRect(bx,by,bw,bh,5);else c.rect(bx,by,bw,bh);c.fill();c.stroke();
+   c.fillStyle=h.side?'#ffefb8':'#ffd8c8';
+   c.fillText(text,x,by+bh/2+.5);
+  }
+ }
+ c.restore();
+}
 export function drawField(canvas,battle,camera=createFieldCamera(battle,battle.wideField?WIDE_FIELD_ZOOM:1),formation=null){
  const w=canvas.clientWidth,h=canvas.clientHeight,dpr=Math.min(globalThis.devicePixelRatio||1,2);if(!w||!h)return{scale:1,ox:0,oy:0};if(canvas.width!==Math.round(w*dpr)||canvas.height!==Math.round(h*dpr)){canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr)}
  const c=canvas.getContext('2d');
@@ -92,7 +194,14 @@ export function drawField(canvas,battle,camera=createFieldCamera(battle,battle.w
  const ground=landscape||battle.wideField?null:asset('expedition/battle-ground.png');
  c.setTransform(dpr,0,0,dpr,0,0);c.fillStyle='#dec394';c.fillRect(0,0,w,h);
  const {width:W,height:H}=fieldGeometry(battle);
- const base=fieldProjection(w,h,battle,Boolean(formation)),p=cameraProjection(base,camera);
+ const base=fieldProjection(w,h,battle,Boolean(formation)),rawP=cameraProjection(base,camera);
+ let shakeX=0,shakeY=0;
+ if(!formation&&battle.shake?.time>0&&battle.shake.duration>0){
+  const damp=battle.shake.time/battle.shake.duration,amp=battle.shake.power*damp;
+  shakeX=Math.sin(battle.time*85)*amp;
+  shakeY=Math.cos(battle.time*68)*amp*.65;
+ }
+ const p={...rawP,ox:rawP.ox+shakeX,oy:rawP.oy+shakeY};
  const {scale,scaleX,scaleY,ox,oy}=p;
  if(!battle.scenicField&&ground)c.drawImage(ground,0,0,w,h);
  c.save();c.beginPath();c.rect(base.ox,base.oy,W*base.scaleX,H*base.scaleY);c.clip();
@@ -120,6 +229,7 @@ export function drawField(canvas,battle,camera=createFieldCamera(battle,battle.w
   return{scale,scaleX,scaleY,ox,oy};
  }
  c.setTransform(dpr,0,0,dpr,0,0);
+ drawTacticalTrails(c,battle,p);
  let markers=[];
  if(battle.scenicField){
   markers=drawCombatSquads(c,battle,p,base,camera.zoom,troop);
@@ -133,8 +243,9 @@ export function drawField(canvas,battle,camera=createFieldCamera(battle,battle.w
  for(const e of battle.effects){if(e.kind==='shot')line(c,[[e.x,e.y],[e.tx,e.ty]],e.side?'#a54c3980':'#3e657b80',2);else if(e.kind==='hit'){line(c,[[(e.tx??e.x)-6,(e.ty??e.y)-6],[(e.tx??e.x)+6,(e.ty??e.y)+6]],'#edc06e',3)}else if(e.kind==='heal'){c.fillStyle='#69874e';c.fillRect(e.x-2,e.y-10,4,20);c.fillRect(e.x-10,e.y-2,20,4)}}
  if(battle.rally){const {x,y}=battle.rally;c.strokeStyle=BLUE;c.lineWidth=3;c.setLineDash([6,6]);c.beginPath();c.ellipse(x,y,32,20,0,0,Math.PI*2);c.stroke();c.setLineDash([]);line(c,[[x,y],[x,y-70]],INK,3);c.fillStyle=BLUE;c.beginPath();c.moveTo(x,y-70);c.lineTo(x+40,y-60);c.lineTo(x,y-45);c.fill()}
  c.setTransform(dpr,0,0,dpr,0,0);
+ drawHighlights(c,battle,p,base,camera.zoom);
  const numbers=battle.damageNumbers||[];
- drawDamageNumbers(c,battle.scenicField&&battle.units.length>200?numbers.slice(-12):numbers,p,base,camera.zoom);
+ drawDamageNumbers(c,battle.scenicField&&battle.units.length>200?numbers.slice(-18):numbers,p,base,camera.zoom);
  if(battle.scenicField)drawSquadStrength(c,markers,{...base,oy:base.oy+76,fieldHeight:base.fieldHeight-130/base.scaleY});
  c.restore();
  drawTacticalHud(c,battle,{...base,...(battle.scenicField?{ox:16,oy:58}:{}),width:W*base.scaleX});
