@@ -53,11 +53,14 @@ test('region envelope, version and expedition v2 must match on both upload and r
  for(const options of [{format:'soldiers.snapshot'},{format:'unrelated'},{version:2},...invalidProfiles.map(p=>({p}))]){const s=setup(),archive=seedArchive(s,options),before=JSON.stringify(archive);await assert.rejects(s.client.readSnapshot(archive),e=>e.code==='invalid');assert.deepEqual(s.calls,['download','read']);assert.equal(JSON.stringify(archive),before);}
 });
 
-test('mock cloud roundtrip retains a real settled report and scout respawn deadline',async()=>{
+test('mock cloud roundtrip retains battle experience, the settled report and scout respawn deadline',async()=>{
  const {beginEncounter,settleEncounter}=await import('../src/expedition.js');
  let p=profile();const scout=p.expedition.patrols.find(x=>x.id==='scout1');p.expedition.player={x:scout.x,y:scout.y};
+ p.expedition.army[0].battleXp=26;
  const start=beginEncounter(p,'patrol','scout1');assert.ok(start.ok);p=start.profile;
- const settled=settleEncounter(p,{id:p.expedition.pendingEncounter.id,result:'win',survivors:[{type:0,count:9,merc:0},{type:1,count:6,merc:0},{type:2,count:6,merc:0}]});assert.ok(settled.ok);p=settled.profile;
+ const settled=settleEncounter(p,{id:p.expedition.pendingEncounter.id,result:'win',participatingTypes:[0],survivors:[{type:0,count:9,merc:0},{type:1,count:6,merc:0},{type:2,count:6,merc:0}]});assert.ok(settled.ok);p=settled.profile;
+ assert.equal(p.expedition.army[0].battleXp,4);
+ assert.equal(p.expedition.lastSettlement.report.rows[0].levelAfter,2);
  assert.ok(p.expedition.patrols.find(x=>x.id==='scout1').respawnAt>0);assert.equal(p.expedition.lastSettlement.report.survivors,21);
  const s=setup(),before=JSON.stringify(p),r=await s.client.createSnapshot(p,{confirm:()=>true});assert.equal(r.status,'verified');
  assert.deepEqual((await s.client.readSnapshot(r.archive)).profile,p);assert.equal(JSON.stringify(p),before);
@@ -66,4 +69,11 @@ test('mock cloud roundtrip retains a real settled report and scout respawn deadl
 test('report cloud allowlist still rejects nested unrelated fields before transmission',async()=>{
  const {beginEncounter,settleEncounter,FORTS}=await import('../src/expedition.js');let p=profile();p.expedition.player={x:FORTS[0].x,y:FORTS[0].y};p=beginEncounter(p,'fort','fort1').profile;p=settleEncounter(p,{id:p.expedition.pendingEncounter.id,result:'loss',survivors:[]}).profile;
  for(const mutate of [r=>r.sessionToken='private',r=>r.rows[0].email='private',r=>r.loot.secret='private']){const q=structuredClone(p);mutate(q.expedition.lastSettlement.report);const s=setup();await assert.rejects(s.client.createSnapshot(q,{confirm:()=>true}),e=>e.code==='invalid');assert.deepEqual(s.calls,[])}
+});
+
+test('chapter-five buildings and stable unit IDs survive strict mock cloud snapshots',async()=>{
+ const {PLAYABLE_TREE_NODES}=await import('../src/tree-data.js'),{transactTree}=await import('../src/tree-progression.js'),{recruitTraining}=await import('../src/expedition.js');
+ let p={...profile(),gold:100000,materials:100000,spirit:100000},slot=0;for(const n of PLAYABLE_TREE_NODES){const r=transactTree(p,{id:n.id,kind:n.lane==='B'?'build':n.lane==='U'?'recruit':'research',slot:n.lane==='B'?slot++:undefined});assert.ok(r.ok);p=r.profile}
+ for(let type=30;type<=33;type++){const r=recruitTraining(p,type,2);assert.ok(r.ok);p=r.profile}
+ const s=setup(),before=JSON.stringify(p),r=await s.client.createSnapshot(p,{confirm:()=>true});assert.equal(r.status,'verified');const q=(await s.client.readSnapshot(r.archive)).profile;assert.deepEqual(q,p);assert.equal(Object.keys(q.tree.buildings).length,20);assert.equal(q.expedition.army[33].trained,2);assert.equal(JSON.stringify(p),before);
 });

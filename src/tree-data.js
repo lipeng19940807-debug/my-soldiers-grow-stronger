@@ -3701,5 +3701,9 @@ export const TREE_NODES = [
   }
 ];
 export const TREE_UNIT_OFFSET = 14;
-export const PLAYABLE_TREE_NODES = TREE_NODES.filter(n => n.chapter < 4);
+export const IMPLEMENTED_TREE_CHAPTERS = 5;
+export const LEGACY_TREE_CHAPTERS = 4;
+export const treeChapterLimit = profile => profile?.expedition ? IMPLEMENTED_TREE_CHAPTERS : LEGACY_TREE_CHAPTERS;
+export const PLAYABLE_TREE_NODES = TREE_NODES.filter(n => n.chapter < IMPLEMENTED_TREE_CHAPTERS);
+export const playableTreeNodes = profile => TREE_NODES.filter(n => n.chapter < treeChapterLimit(profile));
 export const TREE_BY_ID = new Map(TREE_NODES.map(n => [n.id,n]));

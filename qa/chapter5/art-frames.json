@@ -1,0 +1,190 @@
+{
+  "source": "/Users/lipeng1/generated_images/exec-3392ada9-a8cc-4dd6-bfd8-6caf2190d918.png",
+  "pixelsUnmodified": true,
+  "size": [
+    1122,
+    1402
+  ],
+  "frames": {
+    "U17": {
+      "file": "chapter5-atlas",
+      "frame": {
+        "x": 51,
+        "y": 45,
+        "w": 224,
+        "h": 281
+      }
+    },
+    "U18": {
+      "file": "chapter5-atlas",
+      "frame": {
+        "x": 295,
+        "y": 55,
+        "w": 266,
+        "h": 271
+      }
+    },
+    "U19": {
+      "file": "chapter5-atlas",
+      "frame": {
+        "x": 562,
+        "y": 49,
+        "w": 280,
+        "h": 269
+      }
+    },
+    "U20": {
+      "file": "chapter5-atlas",
+      "frame": {
+        "x": 842,
+        "y": 56,
+        "w": 266,
+        "h": 270
+      }
+    },
+    "B17": {
+      "file": "chapter5-atlas",
+      "frame": {
+        "x": 41,
+        "y": 326,
+        "w": 234,
+        "h": 266
+      }
+    },
+    "B18": {
+      "file": "chapter5-atlas",
+      "frame": {
+        "x": 281,
+        "y": 327,
+        "w": 276,
+        "h": 299
+      }
+    },
+    "B19": {
+      "file": "chapter5-atlas",
+      "frame": {
+        "x": 578,
+        "y": 367,
+        "w": 258,
+        "h": 243
+      }
+    },
+    "B20": {
+      "file": "chapter5-atlas",
+      "frame": {
+        "x": 844,
+        "y": 327,
+        "w": 258,
+        "h": 267
+      }
+    },
+    "T25": {
+      "file": "chapter5-atlas",
+      "frame": {
+        "x": 57,
+        "y": 635,
+        "w": 223,
+        "h": 224
+      }
+    },
+    "T26": {
+      "file": "chapter5-atlas",
+      "frame": {
+        "x": 280,
+        "y": 626,
+        "w": 275,
+        "h": 232
+      }
+    },
+    "T27": {
+      "file": "chapter5-atlas",
+      "frame": {
+        "x": 578,
+        "y": 635,
+        "w": 264,
+        "h": 224
+      }
+    },
+    "T28": {
+      "file": "chapter5-atlas",
+      "frame": {
+        "x": 842,
+        "y": 655,
+        "w": 260,
+        "h": 204
+      }
+    },
+    "T29": {
+      "file": "chapter5-atlas",
+      "frame": {
+        "x": 49,
+        "y": 859,
+        "w": 231,
+        "h": 205
+      }
+    },
+    "T30": {
+      "file": "chapter5-atlas",
+      "frame": {
+        "x": 280,
+        "y": 859,
+        "w": 281,
+        "h": 219
+      }
+    },
+    "X25": {
+      "file": "chapter5-atlas",
+      "frame": {
+        "x": 572,
+        "y": 859,
+        "w": 270,
+        "h": 241
+      }
+    },
+    "X26": {
+      "file": "chapter5-atlas",
+      "frame": {
+        "x": 842,
+        "y": 859,
+        "w": 262,
+        "h": 241
+      }
+    },
+    "X27": {
+      "file": "chapter5-atlas",
+      "frame": {
+        "x": 25,
+        "y": 1115,
+        "w": 255,
+        "h": 251
+      }
+    },
+    "X28": {
+      "file": "chapter5-atlas",
+      "frame": {
+        "x": 280,
+        "y": 1103,
+        "w": 281,
+        "h": 277
+      }
+    },
+    "X29": {
+      "file": "chapter5-atlas",
+      "frame": {
+        "x": 561,
+        "y": 1100,
+        "w": 281,
+        "h": 261
+      }
+    },
+    "X30": {
+      "file": "chapter5-atlas",
+      "frame": {
+        "x": 842,
+        "y": 1100,
+        "w": 266,
+        "h": 272
+      }
+    }
+  }
+}

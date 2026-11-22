@@ -9,12 +9,230 @@
 .exp-war-command{position:absolute;left:var(--war-left);right:var(--war-right);bottom:max(14px,env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:9px;z-index:2}.exp-war-instruction{display:flex;align-items:center;justify-content:space-between;gap:14px;font:11px system-ui;color:#554329;background:#f0dfbcd9;padding:6px 10px;border-bottom:1px solid #a68b59}.exp-war-instruction span{font-size:10px;color:#726044}.exp-war-controls{display:flex;align-items:center;gap:10px}.exp-war-ratios{display:flex;gap:7px}.exp-war-spacer{flex:1}.exp-battle-scene button{border:3px double #74522f;outline:1px solid #ddc38c;outline-offset:-5px;border-radius:3px;min-height:44px;font-family:inherit;font-weight:bold;font-size:15px;padding:8px 13px;background:linear-gradient(#f9e8c4,#e8d0a2);box-shadow:0 2px 2px #47341e44;white-space:nowrap;color:#4e3823}.exp-battle-scene button[aria-pressed=true]{background:linear-gradient(#4c7188,#315670);color:#fff0cb;border-color:#c2aa70;box-shadow:inset 0 0 0 2px #284555}.exp-battle-scene .exp-war-start{font-size:23px;letter-spacing:3px;min-width:155px;background:linear-gradient(#b35e3e,#8b3727);color:#ffedc4;border-color:#6c3822;outline-color:#d7ad68}.exp-battle-scene .exp-war-retreat{background:#e2d0aba8;font-size:12px;min-width:50px;color:#805039}.exp-war-skill{display:flex;gap:10px}.exp-war-skill>div{text-align:center}.exp-war-skill button{min-width:110px;background:linear-gradient(#f4e4bf,#dfc394);position:relative}.exp-war-skill small{display:block;font:9px system-ui;color:#655034;margin-top:4px}.exp-war-loss{font:11px system-ui;padding-left:10px;border-left:1px solid #997d50}.exp-war-loss strong{font-size:20px;color:#8b402d}.exp-war-loss small{display:block;margin-top:4px;font-size:9px}.exp-war-paused{position:absolute;left:50%;top:45%;transform:translate(-50%,-50%);background:#493f31e8;color:#fff0cc;padding:16px 25px;border:3px double #c4a36f;font-size:17px;pointer-events:none;white-space:nowrap}
 @media(max-height:500px){.exp-war-title{top:11px;padding-top:5px;padding-bottom:5px}.exp-war-title h1{font-size:21px}.exp-war-title p{font-size:10px}.exp-war-seal{font-size:19px}.exp-war-score{top:70px;padding:5px 9px;font-size:10px;gap:9px}.exp-war-command{bottom:max(12px,env(safe-area-inset-bottom));gap:6px}.exp-war-instruction{padding:4px 8px;font-size:10px}.exp-war-instruction span{font-size:9px}.exp-war-controls{gap:8px}.exp-battle-scene button{font-size:13px;padding:7px 10px}.exp-battle-scene .exp-war-start{font-size:21px;min-width:142px}.exp-war-flags{left:5%;right:5%;top:43%}}
 @media(max-width:740px){.exp-battle-scene{--war-left:max(13px,env(safe-area-inset-left));--war-right:max(13px,env(safe-area-inset-right))}.exp-war-title h1{font-size:19px}.exp-war-title{max-width:calc(100% - 170px)}.exp-war-score{font-size:10px;gap:7px}.exp-war-instruction{display:block}.exp-war-instruction span{display:block;margin-top:3px}.exp-war-controls{gap:5px}.exp-war-ratios{gap:4px}.exp-battle-scene button{font-size:12px;padding:7px 8px}.exp-battle-scene .exp-war-start{font-size:19px;min-width:125px;letter-spacing:1px}.exp-battle-scene .exp-war-retreat{min-width:43px}.exp-war-flags span{font-size:12px;padding:7px 4px}.exp-war-skill button{min-width:95px}.exp-war-skill{gap:7px}.exp-war-loss{padding-left:7px}}
+.exp-battle-scene .exp-war-speed{min-width:92px;font-variant-numeric:tabular-nums}
+@media(max-width:740px){.exp-battle-scene .exp-war-speed{min-width:76px}}
 /* Fixed HUD stays outside the zoomed and clipped world. All camera targets >=44px. */
 .exp-battle-scene .exp-field{touch-action:none;cursor:grab}.exp-battle-scene .exp-field:active{cursor:grabbing}
 .exp-war-camera{position:absolute;right:var(--war-right);top:14px;z-index:3;display:flex;align-items:center;gap:3px;background:#efddb9;border:1px solid #85643d;padding:2px;box-shadow:0 2px 3px #493a2933}.exp-war-camera output{min-width:36px;text-align:center;font:bold 12px system-ui}.exp-battle-scene .exp-war-camera button{min-width:44px;min-height:44px;padding:5px;font-size:16px}.exp-battle-scene .exp-war-camera button:last-child{font-size:12px}.exp-battle-scene .exp-war-camera button:disabled{opacity:.45}
 @media(max-width:740px){.exp-war-camera{top:12px}.exp-war-title{max-width:calc(100% - 220px)}.exp-war-title h1{letter-spacing:1px}.exp-war-title p{max-width:230px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}}
+/* TapTap's floating menu sits above the WebView and is separate from the system inset. */
+@media (orientation: landscape) and (max-height: 500px) {
+ .exp-battle-scene { --war-camera-right: max(160px, calc(env(safe-area-inset-right, 0px) + 112px)); }
+ .exp-war-camera { right: var(--war-camera-right); }
+ .exp-war-title { max-width: calc(100% - var(--war-left) - var(--war-camera-right) - 192px); padding-right: 12px; }
+ .exp-war-title > div { min-width: 0; }
+ .exp-war-title p { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+}
 /* Enemy intel remains separately operable below the fixed camera controls. */
 .exp-battle-scene .exp-battle-intel{top:76px;max-width:calc(100% - 32px)}.exp-battle-scene .exp-battle-intel[open]{max-height:calc(100% - 185px)}.exp-battle-scene .exp-battle-intel-body{max-height:calc(100vh - 245px)}
 
 /* Paused inspection keeps the central battlefield visible. */
 .exp-war-paused{left:auto;right:var(--war-right);top:76px;transform:none;max-width:220px;padding:5px 8px;font:11px system-ui;z-index:3}
+
+.has-formation { --form-top:96px; --form-bottom:122px; color:#fff2d0; }
+.has-formation .exp-war-title { background:linear-gradient(100deg,#102e2def 80%,#102e2d00); max-width:calc(100% - 100px); }
+.has-formation .exp-war-score { top:77px; color:#fff2d0; border-color:#a7925a; background:#183331f0; }
+.has-formation .exp-war-score>span:last-child { color:#f3dbac; }
+.has-formation .exp-war-flags { left:1%; right:2%; top:42%; }
+.has-formation .exp-battle-intel { top:12px; width:max-content; max-width:min(340px,45vw); }
+.exp-form-field { position:absolute; inset:var(--form-top) 0 var(--form-bottom); pointer-events:none; }
+.exp-form-col { position:absolute; top:calc(var(--cell-y) - 26px); left:var(--cell-x); width:var(--cell-w); text-align:center; color:#fff1cc; font:bold 13px system-ui; text-shadow:0 1px 3px #132c20,0 0 5px #182c23; }
+.has-formation .exp-form-cell { position:absolute; left:var(--cell-x); top:var(--cell-y); width:var(--cell-w); height:var(--cell-h); min-height:0; padding:0; border:1.5px solid #fff2d9ed; outline:none; border-radius:5px; background:#fff4d20b; box-shadow:inset 0 0 13px #fbe7b92b,0 1px 3px #31281350; color:#fff1cc; pointer-events:auto; touch-action:manipulation; }
+.has-formation .exp-form-cell:hover,.has-formation .exp-form-cell[aria-pressed=true] { border-color:#bffce5; background:#81e2c828; box-shadow:0 0 9px #b4ffe7,inset 0 0 13px #90f1e24f; }
+.has-formation .is-cover .exp-form-cell { opacity:0; pointer-events:none; }
+.is-cover .exp-form-col { visibility:hidden; }
+.exp-form-count { position:absolute; top:-8px; left:50%; transform:translateX(-50%); padding:1px 6px; background:#173533; border:1px solid #e4c68f; border-radius:3px; white-space:nowrap; font:700 clamp(10px,1.35vw,17px) system-ui; }
+.exp-form-unit { position:absolute; bottom:0; left:0; right:0; color:#fff1d1; font:700 10px system-ui; text-shadow:0 1px 4px #192b22,0 1px 2px #192b22; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.exp-form-command { position:absolute; z-index:2; left:var(--war-left); right:var(--war-right); bottom:max(7px,env(safe-area-inset-bottom)); background:linear-gradient(105deg,#142f2df7,#102725fa); border:1px solid #b49a69; box-shadow:0 3px 12px #251b18a0; padding:0 8px 7px; }
+.exp-form-hint { text-align:center; padding:6px 4px 4px; color:#f1dcb3; font:600 12px system-ui; }
+.exp-form-bar,.exp-form-edit,.exp-form-roster { display:flex; align-items:center; gap:6px; min-width:0; }
+.exp-form-roster { flex:1 1 0; overflow:auto; scrollbar-width:thin; min-width:40px; padding:2px 2px 4px; }
+.exp-form-edit { position:absolute; bottom:100%; right:0; padding:4px 7px; background:#183331fa; border:1px solid #b49a69; box-shadow:0 0 6px #1b221d66; }
+.exp-form-edit strong { font:700 12px system-ui; }
+.exp-form-edit input { font:700 14px system-ui; color:#ffeed2; background:#0c211f; border:1px solid #b49a69; border-radius:3px; padding:3px 4px; width:60px; min-height:36px; user-select:text; touch-action:manipulation; }
+.has-formation .exp-form-command button { min-height:44px; padding:4px 8px; outline:none; border:1px solid #a38e65; border-radius:4px; background:#244541; color:#fff0ce; font:700 13px system-ui; white-space:nowrap; flex-shrink:0; touch-action:manipulation; }
+.has-formation .exp-form-command button[aria-pressed=true] { background:#655126; border-color:#f2cc7a; box-shadow:inset 0 0 7px #f7ca8675,0 0 3px #eada96; }
+.has-formation .exp-form-command button:disabled { opacity:.55; }
+.has-formation .exp-form-command .exp-form-type { display:flex; gap:4px; align-items:center; padding:0 7px 0 3px; }
+.exp-form-type canvas { width:36px; height:39px; pointer-events:none; }
+.exp-form-type b { color:#ffe5a2; }
+.exp-form-type[data-empty=true]:not([aria-pressed=true]) canvas,.exp-form-type[data-empty=true]:not([aria-pressed=true]) b { opacity:.65; }
+.has-formation .exp-form-command .exp-form-start { background:#883526; border-color:#dfa45d; padding-inline:15px; font-size:16px; }
+@media(max-height:499px){
+ .has-formation { --form-top:67px; --form-bottom:71px; }
+ .has-formation .exp-war-title { top:4px; }
+ .has-formation .exp-war-score { top:56px; }
+ .exp-form-col { top:calc(var(--cell-y) - 20px); font-size:11px; }
+ .exp-form-unit { font-size:9px; }
+}
+@media(max-width:740px){
+ .has-formation .exp-form-command button { padding-inline:5px; font-size:12px; }
+ .has-formation .exp-form-command .exp-form-start { padding-inline:6px; font-size:13px; }
+ .exp-form-type canvas { width:28px; height:33px; }
+ .exp-form-type span { max-width:4.2em; overflow:hidden; text-overflow:ellipsis; }
+}
+
+@media (orientation: landscape) and (max-height: 500px) {
+ .has-formation .exp-battle-intel { right:var(--war-camera-right); }
+}
+@media(max-height:390px) {
+ .has-formation .exp-form-cell::after { content:''; position:absolute; inset:-2px 0; }
+}
+
+/* The map fills the scene in both phases. HUD stays clear of the portrait tray and host controls. */
+.is-scenic {
+ --war-left:max(14px,calc(env(safe-area-inset-left) + 6px));
+ --war-right:max(14px,calc(env(safe-area-inset-right) + 6px));
+ --form-top:0px;
+ --form-bottom:0px;
+ color:#ffe9bb;
+}
+.is-scenic:after { inset:4px; border:1px solid #e9c78790; box-shadow:0 0 0 1px #332c2490; }
+.is-scenic .exp-war-title {
+ top:max(8px,env(safe-area-inset-top)); left:var(--war-left);
+ background:linear-gradient(100deg,#0b2e2ff2 66%,#0b2e2fda 88%,#0b2e2f00);
+ border-bottom:1px solid #d1b57e9c; padding:5px 23px 6px 6px; max-width:54%;
+}
+.is-scenic .exp-war-title h1 { font-size:clamp(17px,2.1vw,26px); line-height:1; margin-bottom:4px; }
+.is-scenic .exp-war-title p { color:#efdbad; }
+.is-scenic .exp-war-score {
+ top:max(51px,calc(env(safe-area-inset-top) + 44px));
+ padding:3px 6px; gap:6px; background:#133535ef; border-color:#c5a672;
+ color:#fff0c6; font-size:11px;
+}
+.is-scenic .exp-war-score>span:last-child { color:#ebd09b; border-color:#ad9865; padding-left:6px; }
+.is-scenic .exp-war-flags { left:var(--war-left);right:var(--war-right); top:41%; }
+.is-scenic .exp-war-flags span {
+ padding:10px 6px; border:1px solid #e3c383; border-bottom:3px double #e3c383;
+ box-shadow:2px 4px 5px #341f1466; background:linear-gradient(105deg,#284967,#143345);
+}
+.is-scenic .exp-war-flags span:last-child { background:linear-gradient(105deg,#913b2d,#60281f); }
+.is-scenic button[data-camera],.is-scenic .exp-war-controls button,.is-scenic .exp-battle-intel>summary {
+ color:#fff0c4; border:1px solid #ab9465; outline:1px solid #ceb78561; outline-offset:-4px;
+ background:linear-gradient(135deg,#29494a,#132e2c); border-radius:3px; box-shadow:0 2px 4px #231e1390;
+}
+.is-scenic .exp-war-camera {
+ top:max(8px,env(safe-area-inset-top)); background:#103030e9; color:#f1d4a5; border-color:#9c895f;
+}
+.is-scenic .exp-battle-intel {
+ right:var(--war-right); top:max(9px,env(safe-area-inset-top)); min-width:0;
+ max-width:min(320px,48vw); border:0; background:#163333f2; color:#fff0ca; box-shadow:0 3px 10px #0d1514a0;
+}
+.is-scenic .exp-battle-intel>summary { font-size:11px; padding:0 10px; line-height:42px; white-space:nowrap; }
+.is-scenic .exp-battle-intel>summary .exp-intel-total { display:inline; margin:0; font:inherit; color:inherit; }
+.is-scenic .exp-battle-intel-body { background:#f2e1b9; color:#413322; }
+.is-scenic .exp-war-command {
+ left:0;right:0; bottom:0;
+ padding:5px var(--war-right) max(8px,env(safe-area-inset-bottom)) var(--war-left);
+ background:linear-gradient(90deg,#112f30fc,#123632ea); border-top:1px solid #d1b279;
+}
+.is-scenic.is-combat .exp-war-instruction,.is-scenic .exp-war-skill small,.is-scenic .exp-war-loss small { display:none; }
+.is-scenic .exp-war-controls { gap:7px; }
+.is-scenic .exp-war-controls .exp-war-retreat { background:#723322; color:#ffe9b9; }
+.is-scenic .exp-war-skill button { min-width:clamp(52px,12vw,104px); }
+.is-scenic .exp-war-loss { color:#ddc78f; border-color:#9c8154; }
+.is-scenic .exp-war-loss strong { font-size:16px; color:#fff0c2; }
+.is-scenic .exp-form-command {
+ left:0;right:0;bottom:0;
+ background:linear-gradient(125deg,#112f30,#1b4342); border-inline:0; border-bottom:0;
+ padding:4px var(--war-right) max(8px,env(safe-area-inset-bottom)) var(--war-left);
+}
+.is-scenic .exp-form-hint {
+ position:absolute; bottom:100%; left:50%; transform:translateX(-50%);
+ padding:3px 11px; border:1px solid #c2a574; border-bottom:0;
+ border-radius:4px 4px 0 0; white-space:nowrap; background:#173635f2;
+ font-size:11px; pointer-events:none;
+}
+.is-scenic:has(.exp-form-edit) .exp-form-hint { display:none; }
+.is-scenic .exp-form-roster { padding:2px 1px 3px; }
+.is-scenic .exp-form-command .exp-form-type { touch-action:none; }
+.is-scenic .exp-form-type canvas { width:clamp(30px,5vw,52px); height:clamp(37px,5vh,54px); }
+.is-scenic .exp-form-type b { border-left:1px solid #a7925f70; padding-left:4px; }
+.is-scenic .exp-form-command button { border:1px solid #aa9569; outline:1px solid #cab97b50; outline-offset:-3px; box-shadow:0 2px 4px #0b1c1bc0; }
+.is-scenic .exp-form-command .exp-form-start {
+ background:linear-gradient(135deg,#b55c37,#842d20); border-color:#f1bd6a;
+ outline-color:#e7bb77; font-size:clamp(14px,2vw,23px); padding-inline:clamp(8px,1.8vw,28px);
+}
+.is-scenic .exp-form-edit {
+ right:var(--war-right); padding:4px 6px;
+ flex-wrap:wrap; gap:4px; max-width:calc(100% - var(--war-left) - var(--war-right));
+ border-radius:5px 5px 0 0; box-shadow:0 -2px 8px #22241bbb;
+}
+.is-scenic .exp-form-edit-actions { display:flex; align-items:center; gap:4px; min-width:0; }
+.is-scenic .exp-form-edit-actions button { padding-inline:7px; }
+.is-scenic .exp-form-edit-actions input { width:48px; min-height:44px; box-sizing:border-box; text-align:center; padding:2px; }
+.is-scenic .exp-form-edit-actions input::-webkit-inner-spin-button { -webkit-appearance:none; }
+.is-scenic .exp-form-col {
+ left:calc(var(--cell-x) + var(--cell-w) / 2); width:auto; transform:translateX(-50%);
+ top:calc(var(--cell-y) - 21px); padding:0 7px; font-size:11px; line-height:16px;
+ border:1px solid #b99f65; border-radius:3px; background:#193533e8; color:#fff1c7;
+}
+.is-scenic .exp-form-cell { border:1.5px solid #fff5dbed; background:#fef2cd09; touch-action:none; }
+.is-scenic .exp-form-cell[data-occupied=true] { cursor:grab; background:#fff0c312; }
+.is-scenic .exp-form-cell.is-drag-origin { opacity:.6; }
+.is-scenic .exp-form-cell:hover,.is-scenic .exp-form-cell[aria-pressed=true],.is-scenic .exp-form-cell.is-drop-target {
+ border-color:#ffe5a0; box-shadow:0 0 6px #ffe6a6,inset 0 0 14px #facb6760; background:#ffd97527;
+}
+.is-scenic .exp-form-cell.is-drop-target { border-color:#e1fff2; background:#80d5b74e; }
+.is-scenic .exp-form-cell:focus-visible { outline:2px solid #ffeaaa; outline-offset:1px; }
+.is-scenic .exp-form-count {
+ top:-7px; padding:1px 6px; color:#fff0cd; background:#163b44;
+ border:1px solid #e5c88d; box-shadow:0 2px 4px #33280f90; font-size:clamp(10px,1.52vw,16px);
+ pointer-events:none;
+}
+.is-scenic .exp-form-unit { font-size:clamp(9px,1.25vw,13px); pointer-events:none; }
+.exp-form-drag {
+ position:fixed; z-index:8; transform:translate(-50%,-112%); pointer-events:none;
+ color:#fff1c2; background:#214440f5; border:1px solid #f4d087;
+ padding:5px 9px; border-radius:4px; box-shadow:0 4px 12px #111d18; font:700 12px system-ui; white-space:nowrap;
+}
+@media (orientation:landscape) and (max-height:500px) {
+ .is-scenic .exp-war-camera,.is-scenic .exp-battle-intel { right:var(--war-camera-right); }
+ .is-scenic .exp-war-title { max-width:44%; }
+}
+@media(max-width:650px){
+ .is-scenic .exp-form-bar,.is-scenic .exp-form-roster { gap:3px; }
+ .is-scenic .exp-form-command button { padding-inline:4px; }
+ .is-scenic .exp-form-type canvas { width:27px; }
+ .is-scenic .exp-form-edit-actions button{min-width:34px}
+ .is-scenic .exp-form-edit strong{display:none}
+}
+@media (orientation:portrait) and (max-width:560px){
+ .is-scenic .exp-war-camera { top:80px; }
+ .is-scenic .exp-form-edit-actions { flex-wrap:wrap; }
+ .is-scenic .exp-battle-intel { max-width:40vw; }
+ .is-scenic .exp-form-cell::after { inset:0; }
+}
+
+.is-scenic.is-deploy .exp-war-score { top:max(19px,calc(env(safe-area-inset-top) + 11px)); left:clamp(179px,26.7vw,345px); }
+.is-scenic.is-deploy .exp-war-title { max-width:calc(clamp(179px,26.7vw,345px) - var(--war-left) + 12px); }
+.is-scenic.is-deploy .exp-war-title div { min-width:0; }
+.is-scenic.is-deploy .exp-war-title p { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.is-scenic .exp-form-col { z-index:1; }
+@media (orientation:portrait) and (max-width:560px){
+ .is-scenic.is-deploy .exp-war-title { max-width:52%; }
+ .is-scenic.is-deploy .exp-war-score { top:max(51px,calc(env(safe-area-inset-top) + 44px)); left:var(--war-left); }
+}
+.is-scenic .exp-form-command button,.is-scenic .exp-war-command button { min-width:44px; }
+@media (orientation:landscape) and (max-width:650px){
+ .is-scenic .exp-battle-intel>summary .exp-intel-total { display:none; }
+ .is-scenic .exp-form-edit { max-width:calc(57% - var(--war-right)); }
+ .is-scenic .exp-form-edit-actions { flex-wrap:wrap; }
+}
+
+.is-wide-field .exp-war-controls .exp-war-map {
+ display:block; position:relative; flex:0 1 clamp(82px,22vw,228px);
+ min-width:64px; height:46px; margin-inline:auto; padding:1px;
+ overflow:hidden; border-color:#a99161; outline:none; background:#142f30;
+ touch-action:manipulation;
+}
+.exp-war-map canvas { display:block; width:100%; height:100%; pointer-events:none; }
+.is-wide-field .exp-war-map:focus-visible { outline:2px solid #ffde94; outline-offset:2px; }
+@media(max-width:650px){
+ .is-wide-field .exp-war-controls { gap:4px; }
+ .is-wide-field .exp-war-loss { white-space:nowrap; }
+}
+@media(orientation:portrait) and (max-width:560px){
+ .is-wide-field .exp-war-controls { flex-wrap:wrap; }
+ .is-wide-field .exp-war-controls .exp-war-map { order:-1; flex:1 0 100%; }
+}

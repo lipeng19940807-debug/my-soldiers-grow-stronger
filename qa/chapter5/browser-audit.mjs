@@ -1,0 +1,30 @@
+// QA only: modules below never mount the application or its persistence layer.
+import {FieldBattle,fieldAbility} from '/src/field-battle.js';
+import {drawField} from '/src/expedition-battle-art.js';
+import {unitPortrait} from '/src/expedition-assets.js';
+import {armyMarkup} from '/src/expedition-army-ui.js';
+import {mountTree} from '/src/tree-ui.js';
+import {TREE_NODES} from '/src/tree-data.js';
+import {UNITS} from '/src/game.js';
+const stage=document.querySelector('#stage'),notice=document.querySelector('#notice'),metrics=document.querySelector('#metrics');
+let natural,working,dispose=null,raf=0,runToken=0,view='portraits',selected=30;
+const clone=x=>structuredClone(x);
+const checkpoint='/qa/chapter5/natural-tech-7319/state-ready-repeat3.json';
+function stop(){runToken++;cancelAnimationFrame(raf);raf=0;if(dispose){dispose();dispose=null;}}
+function fixture(){const p=clone(natural),nodes=TREE_NODES.filter(n=>n.chapter<5);p.tree.learned=nodes.filter(n=>'TX'.includes(n.lane)).map(n=>n.id);p.tree.recruited=nodes.filter(n=>n.lane==='U').map(n=>n.id);p.tree.blueprints=nodes.filter(n=>n.lane==='B').map(n=>n.id);p.tree.buildings=Object.fromEntries(nodes.filter(n=>n.lane==='B').map((n,i)=>[n.id,i]));return p;}
+function tree(full=false){working=full?fixture():clone(natural);notice.textContent=full?'合成fixture：100节点/20建筑满槽，直接在内存构造，仅测试布局；不是自然解锁成果。点“更多→查看营地建筑”。':'真实自然checkpoint：61/100节点，20个第五章节点已付费；本页操作只改临时内存，刷新丢弃。';stage.innerHTML='';dispose=mountTree(stage,{getProfile:()=>working,commit:p=>{working=clone(p);return {ok:true}},onExit:()=>show('portraits'),onDeploy:()=>show('army'),state:{chapter:4,selected:'B20',routeOnly:false}});}
+function army(){stage.innerHTML='<div class="exp-game">'+armyMarkup(natural,selected,true,1)+'</div>';notice.textContent='真实自然科技checkpoint：372兵、2598金；画像/选兵为正式组件。训练/升级按钮在QA页禁用，不动任何存档。';stage.querySelectorAll('button[data-exp]').forEach(b=>{if(b.dataset.exp==='select-unit')b.onclick=()=>{selected=Number(b.dataset.type);army()};else if(b.dataset.exp==='growth')b.onclick=()=>show('tree');else b.disabled=true});for(const c of stage.querySelectorAll('[data-army-portrait]'))unitPortrait(c,Number(c.dataset.armyPortrait));}
+function portraits(){notice.textContent='四新兵正式画像及正式能力说明。仅展示；不代表此自然档已训练全部四种。';stage.innerHTML='<div class="qa-portraits">'+[30,31,32,33].map(t=>`<article><canvas data-type="${t}"></canvas><h2>${UNITS[t].name}</h2><p>${fieldAbility(t)}</p></article>`).join('')+'</div>';stage.querySelectorAll('canvas').forEach(c=>unitPortrait(c,Number(c.dataset.type)));}
+const stats=a=>{const x=[...a].sort((a,b)=>a-b),q=p=>x[Math.min(x.length-1,Math.floor((x.length-1)*p))]||0;return {p50:+q(.5).toFixed(2),p95:+q(.95).toFixed(2),max:+(x.at(-1)||0).toFixed(2)}};
+function battle(stress){const token=runToken,profile=fixture();const counts=stress?[150,150,100,100]:[12,12,12,12],rows=counts.map((count,i)=>({type:30+i,count,level:10,skill:2}));const b=new FieldBattle({width:2400,height:1350,player:rows,enemy:rows,playerCap:500,enemyCap:500,profile,terrain:'plain',seed:7319});for(const y of [450,675,900])b.deployCover(825,y);b.start();
+ notice.textContent=stress?'合成压力fixture：双方各500，总1000在场，四新兵+100节点效果；先固定预热720步，再600个rAF采样自动停止。不是自然军队/真机FPS。':'合成可视fixture：双方各48四新兵；正式FieldBattle/drawField，预热720步，再900帧观察投弹/焰符落点预警，自动停止。';
+ stage.innerHTML='<canvas class="qa-field" aria-label="正式战场渲染"></canvas><div class="qa-inline">预热后出现范围预警；可暂停逐帧观察 <button id="pause-battle">暂停</button><button id="step-battle">单步1/60秒</button></div>';const canvas=stage.querySelector('canvas');let paused=false,frame=0,last=0,warm=0;const intervals=[],costs=[],peak={alive:0,pending:0,effects:0,burns:0},limit=stress?600:900;
+ const sample=()=>{peak.alive=Math.max(peak.alive,b.units.filter(u=>u.hp>0).length);peak.pending=Math.max(peak.pending,b.chapter5Pending?.length||0);peak.effects=Math.max(peak.effects,b.effects.length);peak.burns=Math.max(peak.burns,b.chapter5Burns?.size||0)};
+ stage.querySelector('#pause-battle').onclick=e=>{paused=!paused;last=0;e.target.textContent=paused?'继续':'暂停'};stage.querySelector('#step-battle').onclick=()=>{if(!paused)return;b.advance(1/60);sample();drawField(canvas,b)};
+ const report=(done=false)=>{const r={status:done?'采样完成，自动停止':paused?'手动暂停':'采样中',syntheticFixture:true,frames:frame,targetFrames:limit,warmupSteps:warm,simulationSeconds:+b.time.toFixed(2),result:b.result||'ongoing',frameIntervalMs:stats(intervals),stepAndDrawMs:stats(costs),peaks:peak,viewport:{width:canvas.clientWidth,height:canvas.clientHeight,dpr:devicePixelRatio},note:'rAF间隔受浏览器调度影响；固定1/60模拟步。预热/隐藏页/手动暂停不计，不是手机FPS保证。'};metrics.textContent=JSON.stringify(r,null,2)};
+ function loop(now){if(token!==runToken)return;if(document.hidden){last=0;raf=requestAnimationFrame(loop);return}if(warm<720){for(let i=0;i<60&&warm<720;i++,warm++){b.advance(1/60);sample()}drawField(canvas,b);metrics.textContent=`预热 ${warm}/720 步（不计入性能样本）`;last=0;raf=requestAnimationFrame(loop);return}if(paused){last=0;raf=requestAnimationFrame(loop);return}if(last)intervals.push(now-last);last=now;const start=performance.now();b.advance(1/60);drawField(canvas,b);costs.push(performance.now()-start);sample();frame++;if(frame%30===0)report();if(frame>=limit){report(true);return}raf=requestAnimationFrame(loop)}raf=requestAnimationFrame(loop);
+}
+function show(next){stop();view=next;metrics.textContent='本地纯内存验收。未发起任何云操作。';if(next==='tree')tree();else if(next==='slots')tree(true);else if(next==='army')army();else if(next==='battle'||next==='stress')battle(next==='stress');else portraits();}
+document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>show(b.dataset.view));document.querySelector('#stop').onclick=()=>{stop();metrics.textContent+='\n已手动停止，不作为完成采样。'};
+window.addEventListener('error',e=>{metrics.textContent+='\nERROR: '+e.message});window.addEventListener('unhandledrejection',e=>{metrics.textContent+='\nERROR: '+String(e.reason)});
+try{const response=await fetch(checkpoint);if(!response.ok)throw Error('checkpoint HTTP '+response.status);natural=(await response.json()).profile;show(view)}catch(e){notice.textContent='加载失败：'+e.message}

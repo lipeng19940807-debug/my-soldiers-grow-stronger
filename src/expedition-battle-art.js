@@ -1,12 +1,16 @@
+import {formationCells} from './field-formation.js';
+import {livingSquads} from './field-squads.js';
+import {drawPreviewSquad,drawCombatSquads,drawSquadStrength} from './expedition-squad-art.js';
+import {UNITS} from './game.js';
 import {TERRAIN_FRAMES} from './field-terrain-frames.js';
-import {fieldGeometry} from './field-geometry.js';
+import {coverDeploymentArea,fieldGeometry,reinforcementArea,riverEdge,WIDE_FIELD_ZOOM} from './field-geometry.js';
 import {cameraProjection,createFieldCamera} from './field-camera.js';
 import {drawDamageNumbers} from './field-damage.js';
 import {drawTacticalCues,drawTacticalHud} from './field-tactics-art.js';
 import {drawAttack} from './field-attack-visuals.js';
 import {treeHas} from './tree-progression.js';
-import {TREE_ART_FRAMES} from './tree-art-frames.js';
-import {asset} from './expedition-assets.js';
+import {treeUnitArt} from './tree-art-frames.js';
+import {asset,battlefieldLandscape,SQUAD_ATLAS,SQUAD_FRAMES} from './expedition-assets.js';
 const INK='#493a29',BLUE='#365f7b',RED='#993f2d';
 const backgrounds=new Map(),sprites=new Map();
 function line(c,pts,color=INK,width=2){c.beginPath();pts.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));c.strokeStyle=color;c.lineWidth=width;c.lineCap='round';c.lineJoin='round';c.stroke()}
@@ -20,29 +24,119 @@ function background(battle,ground){const {width:W,height:H,cx,cy,forestY}=fieldG
  if(atlas){const stamp=(name,x,y,width)=>{const f=TERRAIN_FRAMES[name],height=width*f.h/f.w;c.drawImage(atlas,f.x,f.y,f.w,f.h,x-width/2,y-height*.8,width,height)};c.globalAlpha=.55;for(let i=0;i<85;i++){const x=40+rand()*(W-80),y=i%2?35+rand()*75:H-25-rand()*65;stamp(i%7===0?'boulder':i%3===0?'bush':'grass',x,y,35+rand()*38)}for(let i=0;i<18;i++){const x=50+rand()*(W-100);if(terrain==='bridge'&&Math.abs(x-cx)<75)continue;stamp(i%2?'broadTree':'pineCluster',x,50+rand()*80,80+rand()*35)}c.globalAlpha=1}
  backgrounds.set(key,canvas);return canvas}
 /** Cached tiny ink sprites: two teams × three roles × two animation poses. */
-function troop(side,kind,pose,type){const art=type<3?asset('expedition/atlas.png'):type>=14?asset('tree/troops.png'):null;const key=`${side}-${kind}-${pose}-${type}-${art?'art':'ink'}`;if(sprites.has(key))return sprites.get(key);const a=document.createElement('canvas');a.width=40;a.height=48;const c=a.getContext('2d'),color=side?RED:BLUE;if(art){const f=type<3?{x:type*art.naturalWidth/3,y:0,w:art.naturalWidth/3,h:art.naturalHeight/2}:TREE_ART_FRAMES.U.frames[type-14],scale=Math.min(39/f.w,44/f.h);c.drawImage(art,f.x,f.y,f.w,f.h,(40-f.w*scale)/2,(46-f.h*scale)/2+pose,f.w*scale,f.h*scale);if(side){c.globalCompositeOperation='source-atop';c.fillStyle='#b6432850';c.fillRect(0,0,40,48);c.globalCompositeOperation='source-over'}c.fillStyle=color;c.fillRect(16,44,8,2);sprites.set(key,a);return a}c.translate(20,24);ellipse(c,1,10,10,4,'#59442e35');line(c,[[-3,3],[-4-pose,11]],'#3c342c',3);line(c,[[3,3],[5+pose,10]],'#3c342c',3);ellipse(c,0,0,7,9,color,INK);ellipse(c,-1,-6,5,5,'#d9bd8a',INK);ellipse(c,0,-9,6,3,side?'#913e2e':'#456980',INK);line(c,[[-4,-9],[4,-9]],'#d1c190',1);line(c,[[-5,0],[6,0]],'#cbb885',1.4);if(kind==='shield'){ellipse(c,5,3,6,8,color,INK);line(c,[[5,-3],[5,9]],'#d6bc80',1.5);ellipse(c,5,3,1.4,1.4,'#ead9aa');line(c,[[-8,-17],[-8,10]],INK,2);line(c,[[-11,-12],[-8,-19],[-5,-12]],'#d2d3bb',2)}else if(kind==='ranged'){c.strokeStyle='#5e432c';c.lineWidth=2;c.beginPath();c.arc(4,0,11,-1.1,1.1);c.stroke();line(c,[[9,-10],[9,10]],'#dfca95',1);line(c,[[1,0],[13,0]],'#433521',1.5)}else{line(c,[[8,-17],[8,10]],'#5d4932',2);line(c,[[5,-14],[8,-20],[11,-14]],'#d5d1ad',2);line(c,[[2,-2],[8,2]],color,3)}sprites.set(key,a);return a}
+function troop(side,kind,pose,type){const sheet=type<3&&asset(SQUAD_ATLAS);
+ if(sheet){
+  const index=side*3+type,key='squad-'+index;
+  if(!sprites.has(key)){
+   const [x,y,w,h]=SQUAD_FRAMES[index],tile=document.createElement('canvas');
+   tile.width=w;tile.height=h;tile.getContext('2d').drawImage(sheet,x,y,w,h,0,0,w,h);
+   sprites.set(key,tile);
+  }
+  return sprites.get(key);
+ }
+ const info=treeUnitArt(type),art=type<3?asset('expedition/atlas.png'):info?asset('tree/'+info.file+'.png'):null;
+ const key=`${side}-${kind}-${pose}-${type}-${art?'art':'ink'}`;if(sprites.has(key))return sprites.get(key);const a=document.createElement('canvas');a.width=40;a.height=48;const c=a.getContext('2d'),color=side?RED:BLUE;if(art){const f=type<3?{x:type*art.naturalWidth/3,y:0,w:art.naturalWidth/3,h:art.naturalHeight/2}:info.frame,scale=Math.min(39/f.w,44/f.h);c.drawImage(art,f.x,f.y,f.w,f.h,(40-f.w*scale)/2,(46-f.h*scale)/2+pose,f.w*scale,f.h*scale);if(side){c.globalCompositeOperation='source-atop';c.fillStyle='#b6432850';c.fillRect(0,0,40,48);c.globalCompositeOperation='source-over'}c.fillStyle=color;c.fillRect(16,44,8,2);sprites.set(key,a);return a}c.translate(20,24);ellipse(c,1,10,10,4,'#59442e35');line(c,[[-3,3],[-4-pose,11]],'#3c342c',3);line(c,[[3,3],[5+pose,10]],'#3c342c',3);ellipse(c,0,0,7,9,color,INK);ellipse(c,-1,-6,5,5,'#d9bd8a',INK);ellipse(c,0,-9,6,3,side?'#913e2e':'#456980',INK);line(c,[[-4,-9],[4,-9]],'#d1c190',1);line(c,[[-5,0],[6,0]],'#cbb885',1.4);if(kind==='shield'){ellipse(c,5,3,6,8,color,INK);line(c,[[5,-3],[5,9]],'#d6bc80',1.5);ellipse(c,5,3,1.4,1.4,'#ead9aa');line(c,[[-8,-17],[-8,10]],INK,2);line(c,[[-11,-12],[-8,-19],[-5,-12]],'#d2d3bb',2)}else if(kind==='ranged'){c.strokeStyle='#5e432c';c.lineWidth=2;c.beginPath();c.arc(4,0,11,-1.1,1.1);c.stroke();line(c,[[9,-10],[9,10]],'#dfca95',1);line(c,[[1,0],[13,0]],'#433521',1.5)}else{line(c,[[8,-17],[8,10]],'#5d4932',2);line(c,[[5,-14],[8,-20],[11,-14]],'#d5d1ad',2);line(c,[[2,-2],[8,2]],color,3)}sprites.set(key,a);return a}
 function cover(c,cv){c.save();c.translate(cv.x,cv.y);c.globalAlpha=cv.hp>0?1:.3;if(cv.material==='stone'){for(let y=-40;y<=40;y+=16){c.fillStyle='#77766a';c.fillRect(-15,y,30,13);c.strokeStyle='#49493f';c.lineWidth=2;c.strokeRect(-15,y,30,13);c.fillStyle='#a5a18b';c.fillRect(-12,y+2,24,3)}}else{line(c,[[-6,-45],[-6,45]],'#8f653c',12);line(c,[[5,-45],[5,45]],'#cfaa65',6);for(let y=-40;y<=40;y+=16){line(c,[[-14,y+7],[13,y-7]],INK,5);line(c,[[-14,y+6],[13,y-8]],'#c6a269',3)}}if(cv.hp<cv.maxHp&&cv.hp>0){c.fillStyle='#6b5036';c.fillRect(-17,54,34,4);c.fillStyle='#b4ac62';c.fillRect(-17,54,34*cv.hp/cv.maxHp,4)}c.restore()}
-export function fieldProjection(w,h,field={}){const {width:W,height:H}=fieldGeometry(field);const top=h<500?92:116,bottom=h<500?100:112,ox=w<740?46:54,oy=top;return {fieldWidth:W,fieldHeight:H,scale:(w-ox*2)/W,scaleX:(w-ox*2)/W,scaleY:Math.max(100,h-top-bottom)/H,ox,oy}}
-export function drawField(canvas,battle,camera=createFieldCamera(battle)){
+export function fieldProjection(w,h,field={},deploy=false){
+ const {width:W,height:H}=fieldGeometry(field);
+ if(field.scenicField)return {fieldWidth:W,fieldHeight:H,scale:w/W,scaleX:w/W,scaleY:h/H,ox:0,oy:0};
+ const compact=h<=499;
+ const top=deploy?(compact?67:96):(compact?92:116);
+ const bottom=deploy?(compact?71:122):(compact?100:112);
+ const ox=deploy?0:w<740?46:54;
+ return {fieldWidth:W,fieldHeight:H,scale:(w-ox*2)/W,scaleX:(w-ox*2)/W,scaleY:Math.max(100,h-top-bottom)/H,ox,oy:top};
+}
+const unitKind=type=>/防御|护阵/.test(UNITS[type].role)?'shield':UNITS[type].range>=150?'ranged':'melee';
+function drawFormationPreview(c,battle,state,p){
+ const cells=formationCells(battle.width,battle.height,battle.wideField);
+ if(!state.cover)state.slots.forEach((group,i)=>{
+  if(group)drawPreviewSquad(c,{...group,kind:unitKind(group.type)},cells[i],p,troop,0);
+ });
+ for(const group of livingSquads(battle).filter(g=>g.side===1)){
+  const slot=cells[group.slot];
+  if(!slot)continue;
+  // Mirror the starting cells rather than previewing reserve troops on the field.
+  const cell={...slot,x:battle.width-slot.x-slot.width};
+  drawPreviewSquad(c,{...group,kind:group.parts[0].members[0].kind},cell,p,troop,1);
+ }
+}
+function deploymentZone(c,battle){
+ const {left,right,top,bottom}=coverDeploymentArea(battle);
+ c.fillStyle='#447b9f38';c.fillRect(left,top,right-left,bottom-top);
+ c.strokeStyle='#e3f7ff';c.lineWidth=3;c.setLineDash([12,9]);
+ c.strokeRect(left,top,right-left,bottom-top);c.setLineDash([]);
+}
+function drawFallbackWideField(c,battle,ground){
+ const {width,height,forestY,bridge}=fieldGeometry(battle);
+ if(ground)c.drawImage(ground,0,0,width,height);
+ else{c.fillStyle='#c8ad76';c.fillRect(0,0,width,height)}
+ if(battle.terrain==='forest'){
+  c.fillStyle='#547d4e66';c.fillRect(0,0,width,forestY);
+ }
+ if(battle.terrain==='bridge'){
+  c.fillStyle='#346d74';c.beginPath();
+  c.moveTo(riverEdge(bridge,-1,0),0);
+  c.lineTo(riverEdge(bridge,1,0),0);
+  c.lineTo(riverEdge(bridge,1,height),height);
+  c.lineTo(riverEdge(bridge,-1,height),height);
+  c.closePath();c.fill();
+  for(const {top,bottom} of bridge.crossings){
+   c.fillStyle='#a98d61';c.fillRect(riverEdge(bridge,-1,bottom)-18,top,bridge.right-bridge.left+36,bottom-top);
+  }
+ }
+}
+export function drawField(canvas,battle,camera=createFieldCamera(battle,battle.wideField?WIDE_FIELD_ZOOM:1),formation=null){
  const w=canvas.clientWidth,h=canvas.clientHeight,dpr=Math.min(globalThis.devicePixelRatio||1,2);if(!w||!h)return{scale:1,ox:0,oy:0};if(canvas.width!==Math.round(w*dpr)||canvas.height!==Math.round(h*dpr)){canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr)}
- const c=canvas.getContext('2d'),ground=asset('expedition/battle-ground.png');c.setTransform(dpr,0,0,dpr,0,0);if(ground)c.drawImage(ground,0,0,w,h);else{c.fillStyle='#dec394';c.fillRect(0,0,w,h)}
- // One continuous battlefield; logical coordinates stay uniform for accurate input.
- const {width:W,height:H}=fieldGeometry(battle),base=fieldProjection(w,h,battle),{scale,scaleX,scaleY,ox,oy}=cameraProjection(base,camera);
+ const c=canvas.getContext('2d');
+ const landscape=battlefieldLandscape(battle);
+ const ground=landscape||battle.wideField?null:asset('expedition/battle-ground.png');
+ c.setTransform(dpr,0,0,dpr,0,0);c.fillStyle='#dec394';c.fillRect(0,0,w,h);
+ const {width:W,height:H}=fieldGeometry(battle);
+ const base=fieldProjection(w,h,battle,Boolean(formation)),p=cameraProjection(base,camera);
+ const {scale,scaleX,scaleY,ox,oy}=p;
+ if(!battle.scenicField&&ground)c.drawImage(ground,0,0,w,h);
  c.save();c.beginPath();c.rect(base.ox,base.oy,W*base.scaleX,H*base.scaleY);c.clip();
- c.translate(ox,oy);c.scale(scaleX,scaleY);c.drawImage(background(battle,ground),0,0);
- if(battle.phase==='deploy'){c.fillStyle='#436b8624';c.fillRect(100,60,W*.36875-100,H-120);c.strokeStyle='#406f93';c.lineWidth=3;c.setLineDash([12,9]);c.strokeRect(240,80,W*.36875-240,H-160);c.setLineDash([]);c.fillStyle='#a14c2920';c.fillRect(W-500,60,400,H-120);c.strokeStyle='#ab6449';c.setLineDash([12,9]);c.strokeRect(W-500,60,400,H-120);c.setLineDash([])}
- if(treeHas(battle.profile,'B02')){c.strokeStyle='#a24536';c.lineWidth=3;c.setLineDash([8,7]);c.strokeRect(W-500,60,400,H-120);c.setLineDash([]);c.fillStyle='#743b30';c.font='bold 26px serif';c.fillText('敌方增援入口',W-460,44)}
+ c.translate(ox,oy);c.scale(scaleX,scaleY);
+ if(battle.wideField&&!landscape)drawFallbackWideField(c,battle,ground);
+ else c.drawImage(landscape||background(battle,ground),0,0,W,H);
+ if(battle.phase==='deploy'&&(!formation||formation.cover))deploymentZone(c,battle);
+ const reveal=treeHas(battle.profile,'B02');
+ if(reveal){
+  const {left,top,right,bottom}=reinforcementArea(battle,1)??{left:W-500,right:W-100,top:60,bottom:H-60};
+  c.strokeStyle='#a24536';c.lineWidth=4;c.setLineDash([12,9]);
+  c.strokeRect(left-25,top-25,right-left+50,bottom-top+50);c.setLineDash([]);
+  c.font='bold 30px serif';c.fillStyle='#743b30';
+  c.fillText('敌方增援入口',left-30,top-40);
+ }
  for(const cv of battle.covers)cover(c,cv);
- // Project units once in screen space instead of 1000 save/translate/scale/restore stacks.
+ if(formation){
+  c.setTransform(dpr,0,0,dpr,0,0);
+  drawFormationPreview(c,battle,formation,{scaleX,scaleY,ox,oy});
+  if(reveal&&battle.wideField){
+   c.font='700 11px system-ui';c.fillStyle='#642f26e8';c.fillRect(w-114,h*.20,102,20);
+   c.fillStyle='#fff0cc';c.fillText('敌方增援入口 →',w-107,h*.20+14);
+  }
+  c.restore();
+  return{scale,scaleX,scaleY,ox,oy};
+ }
  c.setTransform(dpr,0,0,dpr,0,0);
- const sw=battle.units.length>250?18:battle.units.length>100?30:42,drawW=Math.max(battle.units.length>250?6:10,sw*scaleX),drawH=drawW*1.2;
- for(const u of battle.units){if(u.hp<=0)continue;const pose=u.walking?(Math.floor(battle.time*6+u.id)%2):0,x=ox+u.x*scaleX,y=oy+u.y*scaleY;const attackAge=battle.time-(u.lastAttack??-99),recoil=attackAge>=0&&attackAge<.16?Math.sin(attackAge/.16*Math.PI)*2:0,dir=u.attackTarget?Math.sign(u.attackTarget.x-u.x):1;if(x<base.ox-drawW||x>base.ox+W*base.scaleX+drawW||y<base.oy-drawH||y>base.oy+H*base.scaleY+drawH)continue;c.drawImage(troop(u.side,u.kind,pose,u.type),Math.round(x-drawW/2-dir*recoil),Math.round(y-drawH*.6),drawW,drawH);if(u.flash>0)ellipse(c,x,y,8*scaleX,8*scaleY,'#fff2bfa0');if(u.boost>0){c.strokeStyle='#b48b36';c.lineWidth=1;c.beginPath();c.arc(x,y,11*scaleX,0,Math.PI*2);c.stroke()}if(u.hp<u.maxHp*.5){c.fillStyle='#74422c';c.fillRect(x-7*scaleX,y+14*scaleY,14*scaleX,2);c.fillStyle='#c97943';c.fillRect(x-7*scaleX,y+14*scaleY,14*scaleX*Math.max(0,u.hp/u.maxHp),2)}}
- drawTacticalCues(c,battle,{scaleX,scaleY,ox,oy});
+ let markers=[];
+ if(battle.scenicField){
+  markers=drawCombatSquads(c,battle,p,base,camera.zoom,troop);
+ }else{
+  const sw=battle.units.length>250?18:battle.units.length>100?30:42,drawW=Math.max(battle.units.length>250?6:10,sw*scaleX),drawH=drawW*1.2;
+  for(const u of battle.units){if(u.hp<=0)continue;const pose=u.walking?(Math.floor(battle.time*6+u.id)%2):0,x=ox+u.x*scaleX,y=oy+u.y*scaleY;const attackAge=battle.time-(u.lastAttack??-99),recoil=attackAge>=0&&attackAge<.16?Math.sin(attackAge/.16*Math.PI)*2:0,dir=u.attackTarget?Math.sign(u.attackTarget.x-u.x):1;if(x<base.ox-drawW||x>base.ox+W*base.scaleX+drawW||y<base.oy-drawH||y>base.oy+H*base.scaleY+drawH)continue;c.drawImage(troop(u.side,u.kind,pose,u.type),Math.round(x-drawW/2-dir*recoil),Math.round(y-drawH*.6),drawW,drawH);if(u.flash>0)ellipse(c,x,y,8*scaleX,8*scaleY,'#fff2bfa0');if(u.boost>0){c.strokeStyle='#b48b36';c.lineWidth=1;c.beginPath();c.arc(x,y,11*scaleX,0,Math.PI*2);c.stroke()}if(u.hp<u.maxHp*.5){c.fillStyle='#74422c';c.fillRect(x-7*scaleX,y+14*scaleY,14*scaleX,2);c.fillStyle='#c97943';c.fillRect(x-7*scaleX,y+14*scaleY,14*scaleX*Math.max(0,u.hp/u.maxHp),2)}}
+  drawTacticalCues(c,battle,{scaleX,scaleY,ox,oy});
+ }
  for(const e of battle.effects)if(e.kind==='attack')drawAttack(c,e,{scaleX,scaleY,ox,oy,zoom:camera.zoom});
  c.setTransform(dpr*scaleX,0,0,dpr*scaleY,dpr*ox,dpr*oy);
  for(const e of battle.effects){if(e.kind==='shot')line(c,[[e.x,e.y],[e.tx,e.ty]],e.side?'#a54c3980':'#3e657b80',2);else if(e.kind==='hit'){line(c,[[(e.tx??e.x)-6,(e.ty??e.y)-6],[(e.tx??e.x)+6,(e.ty??e.y)+6]],'#edc06e',3)}else if(e.kind==='heal'){c.fillStyle='#69874e';c.fillRect(e.x-2,e.y-10,4,20);c.fillRect(e.x-10,e.y-2,20,4)}}
  if(battle.rally){const {x,y}=battle.rally;c.strokeStyle=BLUE;c.lineWidth=3;c.setLineDash([6,6]);c.beginPath();c.ellipse(x,y,32,20,0,0,Math.PI*2);c.stroke();c.setLineDash([]);line(c,[[x,y],[x,y-70]],INK,3);c.fillStyle=BLUE;c.beginPath();c.moveTo(x,y-70);c.lineTo(x+40,y-60);c.lineTo(x,y-45);c.fill()}
- c.setTransform(dpr,0,0,dpr,0,0);drawDamageNumbers(c,battle.damageNumbers||[],{scaleX,scaleY,ox,oy},base,camera.zoom);c.restore();
- drawTacticalHud(c,battle,{...base,width:W*base.scaleX});
+ c.setTransform(dpr,0,0,dpr,0,0);
+ const numbers=battle.damageNumbers||[];
+ drawDamageNumbers(c,battle.scenicField&&battle.units.length>200?numbers.slice(-12):numbers,p,base,camera.zoom);
+ if(battle.scenicField)drawSquadStrength(c,markers,{...base,oy:base.oy+76,fieldHeight:base.fieldHeight-130/base.scaleY});
+ c.restore();
+ drawTacticalHud(c,battle,{...base,...(battle.scenicField?{ox:16,oy:58}:{}),width:W*base.scaleX});
  return{scale,scaleX,scaleY,ox,oy};
 }

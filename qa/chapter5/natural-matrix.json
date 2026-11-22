@@ -1,0 +1,3129 @@
+{
+  "scope": "Fresh natural-resource engine routes, no reload retries. Sensitivity initial invalid merchant-choice harness runs retained separately; corrected runs restarted fresh.",
+  "rows": [
+    {
+      "seed": 7319,
+      "strategy": "tech",
+      "path": "qa/chapter5/natural-tech-7319/route-results.json",
+      "ok": true,
+      "sourceStable": true,
+      "currentMechanicsMatch": true,
+      "chapterBefore": {
+        "mapSeconds": 243.83333333341952,
+        "battleSeconds": 482.7166666666649,
+        "idealSimulatedSeconds": 726.5500000000844,
+        "gold": 9044,
+        "food": 2394,
+        "army": 342,
+        "rows": [
+          {
+            "type": 0,
+            "count": 334,
+            "level": 16,
+            "skill": 3
+          },
+          {
+            "type": 1,
+            "count": 6,
+            "level": 1,
+            "skill": 0
+          },
+          {
+            "type": 2,
+            "count": 2,
+            "level": 1,
+            "skill": 0
+          }
+        ],
+        "xp": 2134,
+        "materials": 1122,
+        "spirit": 487,
+        "day": 3,
+        "forts": [
+          "fort1",
+          "fort2",
+          "fort3"
+        ],
+        "frontierWins": 4,
+        "treeCount": 21
+      },
+      "chapterPurchased": {
+        "mapSeconds": 243.83333333341952,
+        "battleSeconds": 482.7166666666649,
+        "idealSimulatedSeconds": 726.5500000000844,
+        "gold": 6978,
+        "food": 2394,
+        "army": 342,
+        "rows": [
+          {
+            "type": 0,
+            "count": 334,
+            "level": 16,
+            "skill": 3
+          },
+          {
+            "type": 1,
+            "count": 6,
+            "level": 1,
+            "skill": 0
+          },
+          {
+            "type": 2,
+            "count": 2,
+            "level": 1,
+            "skill": 0
+          }
+        ],
+        "xp": 2134,
+        "materials": 921,
+        "spirit": 272,
+        "day": 3,
+        "forts": [
+          "fort1",
+          "fort2",
+          "fort3"
+        ],
+        "frontierWins": 4,
+        "treeCount": 61
+      },
+      "preRepeat": {
+        "mapSeconds": 243.83333333341952,
+        "battleSeconds": 482.7166666666649,
+        "idealSimulatedSeconds": 726.5500000000844,
+        "gold": 2598,
+        "food": 2334,
+        "army": 372,
+        "rows": [
+          {
+            "type": 0,
+            "count": 334,
+            "level": 16,
+            "skill": 3
+          },
+          {
+            "type": 1,
+            "count": 6,
+            "level": 1,
+            "skill": 0
+          },
+          {
+            "type": 2,
+            "count": 2,
+            "level": 1,
+            "skill": 0
+          },
+          {
+            "type": 30,
+            "count": 20,
+            "level": 10,
+            "skill": 2
+          },
+          {
+            "type": 31,
+            "count": 10,
+            "level": 10,
+            "skill": 2
+          }
+        ],
+        "xp": 2134,
+        "materials": 921,
+        "spirit": 272,
+        "day": 3,
+        "forts": [
+          "fort1",
+          "fort2",
+          "fort3"
+        ],
+        "frontierWins": 4,
+        "treeCount": 61
+      },
+      "postRepeat": {
+        "mapSeconds": 253.36666666676044,
+        "battleSeconds": 506.2499999999982,
+        "idealSimulatedSeconds": 759.6166666667586,
+        "gold": 5958,
+        "food": 2894,
+        "army": 322,
+        "rows": [
+          {
+            "type": 0,
+            "count": 284,
+            "level": 16,
+            "skill": 3
+          },
+          {
+            "type": 1,
+            "count": 6,
+            "level": 1,
+            "skill": 0
+          },
+          {
+            "type": 2,
+            "count": 2,
+            "level": 1,
+            "skill": 0
+          },
+          {
+            "type": 30,
+            "count": 20,
+            "level": 10,
+            "skill": 2
+          },
+          {
+            "type": 31,
+            "count": 10,
+            "level": 10,
+            "skill": 2
+          }
+        ],
+        "xp": 2374,
+        "materials": 1061,
+        "spirit": 329,
+        "day": 3,
+        "forts": [
+          "fort1",
+          "fort2",
+          "fort3"
+        ],
+        "frontierWins": 4,
+        "treeCount": 61
+      },
+      "final": {
+        "mapSeconds": 253.36666666676044,
+        "battleSeconds": 506.2499999999982,
+        "idealSimulatedSeconds": 759.6166666667586,
+        "gold": 5958,
+        "food": 2894,
+        "army": 322,
+        "rows": [
+          {
+            "type": 0,
+            "count": 284,
+            "level": 16,
+            "skill": 3
+          },
+          {
+            "type": 1,
+            "count": 6,
+            "level": 1,
+            "skill": 0
+          },
+          {
+            "type": 2,
+            "count": 2,
+            "level": 1,
+            "skill": 0
+          },
+          {
+            "type": 30,
+            "count": 20,
+            "level": 10,
+            "skill": 2
+          },
+          {
+            "type": 31,
+            "count": 10,
+            "level": 10,
+            "skill": 2
+          }
+        ],
+        "xp": 2374,
+        "materials": 1061,
+        "spirit": 329,
+        "day": 3,
+        "forts": [
+          "fort1",
+          "fort2",
+          "fort3"
+        ],
+        "frontierWins": 4,
+        "treeCount": 61
+      },
+      "lastBattle": {
+        "kind": "battle",
+        "id": "frontier-repeat-3",
+        "encounterDifficulty": 10,
+        "tier": 3,
+        "before": {
+          "mapSeconds": 253.36666666676044,
+          "battleSeconds": 482.7166666666649,
+          "idealSimulatedSeconds": 736.0833333334253,
+          "gold": 2598,
+          "food": 2334,
+          "army": 372,
+          "rows": [
+            {
+              "type": 0,
+              "count": 334,
+              "level": 16,
+              "skill": 3
+            },
+            {
+              "type": 1,
+              "count": 6,
+              "level": 1,
+              "skill": 0
+            },
+            {
+              "type": 2,
+              "count": 2,
+              "level": 1,
+              "skill": 0
+            },
+            {
+              "type": 30,
+              "count": 20,
+              "level": 10,
+              "skill": 2
+            },
+            {
+              "type": 31,
+              "count": 10,
+              "level": 10,
+              "skill": 2
+            }
+          ],
+          "xp": 2134,
+          "materials": 921,
+          "spirit": 272,
+          "day": 3,
+          "forts": [
+            "fort1",
+            "fort2",
+            "fort3"
+          ],
+          "frontierWins": 4,
+          "treeCount": 61
+        },
+        "seed": 173618,
+        "deployment": {
+          "playerCap": 500,
+          "enemyCap": 500,
+          "active": [
+            372,
+            240
+          ],
+          "reserve": [
+            0,
+            0
+          ]
+        },
+        "result": "win",
+        "initial": [
+          372,
+          240
+        ],
+        "dead": [
+          50,
+          240
+        ],
+        "survivors": [
+          {
+            "type": 0,
+            "count": 284,
+            "merc": 0
+          },
+          {
+            "type": 30,
+            "count": 20,
+            "merc": 0
+          },
+          {
+            "type": 1,
+            "count": 6,
+            "merc": 0
+          },
+          {
+            "type": 31,
+            "count": 10,
+            "merc": 0
+          },
+          {
+            "type": 2,
+            "count": 2,
+            "merc": 0
+          }
+        ],
+        "battleSeconds": 23.533333333333278,
+        "loot": {
+          "gold": 3360,
+          "food": 560,
+          "xp": 240,
+          "materials": 140,
+          "spirit": 57
+        },
+        "after": {
+          "mapSeconds": 253.36666666676044,
+          "battleSeconds": 506.2499999999982,
+          "idealSimulatedSeconds": 759.6166666667586,
+          "gold": 5958,
+          "food": 2894,
+          "army": 322,
+          "rows": [
+            {
+              "type": 0,
+              "count": 284,
+              "level": 16,
+              "skill": 3
+            },
+            {
+              "type": 1,
+              "count": 6,
+              "level": 1,
+              "skill": 0
+            },
+            {
+              "type": 2,
+              "count": 2,
+              "level": 1,
+              "skill": 0
+            },
+            {
+              "type": 30,
+              "count": 20,
+              "level": 10,
+              "skill": 2
+            },
+            {
+              "type": 31,
+              "count": 10,
+              "level": 10,
+              "skill": 2
+            }
+          ],
+          "xp": 2374,
+          "materials": 1061,
+          "spirit": 329,
+          "day": 3,
+          "forts": [
+            "fort1",
+            "fort2",
+            "fort3"
+          ],
+          "frontierWins": 4,
+          "treeCount": 61
+        }
+      },
+      "ledger": {
+        "gold": {
+          "spent": 23172,
+          "gained": 28970
+        },
+        "food": {
+          "spent": 2482,
+          "gained": 5276
+        },
+        "materials": {
+          "spent": 329,
+          "gained": 1390
+        },
+        "spirit": {
+          "spent": 215,
+          "gained": 544
+        }
+      },
+      "startHashes": {
+        "art.js": "74b2658888ef0f259ac56b01833ca499785b4f32a07d074eb451ac6c6c1b631c",
+        "chapter5-battle.js": "cdc7b435dffa490f473d1cfb38a68b6fca3778f84be9da748d47a875e2b9c160",
+        "civilization-battle.js": "2a15f06deed79eb75102071657d739b27301a1d654efff45525f210bb40dcaff",
+        "civilization.js": "40224f9998fb48cf91a1de67a954149a20b59c7ae47b3c816035b9d33b983815",
+        "expedition-army-ui.js": "877b373f804ed2c7f15075db3aeb71dc415ce6af2928c98f2ffa6002b861572f",
+        "expedition-art.js": "15df17d5347a369fecda62c5adbaede9666a012e797399aad17f5cde7bd9c61f",
+        "expedition-assets.js": "beab4bdfb03cf80a4e96355336890da1a340ec7673d3f3743099387404eefa5f",
+        "expedition-battle-art.js": "626a773e2d372d89b3a2c69b715da3007b81a216f9d064e38bc37c8c5cc98f1a",
+        "expedition-battle-ui.js": "88d4e6e630f3b9c93b4082a28a88fbba191f5186fbeed0a34c234ce98167753f",
+        "expedition-clock.js": "e84a1883ad7b9d55df8a288d8c55b35c4b5d558a60527ce1d161486f38046fcd",
+        "expedition-cloud-save.js": "f979b8dac762f2e632dba96f2dbe5ee6425cac609a413c6d06a48dad75a853a4",
+        "expedition-cloud-ui.js": "9f9b45f7c1901f5205eb065e92129fd74517f7e30e8ddb2fd82d94ee329c02cf",
+        "expedition-growth-effects.js": "72ca29881afa53e7e1d8283c16a3a9094a6a319b1cd73d109ae8e51580d183f0",
+        "expedition-panels.js": "b76990bd231316e018c3e26a6eacde6db2f8c36048c3a8637729257b4e3069c1",
+        "expedition-report.js": "f511b35a6ec49ab69944175cf7187d18ad26e28189513842e13e1661fe1c77e5",
+        "expedition-restore.js": "72d9a4750b11df17f30a852ee603d1f9b0cb407f63a2eea4307b66b98bd625cc",
+        "expedition-sound.js": "49e13213774cc80720d02587544664f00cfc537413dc2ea7c87404bfc4ac8253",
+        "expedition-ui.js": "b7320eb77526214b84fc98e1869d2ee00a8bfc844ae36c89dcee0173f2ab6e0d",
+        "expedition.js": "59c8863539bf695c7619b4ccab48ebafc5948aa3cff7cbdaa9fdf72c90c39417",
+        "field-attack-visuals.js": "6a0dd986653a861a14b6f16daf190594dd41fc9de49b92e83c542e93c071023d",
+        "field-battle.js": "555032ac6c1872a67195fb91bfb3872ee4eb4cedf9ed28111d369f95e1dbf5a6",
+        "field-camera.js": "fde520c161a1d8531f7222d6e40ec1b1d56b185fbe9b5fca51f04fd6f6a263b7",
+        "field-damage.js": "cb03693885960b7da4a0b5fe706c90eb7e95c420222840b690f1962a50224dca",
+        "field-geometry.js": "0578d604b1ce6019061208ab380f2ae61dcab7e999ad65caa7f2df6279f3b143",
+        "field-healing.js": "98041850ef50deb4999951dc21307a5182e8af8baaf5d7eb36fa106d7a4fcbe3",
+        "field-tactics-art.js": "574a937a37c9d69013c031e0a177545cc27dfbbb624a9a67bd9cadd971530eb3",
+        "field-tactics.js": "e590039642eccc9e455f6ec0c8721383ab284c8dcffd2391b6600e26a0a833f6",
+        "field-terrain-frames.js": "2bf50dabede4d0f73d4153fe50b1078d82f3adcf1854602c5fb13f66b32f80e4",
+        "frontier-briefing.js": "58c3122915329dd5e72188427b759dd71235d003b8de2f1195e7c0e4205f8dd2",
+        "frontier-intel.js": "359cedfbbf4e04ce0b80fa1f6677d9c37765df1a2bf6db018851a82ba59f1d54",
+        "game.js": "76b8a02d149a1bca5c2c6707f0e194cbce218d0955aa65bb2c567beac1c868ea",
+        "growth-ui.js": "1b7970709215a175430a786edc58161aa233510f410a50d4f7feab0aca3208cd",
+        "main.js": "b3548e895873cde9fd472b2d1a1b63583238305857e9718b93a1943dfc1a2b7a",
+        "map-patrol-art.js": "2587f9d7f138cd0bf1be30679eaf6bf73facacfe492a7ab0bd92126db2590259",
+        "platform.js": "46352aa9f1b9b5c2cd5043533eb662df313227fc5c0fa59eb5da10672fbb4079",
+        "profile.js": "483de4da7b473e3294649ce6946c535a7b1f0ce77f76bab3270ce02977489bb1",
+        "progression.js": "07dbb7b5fd6ff1128de15716896b684c8f07d55e6e251b1709801f6774190909",
+        "region-north-art.js": "a15a41298fb5f6e3ac4e2cc7fa6a4aa4cdd478a0564b1e5860e6ee1d1e2b9d17",
+        "region-north.js": "7afdbb041920f3109ffee58079cf0997ddba929cd92f22720d7a9567a03d9431",
+        "region-save-migration.js": "509b91739cbd6977f7498a72a880bdc834540aef94c10ae0f915fead02ff5e83",
+        "save-session.js": "8effa944866f007d1b0670f5c9b4a6a791ced9fa01314ca80bfa3e98a65050c6",
+        "save.js": "d86088682b9cb2190d524746285224ee01404c4868ac3e279a3c8280163acc9d",
+        "tree-art-frames.js": "3f0e887042b8058716c721a78d7c2de4bde67266d19e857c5922893cfb0fd5e2",
+        "tree-art.js": "234f80708b07599164942bbc2b745277ea0cbf362cb74941a6090add0fc78b9f",
+        "tree-battle.js": "47e1cde42d42ac52956ecdd6e805815e9db85c13c190092a290eaf4cb6cd97ea",
+        "tree-data.js": "1e2bdc12eb847d61b7e65b8c237260a27458f4a037385c734e74172f9062fa8d",
+        "tree-graph.js": "e1662dec9216a259d400eb41b2f44848281e7d9fe504bb17de4f7fc86016e394",
+        "tree-progression.js": "1b783a6178d5fe5bd0ca7a83ba9797498c0e0755c8f344a903ddb136193021a7",
+        "tree-ui.js": "b77b5699764fbfda0166605fda27ebf44b857591d34ac7d3591552f6ff59e9a1"
+      },
+      "endHashes": {
+        "art.js": "74b2658888ef0f259ac56b01833ca499785b4f32a07d074eb451ac6c6c1b631c",
+        "chapter5-battle.js": "cdc7b435dffa490f473d1cfb38a68b6fca3778f84be9da748d47a875e2b9c160",
+        "civilization-battle.js": "2a15f06deed79eb75102071657d739b27301a1d654efff45525f210bb40dcaff",
+        "civilization.js": "40224f9998fb48cf91a1de67a954149a20b59c7ae47b3c816035b9d33b983815",
+        "expedition-army-ui.js": "877b373f804ed2c7f15075db3aeb71dc415ce6af2928c98f2ffa6002b861572f",
+        "expedition-art.js": "15df17d5347a369fecda62c5adbaede9666a012e797399aad17f5cde7bd9c61f",
+        "expedition-assets.js": "beab4bdfb03cf80a4e96355336890da1a340ec7673d3f3743099387404eefa5f",
+        "expedition-battle-art.js": "626a773e2d372d89b3a2c69b715da3007b81a216f9d064e38bc37c8c5cc98f1a",
+        "expedition-battle-ui.js": "88d4e6e630f3b9c93b4082a28a88fbba191f5186fbeed0a34c234ce98167753f",
+        "expedition-clock.js": "e84a1883ad7b9d55df8a288d8c55b35c4b5d558a60527ce1d161486f38046fcd",
+        "expedition-cloud-save.js": "f979b8dac762f2e632dba96f2dbe5ee6425cac609a413c6d06a48dad75a853a4",
+        "expedition-cloud-ui.js": "9f9b45f7c1901f5205eb065e92129fd74517f7e30e8ddb2fd82d94ee329c02cf",
+        "expedition-growth-effects.js": "72ca29881afa53e7e1d8283c16a3a9094a6a319b1cd73d109ae8e51580d183f0",
+        "expedition-panels.js": "b76990bd231316e018c3e26a6eacde6db2f8c36048c3a8637729257b4e3069c1",
+        "expedition-report.js": "f511b35a6ec49ab69944175cf7187d18ad26e28189513842e13e1661fe1c77e5",
+        "expedition-restore.js": "72d9a4750b11df17f30a852ee603d1f9b0cb407f63a2eea4307b66b98bd625cc",
+        "expedition-sound.js": "49e13213774cc80720d02587544664f00cfc537413dc2ea7c87404bfc4ac8253",
+        "expedition-ui.js": "b7320eb77526214b84fc98e1869d2ee00a8bfc844ae36c89dcee0173f2ab6e0d",
+        "expedition.js": "59c8863539bf695c7619b4ccab48ebafc5948aa3cff7cbdaa9fdf72c90c39417",
+        "field-attack-visuals.js": "6a0dd986653a861a14b6f16daf190594dd41fc9de49b92e83c542e93c071023d",
+        "field-battle.js": "555032ac6c1872a67195fb91bfb3872ee4eb4cedf9ed28111d369f95e1dbf5a6",
+        "field-camera.js": "fde520c161a1d8531f7222d6e40ec1b1d56b185fbe9b5fca51f04fd6f6a263b7",
+        "field-damage.js": "cb03693885960b7da4a0b5fe706c90eb7e95c420222840b690f1962a50224dca",
+        "field-geometry.js": "0578d604b1ce6019061208ab380f2ae61dcab7e999ad65caa7f2df6279f3b143",
+        "field-healing.js": "98041850ef50deb4999951dc21307a5182e8af8baaf5d7eb36fa106d7a4fcbe3",
+        "field-tactics-art.js": "574a937a37c9d69013c031e0a177545cc27dfbbb624a9a67bd9cadd971530eb3",
+        "field-tactics.js": "e590039642eccc9e455f6ec0c8721383ab284c8dcffd2391b6600e26a0a833f6",
+        "field-terrain-frames.js": "2bf50dabede4d0f73d4153fe50b1078d82f3adcf1854602c5fb13f66b32f80e4",
+        "frontier-briefing.js": "58c3122915329dd5e72188427b759dd71235d003b8de2f1195e7c0e4205f8dd2",
+        "frontier-intel.js": "359cedfbbf4e04ce0b80fa1f6677d9c37765df1a2bf6db018851a82ba59f1d54",
+        "game.js": "76b8a02d149a1bca5c2c6707f0e194cbce218d0955aa65bb2c567beac1c868ea",
+        "growth-ui.js": "1b7970709215a175430a786edc58161aa233510f410a50d4f7feab0aca3208cd",
+        "main.js": "b3548e895873cde9fd472b2d1a1b63583238305857e9718b93a1943dfc1a2b7a",
+        "map-patrol-art.js": "2587f9d7f138cd0bf1be30679eaf6bf73facacfe492a7ab0bd92126db2590259",
+        "platform.js": "46352aa9f1b9b5c2cd5043533eb662df313227fc5c0fa59eb5da10672fbb4079",
+        "profile.js": "483de4da7b473e3294649ce6946c535a7b1f0ce77f76bab3270ce02977489bb1",
+        "progression.js": "07dbb7b5fd6ff1128de15716896b684c8f07d55e6e251b1709801f6774190909",
+        "region-north-art.js": "a15a41298fb5f6e3ac4e2cc7fa6a4aa4cdd478a0564b1e5860e6ee1d1e2b9d17",
+        "region-north.js": "7afdbb041920f3109ffee58079cf0997ddba929cd92f22720d7a9567a03d9431",
+        "region-save-migration.js": "509b91739cbd6977f7498a72a880bdc834540aef94c10ae0f915fead02ff5e83",
+        "save-session.js": "8effa944866f007d1b0670f5c9b4a6a791ced9fa01314ca80bfa3e98a65050c6",
+        "save.js": "d86088682b9cb2190d524746285224ee01404c4868ac3e279a3c8280163acc9d",
+        "tree-art-frames.js": "3f0e887042b8058716c721a78d7c2de4bde67266d19e857c5922893cfb0fd5e2",
+        "tree-art.js": "234f80708b07599164942bbc2b745277ea0cbf362cb74941a6090add0fc78b9f",
+        "tree-battle.js": "47e1cde42d42ac52956ecdd6e805815e9db85c13c190092a290eaf4cb6cd97ea",
+        "tree-data.js": "1e2bdc12eb847d61b7e65b8c237260a27458f4a037385c734e74172f9062fa8d",
+        "tree-graph.js": "e1662dec9216a259d400eb41b2f44848281e7d9fe504bb17de4f7fc86016e394",
+        "tree-progression.js": "1b783a6178d5fe5bd0ca7a83ba9797498c0e0755c8f344a903ddb136193021a7",
+        "tree-ui.js": "b77b5699764fbfda0166605fda27ebf44b857591d34ac7d3591552f6ff59e9a1"
+      }
+    },
+    {
+      "seed": 7319,
+      "strategy": "mixed",
+      "path": "qa/chapter5/natural-mixed-7319/route-results.json",
+      "ok": true,
+      "sourceStable": true,
+      "currentMechanicsMatch": true,
+      "chapterBefore": {
+        "mapSeconds": 243.83333333341952,
+        "battleSeconds": 482.7166666666649,
+        "idealSimulatedSeconds": 726.5500000000844,
+        "gold": 9044,
+        "food": 2394,
+        "army": 342,
+        "rows": [
+          {
+            "type": 0,
+            "count": 334,
+            "level": 16,
+            "skill": 3
+          },
+          {
+            "type": 1,
+            "count": 6,
+            "level": 1,
+            "skill": 0
+          },
+          {
+            "type": 2,
+            "count": 2,
+            "level": 1,
+            "skill": 0
+          }
+        ],
+        "xp": 2134,
+        "materials": 1122,
+        "spirit": 487,
+        "day": 3,
+        "forts": [
+          "fort1",
+          "fort2",
+          "fort3"
+        ],
+        "frontierWins": 4,
+        "treeCount": 21
+      },
+      "chapterPurchased": {
+        "mapSeconds": 243.83333333341952,
+        "battleSeconds": 482.7166666666649,
+        "idealSimulatedSeconds": 726.5500000000844,
+        "gold": 6978,
+        "food": 2394,
+        "army": 342,
+        "rows": [
+          {
+            "type": 0,
+            "count": 334,
+            "level": 16,
+            "skill": 3
+          },
+          {
+            "type": 1,
+            "count": 6,
+            "level": 1,
+            "skill": 0
+          },
+          {
+            "type": 2,
+            "count": 2,
+            "level": 1,
+            "skill": 0
+          }
+        ],
+        "xp": 2134,
+        "materials": 921,
+        "spirit": 272,
+        "day": 3,
+        "forts": [
+          "fort1",
+          "fort2",
+          "fort3"
+        ],
+        "frontierWins": 4,
+        "treeCount": 61
+      },
+      "preRepeat": {
+        "mapSeconds": 243.83333333341952,
+        "battleSeconds": 482.7166666666649,
+        "idealSimulatedSeconds": 726.5500000000844,
+        "gold": 2588,
+        "food": 2334,
+        "army": 372,
+        "rows": [
+          {
+            "type": 0,
+            "count": 334,
+            "level": 16,
+            "skill": 3
+          },
+          {
+            "type": 1,
+            "count": 6,
+            "level": 1,
+            "skill": 0
+          },
+          {
+            "type": 2,
+            "count": 2,
+            "level": 1,
+            "skill": 0
+          },
+          {
+            "type": 30,
+            "count": 20,
+            "level": 10,
+            "skill": 2
+          },
+          {
+            "type": 32,
+            "count": 10,
+            "level": 10,
+            "skill": 2
+          }
+        ],
+        "xp": 2134,
+        "materials": 921,
+        "spirit": 272,
+        "day": 3,
+        "forts": [
+          "fort1",
+          "fort2",
+          "fort3"
+        ],
+        "frontierWins": 4,
+        "treeCount": 61
+      },
+      "postRepeat": {
+        "mapSeconds": 253.36666666676044,
+        "battleSeconds": 506.4999999999981,
+        "idealSimulatedSeconds": 759.8666666667585,
+        "gold": 5948,
+        "food": 2894,
+        "army": 319,
+        "rows": [
+          {
+            "type": 0,
+            "count": 281,
+            "level": 16,
+            "skill": 3
+          },
+          {
+            "type": 1,
+            "count": 6,
+            "level": 1,
+            "skill": 0
+          },
+          {
+            "type": 2,
+            "count": 2,
+            "level": 1,
+            "skill": 0
+          },
+          {
+            "type": 30,
+            "count": 20,
+            "level": 10,
+            "skill": 2
+          },
+          {
+            "type": 32,
+            "count": 10,
+            "level": 10,
+            "skill": 2
+          }
+        ],
+        "xp": 2374,
+        "materials": 1061,
+        "spirit": 329,
+        "day": 3,
+        "forts": [
+          "fort1",
+          "fort2",
+          "fort3"
+        ],
+        "frontierWins": 4,
+        "treeCount": 61
+      },
+      "final": {
+        "mapSeconds": 253.36666666676044,
+        "battleSeconds": 506.4999999999981,
+        "idealSimulatedSeconds": 759.8666666667585,
+        "gold": 5948,
+        "food": 2894,
+        "army": 319,
+        "rows": [
+          {
+            "type": 0,
+            "count": 281,
+            "level": 16,
+            "skill": 3
+          },
+          {
+            "type": 1,
+            "count": 6,
+            "level": 1,
+            "skill": 0
+          },
+          {
+            "type": 2,
+            "count": 2,
+            "level": 1,
+            "skill": 0
+          },
+          {
+            "type": 30,
+            "count": 20,
+            "level": 10,
+            "skill": 2
+          },
+          {
+            "type": 32,
+            "count": 10,
+            "level": 10,
+            "skill": 2
+          }
+        ],
+        "xp": 2374,
+        "materials": 1061,
+        "spirit": 329,
+        "day": 3,
+        "forts": [
+          "fort1",
+          "fort2",
+          "fort3"
+        ],
+        "frontierWins": 4,
+        "treeCount": 61
+      },
+      "lastBattle": {
+        "kind": "battle",
+        "id": "frontier-repeat-3",
+        "encounterDifficulty": 10,
+        "tier": 3,
+        "before": {
+          "mapSeconds": 253.36666666676044,
+          "battleSeconds": 482.7166666666649,
+          "idealSimulatedSeconds": 736.0833333334253,
+          "gold": 2588,
+          "food": 2334,
+          "army": 372,
+          "rows": [
+            {
+              "type": 0,
+              "count": 334,
+              "level": 16,
+              "skill": 3
+            },
+            {
+              "type": 1,
+              "count": 6,
+              "level": 1,
+              "skill": 0
+            },
+            {
+              "type": 2,
+              "count": 2,
+              "level": 1,
+              "skill": 0
+            },
+            {
+              "type": 30,
+              "count": 20,
+              "level": 10,
+              "skill": 2
+            },
+            {
+              "type": 32,
+              "count": 10,
+              "level": 10,
+              "skill": 2
+            }
+          ],
+          "xp": 2134,
+          "materials": 921,
+          "spirit": 272,
+          "day": 3,
+          "forts": [
+            "fort1",
+            "fort2",
+            "fort3"
+          ],
+          "frontierWins": 4,
+          "treeCount": 61
+        },
+        "seed": 173618,
+        "deployment": {
+          "playerCap": 500,
+          "enemyCap": 500,
+          "active": [
+            372,
+            240
+          ],
+          "reserve": [
+            0,
+            0
+          ]
+        },
+        "result": "win",
+        "initial": [
+          372,
+          240
+        ],
+        "dead": [
+          53,
+          240
+        ],
+        "survivors": [
+          {
+            "type": 0,
+            "count": 281,
+            "merc": 0
+          },
+          {
+            "type": 30,
+            "count": 20,
+            "merc": 0
+          },
+          {
+            "type": 1,
+            "count": 6,
+            "merc": 0
+          },
+          {
+            "type": 32,
+            "count": 10,
+            "merc": 0
+          },
+          {
+            "type": 2,
+            "count": 2,
+            "merc": 0
+          }
+        ],
+        "battleSeconds": 23.783333333333264,
+        "loot": {
+          "gold": 3360,
+          "food": 560,
+          "xp": 240,
+          "materials": 140,
+          "spirit": 57
+        },
+        "after": {
+          "mapSeconds": 253.36666666676044,
+          "battleSeconds": 506.4999999999981,
+          "idealSimulatedSeconds": 759.8666666667585,
+          "gold": 5948,
+          "food": 2894,
+          "army": 319,
+          "rows": [
+            {
+              "type": 0,
+              "count": 281,
+              "level": 16,
+              "skill": 3
+            },
+            {
+              "type": 1,
+              "count": 6,
+              "level": 1,
+              "skill": 0
+            },
+            {
+              "type": 2,
+              "count": 2,
+              "level": 1,
+              "skill": 0
+            },
+            {
+              "type": 30,
+              "count": 20,
+              "level": 10,
+              "skill": 2
+            },
+            {
+              "type": 32,
+              "count": 10,
+              "level": 10,
+              "skill": 2
+            }
+          ],
+          "xp": 2374,
+          "materials": 1061,
+          "spirit": 329,
+          "day": 3,
+          "forts": [
+            "fort1",
+            "fort2",
+            "fort3"
+          ],
+          "frontierWins": 4,
+          "treeCount": 61
+        }
+      },
+      "ledger": {
+        "gold": {
+          "spent": 23182,
+          "gained": 28970
+        },
+        "food": {
+          "spent": 2482,
+          "gained": 5276
+        },
+        "materials": {
+          "spent": 329,
+          "gained": 1390
+        },
+        "spirit": {
+          "spent": 215,
+          "gained": 544
+        }
+      },
+      "startHashes": {
+        "art.js": "74b2658888ef0f259ac56b01833ca499785b4f32a07d074eb451ac6c6c1b631c",
+        "chapter5-battle.js": "cdc7b435dffa490f473d1cfb38a68b6fca3778f84be9da748d47a875e2b9c160",
+        "civilization-battle.js": "2a15f06deed79eb75102071657d739b27301a1d654efff45525f210bb40dcaff",
+        "civilization.js": "40224f9998fb48cf91a1de67a954149a20b59c7ae47b3c816035b9d33b983815",
+        "expedition-army-ui.js": "877b373f804ed2c7f15075db3aeb71dc415ce6af2928c98f2ffa6002b861572f",
+        "expedition-art.js": "15df17d5347a369fecda62c5adbaede9666a012e797399aad17f5cde7bd9c61f",
+        "expedition-assets.js": "beab4bdfb03cf80a4e96355336890da1a340ec7673d3f3743099387404eefa5f",
+        "expedition-battle-art.js": "626a773e2d372d89b3a2c69b715da3007b81a216f9d064e38bc37c8c5cc98f1a",
+        "expedition-battle-ui.js": "88d4e6e630f3b9c93b4082a28a88fbba191f5186fbeed0a34c234ce98167753f",
+        "expedition-clock.js": "e84a1883ad7b9d55df8a288d8c55b35c4b5d558a60527ce1d161486f38046fcd",
+        "expedition-cloud-save.js": "f979b8dac762f2e632dba96f2dbe5ee6425cac609a413c6d06a48dad75a853a4",
+        "expedition-cloud-ui.js": "9f9b45f7c1901f5205eb065e92129fd74517f7e30e8ddb2fd82d94ee329c02cf",
+        "expedition-growth-effects.js": "72ca29881afa53e7e1d8283c16a3a9094a6a319b1cd73d109ae8e51580d183f0",
+        "expedition-panels.js": "b76990bd231316e018c3e26a6eacde6db2f8c36048c3a8637729257b4e3069c1",
+        "expedition-report.js": "f511b35a6ec49ab69944175cf7187d18ad26e28189513842e13e1661fe1c77e5",
+        "expedition-restore.js": "72d9a4750b11df17f30a852ee603d1f9b0cb407f63a2eea4307b66b98bd625cc",
+        "expedition-sound.js": "49e13213774cc80720d02587544664f00cfc537413dc2ea7c87404bfc4ac8253",
+        "expedition-ui.js": "b7320eb77526214b84fc98e1869d2ee00a8bfc844ae36c89dcee0173f2ab6e0d",
+        "expedition.js": "59c8863539bf695c7619b4ccab48ebafc5948aa3cff7cbdaa9fdf72c90c39417",
+        "field-attack-visuals.js": "6a0dd986653a861a14b6f16daf190594dd41fc9de49b92e83c542e93c071023d",
+        "field-battle.js": "555032ac6c1872a67195fb91bfb3872ee4eb4cedf9ed28111d369f95e1dbf5a6",
+        "field-camera.js": "fde520c161a1d8531f7222d6e40ec1b1d56b185fbe9b5fca51f04fd6f6a263b7",
+        "field-damage.js": "cb03693885960b7da4a0b5fe706c90eb7e95c420222840b690f1962a50224dca",
+        "field-geometry.js": "0578d604b1ce6019061208ab380f2ae61dcab7e999ad65caa7f2df6279f3b143",
+        "field-healing.js": "98041850ef50deb4999951dc21307a5182e8af8baaf5d7eb36fa106d7a4fcbe3",
+        "field-tactics-art.js": "574a937a37c9d69013c031e0a177545cc27dfbbb624a9a67bd9cadd971530eb3",
+        "field-tactics.js": "e590039642eccc9e455f6ec0c8721383ab284c8dcffd2391b6600e26a0a833f6",
+        "field-terrain-frames.js": "2bf50dabede4d0f73d4153fe50b1078d82f3adcf1854602c5fb13f66b32f80e4",
+        "frontier-briefing.js": "58c3122915329dd5e72188427b759dd71235d003b8de2f1195e7c0e4205f8dd2",
+        "frontier-intel.js": "359cedfbbf4e04ce0b80fa1f6677d9c37765df1a2bf6db018851a82ba59f1d54",
+        "game.js": "76b8a02d149a1bca5c2c6707f0e194cbce218d0955aa65bb2c567beac1c868ea",
+        "growth-ui.js": "1b7970709215a175430a786edc58161aa233510f410a50d4f7feab0aca3208cd",
+        "main.js": "b3548e895873cde9fd472b2d1a1b63583238305857e9718b93a1943dfc1a2b7a",
+        "map-patrol-art.js": "2587f9d7f138cd0bf1be30679eaf6bf73facacfe492a7ab0bd92126db2590259",
+        "platform.js": "46352aa9f1b9b5c2cd5043533eb662df313227fc5c0fa59eb5da10672fbb4079",
+        "profile.js": "483de4da7b473e3294649ce6946c535a7b1f0ce77f76bab3270ce02977489bb1",
+        "progression.js": "07dbb7b5fd6ff1128de15716896b684c8f07d55e6e251b1709801f6774190909",
+        "region-north-art.js": "a15a41298fb5f6e3ac4e2cc7fa6a4aa4cdd478a0564b1e5860e6ee1d1e2b9d17",
+        "region-north.js": "7afdbb041920f3109ffee58079cf0997ddba929cd92f22720d7a9567a03d9431",
+        "region-save-migration.js": "509b91739cbd6977f7498a72a880bdc834540aef94c10ae0f915fead02ff5e83",
+        "save-session.js": "8effa944866f007d1b0670f5c9b4a6a791ced9fa01314ca80bfa3e98a65050c6",
+        "save.js": "d86088682b9cb2190d524746285224ee01404c4868ac3e279a3c8280163acc9d",
+        "tree-art-frames.js": "3f0e887042b8058716c721a78d7c2de4bde67266d19e857c5922893cfb0fd5e2",
+        "tree-art.js": "234f80708b07599164942bbc2b745277ea0cbf362cb74941a6090add0fc78b9f",
+        "tree-battle.js": "47e1cde42d42ac52956ecdd6e805815e9db85c13c190092a290eaf4cb6cd97ea",
+        "tree-data.js": "1e2bdc12eb847d61b7e65b8c237260a27458f4a037385c734e74172f9062fa8d",
+        "tree-graph.js": "e1662dec9216a259d400eb41b2f44848281e7d9fe504bb17de4f7fc86016e394",
+        "tree-progression.js": "1b783a6178d5fe5bd0ca7a83ba9797498c0e0755c8f344a903ddb136193021a7",
+        "tree-ui.js": "b77b5699764fbfda0166605fda27ebf44b857591d34ac7d3591552f6ff59e9a1"
+      },
+      "endHashes": {
+        "art.js": "74b2658888ef0f259ac56b01833ca499785b4f32a07d074eb451ac6c6c1b631c",
+        "chapter5-battle.js": "cdc7b435dffa490f473d1cfb38a68b6fca3778f84be9da748d47a875e2b9c160",
+        "civilization-battle.js": "2a15f06deed79eb75102071657d739b27301a1d654efff45525f210bb40dcaff",
+        "civilization.js": "40224f9998fb48cf91a1de67a954149a20b59c7ae47b3c816035b9d33b983815",
+        "expedition-army-ui.js": "877b373f804ed2c7f15075db3aeb71dc415ce6af2928c98f2ffa6002b861572f",
+        "expedition-art.js": "15df17d5347a369fecda62c5adbaede9666a012e797399aad17f5cde7bd9c61f",
+        "expedition-assets.js": "beab4bdfb03cf80a4e96355336890da1a340ec7673d3f3743099387404eefa5f",
+        "expedition-battle-art.js": "626a773e2d372d89b3a2c69b715da3007b81a216f9d064e38bc37c8c5cc98f1a",
+        "expedition-battle-ui.js": "88d4e6e630f3b9c93b4082a28a88fbba191f5186fbeed0a34c234ce98167753f",
+        "expedition-clock.js": "e84a1883ad7b9d55df8a288d8c55b35c4b5d558a60527ce1d161486f38046fcd",
+        "expedition-cloud-save.js": "f979b8dac762f2e632dba96f2dbe5ee6425cac609a413c6d06a48dad75a853a4",
+        "expedition-cloud-ui.js": "9f9b45f7c1901f5205eb065e92129fd74517f7e30e8ddb2fd82d94ee329c02cf",
+        "expedition-growth-effects.js": "72ca29881afa53e7e1d8283c16a3a9094a6a319b1cd73d109ae8e51580d183f0",
+        "expedition-panels.js": "b76990bd231316e018c3e26a6eacde6db2f8c36048c3a8637729257b4e3069c1",
+        "expedition-report.js": "f511b35a6ec49ab69944175cf7187d18ad26e28189513842e13e1661fe1c77e5",
+        "expedition-restore.js": "72d9a4750b11df17f30a852ee603d1f9b0cb407f63a2eea4307b66b98bd625cc",
+        "expedition-sound.js": "49e13213774cc80720d02587544664f00cfc537413dc2ea7c87404bfc4ac8253",
+        "expedition-ui.js": "b7320eb77526214b84fc98e1869d2ee00a8bfc844ae36c89dcee0173f2ab6e0d",
+        "expedition.js": "59c8863539bf695c7619b4ccab48ebafc5948aa3cff7cbdaa9fdf72c90c39417",
+        "field-attack-visuals.js": "6a0dd986653a861a14b6f16daf190594dd41fc9de49b92e83c542e93c071023d",
+        "field-battle.js": "555032ac6c1872a67195fb91bfb3872ee4eb4cedf9ed28111d369f95e1dbf5a6",
+        "field-camera.js": "fde520c161a1d8531f7222d6e40ec1b1d56b185fbe9b5fca51f04fd6f6a263b7",
+        "field-damage.js": "cb03693885960b7da4a0b5fe706c90eb7e95c420222840b690f1962a50224dca",
+        "field-geometry.js": "0578d604b1ce6019061208ab380f2ae61dcab7e999ad65caa7f2df6279f3b143",
+        "field-healing.js": "98041850ef50deb4999951dc21307a5182e8af8baaf5d7eb36fa106d7a4fcbe3",
+        "field-tactics-art.js": "574a937a37c9d69013c031e0a177545cc27dfbbb624a9a67bd9cadd971530eb3",
+        "field-tactics.js": "e590039642eccc9e455f6ec0c8721383ab284c8dcffd2391b6600e26a0a833f6",
+        "field-terrain-frames.js": "2bf50dabede4d0f73d4153fe50b1078d82f3adcf1854602c5fb13f66b32f80e4",
+        "frontier-briefing.js": "58c3122915329dd5e72188427b759dd71235d003b8de2f1195e7c0e4205f8dd2",
+        "frontier-intel.js": "359cedfbbf4e04ce0b80fa1f6677d9c37765df1a2bf6db018851a82ba59f1d54",
+        "game.js": "76b8a02d149a1bca5c2c6707f0e194cbce218d0955aa65bb2c567beac1c868ea",
+        "growth-ui.js": "1b7970709215a175430a786edc58161aa233510f410a50d4f7feab0aca3208cd",
+        "main.js": "b3548e895873cde9fd472b2d1a1b63583238305857e9718b93a1943dfc1a2b7a",
+        "map-patrol-art.js": "2587f9d7f138cd0bf1be30679eaf6bf73facacfe492a7ab0bd92126db2590259",
+        "platform.js": "46352aa9f1b9b5c2cd5043533eb662df313227fc5c0fa59eb5da10672fbb4079",
+        "profile.js": "483de4da7b473e3294649ce6946c535a7b1f0ce77f76bab3270ce02977489bb1",
+        "progression.js": "07dbb7b5fd6ff1128de15716896b684c8f07d55e6e251b1709801f6774190909",
+        "region-north-art.js": "a15a41298fb5f6e3ac4e2cc7fa6a4aa4cdd478a0564b1e5860e6ee1d1e2b9d17",
+        "region-north.js": "7afdbb041920f3109ffee58079cf0997ddba929cd92f22720d7a9567a03d9431",
+        "region-save-migration.js": "509b91739cbd6977f7498a72a880bdc834540aef94c10ae0f915fead02ff5e83",
+        "save-session.js": "8effa944866f007d1b0670f5c9b4a6a791ced9fa01314ca80bfa3e98a65050c6",
+        "save.js": "d86088682b9cb2190d524746285224ee01404c4868ac3e279a3c8280163acc9d",
+        "tree-art-frames.js": "3f0e887042b8058716c721a78d7c2de4bde67266d19e857c5922893cfb0fd5e2",
+        "tree-art.js": "234f80708b07599164942bbc2b745277ea0cbf362cb74941a6090add0fc78b9f",
+        "tree-battle.js": "47e1cde42d42ac52956ecdd6e805815e9db85c13c190092a290eaf4cb6cd97ea",
+        "tree-data.js": "1e2bdc12eb847d61b7e65b8c237260a27458f4a037385c734e74172f9062fa8d",
+        "tree-graph.js": "e1662dec9216a259d400eb41b2f44848281e7d9fe504bb17de4f7fc86016e394",
+        "tree-progression.js": "1b783a6178d5fe5bd0ca7a83ba9797498c0e0755c8f344a903ddb136193021a7",
+        "tree-ui.js": "b77b5699764fbfda0166605fda27ebf44b857591d34ac7d3591552f6ff59e9a1"
+      }
+    },
+    {
+      "seed": 7320,
+      "strategy": "tech",
+      "path": "qa/chapter5/natural-tech-7320-merchant-fixed/route-results.json",
+      "ok": true,
+      "sourceStable": true,
+      "currentMechanicsMatch": true,
+      "chapterBefore": {
+        "mapSeconds": 243.83333333341952,
+        "battleSeconds": 524.7333333333305,
+        "idealSimulatedSeconds": 768.56666666675,
+        "gold": 7574,
+        "food": 2154,
+        "army": 325,
+        "rows": [
+          {
+            "type": 0,
+            "count": 324,
+            "level": 16,
+            "skill": 3
+          },
+          {
+            "type": 1,
+            "count": 1,
+            "level": 1,
+            "skill": 0
+          },
+          {
+            "type": 2,
+            "count": 0,
+            "level": 1,
+            "skill": 0
+          }
+        ],
+        "xp": 2130,
+        "materials": 1118,
+        "spirit": 485,
+        "day": 3,
+        "forts": [
+          "fort1",
+          "fort2",
+          "fort3"
+        ],
+        "frontierWins": 4,
+        "treeCount": 21
+      },
+      "chapterPurchased": {
+        "mapSeconds": 243.83333333341952,
+        "battleSeconds": 524.7333333333305,
+        "idealSimulatedSeconds": 768.56666666675,
+        "gold": 5508,
+        "food": 2154,
+        "army": 325,
+        "rows": [
+          {
+            "type": 0,
+            "count": 324,
+            "level": 16,
+            "skill": 3
+          },
+          {
+            "type": 1,
+            "count": 1,
+            "level": 1,
+            "skill": 0
+          },
+          {
+            "type": 2,
+            "count": 0,
+            "level": 1,
+            "skill": 0
+          }
+        ],
+        "xp": 2130,
+        "materials": 917,
+        "spirit": 270,
+        "day": 3,
+        "forts": [
+          "fort1",
+          "fort2",
+          "fort3"
+        ],
+        "frontierWins": 4,
+        "treeCount": 61
+      },
+      "preRepeat": {
+        "mapSeconds": 243.83333333341952,
+        "battleSeconds": 524.7333333333305,
+        "idealSimulatedSeconds": 768.56666666675,
+        "gold": 1128,
+        "food": 2094,
+        "army": 355,
+        "rows": [
+          {
+            "type": 0,
+            "count": 324,
+            "level": 16,
+            "skill": 3
+          },
+          {
+            "type": 1,
+            "count": 1,
+            "level": 1,
+            "skill": 0
+          },
+          {
+            "type": 2,
+            "count": 0,
+            "level": 1,
+            "skill": 0
+          },
+          {
+            "type": 30,
+            "count": 20,
+            "level": 10,
+            "skill": 2
+          },
+          {
+            "type": 31,
+            "count": 10,
+            "level": 10,
+            "skill": 2
+          }
+        ],
+        "xp": 2130,
+        "materials": 917,
+        "spirit": 270,
+        "day": 3,
+        "forts": [
+          "fort1",
+          "fort2",
+          "fort3"
+        ],
+        "frontierWins": 4,
+        "treeCount": 61
+      },
+      "postRepeat": {
+        "mapSeconds": 253.36666666676044,
+        "battleSeconds": 547.4833333333305,
+        "idealSimulatedSeconds": 800.850000000091,
+        "gold": 4488,
+        "food": 2654,
+        "army": 311,
+        "rows": [
+          {
+            "type": 0,
+            "count": 280,
+            "level": 16,
+            "skill": 3
+          },
+          {
+            "type": 1,
+            "count": 1,
+            "level": 1,
+            "skill": 0
+          },
+          {
+            "type": 2,
+            "count": 0,
+            "level": 1,
+            "skill": 0
+          },
+          {
+            "type": 30,
+            "count": 20,
+            "level": 10,
+            "skill": 2
+          },
+          {
+            "type": 31,
+            "count": 10,
+            "level": 10,
+            "skill": 2
+          }
+        ],
+        "xp": 2370,
+        "materials": 1057,
+        "spirit": 327,
+        "day": 3,
+        "forts": [
+          "fort1",
+          "fort2",
+          "fort3"
+        ],
+        "frontierWins": 4,
+        "treeCount": 61
+      },
+      "final": {
+        "mapSeconds": 253.36666666676044,
+        "battleSeconds": 547.4833333333305,
+        "idealSimulatedSeconds": 800.850000000091,
+        "gold": 4488,
+        "food": 2654,
+        "army": 311,
+        "rows": [
+          {
+            "type": 0,
+            "count": 280,
+            "level": 16,
+            "skill": 3
+          },
+          {
+            "type": 1,
+            "count": 1,
+            "level": 1,
+            "skill": 0
+          },
+          {
+            "type": 2,
+            "count": 0,
+            "level": 1,
+            "skill": 0
+          },
+          {
+            "type": 30,
+            "count": 20,
+            "level": 10,
+            "skill": 2
+          },
+          {
+            "type": 31,
+            "count": 10,
+            "level": 10,
+            "skill": 2
+          }
+        ],
+        "xp": 2370,
+        "materials": 1057,
+        "spirit": 327,
+        "day": 3,
+        "forts": [
+          "fort1",
+          "fort2",
+          "fort3"
+        ],
+        "frontierWins": 4,
+        "treeCount": 61
+      },
+      "lastBattle": {
+        "kind": "battle",
+        "id": "frontier-repeat-3",
+        "encounterDifficulty": 10,
+        "tier": 3,
+        "before": {
+          "mapSeconds": 253.36666666676044,
+          "battleSeconds": 524.7333333333305,
+          "idealSimulatedSeconds": 778.100000000091,
+          "gold": 1128,
+          "food": 2094,
+          "army": 355,
+          "rows": [
+            {
+              "type": 0,
+              "count": 324,
+              "level": 16,
+              "skill": 3
+            },
+            {
+              "type": 1,
+              "count": 1,
+              "level": 1,
+              "skill": 0
+            },
+            {
+              "type": 2,
+              "count": 0,
+              "level": 1,
+              "skill": 0
+            },
+            {
+              "type": 30,
+              "count": 20,
+              "level": 10,
+              "skill": 2
+            },
+            {
+              "type": 31,
+              "count": 10,
+              "level": 10,
+              "skill": 2
+            }
+          ],
+          "xp": 2130,
+          "materials": 917,
+          "spirit": 270,
+          "day": 3,
+          "forts": [
+            "fort1",
+            "fort2",
+            "fort3"
+          ],
+          "frontierWins": 4,
+          "treeCount": 61
+        },
+        "seed": 181538,
+        "deployment": {
+          "playerCap": 500,
+          "enemyCap": 500,
+          "active": [
+            355,
+            240
+          ],
+          "reserve": [
+            0,
+            0
+          ]
+        },
+        "result": "win",
+        "initial": [
+          355,
+          240
+        ],
+        "dead": [
+          44,
+          240
+        ],
+        "survivors": [
+          {
+            "type": 0,
+            "count": 280,
+            "merc": 0
+          },
+          {
+            "type": 31,
+            "count": 10,
+            "merc": 0
+          },
+          {
+            "type": 30,
+            "count": 20,
+            "merc": 0
+          },
+          {
+            "type": 1,
+            "count": 1,
+            "merc": 0
+          }
+        ],
+        "battleSeconds": 22.74999999999999,
+        "loot": {
+          "gold": 3360,
+          "food": 560,
+          "xp": 240,
+          "materials": 140,
+          "spirit": 57
+        },
+        "after": {
+          "mapSeconds": 253.36666666676044,
+          "battleSeconds": 547.4833333333305,
+          "idealSimulatedSeconds": 800.850000000091,
+          "gold": 4488,
+          "food": 2654,
+          "army": 311,
+          "rows": [
+            {
+              "type": 0,
+              "count": 280,
+              "level": 16,
+              "skill": 3
+            },
+            {
+              "type": 1,
+              "count": 1,
+              "level": 1,
+              "skill": 0
+            },
+            {
+              "type": 2,
+              "count": 0,
+              "level": 1,
+              "skill": 0
+            },
+            {
+              "type": 30,
+              "count": 20,
+              "level": 10,
+              "skill": 2
+            },
+            {
+              "type": 31,
+              "count": 10,
+              "level": 10,
+              "skill": 2
+            }
+          ],
+          "xp": 2370,
+          "materials": 1057,
+          "spirit": 327,
+          "day": 3,
+          "forts": [
+            "fort1",
+            "fort2",
+            "fort3"
+          ],
+          "frontierWins": 4,
+          "treeCount": 61
+        }
+      },
+      "ledger": {
+        "gold": {
+          "spent": 24632,
+          "gained": 28960
+        },
+        "food": {
+          "spent": 2760,
+          "gained": 5314
+        },
+        "materials": {
+          "spent": 329,
+          "gained": 1386
+        },
+        "spirit": {
+          "spent": 215,
+          "gained": 542
+        }
+      },
+      "startHashes": {
+        "art.js": "74b2658888ef0f259ac56b01833ca499785b4f32a07d074eb451ac6c6c1b631c",
+        "chapter5-battle.js": "cdc7b435dffa490f473d1cfb38a68b6fca3778f84be9da748d47a875e2b9c160",
+        "civilization-battle.js": "2a15f06deed79eb75102071657d739b27301a1d654efff45525f210bb40dcaff",
+        "civilization.js": "40224f9998fb48cf91a1de67a954149a20b59c7ae47b3c816035b9d33b983815",
+        "expedition-army-ui.js": "877b373f804ed2c7f15075db3aeb71dc415ce6af2928c98f2ffa6002b861572f",
+        "expedition-art.js": "15df17d5347a369fecda62c5adbaede9666a012e797399aad17f5cde7bd9c61f",
+        "expedition-assets.js": "beab4bdfb03cf80a4e96355336890da1a340ec7673d3f3743099387404eefa5f",
+        "expedition-battle-art.js": "626a773e2d372d89b3a2c69b715da3007b81a216f9d064e38bc37c8c5cc98f1a",
+        "expedition-battle-ui.js": "88d4e6e630f3b9c93b4082a28a88fbba191f5186fbeed0a34c234ce98167753f",
+        "expedition-clock.js": "e84a1883ad7b9d55df8a288d8c55b35c4b5d558a60527ce1d161486f38046fcd",
+        "expedition-cloud-save.js": "f979b8dac762f2e632dba96f2dbe5ee6425cac609a413c6d06a48dad75a853a4",
+        "expedition-cloud-ui.js": "9f9b45f7c1901f5205eb065e92129fd74517f7e30e8ddb2fd82d94ee329c02cf",
+        "expedition-growth-effects.js": "72ca29881afa53e7e1d8283c16a3a9094a6a319b1cd73d109ae8e51580d183f0",
+        "expedition-panels.js": "b76990bd231316e018c3e26a6eacde6db2f8c36048c3a8637729257b4e3069c1",
+        "expedition-report.js": "f511b35a6ec49ab69944175cf7187d18ad26e28189513842e13e1661fe1c77e5",
+        "expedition-restore.js": "72d9a4750b11df17f30a852ee603d1f9b0cb407f63a2eea4307b66b98bd625cc",
+        "expedition-sound.js": "49e13213774cc80720d02587544664f00cfc537413dc2ea7c87404bfc4ac8253",
+        "expedition-ui.js": "b7320eb77526214b84fc98e1869d2ee00a8bfc844ae36c89dcee0173f2ab6e0d",
+        "expedition.js": "59c8863539bf695c7619b4ccab48ebafc5948aa3cff7cbdaa9fdf72c90c39417",
+        "field-attack-visuals.js": "0c31290591fb0e98fd938c70e047d64ee89aedb39c18934239cd4f1dd969a8f2",
+        "field-battle.js": "555032ac6c1872a67195fb91bfb3872ee4eb4cedf9ed28111d369f95e1dbf5a6",
+        "field-camera.js": "fde520c161a1d8531f7222d6e40ec1b1d56b185fbe9b5fca51f04fd6f6a263b7",
+        "field-damage.js": "cb03693885960b7da4a0b5fe706c90eb7e95c420222840b690f1962a50224dca",
+        "field-geometry.js": "0578d604b1ce6019061208ab380f2ae61dcab7e999ad65caa7f2df6279f3b143",
+        "field-healing.js": "98041850ef50deb4999951dc21307a5182e8af8baaf5d7eb36fa106d7a4fcbe3",
+        "field-tactics-art.js": "574a937a37c9d69013c031e0a177545cc27dfbbb624a9a67bd9cadd971530eb3",
+        "field-tactics.js": "e590039642eccc9e455f6ec0c8721383ab284c8dcffd2391b6600e26a0a833f6",
+        "field-terrain-frames.js": "2bf50dabede4d0f73d4153fe50b1078d82f3adcf1854602c5fb13f66b32f80e4",
+        "frontier-briefing.js": "58c3122915329dd5e72188427b759dd71235d003b8de2f1195e7c0e4205f8dd2",
+        "frontier-intel.js": "359cedfbbf4e04ce0b80fa1f6677d9c37765df1a2bf6db018851a82ba59f1d54",
+        "game.js": "76b8a02d149a1bca5c2c6707f0e194cbce218d0955aa65bb2c567beac1c868ea",
+        "growth-ui.js": "1b7970709215a175430a786edc58161aa233510f410a50d4f7feab0aca3208cd",
+        "main.js": "453f45a2dbcd3ea0f8ae4198961cfff6433d0b3c529b338033e53bb80f0badba",
+        "map-patrol-art.js": "2587f9d7f138cd0bf1be30679eaf6bf73facacfe492a7ab0bd92126db2590259",
+        "platform.js": "46352aa9f1b9b5c2cd5043533eb662df313227fc5c0fa59eb5da10672fbb4079",
+        "profile.js": "483de4da7b473e3294649ce6946c535a7b1f0ce77f76bab3270ce02977489bb1",
+        "progression.js": "07dbb7b5fd6ff1128de15716896b684c8f07d55e6e251b1709801f6774190909",
+        "region-north-art.js": "a15a41298fb5f6e3ac4e2cc7fa6a4aa4cdd478a0564b1e5860e6ee1d1e2b9d17",
+        "region-north.js": "7afdbb041920f3109ffee58079cf0997ddba929cd92f22720d7a9567a03d9431",
+        "region-save-migration.js": "509b91739cbd6977f7498a72a880bdc834540aef94c10ae0f915fead02ff5e83",
+        "save-session.js": "8effa944866f007d1b0670f5c9b4a6a791ced9fa01314ca80bfa3e98a65050c6",
+        "save.js": "d86088682b9cb2190d524746285224ee01404c4868ac3e279a3c8280163acc9d",
+        "tree-art-frames.js": "3f0e887042b8058716c721a78d7c2de4bde67266d19e857c5922893cfb0fd5e2",
+        "tree-art.js": "234f80708b07599164942bbc2b745277ea0cbf362cb74941a6090add0fc78b9f",
+        "tree-battle.js": "47e1cde42d42ac52956ecdd6e805815e9db85c13c190092a290eaf4cb6cd97ea",
+        "tree-data.js": "1e2bdc12eb847d61b7e65b8c237260a27458f4a037385c734e74172f9062fa8d",
+        "tree-graph.js": "e1662dec9216a259d400eb41b2f44848281e7d9fe504bb17de4f7fc86016e394",
+        "tree-progression.js": "1b783a6178d5fe5bd0ca7a83ba9797498c0e0755c8f344a903ddb136193021a7",
+        "tree-ui.js": "b77b5699764fbfda0166605fda27ebf44b857591d34ac7d3591552f6ff59e9a1"
+      },
+      "endHashes": {
+        "art.js": "74b2658888ef0f259ac56b01833ca499785b4f32a07d074eb451ac6c6c1b631c",
+        "chapter5-battle.js": "cdc7b435dffa490f473d1cfb38a68b6fca3778f84be9da748d47a875e2b9c160",
+        "civilization-battle.js": "2a15f06deed79eb75102071657d739b27301a1d654efff45525f210bb40dcaff",
+        "civilization.js": "40224f9998fb48cf91a1de67a954149a20b59c7ae47b3c816035b9d33b983815",
+        "expedition-army-ui.js": "877b373f804ed2c7f15075db3aeb71dc415ce6af2928c98f2ffa6002b861572f",
+        "expedition-art.js": "15df17d5347a369fecda62c5adbaede9666a012e797399aad17f5cde7bd9c61f",
+        "expedition-assets.js": "beab4bdfb03cf80a4e96355336890da1a340ec7673d3f3743099387404eefa5f",
+        "expedition-battle-art.js": "626a773e2d372d89b3a2c69b715da3007b81a216f9d064e38bc37c8c5cc98f1a",
+        "expedition-battle-ui.js": "88d4e6e630f3b9c93b4082a28a88fbba191f5186fbeed0a34c234ce98167753f",
+        "expedition-clock.js": "e84a1883ad7b9d55df8a288d8c55b35c4b5d558a60527ce1d161486f38046fcd",
+        "expedition-cloud-save.js": "f979b8dac762f2e632dba96f2dbe5ee6425cac609a413c6d06a48dad75a853a4",
+        "expedition-cloud-ui.js": "9f9b45f7c1901f5205eb065e92129fd74517f7e30e8ddb2fd82d94ee329c02cf",
+        "expedition-growth-effects.js": "72ca29881afa53e7e1d8283c16a3a9094a6a319b1cd73d109ae8e51580d183f0",
+        "expedition-panels.js": "b76990bd231316e018c3e26a6eacde6db2f8c36048c3a8637729257b4e3069c1",
+        "expedition-report.js": "f511b35a6ec49ab69944175cf7187d18ad26e28189513842e13e1661fe1c77e5",
+        "expedition-restore.js": "72d9a4750b11df17f30a852ee603d1f9b0cb407f63a2eea4307b66b98bd625cc",
+        "expedition-sound.js": "49e13213774cc80720d02587544664f00cfc537413dc2ea7c87404bfc4ac8253",
+        "expedition-ui.js": "b7320eb77526214b84fc98e1869d2ee00a8bfc844ae36c89dcee0173f2ab6e0d",
+        "expedition.js": "59c8863539bf695c7619b4ccab48ebafc5948aa3cff7cbdaa9fdf72c90c39417",
+        "field-attack-visuals.js": "0c31290591fb0e98fd938c70e047d64ee89aedb39c18934239cd4f1dd969a8f2",
+        "field-battle.js": "555032ac6c1872a67195fb91bfb3872ee4eb4cedf9ed28111d369f95e1dbf5a6",
+        "field-camera.js": "fde520c161a1d8531f7222d6e40ec1b1d56b185fbe9b5fca51f04fd6f6a263b7",
+        "field-damage.js": "cb03693885960b7da4a0b5fe706c90eb7e95c420222840b690f1962a50224dca",
+        "field-geometry.js": "0578d604b1ce6019061208ab380f2ae61dcab7e999ad65caa7f2df6279f3b143",
+        "field-healing.js": "98041850ef50deb4999951dc21307a5182e8af8baaf5d7eb36fa106d7a4fcbe3",
+        "field-tactics-art.js": "574a937a37c9d69013c031e0a177545cc27dfbbb624a9a67bd9cadd971530eb3",
+        "field-tactics.js": "e590039642eccc9e455f6ec0c8721383ab284c8dcffd2391b6600e26a0a833f6",
+        "field-terrain-frames.js": "2bf50dabede4d0f73d4153fe50b1078d82f3adcf1854602c5fb13f66b32f80e4",
+        "frontier-briefing.js": "58c3122915329dd5e72188427b759dd71235d003b8de2f1195e7c0e4205f8dd2",
+        "frontier-intel.js": "359cedfbbf4e04ce0b80fa1f6677d9c37765df1a2bf6db018851a82ba59f1d54",
+        "game.js": "76b8a02d149a1bca5c2c6707f0e194cbce218d0955aa65bb2c567beac1c868ea",
+        "growth-ui.js": "1b7970709215a175430a786edc58161aa233510f410a50d4f7feab0aca3208cd",
+        "main.js": "453f45a2dbcd3ea0f8ae4198961cfff6433d0b3c529b338033e53bb80f0badba",
+        "map-patrol-art.js": "2587f9d7f138cd0bf1be30679eaf6bf73facacfe492a7ab0bd92126db2590259",
+        "platform.js": "46352aa9f1b9b5c2cd5043533eb662df313227fc5c0fa59eb5da10672fbb4079",
+        "profile.js": "483de4da7b473e3294649ce6946c535a7b1f0ce77f76bab3270ce02977489bb1",
+        "progression.js": "07dbb7b5fd6ff1128de15716896b684c8f07d55e6e251b1709801f6774190909",
+        "region-north-art.js": "a15a41298fb5f6e3ac4e2cc7fa6a4aa4cdd478a0564b1e5860e6ee1d1e2b9d17",
+        "region-north.js": "7afdbb041920f3109ffee58079cf0997ddba929cd92f22720d7a9567a03d9431",
+        "region-save-migration.js": "509b91739cbd6977f7498a72a880bdc834540aef94c10ae0f915fead02ff5e83",
+        "save-session.js": "8effa944866f007d1b0670f5c9b4a6a791ced9fa01314ca80bfa3e98a65050c6",
+        "save.js": "d86088682b9cb2190d524746285224ee01404c4868ac3e279a3c8280163acc9d",
+        "tree-art-frames.js": "3f0e887042b8058716c721a78d7c2de4bde67266d19e857c5922893cfb0fd5e2",
+        "tree-art.js": "234f80708b07599164942bbc2b745277ea0cbf362cb74941a6090add0fc78b9f",
+        "tree-battle.js": "47e1cde42d42ac52956ecdd6e805815e9db85c13c190092a290eaf4cb6cd97ea",
+        "tree-data.js": "1e2bdc12eb847d61b7e65b8c237260a27458f4a037385c734e74172f9062fa8d",
+        "tree-graph.js": "e1662dec9216a259d400eb41b2f44848281e7d9fe504bb17de4f7fc86016e394",
+        "tree-progression.js": "1b783a6178d5fe5bd0ca7a83ba9797498c0e0755c8f344a903ddb136193021a7",
+        "tree-ui.js": "b77b5699764fbfda0166605fda27ebf44b857591d34ac7d3591552f6ff59e9a1"
+      }
+    },
+    {
+      "seed": 7320,
+      "strategy": "mixed",
+      "path": "qa/chapter5/natural-mixed-7320-merchant-fixed/route-results.json",
+      "ok": true,
+      "sourceStable": true,
+      "currentMechanicsMatch": true,
+      "chapterBefore": {
+        "mapSeconds": 243.83333333341952,
+        "battleSeconds": 524.7333333333305,
+        "idealSimulatedSeconds": 768.56666666675,
+        "gold": 7574,
+        "food": 2154,
+        "army": 325,
+        "rows": [
+          {
+            "type": 0,
+            "count": 324,
+            "level": 16,
+            "skill": 3
+          },
+          {
+            "type": 1,
+            "count": 1,
+            "level": 1,
+            "skill": 0
+          },
+          {
+            "type": 2,
+            "count": 0,
+            "level": 1,
+            "skill": 0
+          }
+        ],
+        "xp": 2130,
+        "materials": 1118,
+        "spirit": 485,
+        "day": 3,
+        "forts": [
+          "fort1",
+          "fort2",
+          "fort3"
+        ],
+        "frontierWins": 4,
+        "treeCount": 21
+      },
+      "chapterPurchased": {
+        "mapSeconds": 243.83333333341952,
+        "battleSeconds": 524.7333333333305,
+        "idealSimulatedSeconds": 768.56666666675,
+        "gold": 5508,
+        "food": 2154,
+        "army": 325,
+        "rows": [
+          {
+            "type": 0,
+            "count": 324,
+            "level": 16,
+            "skill": 3
+          },
+          {
+            "type": 1,
+            "count": 1,
+            "level": 1,
+            "skill": 0
+          },
+          {
+            "type": 2,
+            "count": 0,
+            "level": 1,
+            "skill": 0
+          }
+        ],
+        "xp": 2130,
+        "materials": 917,
+        "spirit": 270,
+        "day": 3,
+        "forts": [
+          "fort1",
+          "fort2",
+          "fort3"
+        ],
+        "frontierWins": 4,
+        "treeCount": 61
+      },
+      "preRepeat": {
+        "mapSeconds": 243.83333333341952,
+        "battleSeconds": 524.7333333333305,
+        "idealSimulatedSeconds": 768.56666666675,
+        "gold": 1118,
+        "food": 2094,
+        "army": 355,
+        "rows": [
+          {
+            "type": 0,
+            "count": 324,
+            "level": 16,
+            "skill": 3
+          },
+          {
+            "type": 1,
+            "count": 1,
+            "level": 1,
+            "skill": 0
+          },
+          {
+            "type": 2,
+            "count": 0,
+            "level": 1,
+            "skill": 0
+          },
+          {
+            "type": 30,
+            "count": 20,
+            "level": 10,
+            "skill": 2
+          },
+          {
+            "type": 32,
+            "count": 10,
+            "level": 10,
+            "skill": 2
+          }
+        ],
+        "xp": 2130,
+        "materials": 917,
+        "spirit": 270,
+        "day": 3,
+        "forts": [
+          "fort1",
+          "fort2",
+          "fort3"
+        ],
+        "frontierWins": 4,
+        "treeCount": 61
+      },
+      "postRepeat": {
+        "mapSeconds": 253.36666666676044,
+        "battleSeconds": 547.4499999999972,
+        "idealSimulatedSeconds": 800.8166666667577,
+        "gold": 4478,
+        "food": 2654,
+        "army": 309,
+        "rows": [
+          {
+            "type": 0,
+            "count": 278,
+            "level": 16,
+            "skill": 3
+          },
+          {
+            "type": 1,
+            "count": 1,
+            "level": 1,
+            "skill": 0
+          },
+          {
+            "type": 2,
+            "count": 0,
+            "level": 1,
+            "skill": 0
+          },
+          {
+            "type": 30,
+            "count": 20,
+            "level": 10,
+            "skill": 2
+          },
+          {
+            "type": 32,
+            "count": 10,
+            "level": 10,
+            "skill": 2
+          }
+        ],
+        "xp": 2370,
+        "materials": 1057,
+        "spirit": 327,
+        "day": 3,
+        "forts": [
+          "fort1",
+          "fort2",
+          "fort3"
+        ],
+        "frontierWins": 4,
+        "treeCount": 61
+      },
+      "final": {
+        "mapSeconds": 253.36666666676044,
+        "battleSeconds": 547.4499999999972,
+        "idealSimulatedSeconds": 800.8166666667577,
+        "gold": 4478,
+        "food": 2654,
+        "army": 309,
+        "rows": [
+          {
+            "type": 0,
+            "count": 278,
+            "level": 16,
+            "skill": 3
+          },
+          {
+            "type": 1,
+            "count": 1,
+            "level": 1,
+            "skill": 0
+          },
+          {
+            "type": 2,
+            "count": 0,
+            "level": 1,
+            "skill": 0
+          },
+          {
+            "type": 30,
+            "count": 20,
+            "level": 10,
+            "skill": 2
+          },
+          {
+            "type": 32,
+            "count": 10,
+            "level": 10,
+            "skill": 2
+          }
+        ],
+        "xp": 2370,
+        "materials": 1057,
+        "spirit": 327,
+        "day": 3,
+        "forts": [
+          "fort1",
+          "fort2",
+          "fort3"
+        ],
+        "frontierWins": 4,
+        "treeCount": 61
+      },
+      "lastBattle": {
+        "kind": "battle",
+        "id": "frontier-repeat-3",
+        "encounterDifficulty": 10,
+        "tier": 3,
+        "before": {
+          "mapSeconds": 253.36666666676044,
+          "battleSeconds": 524.7333333333305,
+          "idealSimulatedSeconds": 778.100000000091,
+          "gold": 1118,
+          "food": 2094,
+          "army": 355,
+          "rows": [
+            {
+              "type": 0,
+              "count": 324,
+              "level": 16,
+              "skill": 3
+            },
+            {
+              "type": 1,
+              "count": 1,
+              "level": 1,
+              "skill": 0
+            },
+            {
+              "type": 2,
+              "count": 0,
+              "level": 1,
+              "skill": 0
+            },
+            {
+              "type": 30,
+              "count": 20,
+              "level": 10,
+              "skill": 2
+            },
+            {
+              "type": 32,
+              "count": 10,
+              "level": 10,
+              "skill": 2
+            }
+          ],
+          "xp": 2130,
+          "materials": 917,
+          "spirit": 270,
+          "day": 3,
+          "forts": [
+            "fort1",
+            "fort2",
+            "fort3"
+          ],
+          "frontierWins": 4,
+          "treeCount": 61
+        },
+        "seed": 181538,
+        "deployment": {
+          "playerCap": 500,
+          "enemyCap": 500,
+          "active": [
+            355,
+            240
+          ],
+          "reserve": [
+            0,
+            0
+          ]
+        },
+        "result": "win",
+        "initial": [
+          355,
+          240
+        ],
+        "dead": [
+          46,
+          240
+        ],
+        "survivors": [
+          {
+            "type": 0,
+            "count": 278,
+            "merc": 0
+          },
+          {
+            "type": 32,
+            "count": 10,
+            "merc": 0
+          },
+          {
+            "type": 30,
+            "count": 20,
+            "merc": 0
+          },
+          {
+            "type": 1,
+            "count": 1,
+            "merc": 0
+          }
+        ],
+        "battleSeconds": 22.716666666666658,
+        "loot": {
+          "gold": 3360,
+          "food": 560,
+          "xp": 240,
+          "materials": 140,
+          "spirit": 57
+        },
+        "after": {
+          "mapSeconds": 253.36666666676044,
+          "battleSeconds": 547.4499999999972,
+          "idealSimulatedSeconds": 800.8166666667577,
+          "gold": 4478,
+          "food": 2654,
+          "army": 309,
+          "rows": [
+            {
+              "type": 0,
+              "count": 278,
+              "level": 16,
+              "skill": 3
+            },
+            {
+              "type": 1,
+              "count": 1,
+              "level": 1,
+              "skill": 0
+            },
+            {
+              "type": 2,
+              "count": 0,
+              "level": 1,
+              "skill": 0
+            },
+            {
+              "type": 30,
+              "count": 20,
+              "level": 10,
+              "skill": 2
+            },
+            {
+              "type": 32,
+              "count": 10,
+              "level": 10,
+              "skill": 2
+            }
+          ],
+          "xp": 2370,
+          "materials": 1057,
+          "spirit": 327,
+          "day": 3,
+          "forts": [
+            "fort1",
+            "fort2",
+            "fort3"
+          ],
+          "frontierWins": 4,
+          "treeCount": 61
+        }
+      },
+      "ledger": {
+        "gold": {
+          "spent": 24642,
+          "gained": 28960
+        },
+        "food": {
+          "spent": 2760,
+          "gained": 5314
+        },
+        "materials": {
+          "spent": 329,
+          "gained": 1386
+        },
+        "spirit": {
+          "spent": 215,
+          "gained": 542
+        }
+      },
+      "startHashes": {
+        "art.js": "74b2658888ef0f259ac56b01833ca499785b4f32a07d074eb451ac6c6c1b631c",
+        "chapter5-battle.js": "cdc7b435dffa490f473d1cfb38a68b6fca3778f84be9da748d47a875e2b9c160",
+        "civilization-battle.js": "2a15f06deed79eb75102071657d739b27301a1d654efff45525f210bb40dcaff",
+        "civilization.js": "40224f9998fb48cf91a1de67a954149a20b59c7ae47b3c816035b9d33b983815",
+        "expedition-army-ui.js": "877b373f804ed2c7f15075db3aeb71dc415ce6af2928c98f2ffa6002b861572f",
+        "expedition-art.js": "15df17d5347a369fecda62c5adbaede9666a012e797399aad17f5cde7bd9c61f",
+        "expedition-assets.js": "beab4bdfb03cf80a4e96355336890da1a340ec7673d3f3743099387404eefa5f",
+        "expedition-battle-art.js": "626a773e2d372d89b3a2c69b715da3007b81a216f9d064e38bc37c8c5cc98f1a",
+        "expedition-battle-ui.js": "88d4e6e630f3b9c93b4082a28a88fbba191f5186fbeed0a34c234ce98167753f",
+        "expedition-clock.js": "e84a1883ad7b9d55df8a288d8c55b35c4b5d558a60527ce1d161486f38046fcd",
+        "expedition-cloud-save.js": "f979b8dac762f2e632dba96f2dbe5ee6425cac609a413c6d06a48dad75a853a4",
+        "expedition-cloud-ui.js": "9f9b45f7c1901f5205eb065e92129fd74517f7e30e8ddb2fd82d94ee329c02cf",
+        "expedition-growth-effects.js": "72ca29881afa53e7e1d8283c16a3a9094a6a319b1cd73d109ae8e51580d183f0",
+        "expedition-panels.js": "b76990bd231316e018c3e26a6eacde6db2f8c36048c3a8637729257b4e3069c1",
+        "expedition-report.js": "f511b35a6ec49ab69944175cf7187d18ad26e28189513842e13e1661fe1c77e5",
+        "expedition-restore.js": "72d9a4750b11df17f30a852ee603d1f9b0cb407f63a2eea4307b66b98bd625cc",
+        "expedition-sound.js": "49e13213774cc80720d02587544664f00cfc537413dc2ea7c87404bfc4ac8253",
+        "expedition-ui.js": "b7320eb77526214b84fc98e1869d2ee00a8bfc844ae36c89dcee0173f2ab6e0d",
+        "expedition.js": "59c8863539bf695c7619b4ccab48ebafc5948aa3cff7cbdaa9fdf72c90c39417",
+        "field-attack-visuals.js": "0c31290591fb0e98fd938c70e047d64ee89aedb39c18934239cd4f1dd969a8f2",
+        "field-battle.js": "555032ac6c1872a67195fb91bfb3872ee4eb4cedf9ed28111d369f95e1dbf5a6",
+        "field-camera.js": "fde520c161a1d8531f7222d6e40ec1b1d56b185fbe9b5fca51f04fd6f6a263b7",
+        "field-damage.js": "cb03693885960b7da4a0b5fe706c90eb7e95c420222840b690f1962a50224dca",
+        "field-geometry.js": "0578d604b1ce6019061208ab380f2ae61dcab7e999ad65caa7f2df6279f3b143",
+        "field-healing.js": "98041850ef50deb4999951dc21307a5182e8af8baaf5d7eb36fa106d7a4fcbe3",
+        "field-tactics-art.js": "574a937a37c9d69013c031e0a177545cc27dfbbb624a9a67bd9cadd971530eb3",
+        "field-tactics.js": "e590039642eccc9e455f6ec0c8721383ab284c8dcffd2391b6600e26a0a833f6",
+        "field-terrain-frames.js": "2bf50dabede4d0f73d4153fe50b1078d82f3adcf1854602c5fb13f66b32f80e4",
+        "frontier-briefing.js": "58c3122915329dd5e72188427b759dd71235d003b8de2f1195e7c0e4205f8dd2",
+        "frontier-intel.js": "359cedfbbf4e04ce0b80fa1f6677d9c37765df1a2bf6db018851a82ba59f1d54",
+        "game.js": "76b8a02d149a1bca5c2c6707f0e194cbce218d0955aa65bb2c567beac1c868ea",
+        "growth-ui.js": "1b7970709215a175430a786edc58161aa233510f410a50d4f7feab0aca3208cd",
+        "main.js": "453f45a2dbcd3ea0f8ae4198961cfff6433d0b3c529b338033e53bb80f0badba",
+        "map-patrol-art.js": "2587f9d7f138cd0bf1be30679eaf6bf73facacfe492a7ab0bd92126db2590259",
+        "platform.js": "46352aa9f1b9b5c2cd5043533eb662df313227fc5c0fa59eb5da10672fbb4079",
+        "profile.js": "483de4da7b473e3294649ce6946c535a7b1f0ce77f76bab3270ce02977489bb1",
+        "progression.js": "07dbb7b5fd6ff1128de15716896b684c8f07d55e6e251b1709801f6774190909",
+        "region-north-art.js": "a15a41298fb5f6e3ac4e2cc7fa6a4aa4cdd478a0564b1e5860e6ee1d1e2b9d17",
+        "region-north.js": "7afdbb041920f3109ffee58079cf0997ddba929cd92f22720d7a9567a03d9431",
+        "region-save-migration.js": "509b91739cbd6977f7498a72a880bdc834540aef94c10ae0f915fead02ff5e83",
+        "save-session.js": "8effa944866f007d1b0670f5c9b4a6a791ced9fa01314ca80bfa3e98a65050c6",
+        "save.js": "d86088682b9cb2190d524746285224ee01404c4868ac3e279a3c8280163acc9d",
+        "tree-art-frames.js": "3f0e887042b8058716c721a78d7c2de4bde67266d19e857c5922893cfb0fd5e2",
+        "tree-art.js": "234f80708b07599164942bbc2b745277ea0cbf362cb74941a6090add0fc78b9f",
+        "tree-battle.js": "47e1cde42d42ac52956ecdd6e805815e9db85c13c190092a290eaf4cb6cd97ea",
+        "tree-data.js": "1e2bdc12eb847d61b7e65b8c237260a27458f4a037385c734e74172f9062fa8d",
+        "tree-graph.js": "e1662dec9216a259d400eb41b2f44848281e7d9fe504bb17de4f7fc86016e394",
+        "tree-progression.js": "1b783a6178d5fe5bd0ca7a83ba9797498c0e0755c8f344a903ddb136193021a7",
+        "tree-ui.js": "b77b5699764fbfda0166605fda27ebf44b857591d34ac7d3591552f6ff59e9a1"
+      },
+      "endHashes": {
+        "art.js": "74b2658888ef0f259ac56b01833ca499785b4f32a07d074eb451ac6c6c1b631c",
+        "chapter5-battle.js": "cdc7b435dffa490f473d1cfb38a68b6fca3778f84be9da748d47a875e2b9c160",
+        "civilization-battle.js": "2a15f06deed79eb75102071657d739b27301a1d654efff45525f210bb40dcaff",
+        "civilization.js": "40224f9998fb48cf91a1de67a954149a20b59c7ae47b3c816035b9d33b983815",
+        "expedition-army-ui.js": "877b373f804ed2c7f15075db3aeb71dc415ce6af2928c98f2ffa6002b861572f",
+        "expedition-art.js": "15df17d5347a369fecda62c5adbaede9666a012e797399aad17f5cde7bd9c61f",
+        "expedition-assets.js": "beab4bdfb03cf80a4e96355336890da1a340ec7673d3f3743099387404eefa5f",
+        "expedition-battle-art.js": "626a773e2d372d89b3a2c69b715da3007b81a216f9d064e38bc37c8c5cc98f1a",
+        "expedition-battle-ui.js": "88d4e6e630f3b9c93b4082a28a88fbba191f5186fbeed0a34c234ce98167753f",
+        "expedition-clock.js": "e84a1883ad7b9d55df8a288d8c55b35c4b5d558a60527ce1d161486f38046fcd",
+        "expedition-cloud-save.js": "f979b8dac762f2e632dba96f2dbe5ee6425cac609a413c6d06a48dad75a853a4",
+        "expedition-cloud-ui.js": "9f9b45f7c1901f5205eb065e92129fd74517f7e30e8ddb2fd82d94ee329c02cf",
+        "expedition-growth-effects.js": "72ca29881afa53e7e1d8283c16a3a9094a6a319b1cd73d109ae8e51580d183f0",
+        "expedition-panels.js": "b76990bd231316e018c3e26a6eacde6db2f8c36048c3a8637729257b4e3069c1",
+        "expedition-report.js": "f511b35a6ec49ab69944175cf7187d18ad26e28189513842e13e1661fe1c77e5",
+        "expedition-restore.js": "72d9a4750b11df17f30a852ee603d1f9b0cb407f63a2eea4307b66b98bd625cc",
+        "expedition-sound.js": "49e13213774cc80720d02587544664f00cfc537413dc2ea7c87404bfc4ac8253",
+        "expedition-ui.js": "b7320eb77526214b84fc98e1869d2ee00a8bfc844ae36c89dcee0173f2ab6e0d",
+        "expedition.js": "59c8863539bf695c7619b4ccab48ebafc5948aa3cff7cbdaa9fdf72c90c39417",
+        "field-attack-visuals.js": "0c31290591fb0e98fd938c70e047d64ee89aedb39c18934239cd4f1dd969a8f2",
+        "field-battle.js": "555032ac6c1872a67195fb91bfb3872ee4eb4cedf9ed28111d369f95e1dbf5a6",
+        "field-camera.js": "fde520c161a1d8531f7222d6e40ec1b1d56b185fbe9b5fca51f04fd6f6a263b7",
+        "field-damage.js": "cb03693885960b7da4a0b5fe706c90eb7e95c420222840b690f1962a50224dca",
+        "field-geometry.js": "0578d604b1ce6019061208ab380f2ae61dcab7e999ad65caa7f2df6279f3b143",
+        "field-healing.js": "98041850ef50deb4999951dc21307a5182e8af8baaf5d7eb36fa106d7a4fcbe3",
+        "field-tactics-art.js": "574a937a37c9d69013c031e0a177545cc27dfbbb624a9a67bd9cadd971530eb3",
+        "field-tactics.js": "e590039642eccc9e455f6ec0c8721383ab284c8dcffd2391b6600e26a0a833f6",
+        "field-terrain-frames.js": "2bf50dabede4d0f73d4153fe50b1078d82f3adcf1854602c5fb13f66b32f80e4",
+        "frontier-briefing.js": "58c3122915329dd5e72188427b759dd71235d003b8de2f1195e7c0e4205f8dd2",
+        "frontier-intel.js": "359cedfbbf4e04ce0b80fa1f6677d9c37765df1a2bf6db018851a82ba59f1d54",
+        "game.js": "76b8a02d149a1bca5c2c6707f0e194cbce218d0955aa65bb2c567beac1c868ea",
+        "growth-ui.js": "1b7970709215a175430a786edc58161aa233510f410a50d4f7feab0aca3208cd",
+        "main.js": "453f45a2dbcd3ea0f8ae4198961cfff6433d0b3c529b338033e53bb80f0badba",
+        "map-patrol-art.js": "2587f9d7f138cd0bf1be30679eaf6bf73facacfe492a7ab0bd92126db2590259",
+        "platform.js": "46352aa9f1b9b5c2cd5043533eb662df313227fc5c0fa59eb5da10672fbb4079",
+        "profile.js": "483de4da7b473e3294649ce6946c535a7b1f0ce77f76bab3270ce02977489bb1",
+        "progression.js": "07dbb7b5fd6ff1128de15716896b684c8f07d55e6e251b1709801f6774190909",
+        "region-north-art.js": "a15a41298fb5f6e3ac4e2cc7fa6a4aa4cdd478a0564b1e5860e6ee1d1e2b9d17",
+        "region-north.js": "7afdbb041920f3109ffee58079cf0997ddba929cd92f22720d7a9567a03d9431",
+        "region-save-migration.js": "509b91739cbd6977f7498a72a880bdc834540aef94c10ae0f915fead02ff5e83",
+        "save-session.js": "8effa944866f007d1b0670f5c9b4a6a791ced9fa01314ca80bfa3e98a65050c6",
+        "save.js": "d86088682b9cb2190d524746285224ee01404c4868ac3e279a3c8280163acc9d",
+        "tree-art-frames.js": "3f0e887042b8058716c721a78d7c2de4bde67266d19e857c5922893cfb0fd5e2",
+        "tree-art.js": "234f80708b07599164942bbc2b745277ea0cbf362cb74941a6090add0fc78b9f",
+        "tree-battle.js": "47e1cde42d42ac52956ecdd6e805815e9db85c13c190092a290eaf4cb6cd97ea",
+        "tree-data.js": "1e2bdc12eb847d61b7e65b8c237260a27458f4a037385c734e74172f9062fa8d",
+        "tree-graph.js": "e1662dec9216a259d400eb41b2f44848281e7d9fe504bb17de4f7fc86016e394",
+        "tree-progression.js": "1b783a6178d5fe5bd0ca7a83ba9797498c0e0755c8f344a903ddb136193021a7",
+        "tree-ui.js": "b77b5699764fbfda0166605fda27ebf44b857591d34ac7d3591552f6ff59e9a1"
+      }
+    },
+    {
+      "seed": 7321,
+      "strategy": "tech",
+      "path": "qa/chapter5/natural-tech-7321-merchant-fixed/route-results.json",
+      "ok": true,
+      "sourceStable": true,
+      "currentMechanicsMatch": true,
+      "chapterBefore": {
+        "mapSeconds": 243.83333333341952,
+        "battleSeconds": 526.4499999999983,
+        "idealSimulatedSeconds": 770.2833333334179,
+        "gold": 9058,
+        "food": 2380,
+        "army": 339,
+        "rows": [
+          {
+            "type": 0,
+            "count": 337,
+            "level": 16,
+            "skill": 3
+          },
+          {
+            "type": 1,
+            "count": 2,
+            "level": 1,
+            "skill": 0
+          },
+          {
+            "type": 2,
+            "count": 0,
+            "level": 1,
+            "skill": 0
+          }
+        ],
+        "xp": 2150,
+        "materials": 1130,
+        "spirit": 489,
+        "day": 3,
+        "forts": [
+          "fort1",
+          "fort2",
+          "fort3"
+        ],
+        "frontierWins": 4,
+        "treeCount": 21
+      },
+      "chapterPurchased": {
+        "mapSeconds": 243.83333333341952,
+        "battleSeconds": 526.4499999999983,
+        "idealSimulatedSeconds": 770.2833333334179,
+        "gold": 6992,
+        "food": 2380,
+        "army": 339,
+        "rows": [
+          {
+            "type": 0,
+            "count": 337,
+            "level": 16,
+            "skill": 3
+          },
+          {
+            "type": 1,
+            "count": 2,
+            "level": 1,
+            "skill": 0
+          },
+          {
+            "type": 2,
+            "count": 0,
+            "level": 1,
+            "skill": 0
+          }
+        ],
+        "xp": 2150,
+        "materials": 929,
+        "spirit": 274,
+        "day": 3,
+        "forts": [
+          "fort1",
+          "fort2",
+          "fort3"
+        ],
+        "frontierWins": 4,
+        "treeCount": 61
+      },
+      "preRepeat": {
+        "mapSeconds": 243.83333333341952,
+        "battleSeconds": 526.4499999999983,
+        "idealSimulatedSeconds": 770.2833333334179,
+        "gold": 2612,
+        "food": 2320,
+        "army": 369,
+        "rows": [
+          {
+            "type": 0,
+            "count": 337,
+            "level": 16,
+            "skill": 3
+          },
+          {
+            "type": 1,
+            "count": 2,
+            "level": 1,
+            "skill": 0
+          },
+          {
+            "type": 2,
+            "count": 0,
+            "level": 1,
+            "skill": 0
+          },
+          {
+            "type": 30,
+            "count": 20,
+            "level": 10,
+            "skill": 2
+          },
+          {
+            "type": 31,
+            "count": 10,
+            "level": 10,
+            "skill": 2
+          }
+        ],
+        "xp": 2150,
+        "materials": 929,
+        "spirit": 274,
+        "day": 3,
+        "forts": [
+          "fort1",
+          "fort2",
+          "fort3"
+        ],
+        "frontierWins": 4,
+        "treeCount": 61
+      },
+      "postRepeat": {
+        "mapSeconds": 253.36666666676044,
+        "battleSeconds": 549.5833333333317,
+        "idealSimulatedSeconds": 802.9500000000921,
+        "gold": 5972,
+        "food": 2880,
+        "army": 326,
+        "rows": [
+          {
+            "type": 0,
+            "count": 294,
+            "level": 16,
+            "skill": 3
+          },
+          {
+            "type": 1,
+            "count": 2,
+            "level": 1,
+            "skill": 0
+          },
+          {
+            "type": 2,
+            "count": 0,
+            "level": 1,
+            "skill": 0
+          },
+          {
+            "type": 30,
+            "count": 20,
+            "level": 10,
+            "skill": 2
+          },
+          {
+            "type": 31,
+            "count": 10,
+            "level": 10,
+            "skill": 2
+          }
+        ],
+        "xp": 2390,
+        "materials": 1069,
+        "spirit": 331,
+        "day": 3,
+        "forts": [
+          "fort1",
+          "fort2",
+          "fort3"
+        ],
+        "frontierWins": 4,
+        "treeCount": 61
+      },
+      "final": {
+        "mapSeconds": 253.36666666676044,
+        "battleSeconds": 549.5833333333317,
+        "idealSimulatedSeconds": 802.9500000000921,
+        "gold": 5972,
+        "food": 2880,
+        "army": 326,
+        "rows": [
+          {
+            "type": 0,
+            "count": 294,
+            "level": 16,
+            "skill": 3
+          },
+          {
+            "type": 1,
+            "count": 2,
+            "level": 1,
+            "skill": 0
+          },
+          {
+            "type": 2,
+            "count": 0,
+            "level": 1,
+            "skill": 0
+          },
+          {
+            "type": 30,
+            "count": 20,
+            "level": 10,
+            "skill": 2
+          },
+          {
+            "type": 31,
+            "count": 10,
+            "level": 10,
+            "skill": 2
+          }
+        ],
+        "xp": 2390,
+        "materials": 1069,
+        "spirit": 331,
+        "day": 3,
+        "forts": [
+          "fort1",
+          "fort2",
+          "fort3"
+        ],
+        "frontierWins": 4,
+        "treeCount": 61
+      },
+      "lastBattle": {
+        "kind": "battle",
+        "id": "frontier-repeat-3",
+        "encounterDifficulty": 10,
+        "tier": 3,
+        "before": {
+          "mapSeconds": 253.36666666676044,
+          "battleSeconds": 526.4499999999983,
+          "idealSimulatedSeconds": 779.8166666667588,
+          "gold": 2612,
+          "food": 2320,
+          "army": 369,
+          "rows": [
+            {
+              "type": 0,
+              "count": 337,
+              "level": 16,
+              "skill": 3
+            },
+            {
+              "type": 1,
+              "count": 2,
+              "level": 1,
+              "skill": 0
+            },
+            {
+              "type": 2,
+              "count": 0,
+              "level": 1,
+              "skill": 0
+            },
+            {
+              "type": 30,
+              "count": 20,
+              "level": 10,
+              "skill": 2
+            },
+            {
+              "type": 31,
+              "count": 10,
+              "level": 10,
+              "skill": 2
+            }
+          ],
+          "xp": 2150,
+          "materials": 929,
+          "spirit": 274,
+          "day": 3,
+          "forts": [
+            "fort1",
+            "fort2",
+            "fort3"
+          ],
+          "frontierWins": 4,
+          "treeCount": 61
+        },
+        "seed": 189458,
+        "deployment": {
+          "playerCap": 500,
+          "enemyCap": 500,
+          "active": [
+            369,
+            240
+          ],
+          "reserve": [
+            0,
+            0
+          ]
+        },
+        "result": "win",
+        "initial": [
+          369,
+          240
+        ],
+        "dead": [
+          43,
+          240
+        ],
+        "survivors": [
+          {
+            "type": 0,
+            "count": 294,
+            "merc": 0
+          },
+          {
+            "type": 30,
+            "count": 20,
+            "merc": 0
+          },
+          {
+            "type": 31,
+            "count": 10,
+            "merc": 0
+          },
+          {
+            "type": 1,
+            "count": 2,
+            "merc": 0
+          }
+        ],
+        "battleSeconds": 23.1333333333333,
+        "loot": {
+          "gold": 3360,
+          "food": 560,
+          "xp": 240,
+          "materials": 140,
+          "spirit": 57
+        },
+        "after": {
+          "mapSeconds": 253.36666666676044,
+          "battleSeconds": 549.5833333333317,
+          "idealSimulatedSeconds": 802.9500000000921,
+          "gold": 5972,
+          "food": 2880,
+          "army": 326,
+          "rows": [
+            {
+              "type": 0,
+              "count": 294,
+              "level": 16,
+              "skill": 3
+            },
+            {
+              "type": 1,
+              "count": 2,
+              "level": 1,
+              "skill": 0
+            },
+            {
+              "type": 2,
+              "count": 0,
+              "level": 1,
+              "skill": 0
+            },
+            {
+              "type": 30,
+              "count": 20,
+              "level": 10,
+              "skill": 2
+            },
+            {
+              "type": 31,
+              "count": 10,
+              "level": 10,
+              "skill": 2
+            }
+          ],
+          "xp": 2390,
+          "materials": 1069,
+          "spirit": 331,
+          "day": 3,
+          "forts": [
+            "fort1",
+            "fort2",
+            "fort3"
+          ],
+          "frontierWins": 4,
+          "treeCount": 61
+        }
+      },
+      "ledger": {
+        "gold": {
+          "spent": 23183,
+          "gained": 28995
+        },
+        "food": {
+          "spent": 2482,
+          "gained": 5262
+        },
+        "materials": {
+          "spent": 329,
+          "gained": 1398
+        },
+        "spirit": {
+          "spent": 215,
+          "gained": 546
+        }
+      },
+      "startHashes": {
+        "art.js": "74b2658888ef0f259ac56b01833ca499785b4f32a07d074eb451ac6c6c1b631c",
+        "chapter5-battle.js": "cdc7b435dffa490f473d1cfb38a68b6fca3778f84be9da748d47a875e2b9c160",
+        "civilization-battle.js": "2a15f06deed79eb75102071657d739b27301a1d654efff45525f210bb40dcaff",
+        "civilization.js": "40224f9998fb48cf91a1de67a954149a20b59c7ae47b3c816035b9d33b983815",
+        "expedition-army-ui.js": "877b373f804ed2c7f15075db3aeb71dc415ce6af2928c98f2ffa6002b861572f",
+        "expedition-art.js": "15df17d5347a369fecda62c5adbaede9666a012e797399aad17f5cde7bd9c61f",
+        "expedition-assets.js": "beab4bdfb03cf80a4e96355336890da1a340ec7673d3f3743099387404eefa5f",
+        "expedition-battle-art.js": "626a773e2d372d89b3a2c69b715da3007b81a216f9d064e38bc37c8c5cc98f1a",
+        "expedition-battle-ui.js": "88d4e6e630f3b9c93b4082a28a88fbba191f5186fbeed0a34c234ce98167753f",
+        "expedition-clock.js": "e84a1883ad7b9d55df8a288d8c55b35c4b5d558a60527ce1d161486f38046fcd",
+        "expedition-cloud-save.js": "f979b8dac762f2e632dba96f2dbe5ee6425cac609a413c6d06a48dad75a853a4",
+        "expedition-cloud-ui.js": "9f9b45f7c1901f5205eb065e92129fd74517f7e30e8ddb2fd82d94ee329c02cf",
+        "expedition-growth-effects.js": "72ca29881afa53e7e1d8283c16a3a9094a6a319b1cd73d109ae8e51580d183f0",
+        "expedition-panels.js": "b76990bd231316e018c3e26a6eacde6db2f8c36048c3a8637729257b4e3069c1",
+        "expedition-report.js": "f511b35a6ec49ab69944175cf7187d18ad26e28189513842e13e1661fe1c77e5",
+        "expedition-restore.js": "72d9a4750b11df17f30a852ee603d1f9b0cb407f63a2eea4307b66b98bd625cc",
+        "expedition-sound.js": "49e13213774cc80720d02587544664f00cfc537413dc2ea7c87404bfc4ac8253",
+        "expedition-ui.js": "b7320eb77526214b84fc98e1869d2ee00a8bfc844ae36c89dcee0173f2ab6e0d",
+        "expedition.js": "59c8863539bf695c7619b4ccab48ebafc5948aa3cff7cbdaa9fdf72c90c39417",
+        "field-attack-visuals.js": "0c31290591fb0e98fd938c70e047d64ee89aedb39c18934239cd4f1dd969a8f2",
+        "field-battle.js": "555032ac6c1872a67195fb91bfb3872ee4eb4cedf9ed28111d369f95e1dbf5a6",
+        "field-camera.js": "fde520c161a1d8531f7222d6e40ec1b1d56b185fbe9b5fca51f04fd6f6a263b7",
+        "field-damage.js": "cb03693885960b7da4a0b5fe706c90eb7e95c420222840b690f1962a50224dca",
+        "field-geometry.js": "0578d604b1ce6019061208ab380f2ae61dcab7e999ad65caa7f2df6279f3b143",
+        "field-healing.js": "98041850ef50deb4999951dc21307a5182e8af8baaf5d7eb36fa106d7a4fcbe3",
+        "field-tactics-art.js": "574a937a37c9d69013c031e0a177545cc27dfbbb624a9a67bd9cadd971530eb3",
+        "field-tactics.js": "e590039642eccc9e455f6ec0c8721383ab284c8dcffd2391b6600e26a0a833f6",
+        "field-terrain-frames.js": "2bf50dabede4d0f73d4153fe50b1078d82f3adcf1854602c5fb13f66b32f80e4",
+        "frontier-briefing.js": "58c3122915329dd5e72188427b759dd71235d003b8de2f1195e7c0e4205f8dd2",
+        "frontier-intel.js": "359cedfbbf4e04ce0b80fa1f6677d9c37765df1a2bf6db018851a82ba59f1d54",
+        "game.js": "76b8a02d149a1bca5c2c6707f0e194cbce218d0955aa65bb2c567beac1c868ea",
+        "growth-ui.js": "1b7970709215a175430a786edc58161aa233510f410a50d4f7feab0aca3208cd",
+        "main.js": "453f45a2dbcd3ea0f8ae4198961cfff6433d0b3c529b338033e53bb80f0badba",
+        "map-patrol-art.js": "2587f9d7f138cd0bf1be30679eaf6bf73facacfe492a7ab0bd92126db2590259",
+        "platform.js": "46352aa9f1b9b5c2cd5043533eb662df313227fc5c0fa59eb5da10672fbb4079",
+        "profile.js": "483de4da7b473e3294649ce6946c535a7b1f0ce77f76bab3270ce02977489bb1",
+        "progression.js": "07dbb7b5fd6ff1128de15716896b684c8f07d55e6e251b1709801f6774190909",
+        "region-north-art.js": "a15a41298fb5f6e3ac4e2cc7fa6a4aa4cdd478a0564b1e5860e6ee1d1e2b9d17",
+        "region-north.js": "7afdbb041920f3109ffee58079cf0997ddba929cd92f22720d7a9567a03d9431",
+        "region-save-migration.js": "509b91739cbd6977f7498a72a880bdc834540aef94c10ae0f915fead02ff5e83",
+        "save-session.js": "8effa944866f007d1b0670f5c9b4a6a791ced9fa01314ca80bfa3e98a65050c6",
+        "save.js": "d86088682b9cb2190d524746285224ee01404c4868ac3e279a3c8280163acc9d",
+        "tree-art-frames.js": "3f0e887042b8058716c721a78d7c2de4bde67266d19e857c5922893cfb0fd5e2",
+        "tree-art.js": "234f80708b07599164942bbc2b745277ea0cbf362cb74941a6090add0fc78b9f",
+        "tree-battle.js": "47e1cde42d42ac52956ecdd6e805815e9db85c13c190092a290eaf4cb6cd97ea",
+        "tree-data.js": "1e2bdc12eb847d61b7e65b8c237260a27458f4a037385c734e74172f9062fa8d",
+        "tree-graph.js": "e1662dec9216a259d400eb41b2f44848281e7d9fe504bb17de4f7fc86016e394",
+        "tree-progression.js": "1b783a6178d5fe5bd0ca7a83ba9797498c0e0755c8f344a903ddb136193021a7",
+        "tree-ui.js": "b77b5699764fbfda0166605fda27ebf44b857591d34ac7d3591552f6ff59e9a1"
+      },
+      "endHashes": {
+        "art.js": "74b2658888ef0f259ac56b01833ca499785b4f32a07d074eb451ac6c6c1b631c",
+        "chapter5-battle.js": "cdc7b435dffa490f473d1cfb38a68b6fca3778f84be9da748d47a875e2b9c160",
+        "civilization-battle.js": "2a15f06deed79eb75102071657d739b27301a1d654efff45525f210bb40dcaff",
+        "civilization.js": "40224f9998fb48cf91a1de67a954149a20b59c7ae47b3c816035b9d33b983815",
+        "expedition-army-ui.js": "877b373f804ed2c7f15075db3aeb71dc415ce6af2928c98f2ffa6002b861572f",
+        "expedition-art.js": "15df17d5347a369fecda62c5adbaede9666a012e797399aad17f5cde7bd9c61f",
+        "expedition-assets.js": "beab4bdfb03cf80a4e96355336890da1a340ec7673d3f3743099387404eefa5f",
+        "expedition-battle-art.js": "626a773e2d372d89b3a2c69b715da3007b81a216f9d064e38bc37c8c5cc98f1a",
+        "expedition-battle-ui.js": "88d4e6e630f3b9c93b4082a28a88fbba191f5186fbeed0a34c234ce98167753f",
+        "expedition-clock.js": "e84a1883ad7b9d55df8a288d8c55b35c4b5d558a60527ce1d161486f38046fcd",
+        "expedition-cloud-save.js": "f979b8dac762f2e632dba96f2dbe5ee6425cac609a413c6d06a48dad75a853a4",
+        "expedition-cloud-ui.js": "9f9b45f7c1901f5205eb065e92129fd74517f7e30e8ddb2fd82d94ee329c02cf",
+        "expedition-growth-effects.js": "72ca29881afa53e7e1d8283c16a3a9094a6a319b1cd73d109ae8e51580d183f0",
+        "expedition-panels.js": "b76990bd231316e018c3e26a6eacde6db2f8c36048c3a8637729257b4e3069c1",
+        "expedition-report.js": "f511b35a6ec49ab69944175cf7187d18ad26e28189513842e13e1661fe1c77e5",
+        "expedition-restore.js": "72d9a4750b11df17f30a852ee603d1f9b0cb407f63a2eea4307b66b98bd625cc",
+        "expedition-sound.js": "49e13213774cc80720d02587544664f00cfc537413dc2ea7c87404bfc4ac8253",
+        "expedition-ui.js": "b7320eb77526214b84fc98e1869d2ee00a8bfc844ae36c89dcee0173f2ab6e0d",
+        "expedition.js": "59c8863539bf695c7619b4ccab48ebafc5948aa3cff7cbdaa9fdf72c90c39417",
+        "field-attack-visuals.js": "0c31290591fb0e98fd938c70e047d64ee89aedb39c18934239cd4f1dd969a8f2",
+        "field-battle.js": "555032ac6c1872a67195fb91bfb3872ee4eb4cedf9ed28111d369f95e1dbf5a6",
+        "field-camera.js": "fde520c161a1d8531f7222d6e40ec1b1d56b185fbe9b5fca51f04fd6f6a263b7",
+        "field-damage.js": "cb03693885960b7da4a0b5fe706c90eb7e95c420222840b690f1962a50224dca",
+        "field-geometry.js": "0578d604b1ce6019061208ab380f2ae61dcab7e999ad65caa7f2df6279f3b143",
+        "field-healing.js": "98041850ef50deb4999951dc21307a5182e8af8baaf5d7eb36fa106d7a4fcbe3",
+        "field-tactics-art.js": "574a937a37c9d69013c031e0a177545cc27dfbbb624a9a67bd9cadd971530eb3",
+        "field-tactics.js": "e590039642eccc9e455f6ec0c8721383ab284c8dcffd2391b6600e26a0a833f6",
+        "field-terrain-frames.js": "2bf50dabede4d0f73d4153fe50b1078d82f3adcf1854602c5fb13f66b32f80e4",
+        "frontier-briefing.js": "58c3122915329dd5e72188427b759dd71235d003b8de2f1195e7c0e4205f8dd2",
+        "frontier-intel.js": "359cedfbbf4e04ce0b80fa1f6677d9c37765df1a2bf6db018851a82ba59f1d54",
+        "game.js": "76b8a02d149a1bca5c2c6707f0e194cbce218d0955aa65bb2c567beac1c868ea",
+        "growth-ui.js": "1b7970709215a175430a786edc58161aa233510f410a50d4f7feab0aca3208cd",
+        "main.js": "453f45a2dbcd3ea0f8ae4198961cfff6433d0b3c529b338033e53bb80f0badba",
+        "map-patrol-art.js": "2587f9d7f138cd0bf1be30679eaf6bf73facacfe492a7ab0bd92126db2590259",
+        "platform.js": "46352aa9f1b9b5c2cd5043533eb662df313227fc5c0fa59eb5da10672fbb4079",
+        "profile.js": "483de4da7b473e3294649ce6946c535a7b1f0ce77f76bab3270ce02977489bb1",
+        "progression.js": "07dbb7b5fd6ff1128de15716896b684c8f07d55e6e251b1709801f6774190909",
+        "region-north-art.js": "a15a41298fb5f6e3ac4e2cc7fa6a4aa4cdd478a0564b1e5860e6ee1d1e2b9d17",
+        "region-north.js": "7afdbb041920f3109ffee58079cf0997ddba929cd92f22720d7a9567a03d9431",
+        "region-save-migration.js": "509b91739cbd6977f7498a72a880bdc834540aef94c10ae0f915fead02ff5e83",
+        "save-session.js": "8effa944866f007d1b0670f5c9b4a6a791ced9fa01314ca80bfa3e98a65050c6",
+        "save.js": "d86088682b9cb2190d524746285224ee01404c4868ac3e279a3c8280163acc9d",
+        "tree-art-frames.js": "3f0e887042b8058716c721a78d7c2de4bde67266d19e857c5922893cfb0fd5e2",
+        "tree-art.js": "234f80708b07599164942bbc2b745277ea0cbf362cb74941a6090add0fc78b9f",
+        "tree-battle.js": "47e1cde42d42ac52956ecdd6e805815e9db85c13c190092a290eaf4cb6cd97ea",
+        "tree-data.js": "1e2bdc12eb847d61b7e65b8c237260a27458f4a037385c734e74172f9062fa8d",
+        "tree-graph.js": "e1662dec9216a259d400eb41b2f44848281e7d9fe504bb17de4f7fc86016e394",
+        "tree-progression.js": "1b783a6178d5fe5bd0ca7a83ba9797498c0e0755c8f344a903ddb136193021a7",
+        "tree-ui.js": "b77b5699764fbfda0166605fda27ebf44b857591d34ac7d3591552f6ff59e9a1"
+      }
+    },
+    {
+      "seed": 7321,
+      "strategy": "mixed",
+      "path": "qa/chapter5/natural-mixed-7321-merchant-fixed/route-results.json",
+      "ok": true,
+      "sourceStable": true,
+      "currentMechanicsMatch": true,
+      "chapterBefore": {
+        "mapSeconds": 243.83333333341952,
+        "battleSeconds": 526.4499999999983,
+        "idealSimulatedSeconds": 770.2833333334179,
+        "gold": 9058,
+        "food": 2380,
+        "army": 339,
+        "rows": [
+          {
+            "type": 0,
+            "count": 337,
+            "level": 16,
+            "skill": 3
+          },
+          {
+            "type": 1,
+            "count": 2,
+            "level": 1,
+            "skill": 0
+          },
+          {
+            "type": 2,
+            "count": 0,
+            "level": 1,
+            "skill": 0
+          }
+        ],
+        "xp": 2150,
+        "materials": 1130,
+        "spirit": 489,
+        "day": 3,
+        "forts": [
+          "fort1",
+          "fort2",
+          "fort3"
+        ],
+        "frontierWins": 4,
+        "treeCount": 21
+      },
+      "chapterPurchased": {
+        "mapSeconds": 243.83333333341952,
+        "battleSeconds": 526.4499999999983,
+        "idealSimulatedSeconds": 770.2833333334179,
+        "gold": 6992,
+        "food": 2380,
+        "army": 339,
+        "rows": [
+          {
+            "type": 0,
+            "count": 337,
+            "level": 16,
+            "skill": 3
+          },
+          {
+            "type": 1,
+            "count": 2,
+            "level": 1,
+            "skill": 0
+          },
+          {
+            "type": 2,
+            "count": 0,
+            "level": 1,
+            "skill": 0
+          }
+        ],
+        "xp": 2150,
+        "materials": 929,
+        "spirit": 274,
+        "day": 3,
+        "forts": [
+          "fort1",
+          "fort2",
+          "fort3"
+        ],
+        "frontierWins": 4,
+        "treeCount": 61
+      },
+      "preRepeat": {
+        "mapSeconds": 243.83333333341952,
+        "battleSeconds": 526.4499999999983,
+        "idealSimulatedSeconds": 770.2833333334179,
+        "gold": 2602,
+        "food": 2320,
+        "army": 369,
+        "rows": [
+          {
+            "type": 0,
+            "count": 337,
+            "level": 16,
+            "skill": 3
+          },
+          {
+            "type": 1,
+            "count": 2,
+            "level": 1,
+            "skill": 0
+          },
+          {
+            "type": 2,
+            "count": 0,
+            "level": 1,
+            "skill": 0
+          },
+          {
+            "type": 30,
+            "count": 20,
+            "level": 10,
+            "skill": 2
+          },
+          {
+            "type": 32,
+            "count": 10,
+            "level": 10,
+            "skill": 2
+          }
+        ],
+        "xp": 2150,
+        "materials": 929,
+        "spirit": 274,
+        "day": 3,
+        "forts": [
+          "fort1",
+          "fort2",
+          "fort3"
+        ],
+        "frontierWins": 4,
+        "treeCount": 61
+      },
+      "postRepeat": {
+        "mapSeconds": 253.36666666676044,
+        "battleSeconds": 549.0833333333317,
+        "idealSimulatedSeconds": 802.4500000000921,
+        "gold": 5962,
+        "food": 2880,
+        "army": 324,
+        "rows": [
+          {
+            "type": 0,
+            "count": 292,
+            "level": 16,
+            "skill": 3
+          },
+          {
+            "type": 1,
+            "count": 2,
+            "level": 1,
+            "skill": 0
+          },
+          {
+            "type": 2,
+            "count": 0,
+            "level": 1,
+            "skill": 0
+          },
+          {
+            "type": 30,
+            "count": 20,
+            "level": 10,
+            "skill": 2
+          },
+          {
+            "type": 32,
+            "count": 10,
+            "level": 10,
+            "skill": 2
+          }
+        ],
+        "xp": 2390,
+        "materials": 1069,
+        "spirit": 331,
+        "day": 3,
+        "forts": [
+          "fort1",
+          "fort2",
+          "fort3"
+        ],
+        "frontierWins": 4,
+        "treeCount": 61
+      },
+      "final": {
+        "mapSeconds": 253.36666666676044,
+        "battleSeconds": 549.0833333333317,
+        "idealSimulatedSeconds": 802.4500000000921,
+        "gold": 5962,
+        "food": 2880,
+        "army": 324,
+        "rows": [
+          {
+            "type": 0,
+            "count": 292,
+            "level": 16,
+            "skill": 3
+          },
+          {
+            "type": 1,
+            "count": 2,
+            "level": 1,
+            "skill": 0
+          },
+          {
+            "type": 2,
+            "count": 0,
+            "level": 1,
+            "skill": 0
+          },
+          {
+            "type": 30,
+            "count": 20,
+            "level": 10,
+            "skill": 2
+          },
+          {
+            "type": 32,
+            "count": 10,
+            "level": 10,
+            "skill": 2
+          }
+        ],
+        "xp": 2390,
+        "materials": 1069,
+        "spirit": 331,
+        "day": 3,
+        "forts": [
+          "fort1",
+          "fort2",
+          "fort3"
+        ],
+        "frontierWins": 4,
+        "treeCount": 61
+      },
+      "lastBattle": {
+        "kind": "battle",
+        "id": "frontier-repeat-3",
+        "encounterDifficulty": 10,
+        "tier": 3,
+        "before": {
+          "mapSeconds": 253.36666666676044,
+          "battleSeconds": 526.4499999999983,
+          "idealSimulatedSeconds": 779.8166666667588,
+          "gold": 2602,
+          "food": 2320,
+          "army": 369,
+          "rows": [
+            {
+              "type": 0,
+              "count": 337,
+              "level": 16,
+              "skill": 3
+            },
+            {
+              "type": 1,
+              "count": 2,
+              "level": 1,
+              "skill": 0
+            },
+            {
+              "type": 2,
+              "count": 0,
+              "level": 1,
+              "skill": 0
+            },
+            {
+              "type": 30,
+              "count": 20,
+              "level": 10,
+              "skill": 2
+            },
+            {
+              "type": 32,
+              "count": 10,
+              "level": 10,
+              "skill": 2
+            }
+          ],
+          "xp": 2150,
+          "materials": 929,
+          "spirit": 274,
+          "day": 3,
+          "forts": [
+            "fort1",
+            "fort2",
+            "fort3"
+          ],
+          "frontierWins": 4,
+          "treeCount": 61
+        },
+        "seed": 189458,
+        "deployment": {
+          "playerCap": 500,
+          "enemyCap": 500,
+          "active": [
+            369,
+            240
+          ],
+          "reserve": [
+            0,
+            0
+          ]
+        },
+        "result": "win",
+        "initial": [
+          369,
+          240
+        ],
+        "dead": [
+          45,
+          240
+        ],
+        "survivors": [
+          {
+            "type": 0,
+            "count": 292,
+            "merc": 0
+          },
+          {
+            "type": 30,
+            "count": 20,
+            "merc": 0
+          },
+          {
+            "type": 32,
+            "count": 10,
+            "merc": 0
+          },
+          {
+            "type": 1,
+            "count": 2,
+            "merc": 0
+          }
+        ],
+        "battleSeconds": 22.63333333333333,
+        "loot": {
+          "gold": 3360,
+          "food": 560,
+          "xp": 240,
+          "materials": 140,
+          "spirit": 57
+        },
+        "after": {
+          "mapSeconds": 253.36666666676044,
+          "battleSeconds": 549.0833333333317,
+          "idealSimulatedSeconds": 802.4500000000921,
+          "gold": 5962,
+          "food": 2880,
+          "army": 324,
+          "rows": [
+            {
+              "type": 0,
+              "count": 292,
+              "level": 16,
+              "skill": 3
+            },
+            {
+              "type": 1,
+              "count": 2,
+              "level": 1,
+              "skill": 0
+            },
+            {
+              "type": 2,
+              "count": 0,
+              "level": 1,
+              "skill": 0
+            },
+            {
+              "type": 30,
+              "count": 20,
+              "level": 10,
+              "skill": 2
+            },
+            {
+              "type": 32,
+              "count": 10,
+              "level": 10,
+              "skill": 2
+            }
+          ],
+          "xp": 2390,
+          "materials": 1069,
+          "spirit": 331,
+          "day": 3,
+          "forts": [
+            "fort1",
+            "fort2",
+            "fort3"
+          ],
+          "frontierWins": 4,
+          "treeCount": 61
+        }
+      },
+      "ledger": {
+        "gold": {
+          "spent": 23193,
+          "gained": 28995
+        },
+        "food": {
+          "spent": 2482,
+          "gained": 5262
+        },
+        "materials": {
+          "spent": 329,
+          "gained": 1398
+        },
+        "spirit": {
+          "spent": 215,
+          "gained": 546
+        }
+      },
+      "startHashes": {
+        "art.js": "74b2658888ef0f259ac56b01833ca499785b4f32a07d074eb451ac6c6c1b631c",
+        "chapter5-battle.js": "cdc7b435dffa490f473d1cfb38a68b6fca3778f84be9da748d47a875e2b9c160",
+        "civilization-battle.js": "2a15f06deed79eb75102071657d739b27301a1d654efff45525f210bb40dcaff",
+        "civilization.js": "40224f9998fb48cf91a1de67a954149a20b59c7ae47b3c816035b9d33b983815",
+        "expedition-army-ui.js": "877b373f804ed2c7f15075db3aeb71dc415ce6af2928c98f2ffa6002b861572f",
+        "expedition-art.js": "15df17d5347a369fecda62c5adbaede9666a012e797399aad17f5cde7bd9c61f",
+        "expedition-assets.js": "beab4bdfb03cf80a4e96355336890da1a340ec7673d3f3743099387404eefa5f",
+        "expedition-battle-art.js": "626a773e2d372d89b3a2c69b715da3007b81a216f9d064e38bc37c8c5cc98f1a",
+        "expedition-battle-ui.js": "88d4e6e630f3b9c93b4082a28a88fbba191f5186fbeed0a34c234ce98167753f",
+        "expedition-clock.js": "e84a1883ad7b9d55df8a288d8c55b35c4b5d558a60527ce1d161486f38046fcd",
+        "expedition-cloud-save.js": "f979b8dac762f2e632dba96f2dbe5ee6425cac609a413c6d06a48dad75a853a4",
+        "expedition-cloud-ui.js": "9f9b45f7c1901f5205eb065e92129fd74517f7e30e8ddb2fd82d94ee329c02cf",
+        "expedition-growth-effects.js": "72ca29881afa53e7e1d8283c16a3a9094a6a319b1cd73d109ae8e51580d183f0",
+        "expedition-panels.js": "b76990bd231316e018c3e26a6eacde6db2f8c36048c3a8637729257b4e3069c1",
+        "expedition-report.js": "f511b35a6ec49ab69944175cf7187d18ad26e28189513842e13e1661fe1c77e5",
+        "expedition-restore.js": "72d9a4750b11df17f30a852ee603d1f9b0cb407f63a2eea4307b66b98bd625cc",
+        "expedition-sound.js": "49e13213774cc80720d02587544664f00cfc537413dc2ea7c87404bfc4ac8253",
+        "expedition-ui.js": "b7320eb77526214b84fc98e1869d2ee00a8bfc844ae36c89dcee0173f2ab6e0d",
+        "expedition.js": "59c8863539bf695c7619b4ccab48ebafc5948aa3cff7cbdaa9fdf72c90c39417",
+        "field-attack-visuals.js": "0c31290591fb0e98fd938c70e047d64ee89aedb39c18934239cd4f1dd969a8f2",
+        "field-battle.js": "555032ac6c1872a67195fb91bfb3872ee4eb4cedf9ed28111d369f95e1dbf5a6",
+        "field-camera.js": "fde520c161a1d8531f7222d6e40ec1b1d56b185fbe9b5fca51f04fd6f6a263b7",
+        "field-damage.js": "cb03693885960b7da4a0b5fe706c90eb7e95c420222840b690f1962a50224dca",
+        "field-geometry.js": "0578d604b1ce6019061208ab380f2ae61dcab7e999ad65caa7f2df6279f3b143",
+        "field-healing.js": "98041850ef50deb4999951dc21307a5182e8af8baaf5d7eb36fa106d7a4fcbe3",
+        "field-tactics-art.js": "574a937a37c9d69013c031e0a177545cc27dfbbb624a9a67bd9cadd971530eb3",
+        "field-tactics.js": "e590039642eccc9e455f6ec0c8721383ab284c8dcffd2391b6600e26a0a833f6",
+        "field-terrain-frames.js": "2bf50dabede4d0f73d4153fe50b1078d82f3adcf1854602c5fb13f66b32f80e4",
+        "frontier-briefing.js": "58c3122915329dd5e72188427b759dd71235d003b8de2f1195e7c0e4205f8dd2",
+        "frontier-intel.js": "359cedfbbf4e04ce0b80fa1f6677d9c37765df1a2bf6db018851a82ba59f1d54",
+        "game.js": "76b8a02d149a1bca5c2c6707f0e194cbce218d0955aa65bb2c567beac1c868ea",
+        "growth-ui.js": "1b7970709215a175430a786edc58161aa233510f410a50d4f7feab0aca3208cd",
+        "main.js": "453f45a2dbcd3ea0f8ae4198961cfff6433d0b3c529b338033e53bb80f0badba",
+        "map-patrol-art.js": "2587f9d7f138cd0bf1be30679eaf6bf73facacfe492a7ab0bd92126db2590259",
+        "platform.js": "46352aa9f1b9b5c2cd5043533eb662df313227fc5c0fa59eb5da10672fbb4079",
+        "profile.js": "483de4da7b473e3294649ce6946c535a7b1f0ce77f76bab3270ce02977489bb1",
+        "progression.js": "07dbb7b5fd6ff1128de15716896b684c8f07d55e6e251b1709801f6774190909",
+        "region-north-art.js": "a15a41298fb5f6e3ac4e2cc7fa6a4aa4cdd478a0564b1e5860e6ee1d1e2b9d17",
+        "region-north.js": "7afdbb041920f3109ffee58079cf0997ddba929cd92f22720d7a9567a03d9431",
+        "region-save-migration.js": "509b91739cbd6977f7498a72a880bdc834540aef94c10ae0f915fead02ff5e83",
+        "save-session.js": "8effa944866f007d1b0670f5c9b4a6a791ced9fa01314ca80bfa3e98a65050c6",
+        "save.js": "d86088682b9cb2190d524746285224ee01404c4868ac3e279a3c8280163acc9d",
+        "tree-art-frames.js": "3f0e887042b8058716c721a78d7c2de4bde67266d19e857c5922893cfb0fd5e2",
+        "tree-art.js": "234f80708b07599164942bbc2b745277ea0cbf362cb74941a6090add0fc78b9f",
+        "tree-battle.js": "47e1cde42d42ac52956ecdd6e805815e9db85c13c190092a290eaf4cb6cd97ea",
+        "tree-data.js": "1e2bdc12eb847d61b7e65b8c237260a27458f4a037385c734e74172f9062fa8d",
+        "tree-graph.js": "e1662dec9216a259d400eb41b2f44848281e7d9fe504bb17de4f7fc86016e394",
+        "tree-progression.js": "1b783a6178d5fe5bd0ca7a83ba9797498c0e0755c8f344a903ddb136193021a7",
+        "tree-ui.js": "b77b5699764fbfda0166605fda27ebf44b857591d34ac7d3591552f6ff59e9a1"
+      },
+      "endHashes": {
+        "art.js": "74b2658888ef0f259ac56b01833ca499785b4f32a07d074eb451ac6c6c1b631c",
+        "chapter5-battle.js": "cdc7b435dffa490f473d1cfb38a68b6fca3778f84be9da748d47a875e2b9c160",
+        "civilization-battle.js": "2a15f06deed79eb75102071657d739b27301a1d654efff45525f210bb40dcaff",
+        "civilization.js": "40224f9998fb48cf91a1de67a954149a20b59c7ae47b3c816035b9d33b983815",
+        "expedition-army-ui.js": "877b373f804ed2c7f15075db3aeb71dc415ce6af2928c98f2ffa6002b861572f",
+        "expedition-art.js": "15df17d5347a369fecda62c5adbaede9666a012e797399aad17f5cde7bd9c61f",
+        "expedition-assets.js": "beab4bdfb03cf80a4e96355336890da1a340ec7673d3f3743099387404eefa5f",
+        "expedition-battle-art.js": "626a773e2d372d89b3a2c69b715da3007b81a216f9d064e38bc37c8c5cc98f1a",
+        "expedition-battle-ui.js": "88d4e6e630f3b9c93b4082a28a88fbba191f5186fbeed0a34c234ce98167753f",
+        "expedition-clock.js": "e84a1883ad7b9d55df8a288d8c55b35c4b5d558a60527ce1d161486f38046fcd",
+        "expedition-cloud-save.js": "f979b8dac762f2e632dba96f2dbe5ee6425cac609a413c6d06a48dad75a853a4",
+        "expedition-cloud-ui.js": "9f9b45f7c1901f5205eb065e92129fd74517f7e30e8ddb2fd82d94ee329c02cf",
+        "expedition-growth-effects.js": "72ca29881afa53e7e1d8283c16a3a9094a6a319b1cd73d109ae8e51580d183f0",
+        "expedition-panels.js": "b76990bd231316e018c3e26a6eacde6db2f8c36048c3a8637729257b4e3069c1",
+        "expedition-report.js": "f511b35a6ec49ab69944175cf7187d18ad26e28189513842e13e1661fe1c77e5",
+        "expedition-restore.js": "72d9a4750b11df17f30a852ee603d1f9b0cb407f63a2eea4307b66b98bd625cc",
+        "expedition-sound.js": "49e13213774cc80720d02587544664f00cfc537413dc2ea7c87404bfc4ac8253",
+        "expedition-ui.js": "b7320eb77526214b84fc98e1869d2ee00a8bfc844ae36c89dcee0173f2ab6e0d",
+        "expedition.js": "59c8863539bf695c7619b4ccab48ebafc5948aa3cff7cbdaa9fdf72c90c39417",
+        "field-attack-visuals.js": "0c31290591fb0e98fd938c70e047d64ee89aedb39c18934239cd4f1dd969a8f2",
+        "field-battle.js": "555032ac6c1872a67195fb91bfb3872ee4eb4cedf9ed28111d369f95e1dbf5a6",
+        "field-camera.js": "fde520c161a1d8531f7222d6e40ec1b1d56b185fbe9b5fca51f04fd6f6a263b7",
+        "field-damage.js": "cb03693885960b7da4a0b5fe706c90eb7e95c420222840b690f1962a50224dca",
+        "field-geometry.js": "0578d604b1ce6019061208ab380f2ae61dcab7e999ad65caa7f2df6279f3b143",
+        "field-healing.js": "98041850ef50deb4999951dc21307a5182e8af8baaf5d7eb36fa106d7a4fcbe3",
+        "field-tactics-art.js": "574a937a37c9d69013c031e0a177545cc27dfbbb624a9a67bd9cadd971530eb3",
+        "field-tactics.js": "e590039642eccc9e455f6ec0c8721383ab284c8dcffd2391b6600e26a0a833f6",
+        "field-terrain-frames.js": "2bf50dabede4d0f73d4153fe50b1078d82f3adcf1854602c5fb13f66b32f80e4",
+        "frontier-briefing.js": "58c3122915329dd5e72188427b759dd71235d003b8de2f1195e7c0e4205f8dd2",
+        "frontier-intel.js": "359cedfbbf4e04ce0b80fa1f6677d9c37765df1a2bf6db018851a82ba59f1d54",
+        "game.js": "76b8a02d149a1bca5c2c6707f0e194cbce218d0955aa65bb2c567beac1c868ea",
+        "growth-ui.js": "1b7970709215a175430a786edc58161aa233510f410a50d4f7feab0aca3208cd",
+        "main.js": "453f45a2dbcd3ea0f8ae4198961cfff6433d0b3c529b338033e53bb80f0badba",
+        "map-patrol-art.js": "2587f9d7f138cd0bf1be30679eaf6bf73facacfe492a7ab0bd92126db2590259",
+        "platform.js": "46352aa9f1b9b5c2cd5043533eb662df313227fc5c0fa59eb5da10672fbb4079",
+        "profile.js": "483de4da7b473e3294649ce6946c535a7b1f0ce77f76bab3270ce02977489bb1",
+        "progression.js": "07dbb7b5fd6ff1128de15716896b684c8f07d55e6e251b1709801f6774190909",
+        "region-north-art.js": "a15a41298fb5f6e3ac4e2cc7fa6a4aa4cdd478a0564b1e5860e6ee1d1e2b9d17",
+        "region-north.js": "7afdbb041920f3109ffee58079cf0997ddba929cd92f22720d7a9567a03d9431",
+        "region-save-migration.js": "509b91739cbd6977f7498a72a880bdc834540aef94c10ae0f915fead02ff5e83",
+        "save-session.js": "8effa944866f007d1b0670f5c9b4a6a791ced9fa01314ca80bfa3e98a65050c6",
+        "save.js": "d86088682b9cb2190d524746285224ee01404c4868ac3e279a3c8280163acc9d",
+        "tree-art-frames.js": "3f0e887042b8058716c721a78d7c2de4bde67266d19e857c5922893cfb0fd5e2",
+        "tree-art.js": "234f80708b07599164942bbc2b745277ea0cbf362cb74941a6090add0fc78b9f",
+        "tree-battle.js": "47e1cde42d42ac52956ecdd6e805815e9db85c13c190092a290eaf4cb6cd97ea",
+        "tree-data.js": "1e2bdc12eb847d61b7e65b8c237260a27458f4a037385c734e74172f9062fa8d",
+        "tree-graph.js": "e1662dec9216a259d400eb41b2f44848281e7d9fe504bb17de4f7fc86016e394",
+        "tree-progression.js": "1b783a6178d5fe5bd0ca7a83ba9797498c0e0755c8f344a903ddb136193021a7",
+        "tree-ui.js": "b77b5699764fbfda0166605fda27ebf44b857591d34ac7d3591552f6ff59e9a1"
+      }
+    }
+  ]
+}

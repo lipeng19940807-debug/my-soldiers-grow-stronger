@@ -1,0 +1,34 @@
+✔ fifth chapter is twenty paid nodes in expedition; later140 remain planned (5.462291ms)
+✔ normal four-chapter old tree is preserved and four extra plots stay empty until paid (4.723667ms)
+✔ new chapter missing dependencies, resources and invalid slots never mutate input (2.804916ms)
+✔ legacy non-expedition tree cannot buy or equip chapter-five combat-only units (3.050125ms)
+✔ training uses permission and actual resource payment with a bounded new firearms discount (4.221125ms)
+✔ all20 buildings and four new unit types survive local journal, pending battle and report (5.746667ms)
+✔ newly understood invalid future records are rejected without silently granting, resetting or deleting (0.213583ms)
+✔ stone axe route has the exact fork and the research/building merge, no illustrative fake edges (0.803458ms)
+✔ selecting one source reveals all actual immediate branches (0.204375ms)
+✔ every playable route includes every ancestor and every opened immediate child without altering catalog (7.753167ms)
+✔ all 240 have finite nonoverlapping same-rank layouts and arrow geometry, including planned routes (26.018583ms)
+✔ simple merge fits phone landscape at full readable node size (0.1365ms)
+✔ full four-lane map retains separate positions for all 240 catalog nodes (0.704875ms)
+✔ all 80 illustrated cells use real in-bounds atlas frames, with no repeated playable sprite (1.248167ms)
+✔ authoritative catalog: 240 nodes, playable 24 technology + 24 cultivation + 16 buildings + 16 units (0.738458ms)
+✔ all 80 work in dependency order, 16 distinct slots and no future purchase (3.367ms)
+✔ blueprint is not a building or recruit; construction validates occupied and invalid plots atomically (0.347ms)
+✔ resources, action types and double purchase are guarded; research failures never mutate input (0.179083ms)
+✔ three-slot loadout requires recruited new unit; no default unlock for future or legacy fresh (2.829125ms)
+✔ old max progress retains resources, upgrades, victories, research and stable IDs without granting tree nodes (0.482042ms)
+✔ save journal round-trip all 80, 30 bounded saves, quota/silent failure keep last checkpoint (6.102666ms)
+✔ bad tree imports reject duplicate buildings, missing research and false recruit prerequisites (1.999208ms)
+✔ battle rewards feed both routes, repeat gives all resources and settlement is idempotent (0.242375ms)
+✔ new units actually deploy and animate; healers, shields and flying sword use distinct mechanics (7.360208ms)
+✔ qi sharing expires instead of recursively refreshing; axe staggers and shield parries (1.92825ms)
+✔ four playable chapter armies complete representative battles with the real three-unit limit (127.696417ms)
+ℹ tests 26
+ℹ suites 0
+ℹ pass 26
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 221.428459

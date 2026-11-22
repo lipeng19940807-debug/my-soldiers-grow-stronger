@@ -11,3 +11,31 @@ test('numbers are capped and expire without consuming attack effects',()=>{const
 test('dense damage labels do not overlap or exceed drawing budget',async()=>{const {drawDamageNumbers}=await import('../src/field-damage.js');const drawn=[],ctx={save(){},restore(){},strokeText(){},fillText(text,x,y){drawn.push({text,x,y})}};const p={scaleX:1,scaleY:1,ox:0,oy:0},b={...p};const rows=Array.from({length:64},(_,i)=>({x:300+i%8*20,y:300+Math.floor(i/8)*15,life:.8,duration:.9,amount:1234,side:i%2}));drawDamageNumbers(ctx,rows,p,b,4);assert.ok(drawn.length>0&&drawn.length<=24);for(let i=0;i<drawn.length;i++)for(let j=0;j<i;j++)assert.ok(Math.abs(drawn[i].x-drawn[j].x)>=55.5||Math.abs(drawn[i].y-drawn[j].y)>=23);});
 
 test('camera clamps exact zero centers without jumping to center',()=>{const c={zoom:4,x:0,y:0};constrainCamera(c);assert.deepEqual(c,{zoom:4,x:200,y:112.5})});
+
+test('the wide minimap returns to close view and moves only the camera',()=>{
+ const width=4320,height=2160;
+ const f=new Fake(),camera=createFieldCamera({width,height},1.6),rallies=[];
+ const map=new Fake();
+ map.querySelector=()=>({getBoundingClientRect:()=>({left:320,top:330,width:160,height:50})});
+ const overview=new Fake();
+ overview.dataset={camera:'reset'};
+ f.querySelector=selector=>selector==='[data-camera-map]'?map:selector==='[data-camera="reset"]'?overview:null;
+ f.querySelectorAll=()=>[overview];
+ const base=()=>({fieldWidth:width,fieldHeight:height,scaleX:844/width,scaleY:390/height,ox:0,oy:0});
+ const input=bindFieldCamera(f,f,camera,{base,homeZoom:1.6,onTap:p=>rallies.push(p)});
+ assert.equal(overview.textContent,'全图');
+ overview.emit('click',{});
+ assert.equal(camera.zoom,1);
+ assert.equal(overview.textContent,'交锋');
+ map.emit('click',{detail:1,clientX:475,clientY:372});
+ assert.equal(camera.zoom,1.6);
+ assert.equal(camera.x,width-width/3.2);
+ assert.equal(camera.y,height-height/3.2);
+ const world=fieldPoint(cameraProjection(base(),camera),800,300);
+ assert.ok(world.x>3510&&world.y>1755);
+ assert.deepEqual(rallies,[]);
+ overview.emit('click',{});
+ overview.emit('click',{});
+ assert.deepEqual(camera,createFieldCamera({width,height},1.6));
+ input.dispose();
+});

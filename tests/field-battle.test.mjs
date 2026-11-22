@@ -1,8 +1,28 @@
 import test from 'node:test';import assert from 'node:assert/strict';import {FieldBattle} from '../src/field-battle.js';
 const roster=(count)=>[{type:0,count:Math.ceil(count*.5),level:1},{type:1,count:Math.floor(count*.3),level:1},{type:2,count:count-Math.ceil(count*.5)-Math.floor(count*.3),level:1}];
+test('participation excludes reserves until reinforcement and excludes the enemy',()=>{
+ const b=new FieldBattle({player:[{type:0,count:1},{type:1,count:1}],enemy:[{type:2,count:2}],initialCap:1});
+ assert.equal(b.participatingTypes.size,0);
+ const first=b.units.find(unit=>!unit.side);
+ b.start();
+ assert.deepEqual([...b.participatingTypes],[first.type]);
+ first.hp=0;
+ b.step(1/60);
+ assert.deepEqual([...b.participatingTypes].sort(),[0,1]);
+});
 test('finite reserves keep 500 on field and conserve 1000 troops',()=>{const b=new FieldBattle({player:roster(1000),enemy:roster(1000),initialCap:500});let s=b.summary();assert.deepEqual(s.active,[500,500]);assert.deepEqual(s.reserve,[500,500]);b.start();for(const u of b.units.filter(u=>u.side===0).slice(0,35))u.hp=0;b.step(.1);s=b.summary();assert.equal(s.active[0]+s.reserve[0]+s.dead[0],1000);assert.ok(s.active[0]<=500);assert.equal(s.dead[0],35)});
 test('finite zero troops terminate without spawning or resurrecting',()=>{const b=new FieldBattle({player:roster(5),enemy:roster(5),initialCap:5});b.start();b.units.filter(u=>u.side).forEach(u=>u.hp=0);b.step(.1);assert.equal(b.result,'win');b.step(1);assert.equal(b.units.filter(u=>u.side).length,0)});
 test('skills cool down and cannot trigger before battle',()=>{const b=new FieldBattle({player:roster(20),enemy:roster(20)});assert.equal(b.useSkill('heal'),false);b.start();assert.equal(b.useSkill('heal'),true);assert.equal(b.useSkill('heal'),false);assert.equal(b.useSkill('bad'),false)});
+test('battle speed scales fixed ticks and skill cooldowns without clipping 3× frames',()=>{
+ const run=(rate,frames)=>{const b=new FieldBattle({player:roster(20),enemy:roster(20),seed:7319});b.start();b.useSkill('rally');for(let i=0;i<frames;i++)b.advance(.05,rate);return b};
+ for(const rate of [1,1.5,2,3]){
+  const battle=run(rate,20),normal=run(1,20*rate);
+  assert.ok(Math.abs(battle.time-rate)<1e-9);
+  assert.ok(Math.abs(battle.cooldowns.rally-(22-rate))<1e-9);
+  assert.deepEqual(battle.summary(),normal.summary());
+  assert.deepEqual(battle.units,normal.units);
+ }
+});
 test('cover placement phase and bounds are enforced',()=>{const b=new FieldBattle();assert.equal(b.deployCover(100,100),false);assert.equal(b.deployCover(300,180),true);assert.equal(b.deployCover(300,190),false);assert.equal(b.deployCover(300,400),true);assert.equal(b.deployCover(300,620),true);assert.equal(b.deployCover(500,800),false);b.start();assert.equal(b.deployCover(500,800),false)});
 test('seeded battles reproducible and army skill actually improves stats',()=>{const args={player:[{type:0,count:10,level:1,skill:2}],enemy:roster(10),seed:31};const a=new FieldBattle(args),b=new FieldBattle(args);assert.deepEqual(a.units,b.units);assert.ok(Math.abs(a.units.find(u=>!u.side).atk-27.5)<1e-9)});
 test('bridge combat makes progress, finite results, no river escape',()=>{const b=new FieldBattle({player:roster(30),enemy:roster(25),terrain:'bridge'});b.start();for(let i=0;i<1800&&!b.result;i++)b.step(.1);assert.ok(b.dead[0]+b.dead[1]>0);assert.ok(b.units.every(u=>u.x<=770||u.x>=830||u.y>=355&&u.y<=545))});

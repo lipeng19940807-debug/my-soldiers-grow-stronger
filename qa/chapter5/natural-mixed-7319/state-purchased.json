@@ -1,0 +1,496 @@
+{
+  "profile": {
+    "schema": 1,
+    "revision": 0,
+    "gold": 6978,
+    "xp": 2134,
+    "cleared": [],
+    "wins": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "upgrades": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "tech": 0,
+    "items": {
+      "medkit": 2,
+      "crate": 1
+    },
+    "lastBattle": null,
+    "updated": 1794160344245,
+    "materials": 921,
+    "spirit": 272,
+    "progression": {
+      "learned": [
+        "P01"
+      ]
+    },
+    "tree": {
+      "version": 1,
+      "learned": [
+        "T01",
+        "T02",
+        "T03",
+        "T05",
+        "T06",
+        "T07",
+        "T08",
+        "T09",
+        "T11",
+        "T12",
+        "T13",
+        "T14",
+        "T15",
+        "T17",
+        "T18",
+        "T19",
+        "T20",
+        "T21",
+        "T23",
+        "T24",
+        "T22",
+        "T25",
+        "T26",
+        "T27",
+        "T28",
+        "T29",
+        "T30",
+        "X01",
+        "X04",
+        "X02",
+        "X05",
+        "X06",
+        "X07",
+        "X10",
+        "X08",
+        "X11",
+        "X12",
+        "X13",
+        "X16",
+        "X14",
+        "X17",
+        "X18",
+        "X19",
+        "X22",
+        "X20",
+        "X23",
+        "X24",
+        "X25",
+        "X26",
+        "X27",
+        "X28",
+        "X29",
+        "X30"
+      ],
+      "blueprints": [
+        "B01",
+        "B05",
+        "B07",
+        "B09",
+        "B11",
+        "B13",
+        "B14",
+        "B17",
+        "B18",
+        "B03",
+        "B08",
+        "B12",
+        "B15",
+        "B19",
+        "B20"
+      ],
+      "buildings": {
+        "B17": 0,
+        "B18": 1,
+        "B19": 2,
+        "B20": 3
+      },
+      "recruited": [
+        "U17",
+        "U18",
+        "U19",
+        "U20"
+      ],
+      "veteranUnits": [
+        0,
+        1,
+        2
+      ],
+      "migratedFrom": "0.3.0",
+      "legacyLearned": [
+        "P01"
+      ]
+    },
+    "branch": "none",
+    "loadout": [
+      0,
+      1,
+      2
+    ],
+    "expedition": {
+      "version": 2,
+      "currentRegion": "valley",
+      "north": {
+        "version": 1,
+        "player": {
+          "x": 170,
+          "y": 910
+        },
+        "explored": [
+          127,
+          128,
+          144,
+          145,
+          146,
+          147,
+          162,
+          163,
+          164,
+          165,
+          180,
+          181,
+          182
+        ],
+        "forts": [],
+        "events": [],
+        "outposts": [],
+        "patrols": [
+          {
+            "id": "north-patrol-pass",
+            "x": 720,
+            "y": 365,
+            "alive": true,
+            "mode": "patrol",
+            "lostSeconds": 0,
+            "routeIndex": 0
+          },
+          {
+            "id": "north-patrol-watch",
+            "x": 1295,
+            "y": 650,
+            "alive": true,
+            "mode": "patrol",
+            "lostSeconds": 0,
+            "routeIndex": 0
+          },
+          {
+            "id": "north-patrol-citadel",
+            "x": 1540,
+            "y": 285,
+            "alive": true,
+            "mode": "patrol",
+            "lostSeconds": 0,
+            "routeIndex": 0
+          },
+          {
+            "id": "north-scout-west",
+            "x": 410,
+            "y": 460,
+            "alive": true,
+            "mode": "patrol",
+            "lostSeconds": 0,
+            "routeIndex": 0
+          },
+          {
+            "id": "north-scout-south",
+            "x": 700,
+            "y": 780,
+            "alive": true,
+            "mode": "patrol",
+            "lostSeconds": 0,
+            "routeIndex": 0
+          },
+          {
+            "id": "north-scout-east",
+            "x": 1470,
+            "y": 860,
+            "alive": true,
+            "mode": "patrol",
+            "lostSeconds": 0,
+            "routeIndex": 0
+          }
+        ],
+        "retreatId": "north-camp",
+        "elapsed": 0
+      },
+      "seed": 7319,
+      "food": 2394,
+      "army": {
+        "0": {
+          "trained": 334,
+          "merc": 0,
+          "deployed": 334,
+          "level": 16,
+          "skill": 3
+        },
+        "1": {
+          "trained": 6,
+          "merc": 0,
+          "deployed": 6,
+          "level": 1,
+          "skill": 0
+        },
+        "2": {
+          "trained": 2,
+          "merc": 0,
+          "deployed": 2,
+          "level": 1,
+          "skill": 0
+        }
+      },
+      "production": {
+        "farm": 1,
+        "shop": 0
+      },
+      "day": 3,
+      "dayProgress": 3.8333333333333246,
+      "player": {
+        "x": 237.82560373637853,
+        "y": 796.090836947757
+      },
+      "explored": [
+        14,
+        15,
+        23,
+        24,
+        25,
+        31,
+        32,
+        33,
+        34,
+        40,
+        41,
+        42,
+        43,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85,
+        86,
+        87,
+        92,
+        93,
+        94,
+        95,
+        96,
+        97,
+        98,
+        99,
+        100,
+        101,
+        102,
+        103,
+        104,
+        105,
+        109,
+        110,
+        111,
+        112,
+        113,
+        114,
+        115,
+        116,
+        117,
+        118,
+        119,
+        120,
+        121,
+        122,
+        123,
+        126,
+        127,
+        128,
+        129,
+        130,
+        131,
+        132,
+        133,
+        138,
+        139,
+        140,
+        141,
+        144,
+        145,
+        146,
+        147,
+        148,
+        149,
+        150,
+        156,
+        157,
+        158,
+        159,
+        162,
+        163,
+        164,
+        165,
+        175,
+        176,
+        177
+      ],
+      "forts": [
+        "fort1",
+        "fort2",
+        "fort3"
+      ],
+      "events": [
+        "event1",
+        "event2",
+        "event4"
+      ],
+      "patrols": [
+        {
+          "id": "patrol1",
+          "x": 518.0281697204374,
+          "y": 696.3435032753478,
+          "alive": false,
+          "respawnDay": 4
+        },
+        {
+          "id": "patrol2",
+          "x": 1071.6706967946689,
+          "y": 409.21148565523833,
+          "alive": false,
+          "respawnDay": 4
+        },
+        {
+          "id": "patrol3",
+          "x": 1453.2917706658607,
+          "y": 254.56762257787514,
+          "alive": false,
+          "respawnDay": 4
+        },
+        {
+          "id": "scout1",
+          "x": 411.6295603448254,
+          "y": 682.5164792789616,
+          "alive": false,
+          "respawnAt": 293.88333333333077
+        },
+        {
+          "id": "scout2",
+          "x": 685.9347351286195,
+          "y": 910.3763833453463,
+          "alive": true
+        },
+        {
+          "id": "scout3",
+          "x": 1186.20719682549,
+          "y": 682.4467409187409,
+          "alive": true
+        }
+      ],
+      "pendingEncounter": null,
+      "lastSettlement": {
+        "id": "exp-7319-20",
+        "result": "win",
+        "report": {
+          "version": 1,
+          "region": "valley",
+          "kind": "frontier",
+          "targetId": "frontier",
+          "day": 2,
+          "enemyCount": 400,
+          "difficulty": 16,
+          "terrain": "forest",
+          "initial": 500,
+          "survivors": 342,
+          "loot": {
+            "gold": 6400,
+            "food": 880,
+            "xp": 320,
+            "materials": 185,
+            "spirit": 72
+          },
+          "rows": [
+            {
+              "type": 0,
+              "level": 16,
+              "skill": 3,
+              "initial": 492,
+              "survivors": 334
+            },
+            {
+              "type": 1,
+              "level": 1,
+              "skill": 0,
+              "initial": 6,
+              "survivors": 6
+            },
+            {
+              "type": 2,
+              "level": 1,
+              "skill": 0,
+              "initial": 2,
+              "survivors": 2
+            }
+          ]
+        }
+      },
+      "encounterSerial": 20,
+      "supportUsed": 0,
+      "frontierWins": 4
+    }
+  },
+  "mapTime": 243.83333333341952,
+  "battleTime": 482.7166666666649,
+  "ledger": {
+    "gold": {
+      "spent": 18792,
+      "gained": 25610
+    },
+    "food": {
+      "spent": 2422,
+      "gained": 4716
+    },
+    "materials": {
+      "spent": 329,
+      "gained": 1250
+    },
+    "spirit": {
+      "spent": 215,
+      "gained": 487
+    }
+  }
+}

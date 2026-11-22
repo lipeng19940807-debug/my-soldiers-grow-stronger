@@ -1,5 +1,5 @@
 import {treeHas} from './tree-progression.js';
-// Stable new IDs 14–29. Old IDs 0–13 are never remapped.
+// Stable new IDs 14–33. Old IDs 0–13 are never remapped.
 const specs=[
  ['石斧兵','近战 · 破势',28,156,29,37,98,.98,1.8,'重劈削架势，便于队友接近','axe',0],
  ['绳索投石手','远程 · 压制',37,84,20,292,76,1.15,2.2,'在盾卫后方持续远程压制','sling',1],
@@ -16,11 +16,15 @@ const specs=[
  ['铁枪卫','长兵 · 断冲',63,286,36,61,78,1.1,3.5,'架枪中断正面冲锋并稳住防线','ironSpear',2],
  ['重甲骑兵','骑战 · 集结冲锋',80,370,42,43,128,1.25,5,'集结后冲锋，结束后回队列阵','cavalry',0],
  ['御剑兵','修仙 · 越掩体',72,148,42,315,90,1.3,4.5,'飞剑绕过低掩体后收回蓄力','flyingSword',1],
- ['筑基灵医','修仙 · 接应治疗',73,165,17,230,89,1.35,4.8,'优先治疗撤退队友并施加护气','spiritMedic',1]
+ ['筑基灵医','修仙 · 接应治疗',73,165,17,230,89,1.35,4.8,'优先治疗撤退队友并施加护气','spiritMedic',1],
+ ['手铳兵','火器 · 单发',78,115,65,250,75,2.1,2.1,'短射程高单发，慢速换弹','handgun',1],
+ ['投弹兵','火器 · 爆弹',86,105,30,290,70,2.5,2.5,'爆弹越低掩体，半径42内最多3敌；副目标35%伤害','grenadier',1],
+ ['金丹护卫','修仙 · 重击缓冲',84,310,24,40,72,1.35,8,'每战一次保护自己和70内最多3友军，8秒内首次重击减伤20%，同战不重复受护','goldGuard',2],
+ ['焰符师','修仙 · 延时灵焰',88,125,26,290,78,2.2,2.2,'0.65秒后半径45内最多3敌受焰，移动可避开；燃烧2秒且全来源不叠层','flameTalisman',1]
 ];
 export const TREE_UNITS=specs.map(([name,role,cost,hp,atk,range,speed,rate,cd,ability,treeRole,upgrade],i)=>({name,role,cost,hp,atk,range,speed,rate,cd,ability,treeRole,upgrade,treeId:'U'+String(i+1).padStart(2,'0')}));
 export const TREE_MOTIONS=TREE_UNITS.map(u=>{
- const kinds={axe:'club',sling:'throw',qiGuard:'shield',herbalist:'spirit',spear:'stab',hammer:'club',bow:'arrow',qiSword:'stab',bronzeSword:'stab',bronzeShield:'shield',crossbow:'arrow',talisman:'spirit',ironSpear:'stab',cavalry:'stab',flyingSword:'flyingSword',spiritMedic:'spirit'};
+ const kinds={axe:'club',sling:'throw',qiGuard:'shield',herbalist:'spirit',spear:'stab',hammer:'club',bow:'arrow',qiSword:'stab',bronzeSword:'stab',bronzeShield:'shield',crossbow:'arrow',talisman:'spirit',ironSpear:'stab',cavalry:'stab',flyingSword:'flyingSword',spiritMedic:'spirit',handgun:'shot',grenadier:'bomb',goldGuard:'shield',flameTalisman:'spirit'};
  const kind=kinds[u.treeRole],ranged=u.range>65;
  return {kind,windup:kind==='arrow'?.16:.13,duration:kind==='flyingSword'?.65:.42,...(ranged?{speed:kind==='arrow'?830:600,minFlight:.1,maxFlight:.65,arc:kind==='throw'?58:kind==='flyingSword'?38:14,high:kind==='flyingSword'}:{})};
 });
@@ -29,7 +33,7 @@ export const chapterForLevel=id=>CHAPTER_LEVELS.findIndex(list=>list.includes(id
 export const CHAPTER_GOALS=['守住山口，选择科技或修仙起步，招募第一名专属兵。','石矛挡冲、石槌拆掩体，或御气剑徒支援侧翼。','青铜盾阵与重弩火力配合，护符保护撤出的伤员。','铁枪阻冲、铁骑集结，御剑越过低掩体。'];
 export function treeStats(p,c,stats){
  if(!p.tree)return stats;
- const s={...stats},h=id=>treeHas(p,id),physical=!['qiGuard','herbalist','qiSword','talisman','flyingSword','spiritMedic'].includes(c.treeRole);
+ const s={...stats},h=id=>treeHas(p,id),physical=!['qiGuard','herbalist','qiSword','talisman','flyingSword','spiritMedic','goldGuard','flameTalisman'].includes(c.treeRole);
  if(physical){if(h('T02'))s.atk*=1.03;if(h('T07'))s.atk*=1.04;if(h('T15'))s.atk*=1.05;if(h('T20'))s.atk*=1.06;if(h('T22'))s.hp*=1.08}
  else {if(h('X01'))s.hp*=1.03;if(h('X06'))s.atk*=1.04;if(h('X12'))s.hp*=1.05;if(h('X19'))s.hp*=1.09;if(h('X24'))s.atk*=1.06}
  if(h('T06')&&physical)s.rate*=.96;if(h('T12')&&physical)s.rate*=.96;
@@ -37,15 +41,15 @@ export function treeStats(p,c,stats){
 }
 export function treeSupplyRate(p){return 7+(treeHas(p,'T24')?.6:0)+(treeHas(p,'X12')?.3:0)}
 export function treeReward(p,level,first){return {materials:(treeHas(p,'T01')?1:0)+(treeHas(p,'T13')?2:0)+(treeHas(p,'T19')?2:0),spirit:(first?12:4)+Math.floor((level-1)/3)+(treeHas(p,'X02')?1:0)+(treeHas(p,'X13')?2:0)}}
-export function treeGuard(c,p){return c.treeRole==='bronzeShield'?150+(treeHas(p,'T16')?25:0)+(treeHas(p,'B10')?20:0):c.treeRole==='ironSpear'?65:0}
+export function treeGuard(c,p){return c.treeRole==='bronzeShield'?150+(treeHas(p,'T16')?25:0)+(treeHas(p,'B10')?20:0):c.treeRole==='ironSpear'?65:c.treeRole==='goldGuard'?70:0}
 const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
 export function treeDamage(b,a,t,damage){
  const role=b.unitDefinitions[t.type]?.treeRole,ar=b.unitDefinitions[a.type]?.treeRole;
  if(t.qiUntil>b.time)damage*=.78;
  if(role==='bronzeSword'&&!a.ranged&&(t.parryReady||0)<=b.time){damage*=.65;t.parryReady=b.time+5;t.clock=0;b.event('parry',t)}
- if(['spear','ironSpear'].includes(role)&&!t.walking&&a.tactic==='charge'&&(a.x-t.x)*(t.side?-1:1)>0){damage*=role==='ironSpear'?.5:.7;const live=b.units.find(u=>u.id===a.id);if(live){live.stagger=.55;live.tactic='advance'}b.event('brace',t)}
+ if(['spear','ironSpear'].includes(role)&&!t.walking&&a.tactic==='charge'&&(a.x-t.x)*(t.side?-1:1)>0){damage*=role==='ironSpear'?.5:.7;const live=b.units.find(u=>u.id===a.id);if(live){live.stagger=treeStagger(b,live,.55);live.tactic='advance'}b.event('brace',t)}
  if(ar==='crossbow'&&t.guard>0){t.guard=Math.max(0,t.guard-18);damage*=1.12}
- if(ar==='axe'){t.poise=(t.poise||0)+5;if(t.poise>=10){t.stagger=.35;t.poise=0;b.event('stagger',t)}}
+ if(ar==='axe'){t.poise=(t.poise||0)+5;if(t.poise>=10){t.stagger=treeStagger(b,t,.35);t.poise=0;b.event('stagger',t)}}
  if(ar==='cavalry'&&a.tactic==='charge')damage*=1.35;
  if(!t.side&&treeHas(b.profile,'X22')&&!t.treeFirstGuard){damage*=.8;t.treeFirstGuard=true;b.event('aegis',t)}
  return damage;
@@ -72,3 +76,6 @@ export function treeHealingTarget(b,u){
 }
 export function treeHealAmount(b,u){const r=b.unitDefinitions[u.type]?.treeRole;return (r==='spiritMedic'?42:r==='herbalist'?22:25)*(!u.side&&treeHas(b.profile,'X09')?1.15:1)}
 export function treeAfterHeal(b,source,target){if(!source.side&&treeHas(b.profile,'X15')||b.unitDefinitions[source.type]?.treeRole==='spiritMedic'){target.qiUntil=b.time+2;b.event('aegis',target)}}
+
+// Shared hit-stun rule; only the four named cultivation troops receive X26.
+export function treeStagger(b,u,seconds){return seconds*(!u.side&&treeHas(b.profile,'X26')&&['qiSword','flyingSword','goldGuard','flameTalisman'].includes(b.unitDefinitions[u.type]?.treeRole)?.85:1)}

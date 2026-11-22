@@ -3,9 +3,9 @@
 import {UNITS} from './game.js';
 const uint=(value,max=1e9)=>Number.isSafeInteger(value)&&value>=0&&value<=max;
 const resources=['gold','food','xp','materials','spirit'];
-export function makeBattleReport(encounter,outcome,loot,day){
+export function makeBattleReport(encounter,outcome,loot,day,growth=new Map()){
  const returned=new Map(outcome.survivors.map(row=>[row.type,row.count]));
- const rows=encounter.army.map(row=>({type:row.type,level:row.level,skill:row.skill,initial:row.count,survivors:returned.get(row.type)||0}));
+ const rows=encounter.army.map(row=>({type:row.type,level:row.level,skill:row.skill,initial:row.count,survivors:returned.get(row.type)||0,...growth.get(row.type)}));
  return {version:1,region:encounter.region==='north'?'north':'valley',kind:encounter.kind,targetId:encounter.targetId,
   day,enemyCount:encounter.enemyCount,difficulty:encounter.difficulty,terrain:encounter.terrain,
   initial:rows.reduce((sum,row)=>sum+row.initial,0),survivors:rows.reduce((sum,row)=>sum+row.survivors,0),
@@ -19,7 +19,10 @@ export function validateBattleReport(report){
   !report.loot||Object.keys(report.loot).length!==resources.length||!resources.every(key=>uint(report.loot[key]))||
   !Array.isArray(report.rows)||!report.rows.length||report.rows.length>UNITS.length)return false;
  const seen=new Set();let initial=0,survivors=0;
- for(const row of report.rows){if(!row||!uint(row.type,UNITS.length-1)||seen.has(row.type)||!uint(row.level,80)||row.level<1||!uint(row.skill,10)||!uint(row.initial,1000)||row.initial<1||!uint(row.survivors,row.initial))return false;seen.add(row.type);initial+=row.initial;survivors+=row.survivors;}
+ for(const row of report.rows){if(!row||!uint(row.type,UNITS.length-1)||seen.has(row.type)||!uint(row.level,80)||row.level<1||!uint(row.skill,10)||!uint(row.initial,1000)||row.initial<1||!uint(row.survivors,row.initial))return false;
+  if((row.battleXpGained!==undefined||row.levelAfter!==undefined)&&
+   (!uint(row.battleXpGained,172)||!uint(row.levelAfter,80)||row.levelAfter<row.level||(!row.battleXpGained&&row.levelAfter===row.level)))return false;
+  seen.add(row.type);initial+=row.initial;survivors+=row.survivors;}
  return initial===report.initial&&survivors===report.survivors;
 }
 export function savedBattleReport(profile){const report=profile?.expedition?.lastSettlement?.report;return validateBattleReport(report)?report:null;}

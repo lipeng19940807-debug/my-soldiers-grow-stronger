@@ -9,6 +9,36 @@ const SaveStore=await createTestSaveStore(['expedition-ui-lifecycle']);
 function setup(t,options={}){const dom=expeditionDOM(),entries=new Map(),store=new SaveStore({getItem:k=>entries.get(k)??null,setItem:(k,v)=>entries.set(k,v)},'expedition-ui-lifecycle');let saved=normalizeExpeditionProfile(store.load()),failure=false,commits=0;const callbacks={};const mount=()=>mountExpedition(dom.app,{getProfile:()=>saved,commit:p=>{commits++;if(failure)return {ok:false,message:'test storage failure'};const ok=store.save(p);if(ok)saved=structuredClone(p);return {ok,message:store.status}},onGrowth:()=>{callbacks.growth=true;dom.app.innerHTML='<section>Growth</section>'},onSettings:()=>{callbacks.settings=true;dom.app.innerHTML='<section>Settings</section>'},...options});let dispose=mount();t.after(()=>{dispose();dom.restore()});return {...dom,get saved(){return saved},get commits(){return commits},readJournal:()=>structuredClone(store.load()),callbacks,setFailure:value=>failure=value,save(){dom.click('army');dom.click('map');return saved},remount(){dispose();dispose=mount()},dispose(){dispose()}}}
 function tapAhead(s,dx=90,dy=0){const c=s.find('.exp-world'),p=activePosition(s.saved),tr=worldTransform(c,s.saved);c.fire('pointerup',{pointerId:99,clientX:(p.x+dx-tr.x)*tr.scale,clientY:(p.y+dy-tr.y)*tr.scale})}
 function pressStick(s,id=1){const joy=s.find('.exp-joystick');joy.fire('pointerdown',{pointerId:id,clientX:joy.clientWidth*.9,clientY:joy.clientHeight*.5});return joy}
+test('combat speed cycles from 1× and stays paused without writing a save',t=>{
+ const s=setup(t);
+ assert.equal(s.find('[data-exp="battle-speed"]'),null);
+ s.advance(2);
+ const joy=s.find('.exp-joystick');
+ joy.fire('pointerdown',{pointerId:77,clientX:joy.clientWidth*(.5+.36*.8),clientY:joy.clientHeight*(.5-.36*.457)});
+ for(let i=0;i<600&&!s.find('.exp-field');i++)s.frame();
+ assert.ok(s.find('.exp-field'));
+ assert.equal(s.find('[data-exp="battle-speed"]'),null);
+ s.click('start-battle');
+ const speed=()=>s.find('[data-battle-speed]').textContent;
+ const seconds=()=>parseInt(s.find('#exp-battle-time').textContent,10);
+ const commits=s.commits;
+ assert.equal(speed(),'1×');
+ for(const label of ['1.5×','2×','3×','1×','1.5×','2×','3×']){
+  s.click('battle-speed');
+  assert.equal(speed(),label);
+ }
+ s.advance(40,50);
+ assert.ok(seconds()>=5&&seconds()<=6);
+ s.click('pause');
+ const pausedSeconds=seconds();
+ s.advance(40,50);
+ assert.equal(seconds(),pausedSeconds);
+ assert.equal(speed(),'3×');
+ s.click('pause');
+ assert.equal(speed(),'3×');
+ assert.equal(s.commits,commits);
+ assert.deepEqual(s.errors,[]);
+});
 test('ordinary army→map repeated navigation keeps real world RAF and click movement alive',t=>{const s=setup(t);s.advance(2);for(let i=0;i<12;i++){s.click('army');s.advance(4);s.click('map');s.advance(2);const before=activePosition(s.save()).x;tapAhead(s,20);s.advance(8);assert.ok(activePosition(s.save()).x>before,`return ${i}`);assert.equal(s.errors.length,0);assert.ok(s.find('.exp-world'))}});
 test('detached joystick capture cannot block map taps after army→map',t=>{const s=setup(t);s.advance(2);pressStick(s,7);s.click('army');s.endDetachedCapture(7);s.click('map');s.advance(2);const before=activePosition(s.save()).x;tapAhead(s);s.advance(12);assert.ok(activePosition(s.save()).x>before,'map taps must move after replaced joystick capture');assert.deepEqual(s.errors,[])});
 
