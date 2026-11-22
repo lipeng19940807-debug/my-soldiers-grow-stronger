@@ -6,6 +6,7 @@ const battlefieldArt={
  forest:{normal:'squad-forest.jpg',wide:'wide-forest.jpg'},
 };
 export function battlefieldLandscape(battle){
+ if(battle.scenicField&&battle.site==='east-camp')return asset('expedition/region-east-camp.jpg');
  const terrain=battlefieldArt[battle.terrain];
  if(!battle.scenicField||!terrain)return null;
  return asset('expedition/'+(battle.wideField?terrain.wide:terrain.normal));

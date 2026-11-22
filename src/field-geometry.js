@@ -77,7 +77,91 @@ export function reinforcementArea(field,side){
  const outer=width*.117,inner=width*.174;
  return {left:side?width-inner:outer,right:side?width-outer:inner,top:height*.35,bottom:height*.65};
 }
+export function battlefieldSiteLayout(b={}){
+ const g=fieldGeometry(b),{width:W,height:H,cx,cy,bridge}=g;
+ const view=deploymentView(b);
+ if(b.site==='east-camp'){
+  const obstacles=[
+   {id:'north-ridge',name:'北岩脊',x:W*.39,y:H*.31,rx:W*.11,ry:H*.075},
+   {id:'south-ridge',name:'南岩脊',x:W*.38,y:H*.77,rx:W*.095,ry:H*.062},
+  ];
+  const lanes=[
+   {id:'road',name:'驿道口',x:W*.54,y:H*.47,labelX:view.x+view.width*.73,labelY:view.y+view.height*.26,hold:{x:W*.495,y:H*.48},intercept:{x:W*.565,y:H*.46}},
+   {id:'south-foot',name:'南侧山脚',x:W*.54,y:H*.63,labelX:view.x+view.width*.76,labelY:view.y+view.height*.59,hold:{x:W*.485,y:H*.63},intercept:{x:W*.565,y:H*.64}},
+  ];
+  return {site:'east-camp',obstacles,lanes,holdPoints:[
+   {id:'road-bend',name:'驿道口',x:lanes[0].hold.x,y:lanes[0].hold.y},
+   {id:'south-edge',name:'南侧山脚',x:lanes[1].hold.x,y:lanes[1].hold.y},
+  ]};
+ }
+ if(b.terrain==='bridge'){
+  const crossings=bridge.crossings??[bridge];
+  const mainY=(crossings[0].top+crossings[0].bottom)/2;
+  const lanes=[
+   {id:'main-bridge',name:'主桥口',x:cx,y:mainY,labelX:view.x+view.width*.72,labelY:view.y+view.height*.32,hold:{x:riverEdge(bridge,-1,mainY)-65,y:mainY},intercept:{x:cx+35,y:mainY}},
+  ];
+  if(crossings[1]){
+   const fordY=(crossings[1].top+crossings[1].bottom)/2;
+   lanes.push({id:'south-ford',name:'南侧浅滩',x:cx,y:fordY,labelX:view.x+view.width*.72,labelY:Math.min(view.y+view.height*.78,fordY),hold:{x:riverEdge(bridge,-1,fordY)-65,y:fordY},intercept:{x:cx+35,y:fordY}});
+  }
+  return {site:b.site||null,obstacles:[],lanes,holdPoints:lanes.map(l=>({id:l.id,name:l.name,x:l.hold.x,y:l.hold.y}))};
+ }
+ const northY=view.y+view.height*.34,southY=view.y+view.height*.66;
+ const lanes=[
+  {id:'north-flank',name:b.terrain==='forest'?'北林通道':'北翼阵线',x:cx+W*.03,y:northY,labelX:view.x+view.width*.73,labelY:view.y+view.height*.29,hold:{x:cx-W*.05,y:northY},intercept:{x:cx+W*.05,y:northY}},
+  {id:'south-flank',name:'南翼阵线',x:cx+W*.03,y:southY,labelX:view.x+view.width*.73,labelY:view.y+view.height*.63,hold:{x:cx-W*.05,y:southY},intercept:{x:cx+W*.05,y:southY}},
+ ];
+ return {site:b.site||null,obstacles:[],lanes,holdPoints:lanes.map(l=>({id:l.id,name:l.name,x:l.hold.x,y:l.hold.y}))};
+}
+function pointInsideObstacle(obs,p,pad=0){
+ const rx=obs.rx+pad,ry=obs.ry+pad;
+ const dx=(p.x-obs.x)/rx,dy=(p.y-obs.y)/ry;
+ return dx*dx+dy*dy<1-EDGE_EPSILON;
+}
+function segmentClearsObstacle(obs,from,to,pad=0){
+ const rx=obs.rx+pad,ry=obs.ry+pad;
+ const ax=(from.x-obs.x)/rx,ay=(from.y-obs.y)/ry;
+ const bx=(to.x-obs.x)/rx,by=(to.y-obs.y)/ry;
+ const dx=bx-ax,dy=by-ay,lenSq=dx*dx+dy*dy;
+ const t=lenSq<1e-12?0:clamp(-(ax*dx+ay*dy)/lenSq,0,1);
+ const px=ax+dx*t,py=ay+dy*t;
+ return px*px+py*py>=1-EDGE_EPSILON;
+}
+function pushOutOfObstacles(b,p){
+ const {obstacles}=battlefieldSiteLayout(b);
+ for(const obs of obstacles){
+  if(!pointInsideObstacle(obs,p,6))continue;
+  const rx=obs.rx+8,ry=obs.ry+8;
+  let nx=(p.x-obs.x)/rx,ny=(p.y-obs.y)/ry;
+  const len=Math.hypot(nx,ny);
+  if(len<1e-6){nx=0;ny=1}else{nx/=len;ny/=len}
+  p.x=obs.x+nx*rx;p.y=obs.y+ny*ry;
+ }
+ return p;
+}
+function obstacleWaypoint(obstacles,from,to){
+ for(const obs of obstacles){
+  if(segmentClearsObstacle(obs,from,to,4))continue;
+  const ox=obs.rx+34,oy=obs.ry+34;
+  // Outer bounding corners guarantee tangent-clear sightlines around convex ellipses.
+  const corners=[
+   {x:obs.x-ox,y:obs.y-oy},{x:obs.x+ox,y:obs.y-oy},
+   {x:obs.x-ox,y:obs.y+oy},{x:obs.x+ox,y:obs.y+oy},
+   {x:obs.x,y:obs.y-oy-12},{x:obs.x,y:obs.y+oy+12},
+  ];
+  const valid=corners.filter(pt=>
+   distance(from,pt)>10&&obstacles.every(o=>!pointInsideObstacle(o,pt,4))&&segmentClearsObstacle(obs,from,pt,2)
+  );
+  if(!valid.length)continue;
+  const direct=valid.filter(pt=>segmentClearsObstacle(obs,pt,to,2));
+  const pool=direct.length?direct:valid;
+  return pool.sort((a,b)=>(distance(from,a)+distance(a,to))-(distance(from,b)+distance(b,to)))[0];
+ }
+ return null;
+}
 export function enforceFieldBounds(b,u){
+ Object.assign(u,clampFieldPoint(b,u));
+ pushOutOfObstacles(b,u);
  Object.assign(u,clampFieldPoint(b,u));
  if(b.terrain==='bridge'){
   const {bridge}=fieldGeometry(b),x=riverX(bridge,u);
@@ -89,9 +173,11 @@ export function enforceFieldBounds(b,u){
  }
  return u;
 }
-// A legal endpoint alone is insufficient: a long step must not cut across river water.
+// A legal endpoint alone is insufficient: a long step must not cut across river water or rock ridges.
 export function fieldSegmentAllowed(b,from,to){
- return b.terrain!=='bridge'||riverSegmentAllowed(fieldGeometry(b).bridge,from,to);
+ if(b.terrain==='bridge'&&!riverSegmentAllowed(fieldGeometry(b).bridge,from,to))return false;
+ const {obstacles}=battlefieldSiteLayout(b);
+ return obstacles.every(obs=>segmentClearsObstacle(obs,from,to,2));
 }
 function riverSegmentAllowed(bridge,from,to){
  const a=riverX(bridge,from),z=riverX(bridge,to),dx=z-a;
@@ -147,6 +233,7 @@ function wideBridgeWaypoint(bridge,from,to){
 export function moveFieldUnit(b,u,goal,dt,speed,arrival=0){
  const g=fieldGeometry(b),r=g.bridge;
  const river=b.terrain==='bridge';
+ const {obstacles}=battlefieldSiteLayout(b);
  let target=enforceFieldBounds(b,{...goal});
  if(river&&!riverSegmentAllowed(r,u,target)){
   if(r.crossings)target=wideBridgeWaypoint(r,u,target);
@@ -160,9 +247,16 @@ export function moveFieldUnit(b,u,goal,dt,speed,arrival=0){
    else if(ux>r.right+1e-8||ux>=r.right-1e-8&&!atEntrance)bank=1;
    target=bankPoint(r,bank,y);
   }
+ }else if(obstacles.length){
+  const detour=obstacleWaypoint(obstacles,u,target);
+  if(detour)target=enforceFieldBounds(b,detour);
  }
  const dx=target.x-u.x,dy=target.y-u.y,d=Math.hypot(dx,dy),step=Math.min(Math.max(0,speed*dt),Math.max(0,d-(target.x===goal.x&&target.y===goal.y?arrival:0)));
  const next=d?{x:u.x+dx/d*step,y:u.y+dy/d*step}:{x:u.x,y:u.y};
  if(river&&!riverSegmentAllowed(r,u,next)){u.walking=false;return 0}
+ if(obstacles.length&&obstacles.some(obs=>!segmentClearsObstacle(obs,u,next,2))){
+  pushOutOfObstacles(b,next);
+  if(obstacles.some(obs=>pointInsideObstacle(obs,next,2))){u.walking=false;return 0}
+ }
  const actual=Math.hypot(next.x-u.x,next.y-u.y);Object.assign(u,next);u.walking=actual>0;return actual;
 }

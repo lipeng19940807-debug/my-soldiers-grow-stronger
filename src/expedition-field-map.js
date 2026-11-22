@@ -1,6 +1,6 @@
 import {battlefieldLandscape} from './expedition-assets.js';
 import {cameraView} from './field-camera.js';
-import {fieldGeometry,reinforcementArea,riverEdge} from './field-geometry.js';
+import {battlefieldSiteLayout,fieldGeometry,reinforcementArea,riverEdge} from './field-geometry.js';
 import {treeHas} from './tree-progression.js';
 
 const columns=40,rows=20;
@@ -51,6 +51,13 @@ export function drawFieldMap(canvas,battle,camera){
    c.moveTo(riverEdge(bridge,-1,y)*sx-1,y*sy);
    c.lineTo(riverEdge(bridge,1,y)*sx+1,y*sy);
    c.stroke();
+  }
+ }
+ const siteLayout=battlefieldSiteLayout(battle);
+ if(siteLayout.obstacles.length){
+  c.fillStyle='#5c5646b8';c.strokeStyle='#c9be9e90';c.lineWidth=.8;
+  for(const obs of siteLayout.obstacles){
+   c.beginPath();c.ellipse(obs.x*sx,obs.y*sy,obs.rx*sx,obs.ry*sy,0,0,Math.PI*2);c.fill();c.stroke();
   }
  }
  if(treeHas(battle.profile,'B02')){

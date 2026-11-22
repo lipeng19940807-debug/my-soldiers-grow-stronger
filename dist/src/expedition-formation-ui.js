@@ -1,6 +1,7 @@
 import {UNITS,unitDisplayName} from './game.js';
 import {formationCells} from './field-formation.js';
 import {deploymentView} from './field-geometry.js';
+import {estimateFormationPower} from './field-power.js';
 
 export const formationTotal = slots => slots.reduce((sum,slot)=>sum+(slot?.count??0),0);
 export const formationCount = (slots,type) => slots.reduce((sum,slot)=>sum+(slot?.type===type?slot.count:0),0);
@@ -73,6 +74,7 @@ function formationTypeAvailability(battle,state,row){
  return {unassigned,remaining,title:`${unitDisplayName(battle.profile,row.type)} · ${unassigned} 人可调配${unassigned&&!remaining?' · 首发已满':''}`};
 }
 
+const orderTag={hold:'守线',intercept:'拦截',escort:'护卫'};
 export function formationBoardMarkup(battle,state){
  const cells=formationCells(battle.width,battle.height,battle.wideField);
  const view=deploymentView(battle);
@@ -80,8 +82,8 @@ export function formationBoardMarkup(battle,state){
  return `<div class="exp-form-field ${state.cover?'is-cover':''} ${state.move?'is-moving':''}" role="group" aria-label="九格布阵">
  ${columns.map((title,i)=>`<span class="exp-form-col" style="${css(cells[i])}">${title}</span>`).join('')}
  ${cells.map((cell,i)=>{
-  const group=state.slots[i];
-  return `<button type="button" class="exp-form-cell" style="${css(cell)}" data-exp="formation-cell" data-slot="${i}" data-type="${group?.type??''}" data-occupied="${Boolean(group)}" aria-pressed="${i===state.edit}" aria-label="${esc(formationCellLabel(battle,i,group))}" ${state.cover?'disabled':''}>${group?`<b class="exp-form-count">${countText(group.count)}</b><span class="exp-form-unit">${name(battle,group.type)}</span>`:''}</button>`;
+  const group=state.slots[i],tag=group?.order?.kind&&orderTag[group.order.kind];
+  return `<button type="button" class="exp-form-cell" style="${css(cell)}" data-exp="formation-cell" data-slot="${i}" data-type="${group?.type??''}" data-occupied="${Boolean(group)}" aria-pressed="${i===state.edit}" aria-label="${esc(formationCellLabel(battle,i,group))}" ${state.cover?'disabled':''}>${group?`<b class="exp-form-count">${countText(group.count)}</b>${tag?`<i class="exp-form-order is-${group.order.kind}">${tag}</i>`:''}<span class="exp-form-unit">${name(battle,group.type)}</span>`:''}</button>`;
  }).join('')}
  </div>`;
 }
@@ -91,12 +93,16 @@ export function formationCommandMarkup(battle,state,button){
  const max=group?group.count+formationRemaining(row,battle,state.slots):0;
  const selected=battle.original[0].find(r=>r.type===state.type);
  const canPlace=selected&&formationRemaining(selected,battle,state.slots)>0;
- let hint=canPlace?'拖头像到空格，或选兵种后点空格':'拖小队换位，点小队调整人数';
- if(group)hint='拖小队或点空格换位';
+ const otherAllies=state.slots.filter((g,i)=>g&&i!==state.edit).length>0;
+ const orderKind=group?.order?.kind||'free';
+ let hint=canPlace?'拖头像到空格，或选兵种后点空格':'拖小队换位，点小队调整人数与指令';
+ if(group)hint=orderKind==='hold'?'已设守线：点地图可通行处改点，或再点「守线」切换':orderKind==='intercept'?'已设拦截：再点「拦截」或点地图切换通路':orderKind==='escort'?'已设护卫：再点「护卫」切换友队':'拖小队换位，或下方指定守线 / 拦截 / 护卫';
  if(state.move)hint='点目标格换位';
  if(state.cover)hint='点蓝区放掩体，减轻远程伤害';
  return `<div class="exp-form-command"><div class="exp-form-hint">${hint}</div>
- ${group&&!state.cover?`<div class="exp-form-edit" role="group" aria-label="调整小队"><strong>${name(battle,group.type)}</strong><div class="exp-form-edit-actions">
+ ${group&&!state.cover?`<div class="exp-form-edit" role="group" aria-label="调整小队"><strong>${name(battle,group.type)}</strong>
+ <div class="exp-form-orders" role="group" aria-label="小队指令">${button('自由','order-free',`aria-pressed="${orderKind==='free'}"`)}${button(orderKind==='hold'&&group.order?.label?`守线·${esc(group.order.label)}`:'守线','order-hold',`aria-pressed="${orderKind==='hold'}"`)}${button(orderKind==='intercept'&&group.order?.label?`拦截·${esc(group.order.label)}`:'拦截','order-intercept',`aria-pressed="${orderKind==='intercept'}"`)}${button('护卫','order-escort',`aria-pressed="${orderKind==='escort'}" ${otherAllies?'':'disabled'}`)}</div>
+ <div class="exp-form-edit-actions">
  ${button('−','formation-minus',`aria-label="减少一人" ${group.count<=1?'disabled':''}`)}<input data-formation-count aria-label="小队人数" type="number" inputmode="numeric" min="1" max="${max}" value="${group.count}">
  ${button('＋','formation-plus',`aria-label="增加一人" ${group.count>=max?'disabled':''}`)}${button('一半','formation-half',`title="小队人数减半" ${group.count<=1?'disabled':''}`)}${button('全派','formation-max',max===group.count?'disabled':'')}
  ${button(state.move?'取消换位':'换位','formation-move',`aria-pressed="${state.move}"`)}${button('移除','formation-remove')}${button('×','formation-close','aria-label="收起小队调整"')}</div></div>`:''}
@@ -120,6 +126,12 @@ export function updateFormationNumbers(root,battle,state,{keepInput=false}={}){
  badge.textContent=countText(group.count);
  cell.setAttribute('aria-label',formationCellLabel(battle,state.edit,group));
  root.querySelector('#exp-battle-count').textContent=formationPlacementLabel(battle,state);
+ const power=estimateFormationPower(battle,state.slots);
+ for(const side of ['player','enemy']){
+  const val=root.querySelector(`[data-power-val="${side}"]`),cnt=root.querySelector(`[data-power-count="${side}"]`);
+  if(val)val.textContent=power[side].power.toLocaleString('zh-CN');
+  if(cnt)cnt.textContent=`${power[side].count} 人`;
+ }
  for(const card of root.querySelectorAll('[data-exp="formation-type"]')){
   const row=battle.original[0].find(r=>r.type===Number(card.dataset.type));
   const {unassigned,remaining,title}=formationTypeAvailability(battle,state,row);

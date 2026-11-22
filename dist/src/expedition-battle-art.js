@@ -3,7 +3,8 @@ import {livingSquads} from './field-squads.js';
 import {drawPreviewSquad,drawCombatSquads,drawSquadStrength} from './expedition-squad-art.js';
 import {UNITS} from './game.js';
 import {TERRAIN_FRAMES} from './field-terrain-frames.js';
-import {coverDeploymentArea,fieldGeometry,reinforcementArea,riverEdge,WIDE_FIELD_ZOOM} from './field-geometry.js';
+import {battlefieldSiteLayout,coverDeploymentArea,fieldGeometry,reinforcementArea,riverEdge,WIDE_FIELD_ZOOM} from './field-geometry.js';
+import {enemyLaneIntel} from './field-power.js';
 import {cameraProjection,createFieldCamera} from './field-camera.js';
 import {drawDamageNumbers} from './field-damage.js';
 import {drawTacticalCues,drawTacticalHud} from './field-tactics-art.js';
@@ -47,6 +48,68 @@ export function fieldProjection(w,h,field={},deploy=false){
  return {fieldWidth:W,fieldHeight:H,scale:(w-ox*2)/W,scaleX:(w-ox*2)/W,scaleY:Math.max(100,h-top-bottom)/H,ox,oy:top};
 }
 const unitKind=type=>/防御|护阵/.test(UNITS[type].role)?'shield':UNITS[type].range>=150?'ranged':'melee';
+function drawOrderPreview(c,battle,state,cells,p){
+ const layout=battlefieldSiteLayout(battle);
+ const proj=pt=>({x:p.ox+pt.x*p.scaleX,y:p.oy+pt.y*p.scaleY});
+ // Draw enemy lane intel tags using the real deployed lane assignment.
+ const intel=enemyLaneIntel(battle);
+ c.save();
+ c.font='700 12px system-ui';c.textAlign='center';c.textBaseline='middle';
+ for(const lane of intel.lanes){
+  if(!lane.count)continue;
+  const pt=proj({x:lane.labelX,y:lane.labelY});
+  const text=`${lane.name} · ${lane.count.toLocaleString('zh-CN')} 人`;
+  const w=c.measureText(text).width+18,h=22,l=pt.x-w/2,t=pt.y-h/2;
+  c.fillStyle='#722b23f0';c.strokeStyle='#edc283';c.lineWidth=1.2;
+  c.beginPath();if(c.roundRect)c.roundRect(l,t,w,h,4);else c.rect(l,t,w,h);c.fill();c.stroke();
+  c.fillStyle='#fff3d4';c.fillText(text,pt.x,pt.y+.5);
+ }
+ if(intel.unknownCount>0){
+  const pt=proj({x:battle.width*.72,y:battle.height*.5});
+  const text=`路线未明 · ${intel.unknownCount} 人`;
+  const w=c.measureText(text).width+18,h=22,l=pt.x-w/2,t=pt.y-h/2;
+  c.fillStyle='#593c28e8';c.strokeStyle='#d6ba78';c.lineWidth=1.1;
+  c.beginPath();if(c.roundRect)c.roundRect(l,t,w,h,4);else c.rect(l,t,w,h);c.fill();c.stroke();
+  c.fillStyle='#fff3d4';c.fillText(text,pt.x,pt.y+.5);
+ }
+ // Draw clickable hold/lane anchors while editing a hold/intercept squad.
+ const editGroup=state.edit!=null?state.slots[state.edit]:null;
+ if(!state.cover&&editGroup?.order&&['hold','intercept'].includes(editGroup.order.kind)){
+  const anchors=editGroup.order.kind==='hold'?layout.holdPoints:layout.lanes.map(l=>({name:l.name,x:l.intercept.x,y:l.intercept.y}));
+  for(const a of anchors){
+   const pt=proj(a);
+   c.strokeStyle='#ffe28a';c.fillStyle='#1b3a38c8';c.lineWidth=1.5;c.setLineDash([4,3]);
+   c.beginPath();c.arc(pt.x,pt.y,16,0,Math.PI*2);c.fill();c.stroke();c.setLineDash([]);
+  }
+ }
+ // Draw assigned squad order curves & target badges.
+ state.slots.forEach((group,i)=>{
+  if(!group?.order||group.order.kind==='free')return;
+  const active=i===state.edit;
+  const fromCell=cells[i];
+  const from=proj({x:fromCell.x+fromCell.width,y:fromCell.y+fromCell.height*.5});
+  let to=null;
+  if(group.order.kind==='escort'){
+   const targetCell=cells[group.order.targetSlot];
+   if(!targetCell)return;
+   to=proj({x:targetCell.x+targetCell.width*.5,y:targetCell.y+targetCell.height*.5});
+  }else to=proj(group.order);
+  const mx=(from.x+to.x)/2,my=(from.y+to.y)/2+(group.order.kind==='intercept'?26:12);
+  c.strokeStyle=group.order.kind==='escort'?'#75e5d8':'#fff0c2';
+  c.globalAlpha=active?.95:.58;
+  c.lineWidth=active?2.4:1.6;
+  c.setLineDash([6,4]);
+  c.beginPath();c.moveTo(from.x,from.y);c.quadraticCurveTo(mx,my,to.x,to.y);c.stroke();
+  c.setLineDash([]);
+  c.fillStyle=group.order.kind==='escort'?'#1a4648':'#7e531d';
+  c.strokeStyle=group.order.kind==='escort'?'#8cf0e4':'#ffe394';
+  c.lineWidth=1.6;
+  c.beginPath();c.arc(to.x,to.y,13,0,Math.PI*2);c.fill();c.stroke();
+  c.fillStyle='#fff6d9';c.font='800 10px system-ui';
+  c.fillText(group.order.kind==='hold'?'守':group.order.kind==='intercept'?'拦':'护',to.x,to.y+.5);
+ });
+ c.restore();
+}
 function drawFormationPreview(c,battle,state,p){
  const cells=formationCells(battle.width,battle.height,battle.wideField);
  if(!state.cover)state.slots.forEach((group,i)=>{
@@ -59,6 +122,7 @@ function drawFormationPreview(c,battle,state,p){
   const cell={...slot,x:battle.width-slot.x-slot.width};
   drawPreviewSquad(c,{...group,kind:group.parts[0].members[0].kind},cell,p,troop,1);
  }
+ drawOrderPreview(c,battle,state,cells,p);
 }
 function deploymentZone(c,battle){
  const {left,right,top,bottom}=coverDeploymentArea(battle);

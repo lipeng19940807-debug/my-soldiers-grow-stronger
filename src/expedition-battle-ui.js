@@ -1,9 +1,19 @@
 import {formationBoardMarkup,formationCommandMarkup,formationPlacementLabel} from './expedition-formation-ui.js';
+import {estimateFormationPower,liveBattlePower} from './field-power.js';
 import {frontierIntel} from './frontier-intel.js';
 import {FORTS,FRONTIER} from './expedition.js';
 const escape=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const button=(label,action,extra='')=>`<button data-exp="${action}" ${extra}>${label}</button>`;
 const terrainName={plain:'河谷平原',forest:'林地掩护',bridge:'石桥争夺'};
+const fmtPower=n=>Math.max(0,Math.round(n||0)).toLocaleString('zh-CN');
+function powerPanelMarkup(battle,deploy,formation){
+ const data=deploy&&formation?estimateFormationPower(battle,formation.slots):liveBattlePower(battle);
+ const pPct=Math.round(data.player.ratio*100),ePct=Math.round(data.enemy.ratio*100);
+ return `<div class="exp-war-power ${deploy?'is-estimate':'is-live'}" aria-label="双方战力对比">
+ <div class="exp-power-card is-player" data-power-side="player"><div><span>我军战力</span><strong data-power-val="player">${fmtPower(data.player.power)}</strong></div><div class="exp-power-sub"><em data-power-count="player">${data.player.count} 人</em>${deploy?'<small>首发预估</small>':`<i class="exp-power-bar"><b data-power-bar="player" style="width:${pPct}%"></b></i>`}</div></div>
+ <div class="exp-power-card is-enemy" data-power-side="enemy"><div><span>敌军战力</span><strong data-power-val="enemy">${fmtPower(data.enemy.power)}</strong></div><div class="exp-power-sub"><em data-power-count="enemy">${data.enemy.count} 人</em>${deploy?'<small>首发预估</small>':`<i class="exp-power-bar"><b data-power-bar="enemy" style="width:${ePct}%"></b></i>`}</div></div>
+ </div>`;
+}
 function battleTitle(encounter){
  if(encounter.name)return encounter.name;
  if(encounter.kind==='fort')return FORTS.find(fort=>fort.id===encounter.targetId)?.name??'据点攻坚';
@@ -25,7 +35,8 @@ export function battleMarkup({battle,mode=battle.phase,paused=false,initialRatio
  <canvas class="exp-field" aria-label="${draft&&!draft.cover?'战前布阵地形':deploy?'点击蓝色虚线区域放置'+(battle.coverMaterial()==='stone'?'低石墙':'木掩体'):'点击战场设置我军集结点'}"></canvas>
  ${draft?formationBoardMarkup(battle,draft):''}
  ${draft?'':`<nav class="exp-war-camera" aria-label="战场镜头"><button data-camera="out" aria-label="缩小战场">−</button><output data-camera-label>${wide?'1.6':'1.0'}×</output><button data-camera="in" aria-label="放大战场">＋</button><button data-camera="reset">${wide?'全图':'全景'}</button></nav>`}
- <header class="exp-war-title"><span class="exp-war-seal">${deploy?'阵':'战'}</span><div><h1>${deploy?'战前布阵':paused?'战斗暂停':'两军交锋'}</h1><p>${escape(title)} · ${escape(encounter.region==='north'&&battle.terrain==='plain'?'北境平原':terrainName[battle.terrain])}${encounter?.difficulty?' · 敌军 '+encounter.difficulty+'级':''}</p></div></header>
+ <header class="exp-war-title"><span class="exp-war-seal">${deploy?'阵':'战'}</span><div><h1>${deploy?'战前布阵':paused?'战斗暂停':'两军交锋'}</h1><p>${escape(title)} · ${escape(battle.site==='east-camp'?'东路军寨地形':encounter.region==='north'&&battle.terrain==='plain'?'北境平原':terrainName[battle.terrain])}${encounter?.difficulty?' · 敌军 '+encounter.difficulty+'级':''}</p></div></header>
+ ${scenic?powerPanelMarkup(battle,deploy,formation):''}
  <div class="exp-war-score" aria-live="off"><span id="exp-battle-count">${draft?formationPlacementLabel(battle,draft):`我军 ${s.active[0]} / 后备 ${s.reserve[0]}　敌军 ${s.active[1]} / 后备 ${s.reserve[1]}`}</span><span id="exp-battle-time">${deploy?`掩体 ${battle.covers.length}/3`:'0 秒'}</span></div>
  ${deploy?battleIntelMarkup(battle,encounter,scenic):''}
  ${wide&&!deploy?'':'<div class="exp-war-flags" aria-hidden="true"><span>我 军</span><span>敌 军</span></div>'}
@@ -34,10 +45,17 @@ export function battleMarkup({battle,mode=battle.phase,paused=false,initialRatio
  </footer>`}${paused&&!deploy?'<div class="exp-war-paused" role="status">已暂停 · 点击「继续战斗」恢复</div>':''}</section>`;
 }
 /** Optional live HUD helper; safe alongside the existing count/time updater. */
-export function updateBattleHud(root,battle,{mode=battle.phase,paused=false,formation=null}={}){
+ export function updateBattleHud(root,battle,{mode=battle.phase,paused=false,formation=null}={}){
  const s=battle.summary(),set=(selector,value)=>{const el=root.querySelector(selector);if(el&&el.textContent!==value)el.textContent=value};
  if(!(mode==='deploy'&&formation))set('#exp-battle-count',`我军 ${s.active[0]} / 后备 ${s.reserve[0]}　敌军 ${s.active[1]} / 后备 ${s.reserve[1]}`);
  set('#exp-battle-time',mode==='deploy'?`掩体 ${battle.covers.length}/3`:`${Math.floor(s.time)} 秒`);set('[data-battle-dead]',String(s.dead[0]));
+ const power=mode==='deploy'&&formation?estimateFormationPower(battle,formation.slots):liveBattlePower(battle);
+ for(const side of ['player','enemy']){
+  set(`[data-power-val="${side}"]`,fmtPower(power[side].power));
+  set(`[data-power-count="${side}"]`,`${power[side].count} 人`);
+  const bar=root.querySelector(`[data-power-bar="${side}"]`);
+  if(bar)bar.style.width=`${Math.round(power[side].ratio*100)}%`;
+ }
  const undo=root.querySelector('[data-exp="undo-cover"]');if(undo)undo.disabled=!battle.covers.length;
  for(const [kind,name]of [['rally','鼓舞'],['heal','治疗']]){const el=root.querySelector(`[data-exp="skill-${kind}"]`);if(el){const remaining=Math.ceil(battle.cooldowns[kind]);el.disabled=remaining>0||paused;el.textContent=name+(remaining?` · ${remaining}s`:'');el.style.setProperty('--cooldown',`${battle.cooldowns[kind]/battle.skillCooldown(kind)*100}%`)}}
 }

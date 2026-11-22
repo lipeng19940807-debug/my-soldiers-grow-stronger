@@ -1,7 +1,8 @@
 import {autoFormation,formationCount,formationRemaining,formationTotal,updateFormationNumbers} from './expedition-formation-ui.js';
 import {bindFormationInput} from './expedition-formation-input.js';
 import {savedBattleReport} from './expedition-report.js';
-import {WIDE_FIELD,WIDE_FIELD_ZOOM} from './field-geometry.js';
+import {WIDE_FIELD,WIDE_FIELD_ZOOM,battlefieldSiteLayout} from './field-geometry.js';
+import {normalizeSquadOrder,pickOrderPreset} from './field-power.js';
 import {dayClock,dailyPrediction,clockStatus,campClockMarkup,signed,endCurrentDay} from './expedition-clock.js';
 import {NORTH,connectedOutposts} from './region-north.js';
 import {drawNorth} from './region-north-art.js';
@@ -34,9 +35,10 @@ export function mountExpedition(app,{getProfile,commit,onGrowth,onSettings,onFra
   if(!encounter)return;
   mode='deploy';battleSpeedIndex=0;modal=null;target=null;
   releaseInput();
+  const site=encounter.site||(encounter.targetId==='north-watch'||encounter.name==='东路军寨'?'east-camp':null);
   battle=new FieldBattle({
    ...WIDE_FIELD,player:encounter.army,enemy:encounterArmy(encounter),profile:p,
-   playerCap:WORLD.fieldCap,enemyCap:WORLD.fieldCap,scenicField:true,
+   playerCap:WORLD.fieldCap,enemyCap:WORLD.fieldCap,scenicField:true,site,
    terrain:['plain','forest','bridge'].includes(encounter.terrain)?encounter.terrain:'plain',seed:encounter.seed,
   });
   resetFormationCamera();
@@ -73,6 +75,11 @@ export function mountExpedition(app,{getProfile,commit,onGrowth,onSettings,onFra
  function swapFormation(from,to){
   const {slots}=formation;
   [slots[from],slots[to]]=[slots[to],slots[from]];
+  for(const group of slots){
+   if(group?.order?.kind!=='escort')continue;
+   if(group.order.targetSlot===from)group.order={...group.order,targetSlot:to};
+   else if(group.order.targetSlot===to)group.order={...group.order,targetSlot:from};
+  }
  }
  function focusFormationCell(index){
   app.querySelector(`[data-slot="${index}"]`)?.focus?.({preventScroll:true});
@@ -173,8 +180,23 @@ export function mountExpedition(app,{getProfile,commit,onGrowth,onSettings,onFra
  case 'formation-remove': {
   const index=formation.edit;
   formation.slots[index]=null;formation.edit=null;formation.move=false;
+  let cleared=false;
+  for(const group of formation.slots){
+   if(group?.order?.kind==='escort'&&group.order.targetSlot===index){group.order=null;cleared=true}
+  }
+  if(cleared)toast('护卫对象已移除，对应小队恢复自由作战');
   render();
   if(e.detail===0)focusFormationCell(index);
+  break;
+ }
+ case 'order-free':case 'order-hold':case 'order-intercept':case 'order-escort': {
+  const index=formation.edit,group=formation.slots[index];
+  if(!group)break;
+  const kind=a.slice(6);
+  const nextOrder=pickOrderPreset(battle,formation.slots,index,kind);
+  if(kind==='escort'&&!nextOrder){toast('需要先布置另一支友方小队才能设置护卫');break}
+  group.order=nextOrder;
+  render();
   break;
  }
  case 'formation-close': {
@@ -220,7 +242,7 @@ export function mountExpedition(app,{getProfile,commit,onGrowth,onSettings,onFra
   });
  }
  app.querySelector('[data-frontier-tier]')?.addEventListener('change',e=>{frontierRepeatTier=Number(e.target.value);render()});app.querySelector('[data-recruit-count]')?.addEventListener('change',e=>{const n=Number(e.target.value);if([1,10,50,100].includes(n)){recruitCount=n;render()}});app.querySelector('.exp-game').addEventListener('click',act);const canvas=app.querySelector('.exp-world');canvas?.addEventListener('pointerup',e=>{if(!alive||mode!=='world'||!canvas.isConnected||modal||clockHelp||receipt||blocked||stickId!==null)return;const r=canvas.getBoundingClientRect(),t=worldTransform(canvas,p,{overview});if(!Number.isFinite(t.scale)||t.scale<=0||!t.w||!t.h)return;target={x:Math.max(20,Math.min(1780,(e.clientX-r.left)/t.scale+t.x)),y:Math.max(20,Math.min(1080,(e.clientY-r.top)/t.scale+t.y))}});const joy=app.querySelector('.exp-joystick');if(joy){const update=e=>{const r=joy.getBoundingClientRect(),dx=(e.clientX-r.left-r.width/2)/(r.width*.36),dy=(e.clientY-r.top-r.height/2)/(r.height*.36),d=Math.max(1,Math.hypot(dx,dy));stick={x:dx/d,y:dy/d};joy.querySelector('span').style.transform=`translate(${stick.x*25}px,${stick.y*25}px)`;target=null};joy.addEventListener('pointerdown',e=>{if(!alive||mode!=='world'||!joy.isConnected||stickId!==null||modal||clockHelp||receipt||blocked||paused)return;e.preventDefault();stickId=e.pointerId;stickOwner=joy;try{joy.setPointerCapture(e.pointerId)}catch{releaseInput();return}update(e)});joy.addEventListener('pointermove',e=>{if(alive&&joy.isConnected&&stickOwner===joy&&stickId===e.pointerId){e.preventDefault();update(e)}});for(const name of ['pointerup','pointercancel','lostpointercapture'])joy.addEventListener(name,e=>{if(stickOwner===joy&&stickId===e.pointerId)releaseInput()})}
- const field=app.querySelector('.exp-field');if(field)fieldInput=bindFieldCamera(field,app,fieldCamera,{movable:mode==='battle',homeZoom:battle.wideField?WIDE_FIELD_ZOOM:1,base:()=>fieldProjection(field.clientWidth,field.clientHeight,battle,mode==='deploy'),enabled:()=>alive&&field.isConnected&&!blocked&&!document.hidden&&(mode==='battle'||mode==='deploy'&&formation.cover),onTap:({x,y})=>{if(paused)return;if(mode==='deploy'){if(!battle.deployCover(x,y))toast('请在蓝色虚线区域放置，最多 3 处，彼此留出间隔')}else battle.setRally(x,y);updateHud()}})}
+ const field=app.querySelector('.exp-field');if(field)fieldInput=bindFieldCamera(field,app,fieldCamera,{movable:mode==='battle',homeZoom:battle.wideField?WIDE_FIELD_ZOOM:1,base:()=>fieldProjection(field.clientWidth,field.clientHeight,battle,mode==='deploy'),enabled:()=>alive&&field.isConnected&&!blocked&&!document.hidden&&(mode==='battle'||mode==='deploy'&&(formation.cover||formation.edit!=null&&['hold','intercept'].includes(formation.slots[formation.edit]?.order?.kind))),onTap:({x,y})=>{if(paused)return;if(mode==='deploy'){if(formation.cover){if(!battle.deployCover(x,y))toast('请在蓝色虚线区域放置，最多 3 处，彼此留出间隔')}else{const group=formation.slots[formation.edit];if(group?.order?.kind==='hold'){group.order=normalizeSquadOrder(battle,formation.slots,formation.edit,{kind:'hold',x,y,label:'定点'});render();return}if(group?.order?.kind==='intercept'){const lanes=battlefieldSiteLayout(battle).lanes;if(lanes.length){const nearest=lanes.slice().sort((a,b)=>Math.hypot(a.intercept.x-x,a.intercept.y-y)-Math.hypot(b.intercept.x-x,b.intercept.y-y))[0];group.order=normalizeSquadOrder(battle,formation.slots,formation.edit,{kind:'intercept',laneId:nearest.id,label:nearest.name});render();return}}}}else battle.setRally(x,y);updateHud()}})}
  const down=e=>{if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','w','a','s','d'].includes(e.key)){if(alive&&mode==='world'&&!document.hidden&&!paused&&!blocked&&!modal&&!clockHelp&&!receipt){e.preventDefault();keys.add(e.key);target=null}}};const up=e=>keys.delete(e.key);const release=()=>{releaseInput();lastTime=0;accum=0};window.addEventListener('keydown',down);window.addEventListener('keyup',up);window.addEventListener('blur',release);document.addEventListener('visibilitychange',release);
  function loop(time){if(!alive)return;let stepMs=0,paintMs=0;const dt=Math.min(.05,lastTime?(time-lastTime)/1000:0);lastTime=time;const active=!document.hidden&&!paused&&!blocked&&!modal&&!clockHelp&&!receipt;if(mode==='world'){if(active){accum+=dt;if(accum>=1/120){const vx=(keys.has('d')||keys.has('ArrowRight')?1:0)-(keys.has('a')||keys.has('ArrowLeft')?1:0),vy=(keys.has('s')||keys.has('ArrowDown')?1:0)-(keys.has('w')||keys.has('ArrowUp')?1:0);const vector=stick.x||stick.y?stick:vx||vy?{x:vx,y:vy}:null;const started=onFrameStats?performance.now():0;const r=advanceWorld(p,accum,{active:true,...(vector?{vector}:target?{target}:{})});if(onFrameStats)stepMs=performance.now()-started;const simulated=accum;accum=0;if(r.ok){p=r.profile;if(r.daySettlement){reportDay(r.daySettlement,p);updateHud();}if(r.encounter){if(persist())openBattle()}else if(target&&Math.hypot(target.x-activePosition(p).x,target.y-activePosition(p).y)<6)target=null}saveClock+=simulated;if(saveClock>=5){saveClock=0;persist()}}}const canvas=app.querySelector('.exp-world');if(canvas){const started=onFrameStats?performance.now():0;(activeRegion(p)==='north'?drawNorth:drawWorld)(canvas,p,{time:active?time/1000:0,target,overview});if(onFrameStats)paintMs=performance.now()-started}}
  else if(battle&&(mode==='battle'||mode==='deploy')){

@@ -1,5 +1,6 @@
 import {chapter5Attack,chapter5Tick,chapter5GuardDamage,chapter5Clear} from './chapter5-battle.js';
 import {coverDeploymentArea,reinforcementArea,fieldGeometry,moveFieldUnit,enforceFieldBounds,DEFAULT_FIELD,EXPEDITION_FIELD_CAP} from './field-geometry.js';
+import {assignEnemyLanes,liveBattlePower,normalizeSquadOrder} from './field-power.js';
 import {enemySquadLayout,formationCells,formationPosition} from './field-formation.js';
 import {recordDamage} from './field-damage.js';
 import {decideTactics,tacticalMove,protectedBy} from './field-tactics.js';
@@ -24,8 +25,8 @@ export const HIGHLIGHT_CAP=48;
 export const AUDIO_QUEUE_CAP=16;
 export const CHARGE_BURST_MULTIPLIER=1.5;
 export class FieldBattle {
- constructor({player=[],enemy=[],initialCap=500,playerCap,enemyCap,terrain='plain',seed=1,profile=null,width,height,scenicField=false,wideField=false}={}){
-  const geometry=fieldGeometry({width,height,wideField});this.width=geometry.width;this.height=geometry.height;this.seed=seed>>>0;this.terrain=terrain;this.initialCap=limit(Math.floor(initialCap)||200,1,500);this.phase='deploy';this.result=null;this.time=0;this.units=[];this.effects=[];this.highlights=[];this.audioQueue=[];this.shake={time:0,duration:0,power:0};this.squadLoss=new Map();this.squadPeaks=new Map();this.damageNumbers=[];this.covers=[];this.reserves=[[],[]];this.dead=[0,0];this.participatingTypes=new Set();this.original=[[],[]];this.initial=[0,0];this.rally=null;this.cooldowns={rally:0,heal:0};this.nextId=1;this.highlightSeq=1;this.aiClock=0;this.reinforceClock=0;this.lastDamage=0;this.profile=profile||{};this.research=civilizationLearned(this.profile);this.unitDefinitions=UNITS;this.chapter5Enabled=[...player,...enemy].some(r=>r.type>=30&&r.type<=33);
+ constructor({player=[],enemy=[],initialCap=500,playerCap,enemyCap,terrain='plain',site=null,seed=1,profile=null,width,height,scenicField=false,wideField=false}={}){
+  const geometry=fieldGeometry({width,height,wideField});this.width=geometry.width;this.height=geometry.height;this.seed=seed>>>0;this.terrain=terrain;this.site=site||null;this.initialCap=limit(Math.floor(initialCap)||200,1,500);this.phase='deploy';this.result=null;this.time=0;this.units=[];this.effects=[];this.highlights=[];this.audioQueue=[];this.shake={time:0,duration:0,power:0};this.squadLoss=new Map();this.squadPeaks=new Map();this.squadOrders=new Map();this.squadCenters=new Map();this.initialPower=null;this.damageNumbers=[];this.covers=[];this.reserves=[[],[]];this.dead=[0,0];this.participatingTypes=new Set();this.original=[[],[]];this.initial=[0,0];this.rally=null;this.cooldowns={rally:0,heal:0};this.nextId=1;this.highlightSeq=1;this.aiClock=0;this.reinforceClock=0;this.lastDamage=0;this.profile=profile||{};this.research=civilizationLearned(this.profile);this.unitDefinitions=UNITS;this.chapter5Enabled=[...player,...enemy].some(r=>r.type>=30&&r.type<=33);
   this.scenicField=scenicField;
   this.wideField=wideField;
   // Explicit side limits override the legacy shared cap; neither side borrows the other's limit.
@@ -66,11 +67,16 @@ export class FieldBattle {
 
   // Initial friendly IDs were allocated first, and this roster fits that original range.
   const cells=formationCells(this.width,this.height,this.wideField),deployed=[];
+  this.squadOrders=new Map();
   let id=1,seed=this.seed;
-  for(const {slot,group} of groups)for(const [index,row] of group.entries()){
-   const {x,y}=formationPosition(cells[slot],index,group.length);
-   seed=(Math.imul(seed,1664525)+1013904223)>>>0;
-   deployed.push({...this.createUnit(0,row,x,y,id++,seed/4294967296*.7),squad:slot});
+  for(const {slot,group} of groups){
+   const order=normalizeSquadOrder(this,slots,slot,slots[slot]?.order);
+   if(order)this.squadOrders.set(slot,order);
+   for(const [index,row] of group.entries()){
+    const pos=enforceFieldBounds(this,formationPosition(cells[slot],index,group.length));
+    seed=(Math.imul(seed,1664525)+1013904223)>>>0;
+    deployed.push({...this.createUnit(0,row,pos.x,pos.y,id++,seed/4294967296*.7),squad:slot});
+   }
   }
   this.units=[...deployed,...this.units.filter(unit=>unit.side)];
   this.reserves[0]=this.formationRoster.filter(row=>!selected.has(row));
@@ -84,12 +90,14 @@ export class FieldBattle {
    if(slot===undefined)continue;
    const cell=cells[slot];
    for(const [i,unit] of group.entries()){
-    const {x,y}=formationPosition(cell,i,group.length);
-    unit.x=this.width-x;
-    unit.y=y;
+    const raw=formationPosition(cell,i,group.length);
+    const pos=enforceFieldBounds(this,{x:this.width-raw.x,y:raw.y});
+    unit.x=pos.x;
+    unit.y=pos.y;
     unit.squad=slot;
    }
   }
+  assignEnemyLanes(this);
  }
  createUnit(side,row,x,y,id=this.nextId++,clock=this.random()*.7){
    const base=UNITS[row.type],nodes=side?new Set():this.research;
@@ -201,7 +209,16 @@ export class FieldBattle {
   ally.hp=Math.min(ally.maxHp,ally.hp+received);treeAfterHeal(this,u,ally);this.event('heal',ally);u.clock=u.rate;u.walking=false;return true;
  }
 
- start(){if(this.phase!=='deploy')return false;this.phase='battle';for(const unit of this.units)if(!unit.side&&unit.hp>0)this.participatingTypes.add(unit.type);this.checkResult();return true}
+ start(){
+  if(this.phase!=='deploy')return false;
+  this.phase='battle';
+  for(const unit of this.units)if(!unit.side&&unit.hp>0)this.participatingTypes.add(unit.type);
+  if(this.scenicField&&(!this.enemyLanes||!this.enemyLanes.size))assignEnemyLanes(this);
+  const power=liveBattlePower(this);
+  this.initialPower={player:Math.max(1,power.player.power),enemy:Math.max(1,power.enemy.power)};
+  this.checkResult();
+  return true;
+ }
  skillCooldown(kind){return kind==='heal'?(treeHas(this.profile,'B04')?24:28):22}
  coverMaterial(){return this.research.has('S17')||treeHas(this.profile,'B06')?'stone':'wood'}
  deployCover(x,y){
@@ -232,10 +249,35 @@ export class FieldBattle {
  }
  updateTargets(){
   const bins=[new Map(),new Map()];const centers=[{x:0,y:0,n:0},{x:0,y:0,n:0}],bounds=[{minX:Infinity,maxX:-Infinity,minY:Infinity,maxY:-Infinity},{minX:Infinity,maxX:-Infinity,minY:Infinity,maxY:-Infinity}];
-  for(const u of this.units){if(u.hp<=0)continue;const k=`${u.x/96|0}:${u.y/96|0}`;const a=bins[u.side].get(k)||[];a.push(u);bins[u.side].set(k,a);centers[u.side].x+=u.x;centers[u.side].y+=u.y;centers[u.side].n++;const box=bounds[u.side];box.minX=Math.min(box.minX,u.x);box.maxX=Math.max(box.maxX,u.x);box.minY=Math.min(box.minY,u.y);box.maxY=Math.max(box.maxY,u.y)}
+  const squadAcc=new Map();
+  for(const u of this.units){if(u.hp<=0)continue;const k=`${u.x/96|0}:${u.y/96|0}`;const a=bins[u.side].get(k)||[];a.push(u);bins[u.side].set(k,a);centers[u.side].x+=u.x;centers[u.side].y+=u.y;centers[u.side].n++;const box=bounds[u.side];box.minX=Math.min(box.minX,u.x);box.maxX=Math.max(box.maxX,u.x);box.minY=Math.min(box.minY,u.y);box.maxY=Math.max(box.maxY,u.y);if(!u.side&&u.squad!=null){const s=squadAcc.get(u.squad)||{x:0,y:0,n:0};s.x+=u.x;s.y+=u.y;s.n++;squadAcc.set(u.squad,s)}}
   for(const c of centers)if(c.n){c.x/=c.n;c.y/=c.n}
+  this.squadCenters=new Map();
+  for(const [slot,s]of squadAcc)this.squadCenters.set(slot,{x:s.x/s.n,y:s.y/s.n,count:s.n});
+  for(const [slot,order]of this.squadOrders)if(order.kind==='escort'&&!this.squadCenters.has(order.targetSlot))this.squadOrders.delete(slot);
   this.centers=centers;this.byId=new Map(this.units.map(u=>[u.id,u]));
-  for(const u of this.units){if(u.hp<=0)continue;const existing=this.byId.get(u.targetId);if(existing?.hp>0&&(existing.x-u.x)**2+(existing.y-u.y)**2<=u.range*u.range)continue;const box=bounds[1-u.side],mx=Math.max(box.minX-u.x,0,u.x-box.maxX),my=Math.max(box.minY-u.y,0,u.y-box.maxY);if(mx*mx+my*my>384*384){u.targetId=null;continue}const bx=u.x/96|0,by=u.y/96|0;let best=null,bestD=Infinity;for(const {dx,dy}of TARGET_CELLS){const cx=bx+dx,cy=by+dy,mx=Math.max(cx*96-u.x,0,u.x-(cx+1)*96),my=Math.max(cy*96-u.y,0,u.y-(cy+1)*96);if(mx*mx+my*my>=bestD)continue;const bucket=bins[1-u.side].get(`${cx}:${cy}`);if(!bucket)continue;for(const v of bucket){const d=(u.x-v.x)**2+(u.y-v.y)**2;if(d<bestD){best=v;bestD=d}}}u.targetId=best?.id??null}
+  for(const u of this.units){
+   if(u.hp<=0)continue;
+   const order=!u.side&&u.squad!=null?this.squadOrders.get(u.squad):null;
+   const anchor=order?.kind==='escort'?this.squadCenters.get(order.targetSlot):order?.kind==='hold'||order?.kind==='intercept'?order:null;
+   const existing=this.byId.get(u.targetId);
+   if(existing?.hp>0&&(existing.x-u.x)**2+(existing.y-u.y)**2<=u.range*u.range)continue;
+   const box=bounds[1-u.side],mx=Math.max(box.minX-u.x,0,u.x-box.maxX),my=Math.max(box.minY-u.y,0,u.y-box.maxY);
+   if(!anchor&&mx*mx+my*my>384*384){u.targetId=null;continue}
+   const ref=anchor||u;
+   const bx=ref.x/96|0,by=ref.y/96|0;let best=null,bestD=Infinity;
+   for(const {dx,dy}of TARGET_CELLS){
+    const cx=bx+dx,cy=by+dy,rx=Math.max(cx*96-ref.x,0,ref.x-(cx+1)*96),ry=Math.max(cy*96-ref.y,0,ref.y-(cy+1)*96);
+    if(rx*rx+ry*ry>=bestD)continue;
+    const bucket=bins[1-u.side].get(`${cx}:${cy}`);
+    if(!bucket)continue;
+    for(const v of bucket){
+     const d=(ref.x-v.x)**2+(ref.y-v.y)**2;
+     if(d<bestD){best=v;bestD=d}
+    }
+   }
+   u.targetId=best?.id??null;
+  }
   if(treeHas(this.profile,'X23')){const swords=this.units.filter(u=>!u.side&&u.hp>0&&UNITS[u.type].treeRole==='flyingSword').sort((a,b)=>a.id-b.id);for(const u of swords){const leader=swords.find(v=>v.id<u.id&&v.targetId&&dist(v,u)<130);const shared=leader&&this.byId.get(leader.targetId);if(shared?.hp>0&&shared.side!==u.side)u.targetId=shared.id}}
  }
  // Fixed simulation ticks make combat outcomes independent of display frame pacing.
@@ -261,8 +303,52 @@ export class FieldBattle {
    }
    if(t&&d<=u.range){u.walking=false;if(u.clock<=0){const delayed=chapter5Attack(this,u,t);if(!delayed)this.hit(u,t,1,{blast:u.type===7});if(u.type===7){for(const v of this.units)if(v!==t&&v.side!==u.side&&v.hp>0&&dist(v,t)<65)this.hit(u,v,.45);this.pushHighlight({kind:'blast',x:t.x,y:t.y,radius:65,side:u.side,flame:false,life:.42,duration:.42});this.triggerShake(2,.1);this.pushAudio('blast',.9)}if(u.ammo>0)u.ammo--;u.clock=u.rate;u.lastAttack=this.time;u.attackTarget={x:t.x,y:t.y};if(!delayed&&this.effects.length<75)this.effects.push(attackVisual(u,t));}continue}
    if(u.tactic==='ambush'){u.walking=false;continue}
-   let goal=t||this.centers?.[1-u.side]||{x:u.side?150:this.width-150,y:this.height/2};if(!u.side&&this.rally&&!t)goal=this.rally;if(u.escortUntil>this.time){const ally=this.byId?.get(u.escortId);if(ally?.hp>0)goal=ally}if(u.waypoint){if(dist(u,u.waypoint)<22)u.waypoint=null;else goal=u.waypoint}
-   const speed=u.speed*(u.escortUntil>this.time?1.6:1)*(u.boost>0?1.2:u.tactic==='charge'?1.15:1)*(this.terrain==='forest'&&u.y<this.height/3?.75:1);moveFieldUnit(this,u,goal,dt,speed,t?u.range*.85:0);
+   u.orderState='';
+   let goal=t||this.centers?.[1-u.side]||{x:u.side?150:this.width-150,y:this.height/2};
+   const order=!u.side&&u.squad!=null?this.squadOrders.get(u.squad):null;
+   if(order){
+    const spreadX=(u.id%5-2)*11,spreadY=(Math.floor(u.id/5)%5-2)*11;
+    if(order.kind==='hold'){
+     const post=enforceFieldBounds(this,{x:order.x+spreadX,y:order.y+spreadY});
+     const awayFromPost=dist(u,order);
+     const enemyNearPost=t&&dist(t,order)<=Math.max(175,u.range+55);
+     u.orderState='守线';
+     if(awayFromPost>135||!enemyNearPost){
+      goal=post;
+      if(dist(u,post)<18&&!enemyNearPost){u.walking=false;continue}
+     }else goal=t;
+    }else if(order.kind==='intercept'){
+     const post=enforceFieldBounds(this,{x:order.x+spreadX,y:order.y+spreadY});
+     const awayFromPost=dist(u,order);
+     const enemyNearPost=t&&dist(t,order)<=Math.max(210,u.range+70);
+     if(awayFromPost>125){
+      u.orderState='绕行';
+      goal=post;
+     }else{
+      u.orderState='拦截';
+      if(enemyNearPost)goal=t;
+      else if(dist(u,post)<20){u.walking=false;continue}
+      else goal=post;
+     }
+    }else if(order.kind==='escort'){
+     const vip=this.squadCenters.get(order.targetSlot);
+     if(vip){
+      u.orderState='护卫';
+      const guardPoint=enforceFieldBounds(this,{x:vip.x+26+spreadX,y:vip.y+spreadY});
+      const threatNearVip=t&&dist(t,vip)<=Math.max(195,u.range+60);
+      if(dist(u,vip)>125||!threatNearVip){
+       goal=guardPoint;
+       if(dist(u,guardPoint)<22&&!threatNearVip){u.walking=false;continue}
+      }else goal=t;
+     }
+    }
+   }else if(u.side===1&&this.enemyLanes?.get(u.id)?.waypoint){
+    const rec=this.enemyLanes.get(u.id);
+    if(dist(u,rec.waypoint)<95||(t&&d<185))rec.waypoint=null;
+    else goal=rec.waypoint;
+   }
+   if(!u.side&&this.rally&&!t)goal=this.rally;if(u.escortUntil>this.time){const ally=this.byId?.get(u.escortId);if(ally?.hp>0)goal=ally}if(u.waypoint){if(dist(u,u.waypoint)<22)u.waypoint=null;else goal=u.waypoint}
+   const speed=u.speed*(u.escortUntil>this.time?1.6:1)*(u.boost>0?1.2:u.tactic==='charge'?1.15:1)*(this.terrain==='forest'&&u.y<this.height/3?.75:1);moveFieldUnit(this,u,goal,dt,speed,t&&goal===t?u.range*.85:0);
   }
   const squadAlive=new Map(),fallenSquads=new Map();
   for(const u of this.units){

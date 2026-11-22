@@ -236,3 +236,54 @@
  .is-wide-field .exp-war-controls { flex-wrap:wrap; }
  .is-wide-field .exp-war-controls .exp-war-map { order:-1; flex:1 0 100%; }
 }
+
+/* Phase 2: Dual combat power comparison header & squad order controls (SOLDIERS-023) */
+.is-scenic .exp-war-power {
+ position:absolute; top:max(8px,env(safe-area-inset-top)); left:50%; transform:translateX(-50%);
+ z-index:2; display:grid; grid-template-columns:repeat(2,minmax(132px,196px)); gap:8px;
+ pointer-events:none; font-family:system-ui,-apple-system,sans-serif;
+}
+.exp-power-card {
+ display:grid; gap:3px; padding:5px 10px; border-radius:4px;
+ border:1px solid #d7ba7d; box-shadow:0 2px 8px #101715a6;
+}
+.exp-power-card.is-player { background:linear-gradient(125deg,#183f52f2,#102d3cf2); border-color:#8ec4db; }
+.exp-power-card.is-enemy { background:linear-gradient(125deg,#66261ef2,#481914f2); border-color:#ebb87f; }
+.exp-power-card>div:first-child { display:flex; align-items:baseline; justify-content:space-between; gap:8px; }
+.exp-power-card span { font-size:11px; color:#ecd9b1; font-weight:600; white-space:nowrap; }
+.exp-power-card strong { font-size:clamp(15px,1.8vw,21px); color:#fff7de; font-variant-numeric:tabular-nums; line-height:1.1; }
+.exp-power-sub { display:flex; align-items:center; gap:7px; font-size:10px; color:#ead6ad; }
+.exp-power-sub em { font-style:normal; font-weight:700; white-space:nowrap; }
+.exp-power-sub small { margin-left:auto; color:#d8c49a; white-space:nowrap; }
+.exp-power-bar { flex:1; height:5px; border-radius:3px; background:#0e161590; overflow:hidden; display:block; border:1px solid #ffffff24; }
+.exp-power-bar b { display:block; height:100%; transition:width .18s ease-out; }
+.is-player .exp-power-bar b { background:linear-gradient(90deg,#4eb4e8,#96e5ff); }
+.is-enemy .exp-power-bar b { background:linear-gradient(90deg,#cf523e,#ff9c78); }
+.exp-form-order {
+ position:absolute; top:2px; right:3px; padding:1px 4px; border-radius:3px;
+ font:700 9px system-ui; font-style:normal; pointer-events:none;
+ background:#193836ee; color:#ffe9a8; border:1px solid #e6c373;
+}
+.exp-form-order.is-escort { color:#aef7ee; border-color:#78dfd4; }
+.exp-form-orders {
+ display:flex; align-items:center; gap:4px; padding-right:6px;
+ border-right:1px solid #9c865b75; flex-wrap:wrap;
+}
+.is-scenic .exp-form-orders button { min-height:36px; padding:3px 7px; font-size:12px; }
+@media (max-width:960px) {
+ .is-scenic .exp-war-power { grid-template-columns:repeat(2,minmax(108px,150px)); gap:5px; }
+ .exp-power-card { padding:4px 7px; }
+ .is-scenic.is-deploy .exp-war-score { top:max(54px,calc(env(safe-area-inset-top) + 46px)); left:var(--war-left); }
+}
+@media (orientation:landscape) and (max-height:500px) {
+ .is-scenic .exp-war-power { left:44%; grid-template-columns:repeat(2,minmax(98px,138px)); gap:4px; }
+ .exp-power-card { padding:3px 6px; }
+ .exp-power-card span { font-size:10px; }
+ .exp-power-card strong { font-size:14px; }
+ .exp-power-sub small { display:none; }
+}
+@media (max-width:650px) {
+ .is-scenic .exp-war-power { top:max(52px,calc(env(safe-area-inset-top) + 46px)); left:var(--war-left); transform:none; grid-template-columns:repeat(2,minmax(96px,130px)); }
+ .is-scenic .exp-war-score { display:none; }
+ .exp-form-orders { border-right:0; padding-right:0; }
+}

@@ -42,12 +42,12 @@ function pennant(c,x,y,side,size){
  c.closePath();c.fill();c.stroke();
 }
 
-function strength(c,x,y,count,side,loss=null){
- const colors=side?RED:BLUE,text=count.toLocaleString('zh-CN')+' 人';
+function strength(c,x,y,count,side,loss=null,status=''){
+ const colors=side?RED:BLUE,text=count.toLocaleString('zh-CN')+' 人'+(status?' · '+status:'');
  const hit=Boolean(loss&&loss.delta>0);
  const lift=hit?-2:0;
  c.font='700 12px system-ui';c.textBaseline='middle';c.textAlign='center';
- const w=c.measureText(text).width+13,h=18,l=x-w/2,r=x+w/2,t=y+lift-h/2,b=y+lift+h/2;
+ const w=c.measureText(text).width+14,h=18,l=x-w/2,r=x+w/2,t=y+lift-h/2,b=y+lift+h/2;
  c.shadowColor='#191b1590';c.shadowOffsetY=2;c.shadowBlur=3;
  c.fillStyle=hit?(side?'#9c2f24':'#57332a'):colors.surface;
  c.strokeStyle=hit?'#ff9c78':colors.edge;
@@ -103,13 +103,17 @@ function bridgePosition(point,part,p,bridge){
  return point;
 }
 
-const tactics={form:'结阵',charge:'冲锋',rescue:'援护',ambush:'掩护',kite:'拉开',retreat:'后撤',wounded:'撤向掩体'};
+const tactics={form:'结阵',charge:'冲锋',rescue:'援护',ambush:'掩护',kite:'拉开',retreat:'退回掩体',wounded:'退回掩体'};
 function squadTactic(members){
  const counts={};
  for(const unit of members)if(tactics[unit.tactic])counts[unit.tactic]=(counts[unit.tactic]||0)+1;
  const top=Object.entries(counts).sort((a,b)=>b[1]-a[1])[0];
  const minCount=top&&['rescue','wounded','charge'].includes(top[0])?1:Math.max(1,members.length*.28);
- return top&&top[1]>=minCount?{kind:top[0],label:tactics[top[0]]}:null;
+ if(top&&top[1]>=minCount)return {kind:top[0],label:tactics[top[0]]};
+ const orderCounts={};
+ for(const unit of members)if(unit.orderState)orderCounts[unit.orderState]=(orderCounts[unit.orderState]||0)+1;
+ const topOrder=Object.entries(orderCounts).sort((a,b)=>b[1]-a[1])[0];
+ return topOrder&&topOrder[1]>=Math.max(1,members.length*.35)?{kind:'order',label:topOrder[0]}:null;
 }
 
 export function drawCombatSquads(c,battle,p,base,zoom,getArt){
@@ -208,12 +212,13 @@ export function drawSquadStrength(c,markers,p){
    c.strokeStyle=(marker.side?RED:BLUE).edge;c.lineWidth=.85;c.beginPath();
    c.moveTo(x,y+9);c.lineTo(marker.x,marker.y+10);c.stroke();
   }
-  strength(c,x,y,marker.count,marker.side,marker.loss);
+  const inlineStatus=!marker.side&&(marker.tacticKind==='order'||marker.tactic==='退回掩体')?marker.tactic:'';
+  strength(c,x,y,marker.count,marker.side,marker.loss,inlineStatus);
   labels.push({x,y});
  }
  let shown=0;
  for(const marker of markers){
-  if(!marker.tactic||shown>=5)continue;
+  if(!marker.tactic||marker.tacticKind==='order'||(!marker.side&&marker.tactic==='退回掩体')||shown>=5)continue;
   const x=marker.x,y=marker.bannerY+marker.height*.98;
   if(x<ox+24||x>right-24||y<oy+14||y>bottom-12||
      labels.some(label=>Math.abs(label.x-x)<46&&Math.abs(label.y-y)<20))continue;
