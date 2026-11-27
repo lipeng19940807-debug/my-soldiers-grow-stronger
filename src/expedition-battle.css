@@ -287,3 +287,45 @@
  .is-scenic .exp-war-score { display:none; }
  .exp-form-orders { border-right:0; padding-right:0; }
 }
+
+.is-scenic.is-combat .exp-war-command { gap:4px; }
+.exp-command-row,.exp-command-roster { display:flex; align-items:center; gap:5px; min-width:0; }
+.exp-command-row { border-bottom:1px solid #a58e605e; padding-bottom:3px; }
+.exp-command-roster { flex:1; overflow-x:auto; scrollbar-width:none; touch-action:none; }
+.exp-command-roster::-webkit-scrollbar { display:none; }
+.is-scenic .exp-command-row button {
+ flex:none; min-width:50px; min-height:44px; padding:3px 12px;
+ color:#fff0c7; background:linear-gradient(135deg,#29494a,#112e2d);
+ border:1px solid #aa9466; outline:1px solid #c8af775e; outline-offset:-4px;
+ border-radius:4px; font:700 13px system-ui; touch-action:manipulation;
+}
+.is-scenic .exp-command-row .exp-squad-badge {
+ display:flex; align-items:center; gap:3px; padding:2px 7px 2px 3px; min-width:72px;
+ font-variant-numeric:tabular-nums; touch-action:none;
+}
+.exp-squad-badge canvas { width:27px; height:34px; pointer-events:none; }
+.exp-squad-badge i {
+ align-self:flex-start; margin-top:3px; font:700 10px system-ui;
+ color:#ceebec; background:#225157; border-radius:2px; padding:0 2px;
+}
+.is-scenic .exp-command-row [data-exp="command-assault"] { background:#693627; }
+.is-scenic .exp-command-row button[aria-pressed=true] {
+ color:#fff5ce; border-color:#ffdb84; outline-color:#d5a44c; box-shadow:inset 0 0 7px #e6b34d55;
+}
+.is-scenic .exp-command-row [aria-pressed=true] i { color:#fff3ce; background:#806124; }
+.exp-command-row button:disabled { opacity:.55; }
+@media (orientation:landscape) and (max-height:500px) and (min-width:751px) and (max-width:960px){
+ .is-scenic.is-combat .exp-war-power {
+  left:auto; right:calc(var(--war-camera-right) + 188px); transform:none;
+  grid-template-columns:repeat(2,clamp(96px,14vw,125px));
+ }
+}
+@media (orientation:landscape) and (max-height:500px) and (max-width:750px){
+ .is-scenic.is-combat .exp-war-power {
+  left:var(--war-left); top:max(58px,calc(env(safe-area-inset-top) + 50px)); transform:none;
+  grid-template-columns:repeat(2,126px);
+ }
+ .is-scenic.is-combat .exp-war-score {
+  left:auto; right:var(--war-right); top:77px; font-size:10px;
+ }
+}

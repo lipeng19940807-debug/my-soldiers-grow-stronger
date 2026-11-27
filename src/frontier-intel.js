@@ -1,4 +1,5 @@
 import {UNITS,unitDisplayName} from './game.js';
+import {NORTH} from './region-north.js';
 import {armySummary,encounterArmy,FRONTIER,WORLD} from './expedition.js';
 import {MEDIC_HEALING_WINDOW,MEDIC_HEALING_FLOOR} from './field-healing.js';
 
@@ -15,11 +16,10 @@ export function intelRole(type){
  return type===6||healers.has(unit.treeRole)?'healing':unit.range>65?'ranged':'frontline';
 }
 
-// Do not advertise player-only treeTick actions for enemy units. In particular,
-// enemy bronze shields do not perform the player's shield-swap action.
+// Describe innate actions only. Player research changes neither these descriptions nor enemy effects.
 export function enemyFieldAbility(type){
  const role=UNITS[type]?.treeRole;
- const actual={axe:'连续命中造成短暂硬直',sling:'远程持续压制',qiGuard:'近战护阵',herbalist:'靠近有效掩体时治疗受伤友军',spear:'静止架矛时减轻正面冲锋',hammer:'重击敌方木掩体',bow:'快速远程射击',qiSword:'近战攻击',bronzeSword:'周期性格挡近战并加速反击',bronzeShield:'护盾吸收部分远程伤害，耐久可耗尽',crossbow:'削减护盾，对有护盾目标增伤',talisman:'远程灵力攻击',ironSpear:'静止架枪时抵挡正面冲锋',cavalry:'近战攻击',flyingSword:'远程飞剑无视低掩体',spiritMedic:'治疗附近受伤友军并施加护气；'+medicConcentration};
+ const actual={axe:'连续命中造成短暂硬直',sling:'远程持续压制',qiGuard:'集结冲锋时获得短时护气',herbalist:'靠近有效掩体时治疗受伤友军',spear:'静止架矛时减轻正面冲锋',hammer:'重击敌方木掩体',bow:'快速远程射击',qiSword:'短冲支援附近受压友军',bronzeSword:'周期性格挡近战并加速反击',bronzeShield:'护盾吸收部分远程伤害，可与附近低护盾友军换位',crossbow:'削减护盾，对有护盾目标增伤',talisman:'给附近掩护或撤退中的友军施加护气',ironSpear:'静止架枪时抵挡正面冲锋',cavalry:'集结冲锋时增伤，冲锋后回队重整',flyingSword:'远程飞剑无视低掩体',spiritMedic:'治疗附近受伤友军并施加护气；'+medicConcentration};
  return actual[role]||['近战突击','远程投石','护盾吸收部分远程伤害，耐久可耗尽','灵力穿透部分掩体减伤','高速远程连射','对远程兵伤害提高','优先治疗附近受伤友军','攻击溅射附近敌军','连续命中造成短暂硬直','重击敌方木掩体','静止架矛时减轻冲锋','携带有限投矛，用尽后近战','远程持续压制','快速远程射击'][type]||'按兵种基础属性作战';
 }
 
@@ -44,6 +44,16 @@ export function frontierIntel(profile,encounter,{playerRows}={}){
  const newEnemyTypes=tier>1?enemy.roster.filter(r=>!priorTypes.has(r.type)):[];
  const facts=[];
  const add=(id,title,fact,advice,priority=1)=>facts.push({id,title,fact,advice,priority});
+ if (encounter.targetId === NORTH.boss.id && encounter.contentVersion !== 1) {
+  const full = encounterArmy({...encounter,enemyCount:NORTH.boss.enemyCount});
+  const remaining = type => enemy.roster.find(row => row.type === type)?.count ?? 0;
+  const removed = type => (full.find(row => row.type === type)?.count ?? 0) - remaining(type);
+  if (removed(27) || removed(28)) add('cut-flanks','侧翼增援已削减',
+   `已切断 ${removed(27)} 名重甲骑兵与 ${removed(28)} 名御剑兵的增援。`,
+   `当前仍有 ${remaining(27)} 名重甲骑兵、${remaining(28)} 名御剑兵。`,5);
+  else add('intact-flanks','两翼增援尚在',`要塞有 ${remaining(27)} 名重甲骑兵与 ${remaining(28)} 名御剑兵。`,
+   '收复风口关隘或东路军寨可切断一支增援。',5);
+ }
  if(!player.total)add('empty-army','尚未编入出征队伍','当前出征 0 人。','先在军队页编入士兵。',5);
  if(player.total&&player.total<enemy.total)add('outnumbered','敌军人数更多',`我军 ${player.total} 人，敌军 ${enemy.total} 人，相差 ${enemy.total-player.total} 人。`,'可先补兵，或重战已胜的较低阶。',4);
  if(player.total&&player.roles.frontline===player.total&&enemy.roles.ranged)add('all-frontline','当前只有近战与长兵',`我军远程火力 0 人；敌军远程火力 ${enemy.roles.ranged} 人。`,'接敌前可能承受远程攻击，可从已解锁兵种中搭配远程火力与治疗。',4);

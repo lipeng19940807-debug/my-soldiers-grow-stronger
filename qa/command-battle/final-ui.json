@@ -1,0 +1,422 @@
+{
+  "timestamp": "2026-11-27T02:09:26.081Z",
+  "scope": "Unmodified dist/index.html + dist/src and dist/assets only, served by offline Playwright route. Each run opens its own empty, disposable browser context, imports the fixture through the production settings file picker, confirms, then enters the pending east camp encounter. Chrome desktop mobile touch emulation, DPR 2. Trusted CDP touch sequences and browser UI DOM evidence, no physical mobile host.",
+  "browser": "158.0.8127.37",
+  "fixture": "东路军寨战中指挥测试档.json",
+  "releaseSha256": {
+    "/index.html": "194074d1eb7c44a96f778531f28b2f4fb4ea7004263a94847ab51d5e9960480b",
+    "/src/style.css": "fe94352254e1b7b3821855ad2f23e7d0c62ce1b9cd7f4d16aa5e15eab331f01d",
+    "/src/tree.css": "c94ca977be5197c3cac0d8cb2c40afdfe8e20925e25fc92329b89657a8039336",
+    "/src/expedition.css": "c09f8bb2a4c7e1f7903c3620c76565ba1ae33cd3b708d54efaed88ed9b4c8546",
+    "/src/expedition-battle.css": "0a961ea79eadbd027a7e9b3c306d78d19e3a4dffce9707b670fd26d3cbc8fd6a",
+    "/src/main.js": "fae1e39f66be496af1e60751b4af7a6519616e44a313d496ec3661a743574653",
+    "/src/frontier-briefing.css": "4cb1f9524eb63ad54d138460822d846781e0cb6743e65d373b93aff8bbb97d92",
+    "/src/frontier-intel.css": "29f8bc7ac51b313fc50ad0d6d6910e172f510a759dee9246da00b0620c6d5a80",
+    "/src/region-save-migration.js": "509b91739cbd6977f7498a72a880bdc834540aef94c10ae0f915fead02ff5e83",
+    "/src/save-session.js": "8effa944866f007d1b0670f5c9b4a6a791ced9fa01314ca80bfa3e98a65050c6",
+    "/src/expedition-sound.js": "f0360944b5504006c5c76bf319d993f412252ee777f1e39bd3b416e70605f1bd",
+    "/src/expedition-cloud-ui.js": "9f9b45f7c1901f5205eb065e92129fd74517f7e30e8ddb2fd82d94ee329c02cf",
+    "/src/expedition-ui.js": "d4f34624ff7c145f4fd9e6de061300a21923edc7d85fe4144394f4346e0925b0",
+    "/src/expedition-restore.js": "72d9a4750b11df17f30a852ee603d1f9b0cb407f63a2eea4307b66b98bd625cc",
+    "/src/tree-ui.js": "b77b5699764fbfda0166605fda27ebf44b857591d34ac7d3591552f6ff59e9a1",
+    "/src/tree-progression.js": "1b783a6178d5fe5bd0ca7a83ba9797498c0e0755c8f344a903ddb136193021a7",
+    "/src/tree-battle.js": "026f49c8138b0bc998b15a1f832fae3fede1b737d83cbe63940360fe58f32117",
+    "/src/tree-data.js": "1e2bdc12eb847d61b7e65b8c237260a27458f4a037385c734e74172f9062fa8d",
+    "/src/save.js": "d86088682b9cb2190d524746285224ee01404c4868ac3e279a3c8280163acc9d",
+    "/src/game.js": "76b8a02d149a1bca5c2c6707f0e194cbce218d0955aa65bb2c567beac1c868ea",
+    "/src/art.js": "74b2658888ef0f259ac56b01833ca499785b4f32a07d074eb451ac6c6c1b631c",
+    "/src/profile.js": "483de4da7b473e3294649ce6946c535a7b1f0ce77f76bab3270ce02977489bb1",
+    "/src/progression.js": "07dbb7b5fd6ff1128de15716896b684c8f07d55e6e251b1709801f6774190909",
+    "/src/expedition-cloud-save.js": "6c0579400f8e6ed2925c27dc153eda8abdd38e710c4e94cc8a49ef2fc2c58fa2",
+    "/src/expedition-formation-input.js": "db0711211a999abf1abb25a0cc60b66d9cb470b807f6c95f89838d6b9f4255ec",
+    "/src/field-command.js": "5d27ed680a846b5fd4126c6c1da2331909c02313b70b6d40866e5537e47d38d6",
+    "/src/expedition-command-ui.js": "a8cfc6a6f6905c438c786d5c0c8aff39026ad8cf034063bad22c499803d93820",
+    "/src/expedition-formation-ui.js": "f19e090e9cfc6dd0a12e96312d2888d9ac3879be913eaf42aba35ad3cb612608",
+    "/src/expedition-report.js": "c5837be5875a2e93fc14fa3d7800f6c519059a2581d6bbd54931e558c70793b8",
+    "/src/field-power.js": "e012779ac161a8112d872f3e0f026d2a7d6891196119b7bc110e7436f727c85d",
+    "/src/expedition-clock.js": "e84a1883ad7b9d55df8a288d8c55b35c4b5d558a60527ce1d161486f38046fcd",
+    "/src/field-geometry.js": "38374f9dd0e291bf490d55697183bc45c3c3472f1319afa574d463214e5d182a",
+    "/src/region-north.js": "946d8132209c16d99d628186929dccf853c66b71f7b1f596ede1f8ddab8f6c47",
+    "/src/region-north-art.js": "a15a41298fb5f6e3ac4e2cc7fa6a4aa4cdd478a0564b1e5860e6ee1d1e2b9d17",
+    "/src/frontier-briefing.js": "fd03a209e434ecd5c7fc12df3460ab25160fc07b211aba836880c5f0d87c279f",
+    "/src/expedition-panels.js": "f8583955749f6f910b8bd63765c0064b947f8ece953e7e4a97983b2e55faabdb",
+    "/src/expedition-assets.js": "b198ab8d886ed83f591e752e93c155b7ec3a2fa56f634f6904ee49dd4e28d30d",
+    "/src/expedition-battle-ui.js": "87468a2bdd4f6dd39f4693978fb7f6ec8e6ef0ead43c792986e0b346dc89c74c",
+    "/src/field-camera.js": "84e3b86a6a779c9f594dd7eca83290814f686372998b23ebb6183af40ad7b02b",
+    "/src/expedition-army-ui.js": "fa3007d0737ee5319ad7d06760a59d6ee6d0bed0bdeb3e541f5f5b9f1a21a31e",
+    "/src/expedition-field-map.js": "d130bc6d1cbaee0130e3e062ba2a0d69a9a53589796e928bafe09a7cb1bab712",
+    "/src/expedition.js": "2762f6537c221987ec9b346a63593b31e2c9f370308c74b50aa862204f23fd88",
+    "/src/expedition-battle-art.js": "cb747735936923bcf6fab89bdbf0eab1990986b2cc6f8b6654a166e4b37461c1",
+    "/src/expedition-art.js": "15df17d5347a369fecda62c5adbaede9666a012e797399aad17f5cde7bd9c61f",
+    "/src/field-battle.js": "91dd99af789f9f99830f40a109c11f18ebd460e9c50df20680d9744973898727",
+    "/src/tree-art.js": "234f80708b07599164942bbc2b745277ea0cbf362cb74941a6090add0fc78b9f",
+    "/src/expedition-growth-effects.js": "72ca29881afa53e7e1d8283c16a3a9094a6a319b1cd73d109ae8e51580d183f0",
+    "/src/tree-graph.js": "e1662dec9216a259d400eb41b2f44848281e7d9fe504bb17de4f7fc86016e394",
+    "/src/field-spatial.js": "2ecbf84c682a2ffc2bba23b1d198270ca39d05e5f69893261b0c470f4439b8a3",
+    "/src/civilization-battle.js": "2a15f06deed79eb75102071657d739b27301a1d654efff45525f210bb40dcaff",
+    "/src/civilization.js": "40224f9998fb48cf91a1de67a954149a20b59c7ae47b3c816035b9d33b983815",
+    "/src/field-formation.js": "f35a05d5b073fc851df3b29e6d90834235efd5783f2f9ef40014351e43c347d9",
+    "/src/map-patrol-art.js": "2587f9d7f138cd0bf1be30679eaf6bf73facacfe492a7ab0bd92126db2590259",
+    "/src/frontier-intel.js": "dafd13e7566297a13491f1af4cfb618bc5cbc5fdd08446bf8cf3e4e21f790f9d",
+    "/src/tree-art-frames.js": "3f0e887042b8058716c721a78d7c2de4bde67266d19e857c5922893cfb0fd5e2",
+    "/src/field-objective-art.js": "ebc39c8a1aba408c8694603edc406cdf45833543cb224d0d3412468e55d5a405",
+    "/src/field-squads.js": "74463f995b401d877b0b2e80bb4ca972d9bae817fa8f503ab6e78c4fdd6bffd3",
+    "/src/expedition-squad-art.js": "200df5630d38095c75ef722e544b7fff4099b88527e6ccbb38e8670ba3157034",
+    "/src/field-terrain-frames.js": "2bf50dabede4d0f73d4153fe50b1078d82f3adcf1854602c5fb13f66b32f80e4",
+    "/src/field-tactics-art.js": "574a937a37c9d69013c031e0a177545cc27dfbbb624a9a67bd9cadd971530eb3",
+    "/src/field-attack-visuals.js": "ff061c3158f881dccd47540c56896761759e597271b604b9f22c439e81c5ed75",
+    "/src/field-damage.js": "f2a50ec8af0a2665fdfee00d8ddc3bb721e965b35ce7ff65ad10f5f086674e55",
+    "/src/field-objectives.js": "499f8fea6f7238927078a0b299dc2157e4f939a5d2270ec2daf2a85e9d4239e6",
+    "/src/chapter5-battle.js": "ad16c5d80d694f7cb706907a05575c309ce7035f173435c207add659c0ae882d",
+    "/src/field-tactics.js": "c5ca919a7000f193276f842d21aabefd5a90ad16ce9f21ea9ac53eb4d85836d2",
+    "/src/field-healing.js": "98041850ef50deb4999951dc21307a5182e8af8baaf5d7eb36fa106d7a4fcbe3"
+  },
+  "views": [
+    {
+      "size": [
+        667,
+        375
+      ],
+      "image": "combat-667.png",
+      "selectedOrdersAfterTap": "第4队 投石手 38人 · 护卫",
+      "actualLabelTarget": {
+        "name": "44 人",
+        "x": 177.34308026161887,
+        "y": 148.00211103831882,
+        "at": 668.2999999970198
+      },
+      "power": [
+        {
+          "side": "player",
+          "text": "15,984",
+          "textBounds": [
+            82.03125,
+            133
+          ],
+          "cardBounds": [
+            14,
+            140
+          ],
+          "fullyInside": true
+        },
+        {
+          "side": "enemy",
+          "text": "17,931",
+          "textBounds": [
+            212.03125,
+            263
+          ],
+          "cardBounds": [
+            144,
+            270
+          ],
+          "fullyInside": true
+        }
+      ],
+      "rects": [
+        {
+          "component": "exp-war-camera",
+          "x": 324,
+          "y": 8,
+          "right": 507,
+          "bottom": 58
+        },
+        {
+          "component": "exp-war-power is-live",
+          "x": 14,
+          "y": 58,
+          "right": 270,
+          "bottom": 99
+        },
+        {
+          "component": "exp-war-score",
+          "x": 440.484375,
+          "y": 77,
+          "right": 653,
+          "bottom": 99
+        },
+        {
+          "component": "exp-war-command",
+          "x": 0,
+          "y": 263,
+          "right": 667,
+          "bottom": 375
+        },
+        {
+          "component": "exp-war-map",
+          "x": 250.5625,
+          "y": 321,
+          "right": 397.296875,
+          "bottom": 367
+        }
+      ],
+      "scrollWidth": 667,
+      "viewport": [
+        667,
+        375
+      ],
+      "time": "9 秒",
+      "dead": "5",
+      "badges": [
+        {
+          "name": "第4队 投石手 38人 · 护卫",
+          "selected": "true"
+        },
+        {
+          "name": "第5队 棍棒勇士 44人 · 自由",
+          "selected": "false"
+        },
+        {
+          "name": "第6队 木盾卫 51人 · 自由",
+          "selected": "false"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "size": [
+        844,
+        390
+      ],
+      "image": "combat-844.png",
+      "selectedOrdersAfterTap": "第4队 投石手 38人 · 护卫",
+      "actualLabelTarget": {
+        "name": "44 人",
+        "x": 224.4041375424382,
+        "y": 147.92709246019203,
+        "at": 494.79999999701977
+      },
+      "power": [
+        {
+          "side": "player",
+          "text": "15,958",
+          "textBounds": [
+            315.875,
+            366.84375
+          ],
+          "cardBounds": [
+            255.6875,
+            373.84375
+          ],
+          "fullyInside": true
+        },
+        {
+          "side": "enemy",
+          "text": "17,856",
+          "textBounds": [
+            438.03125,
+            489
+          ],
+          "cardBounds": [
+            377.84375,
+            496
+          ],
+          "fullyInside": true
+        }
+      ],
+      "rects": [
+        {
+          "component": "exp-war-camera",
+          "x": 501,
+          "y": 8,
+          "right": 684,
+          "bottom": 58
+        },
+        {
+          "component": "exp-war-power is-live",
+          "x": 255.6875,
+          "y": 8,
+          "right": 496,
+          "bottom": 49
+        },
+        {
+          "component": "exp-war-score",
+          "x": 14,
+          "y": 51,
+          "right": 245.71875,
+          "bottom": 75
+        },
+        {
+          "component": "exp-war-command",
+          "x": 0,
+          "y": 278,
+          "right": 844,
+          "bottom": 390
+        },
+        {
+          "component": "exp-war-map",
+          "x": 319.734375,
+          "y": 336,
+          "right": 505.40625,
+          "bottom": 382
+        }
+      ],
+      "scrollWidth": 844,
+      "viewport": [
+        844,
+        390
+      ],
+      "time": "9 秒",
+      "dead": "5",
+      "badges": [
+        {
+          "name": "第4队 投石手 38人 · 护卫",
+          "selected": "true"
+        },
+        {
+          "name": "第5队 棍棒勇士 44人 · 自由",
+          "selected": "false"
+        },
+        {
+          "name": "第6队 木盾卫 51人 · 自由",
+          "selected": "false"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "size": [
+        1280,
+        720
+      ],
+      "image": "combat-1280.png",
+      "selectedOrdersAfterTap": "第4队 投石手 38人 · 护卫",
+      "actualLabelTarget": {
+        "name": "44 人",
+        "x": 340.32854982739445,
+        "y": 300.0927788004905,
+        "at": 487.5
+      },
+      "power": [
+        {
+          "side": "player",
+          "text": "15,910",
+          "textBounds": [
+            551.1875,
+            625
+          ],
+          "cardBounds": [
+            440,
+            636
+          ],
+          "fullyInside": true
+        },
+        {
+          "side": "enemy",
+          "text": "17,754",
+          "textBounds": [
+            755.1875,
+            829
+          ],
+          "cardBounds": [
+            644,
+            840
+          ],
+          "fullyInside": true
+        }
+      ],
+      "rects": [
+        {
+          "component": "exp-war-camera",
+          "x": 1083,
+          "y": 8,
+          "right": 1266,
+          "bottom": 58
+        },
+        {
+          "component": "exp-war-power is-live",
+          "x": 440,
+          "y": 8,
+          "right": 840,
+          "bottom": 60.09375
+        },
+        {
+          "component": "exp-war-score",
+          "x": 14,
+          "y": 51,
+          "right": 245.71875,
+          "bottom": 75
+        },
+        {
+          "component": "exp-war-command",
+          "x": 0,
+          "y": 608,
+          "right": 1280,
+          "bottom": 720
+        },
+        {
+          "component": "exp-war-map",
+          "x": 511.84375,
+          "y": 666,
+          "right": 739.84375,
+          "bottom": 712
+        }
+      ],
+      "scrollWidth": 1280,
+      "viewport": [
+        1280,
+        720
+      ],
+      "time": "9 秒",
+      "dead": "5",
+      "badges": [
+        {
+          "name": "第4队 投石手 38人 · 护卫",
+          "selected": "true"
+        },
+        {
+          "name": "第5队 棍棒勇士 44人 · 自由",
+          "selected": "false"
+        },
+        {
+          "name": "第6队 木盾卫 51人 · 自由",
+          "selected": "false"
+        }
+      ],
+      "errors": []
+    }
+  ],
+  "touch": {
+    "viewport": [
+      667,
+      375
+    ],
+    "nineSquads": 9,
+    "selectedImmediatelyAfterDrag": [],
+    "physicalPanX": {
+      "left": 265,
+      "max": 265,
+      "lastVisible": true
+    },
+    "lastBadgeSelected": "true",
+    "beforeCancelledPinch": "第9队 木盾卫 19人 · 自由",
+    "afterCancelledPinch": "第9队 木盾卫 19人 · 自由",
+    "gestures": {
+      "selection": "",
+      "userSelect": "none",
+      "contextMenuSuppressed": true,
+      "events": [
+        {
+          "type": "pointercancel",
+          "prevented": false,
+          "trusted": true
+        },
+        {
+          "type": "pointercancel",
+          "prevented": false,
+          "trusted": true
+        },
+        {
+          "type": "contextmenu",
+          "prevented": true,
+          "trusted": false
+        }
+      ],
+      "canvasCaptures": [
+        false,
+        false
+      ]
+    },
+    "errors": []
+  }
+}

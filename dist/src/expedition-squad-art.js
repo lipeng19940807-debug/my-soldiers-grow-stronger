@@ -62,6 +62,7 @@ function strength(c,x,y,count,side,loss=null,status=''){
   c.strokeText(`−${loss.delta}`,r+4,y+lift);
   c.fillText(`−${loss.delta}`,r+4,y+lift);
  }
+ return {x,y:y+lift,rx:w/2,ry:h/2,label:true};
 }
 function tacticBubble(c,x,y,text,kind){
  c.save();
@@ -116,7 +117,7 @@ function squadTactic(members){
  return topOrder&&topOrder[1]>=Math.max(1,members.length*.35)?{kind:'order',label:topOrder[0]}:null;
 }
 
-export function drawCombatSquads(c,battle,p,base,zoom,getArt){
+export function drawCombatSquads(c,battle,p,base,zoom,getArt,selected=null,hits=[]){
  const squads=livingSquads(battle,{separateBanks:true});
  const bridge=battle.terrain==='bridge'?fieldGeometry(battle).bridge:null;
  const figures=[],markers=[];
@@ -151,6 +152,9 @@ export function drawCombatSquads(c,battle,p,base,zoom,getArt){
     const age=battle.time-(unit.lastAttack??-2);
     const direction=unit.attackTarget?Math.sign(unit.attackTarget.x-unit.x):unit.side?-1:1;
     const recoil=age>=0&&age<.16?Math.sin(age/.16*Math.PI)*direction*2:0;
+    if(!unit.side&&unit.squad!=null){
+     hits.push({slot:unit.squad,x,y:y-height*.48,rx:Math.max(12,height*.46),ry:Math.max(12,height*.56)});
+    }
     highest=Math.min(highest,y-height);
     figures.push({unit,x:x+recoil,y:y-pose*scale,pose,height,flip:unit.side?direction>0:direction<0});
    }
@@ -158,7 +162,7 @@ export function drawCombatSquads(c,battle,p,base,zoom,getArt){
     const tac=squadTactic(part.members);
     const lossKey=group.slot!=null?`${group.side}:${group.slot}`:null;
     const loss=lossKey?battle.squadLoss?.get(lossKey)??null:null;
-    marker={x:center.x,y:highest-9,count:group.count,side:group.side,pennant:group.count>=7,
+    marker={slot:group.slot,x:center.x,y:highest-9,count:group.count,side:group.side,pennant:group.count>=7,
      tactic:tac?.label||'',tacticKind:tac?.kind||'',loss,
      bannerY:center.y-height*.45,bannerX:center.x+(group.side?1:-1)*height*1.18,height};
    }
@@ -194,7 +198,7 @@ export function drawCombatSquads(c,battle,p,base,zoom,getArt){
  return markers;
 }
 
-export function drawSquadStrength(c,markers,p){
+export function drawSquadStrength(c,markers,p,selected=null,hits=[]){
  const {ox,oy,fieldWidth,fieldHeight,scaleX,scaleY}=p;
  const right=ox+fieldWidth*scaleX,bottom=oy+fieldHeight*scaleY;
  const labels=[];
@@ -213,7 +217,13 @@ export function drawSquadStrength(c,markers,p){
    c.moveTo(x,y+9);c.lineTo(marker.x,marker.y+10);c.stroke();
   }
   const inlineStatus=!marker.side&&(marker.tacticKind==='order'||marker.tactic==='退回掩体')?marker.tactic:'';
-  strength(c,x,y,marker.count,marker.side,marker.loss,inlineStatus);
+  const label= strength(c,x,y,marker.count,marker.side,marker.loss,inlineStatus);
+  if(!marker.side&&marker.slot!=null){
+   hits.push({slot:marker.slot,...label});
+   if(marker.slot===selected){
+    c.strokeStyle='#ffe09a';c.lineWidth=2;c.beginPath();c.moveTo(x-12,y+10);c.lineTo(x+12,y+10);c.stroke();
+   }
+  }
   labels.push({x,y});
  }
  let shown=0;

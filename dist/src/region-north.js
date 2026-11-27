@@ -9,7 +9,7 @@ const freeze = value => {
 };
 const reward = (gold, food, xp, materials, spirit) => ({gold, food, xp, materials, spirit});
 export const NORTH = freeze({
-  id: 'north', name: '北境驿路', configVersion: 1,
+  id: 'north', name: '北境驿路', configVersion: 2,
   width: 1800, height: 1100, cell: 100, sight: 190, speed: 150,
   actorRadius: 14, interactionRadius: 100, supplyRadius: 100,
   detectionRadius: 245, captureRadius: 38, chaseSpeed: 86,
@@ -29,14 +29,14 @@ export const NORTH = freeze({
   ],
   forts: [
     {id: 'north-pass', kind: 'fort', name: '风口关隘', x: 1050, y: 365,
-      enemyCount: 105, difficulty: 8, terrain: 'bridge', levelCap: 20,
+      enemyCount: 85, difficulty: 8, terrain: 'bridge', levelCap: 20,
       disables: ['north-patrol-pass'], loot: reward(1400, 180, 220, 120, 40)},
     {id: 'north-watch', kind: 'fort', name: '东路军寨', x: 1425, y: 650,
-      enemyCount: 175, difficulty: 14, terrain: 'forest', levelCap: 25,
+      enemyCount: 150, difficulty: 14, terrain: 'forest', levelCap: 25,
       disables: ['north-patrol-watch'], loot: reward(2200, 240, 320, 170, 60)}
   ],
   boss: {id: 'north-citadel', kind: 'fort', boss: true, name: '北境要塞', x: 1620, y: 205,
-    enemyCount: 300, difficulty: 22, terrain: 'plain', levelCap: 30,
+    enemyCount: 280, difficulty: 22, terrain: 'plain', levelCap: 30,
     flankReduction: 60, disables: ['north-patrol-citadel'], loot: reward(4200, 360, 600, 280, 100)},
   events: [
     {id: 'north-event-supply', kind: 'event', eventType: 'supply', name: '山脚辎重', x: 415, y: 680,

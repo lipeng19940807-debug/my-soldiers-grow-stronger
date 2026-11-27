@@ -1,12 +1,23 @@
 import {battlefieldSiteLayout,enforceFieldBounds} from './field-geometry.js';
+import {UNITS} from './game.js';
 
 // Shared combat power formula used identically by both sides before and during combat.
 export function unitCombatPower(unit){
  if(!unit)return 0;
  const hp=Math.max(1,Number(unit.maxHp)||0);
- const dps=Math.max(.1,(Number(unit.atk)||0)/Math.max(.25,Number(unit.rate)||1));
+ const pace=Math.max(.25,Number(unit.rate)||1);
+ const atk=Math.max(.1,Number(unit.atk)||0);
+ // Estimate one secondary splash hit. Healers spend some of their attack cycles
+ // healing, and herbalists only heal near cover, so value part of that output.
+ const type=unit.type;
+ const splash=type===7?.45:type===31?.35:type===33?.30:0;
+ const healBase=type===6?25:type===17?22:type===29?42:0;
+ const healing=healBase ? healBase*hp/UNITS[type].hp : 0;
+ const healingShare=type===17?.35:.65;
+ const throughput=(atk*(1+splash) + Math.max(0,healing-atk)*healingShare)/pace;
+ const reachBonus=unit.ranged ? 1+Math.min(.2,Math.max(0,unit.range-60)/900) : 1;
  const guardBonus=1+Math.max(0,Number(unit.guardMax)||0)/hp*.25;
- return Math.max(1,Math.round(Math.sqrt(hp*dps)*guardBonus));
+ return Math.max(1,Math.round(Math.sqrt(hp*throughput)*guardBonus*reachBonus));
 }
 
 export function unitLivePower(unit){

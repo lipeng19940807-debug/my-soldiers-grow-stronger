@@ -21,7 +21,7 @@ test('dense formation conserves headcounts and real reserves on both sides',()=>
  assert.deepEqual(summary.active,[600,600]);
  assert.deepEqual(summary.dead,[100,0]);
  assert.deepEqual(summary.reserve,[200,300]);
- assert.ok(groups.some(group=>group.side===0&&group.slot>=9));
+ assert.ok(groups.filter(group=>!group.side).every(group=>slots[group.slot]?.type===group.type));
  for(const side of [0,1])assert.equal(groups.filter(g=>g.side===side).reduce((sum,g)=>sum+g.count,0),600);
 });
 

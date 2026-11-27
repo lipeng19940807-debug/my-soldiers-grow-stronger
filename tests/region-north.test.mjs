@@ -180,7 +180,7 @@ test('target configs are stable, cloned, finite and cover every settlement resou
   for (const [kind, targets] of [['fort', [...NORTH.outposts, ...NORTH.forts, NORTH.boss]], ['event', NORTH.events], ['patrol', NORTH.patrolOrigins]]) {
     for (const p of targets) {
       const t = northTarget(state, kind, p.id);
-      assert.equal(t.id, p.id); assert.equal(t.kind, kind); assert.equal(t.regionId, 'north'); assert.equal(t.configVersion, 1);
+      assert.equal(t.id, p.id); assert.equal(t.kind, kind); assert.equal(t.regionId, 'north'); assert.equal(t.configVersion, NORTH.configVersion);
       assert.ok(Number.isInteger(t.enemyCount)); assert.ok(Number.isInteger(t.difficulty)); assert.ok(['plain', 'forest', 'bridge'].includes(t.terrain));
       for (const key of ['gold', 'food', 'xp', 'materials', 'spirit']) assert.ok(Number.isSafeInteger(t.loot[key]) && t.loot[key] >= 0);
       t.loot.gold = -1; assert.ok(northTarget(state, kind, p.id).loot.gold >= 0);
@@ -197,7 +197,7 @@ test('side fort victories visibly reduce boss force and permanently disable only
   assert.equal(state.patrols.find(p => p.id === 'north-patrol-pass').alive, false);
   assert.equal(state.patrols.find(p => p.id === 'north-patrol-watch').alive, true);
   state = northComplete(state, 'fort', 'north-watch');
-  assert.equal(northTarget(state, 'fort', NORTH.boss.id).enemyCount, 180);
+  assert.equal(northTarget(state, 'fort', NORTH.boss.id).enemyCount, NORTH.boss.enemyCount - 2 * NORTH.boss.flankReduction);
   assert.equal(northLevelCap(state), 25);
   state = northComplete(state, 'fort', NORTH.boss.id);
   assert.equal(northLevelCap(state), 30); assert.ok(state.patrols.every(p => !p.alive));

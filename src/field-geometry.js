@@ -77,14 +77,27 @@ export function reinforcementArea(field,side){
  const outer=width*.117,inner=width*.174;
  return {left:side?width-inner:outer,right:side?width-outer:inner,top:height*.35,bottom:height*.65};
 }
+const emptyObstacles=Object.freeze([]);
+const siteObstacles=new WeakMap();
+function obstaclesFor(b){
+ if(b.site!=='east-camp')return emptyObstacles;
+ const cached=siteObstacles.get(b);
+ if(cached&&cached.width===b.width&&cached.height===b.height)return cached.obstacles;
+ const {width:W,height:H}=fieldGeometry(b);
+ const obstacles=[
+  {id:'north-ridge',name:'北岩脊',x:W*.39,y:H*.31,rx:W*.11,ry:H*.075},
+  {id:'south-ridge',name:'南岩脊',x:W*.38,y:H*.77,rx:W*.095,ry:H*.062},
+ ];
+ siteObstacles.set(b,{width:b.width,height:b.height,obstacles});
+ return obstacles;
+}
+export const inFieldForest=(b,point)=>b.terrain==='forest'&&point.y<b.height/3;
+
 export function battlefieldSiteLayout(b={}){
  const g=fieldGeometry(b),{width:W,height:H,cx,cy,bridge}=g;
  const view=deploymentView(b);
  if(b.site==='east-camp'){
-  const obstacles=[
-   {id:'north-ridge',name:'北岩脊',x:W*.39,y:H*.31,rx:W*.11,ry:H*.075},
-   {id:'south-ridge',name:'南岩脊',x:W*.38,y:H*.77,rx:W*.095,ry:H*.062},
-  ];
+  const obstacles=obstaclesFor(b);
   const lanes=[
    {id:'road',name:'驿道口',x:W*.54,y:H*.47,labelX:view.x+view.width*.73,labelY:view.y+view.height*.26,hold:{x:W*.495,y:H*.48},intercept:{x:W*.565,y:H*.46}},
    {id:'south-foot',name:'南侧山脚',x:W*.54,y:H*.63,labelX:view.x+view.width*.76,labelY:view.y+view.height*.59,hold:{x:W*.485,y:H*.63},intercept:{x:W*.565,y:H*.64}},
@@ -102,14 +115,14 @@ export function battlefieldSiteLayout(b={}){
   ];
   if(crossings[1]){
    const fordY=(crossings[1].top+crossings[1].bottom)/2;
-   lanes.push({id:'south-ford',name:'南侧浅滩',x:cx,y:fordY,labelX:view.x+view.width*.72,labelY:Math.min(view.y+view.height*.78,fordY),hold:{x:riverEdge(bridge,-1,fordY)-65,y:fordY},intercept:{x:cx+35,y:fordY}});
+   lanes.push({id:'south-ford',name:'南侧浅滩',x:cx,y:fordY,labelX:view.x+view.width*.72,labelY:Math.min(view.y+view.height*.78,fordY),hold:{x:riverEdge(bridge,1,fordY)+65,y:fordY},intercept:{x:cx+35,y:fordY}});
   }
   return {site:b.site||null,obstacles:[],lanes,holdPoints:lanes.map(l=>({id:l.id,name:l.name,x:l.hold.x,y:l.hold.y}))};
  }
- const northY=view.y+view.height*.34,southY=view.y+view.height*.66;
+ const northY=b.terrain==='forest'?Math.min(view.y+view.height*.34,g.forestY-55):view.y+view.height*.34,southY=view.y+view.height*.66;
  const lanes=[
-  {id:'north-flank',name:b.terrain==='forest'?'北林通道':'北翼阵线',x:cx+W*.03,y:northY,labelX:view.x+view.width*.73,labelY:view.y+view.height*.29,hold:{x:cx-W*.05,y:northY},intercept:{x:cx+W*.05,y:northY}},
-  {id:'south-flank',name:'南翼阵线',x:cx+W*.03,y:southY,labelX:view.x+view.width*.73,labelY:view.y+view.height*.63,hold:{x:cx-W*.05,y:southY},intercept:{x:cx+W*.05,y:southY}},
+  {id:'north-flank',name:b.terrain==='forest'?'北林通道':'北翼阵线',x:cx+W*.03,y:northY,labelX:view.x+view.width*.73,labelY:view.y+view.height*.29,hold:{x:cx-65,y:northY},intercept:{x:cx+W*.05,y:northY}},
+  {id:'south-flank',name:'南翼阵线',x:cx+W*.03,y:southY,labelX:view.x+view.width*.73,labelY:view.y+view.height*.63,hold:{x:cx-65,y:southY},intercept:{x:cx+W*.05,y:southY}},
  ];
  return {site:b.site||null,obstacles:[],lanes,holdPoints:lanes.map(l=>({id:l.id,name:l.name,x:l.hold.x,y:l.hold.y}))};
 }
@@ -128,7 +141,7 @@ function segmentClearsObstacle(obs,from,to,pad=0){
  return px*px+py*py>=1-EDGE_EPSILON;
 }
 function pushOutOfObstacles(b,p){
- const {obstacles}=battlefieldSiteLayout(b);
+ const obstacles=obstaclesFor(b);
  for(const obs of obstacles){
   if(!pointInsideObstacle(obs,p,6))continue;
   const rx=obs.rx+8,ry=obs.ry+8;
@@ -161,8 +174,10 @@ function obstacleWaypoint(obstacles,from,to){
 }
 export function enforceFieldBounds(b,u){
  Object.assign(u,clampFieldPoint(b,u));
- pushOutOfObstacles(b,u);
- Object.assign(u,clampFieldPoint(b,u));
+ if(b.site==='east-camp'){
+  pushOutOfObstacles(b,u);
+  Object.assign(u,clampFieldPoint(b,u));
+ }
  if(b.terrain==='bridge'){
   const {bridge}=fieldGeometry(b),x=riverX(bridge,u);
   if(x>bridge.left&&x<bridge.right){
@@ -176,7 +191,7 @@ export function enforceFieldBounds(b,u){
 // A legal endpoint alone is insufficient: a long step must not cut across river water or rock ridges.
 export function fieldSegmentAllowed(b,from,to){
  if(b.terrain==='bridge'&&!riverSegmentAllowed(fieldGeometry(b).bridge,from,to))return false;
- const {obstacles}=battlefieldSiteLayout(b);
+ const obstacles=obstaclesFor(b);
  return obstacles.every(obs=>segmentClearsObstacle(obs,from,to,2));
 }
 function riverSegmentAllowed(bridge,from,to){
@@ -232,9 +247,10 @@ function wideBridgeWaypoint(bridge,from,to){
 }
 export function moveFieldUnit(b,u,goal,dt,speed,arrival=0){
  const g=fieldGeometry(b),r=g.bridge;
+ if(inFieldForest(b,u))speed*=.75;
  const river=b.terrain==='bridge';
- const {obstacles}=battlefieldSiteLayout(b);
- let target=enforceFieldBounds(b,{...goal});
+ const obstacles=obstaclesFor(b);
+ let target=enforceFieldBounds(b,{x:goal.x,y:goal.y});
  if(river&&!riverSegmentAllowed(r,u,target)){
   if(r.crossings)target=wideBridgeWaypoint(r,u,target);
   else{
@@ -258,5 +274,7 @@ export function moveFieldUnit(b,u,goal,dt,speed,arrival=0){
   pushOutOfObstacles(b,next);
   if(obstacles.some(obs=>pointInsideObstacle(obs,next,2))){u.walking=false;return 0}
  }
- const actual=Math.hypot(next.x-u.x,next.y-u.y);Object.assign(u,next);u.walking=actual>0;return actual;
+ const actual=Math.hypot(next.x-u.x,next.y-u.y);Object.assign(u,next);u.walking=actual>0;
+ if(u.walking)b.spatial?.move(u);
+ return actual;
 }

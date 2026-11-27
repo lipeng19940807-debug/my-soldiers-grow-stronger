@@ -1,4 +1,5 @@
 import {battlefieldLandscape} from './expedition-assets.js';
+import {drawObjectiveMap} from './field-objective-art.js';
 import {cameraView} from './field-camera.js';
 import {battlefieldSiteLayout,fieldGeometry,reinforcementArea,riverEdge} from './field-geometry.js';
 import {treeHas} from './tree-progression.js';
@@ -78,6 +79,7 @@ export function drawFieldMap(canvas,battle,camera){
    c.fill();c.stroke();
   }
  }
+ drawObjectiveMap(c,battle.objectives,sx,sy);
  if(battle.rally){
   const x=battle.rally.x*sx,y=battle.rally.y*sy;
   c.strokeStyle='#fff1aa';c.lineWidth=1.35;

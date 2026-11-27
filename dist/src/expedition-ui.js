@@ -1,3 +1,5 @@
+import {commandSquad,toggleFullAssault,restoreOrders} from './field-command.js';
+import {bindCommandScroll,hitFriendlySquad} from './expedition-command-ui.js';
 import {autoFormation,formationCount,formationRemaining,formationTotal,updateFormationNumbers} from './expedition-formation-ui.js';
 import {bindFormationInput} from './expedition-formation-input.js';
 import {savedBattleReport} from './expedition-report.js';
@@ -25,7 +27,7 @@ const number=n=>Number(n||0).toLocaleString('zh-CN');
 const BATTLE_SPEEDS=[1,1.5,2,3];
 export function mountExpedition(app,{getProfile,commit,onGrowth,onSettings,onFrameStats,sound,initialMode='world'}={}){
  const rawProfile=getProfile();let p=normalizeExpeditionProfile(rawProfile),mode=initialMode==='world'&&!rawProfile.expedition?'briefing':initialMode,paused=false,overview=false,target=null,near=null,modal=null,receipt=null,clockHelp=false,lastDayResult='',dismissRequest=null,lastReport=savedBattleReport(p),battle=null,fieldTransform=null,lastTime=0,accum=0,saveClock=0,hudClock=0,raf=0,alive=true,blocked=false,failedCandidate=null,toastText='',toastUntil=0,selectedArmy=0,recruitCount=1,frontierRepeatTier=1,formation=null,savedLabel='本地进度',keys=new Set(),stick={x:0,y:0},stickId=null,stickOwner=null;
- const fieldCamera=createFieldCamera(WIDE_FIELD,WIDE_FIELD_ZOOM);let fieldInput=null,formationInput=null,battleSpeedIndex=0;
+ const fieldCamera=createFieldCamera(WIDE_FIELD,WIDE_FIELD_ZOOM);let fieldInput=null,formationInput=null,battleSpeedIndex=0,selectedSquad=null,resetCommandDrag=null;
  const closeDistance=()=>atSupply(p);
  function toast(text){toastText=text;toastUntil=performance.now()+3800;const el=app.querySelector('.exp-toast');if(el)el.textContent=text}
  function persist(candidate=p){let out;try{out=commit(candidate)}catch(error){out={ok:false,message:error?.message||'存储暂不可用'}}if(!out?.ok){blocked=true;failedCandidate=candidate;sound?.play('error');toast('保存失败：'+(out?.message||'请导出当前进度'));showSaveBlock();return false}p=candidate;blocked=false;failedCandidate=null;app.querySelector('.exp-block')?.remove();savedLabel='已保存';return true}
@@ -33,7 +35,7 @@ export function mountExpedition(app,{getProfile,commit,onGrowth,onSettings,onFra
  function openBattle(){
   const encounter=p.expedition.pendingEncounter;
   if(!encounter)return;
-  mode='deploy';battleSpeedIndex=0;modal=null;target=null;
+  mode='deploy';battleSpeedIndex=0;selectedSquad=null;modal=null;target=null;
   releaseInput();
   const site=encounter.site||(encounter.targetId==='north-watch'||encounter.name==='东路军寨'?'east-camp':null);
   battle=new FieldBattle({
@@ -113,16 +115,17 @@ export function mountExpedition(app,{getProfile,commit,onGrowth,onSettings,onFra
  // A captured joystick is removed by every render. Browsers can send its
  // lostpointercapture to document after removal, so its own listener cannot
  // be responsible for unlocking the next joystick or map tap.
- function releaseInput(){fieldInput?.reset();formationInput?.reset();const id=stickId,owner=stickOwner;keys.clear();stick={x:0,y:0};stickId=null;stickOwner=null;if(owner){const knob=owner.querySelector('span');if(knob)knob.style.transform='';try{if(id!==null&&owner.hasPointerCapture(id))owner.releasePointerCapture(id)}catch{/* The WebView may already have cancelled this pointer. */}}}
+ function releaseInput(){resetCommandDrag?.();fieldInput?.reset();formationInput?.reset();const id=stickId,owner=stickOwner;keys.clear();stick={x:0,y:0};stickId=null;stickOwner=null;if(owner){const knob=owner.querySelector('span');if(knob)knob.style.transform='';try{if(id!==null&&owner.hasPointerCapture(id))owner.releasePointerCapture(id)}catch{/* The WebView may already have cancelled this pointer. */}}}
  function render(){if(!alive)return;releaseInput();fieldTransform=null;near=null;
   if(mode==='briefing'){shell(briefingMarkup(p));paintCamp();return}
   if(mode==='world'){shell(`<canvas class="exp-world" aria-label="垂直俯视探索地图，点击地面行军"></canvas><div class="exp-map-info"><header class="exp-wallet"><b>${activeRegion(p)==='north'?'北境驿路':'河谷远征'} <small>自测候选</small></b><span id="exp-food"></span><span id="exp-gold"></span><span id="exp-army"></span></header><button class="exp-day-clock" data-exp="clock-help" aria-label="查看一天时间与日结说明"><div><b id="exp-day"></b><strong id="exp-time"></strong><small>说明 ›</small></div><progress id="exp-day-progress" max="120" value="0" aria-label="当天已过时间"></progress><div><small id="exp-clock-status"></small><small id="exp-day-preview"></small></div></button><div class="exp-objective"><b id="exp-goal"></b><small id="exp-goal-detail"></small><small id="exp-progress"></small></div><div class="exp-status" id="exp-save">${savedLabel} · 离线不扣粮</div><div class="exp-day-result" id="exp-day-result" role="status"></div></div><div class="exp-joystick" role="group" aria-label="拖动摇杆移动队伍"><span></span></div><div class="exp-near" id="exp-near"></div><nav class="exp-nav">${button(overview?'跟随':'总览','overview')}${button('军队','army')}${button('营地','camp')}${button('成长','growth')}${button(activeRegion(p)==='north'?'返回河谷':'地区','regions')}${button('指引','briefing')}${button('结束今日','end-day')}${button(paused?'继续':'暂停','pause')}</nav>${clockHelp?clockHelpMarkup():modal?eventMarkup():receipt?receiptMarkup():''}`);updateHud();app.querySelectorAll('[data-intel-portrait]').forEach(c=>{const t=+c.dataset.intelPortrait;if(t<3||t>=14)unitPortrait(c,t);else armyPortrait(c,t)});return}
   if(mode==='army'){shell(armyMarkup(p,selectedArmy,closeDistance(),recruitCount)+(dismissRequest?dismissMarkup():''));app.querySelectorAll('[data-army-portrait]').forEach(c=>{const t=+c.dataset.armyPortrait;if(t<3||t>=14)unitPortrait(c,t);else armyPortrait(c,t)});return}
   if(mode==='camp'){shell(activeRegion(p)==='north'?northCampMarkup():campMarkup(p));paintCamp();return}
   if(mode==='deploy'||mode==='battle'){
-   const rosterOffset=app.querySelector('.exp-form-roster')?.scrollLeft??0;
+   const rosterSelector=mode==='battle'?'.exp-command-roster':'.exp-form-roster';
+   const rosterOffset=app.querySelector(rosterSelector)?.scrollLeft??0;
    shell(battleMarkup({battle,mode,paused,formation,battleSpeed:BATTLE_SPEEDS[battleSpeedIndex],encounter:p.expedition.pendingEncounter}));
-   const roster=app.querySelector('.exp-form-roster');
+   const roster=app.querySelector(rosterSelector);
    if(roster)roster.scrollLeft=rosterOffset;
    app.querySelectorAll('[data-formation-portrait]').forEach(c=>{
     const t=Number(c.dataset.formationPortrait);
@@ -148,11 +151,28 @@ export function mountExpedition(app,{getProfile,commit,onGrowth,onSettings,onFra
  function eventMarkup(){if(modal.eventType?.startsWith('north-'))return northEventMarkup();if(modal.eventType==='frontier')return frontierBriefingMarkup(p,modal,frontierRepeatTier);const labels={claim:'收取物资',trade:'20 金换 40 粮',fight:'迎战',repeat:'重战所选阶',leave:'暂时绕行'};return `<div class="exp-modal-back"><section class="exp-modal" role="dialog" aria-modal="true"><small>${modal.eventType==='frontier'?'地图后续战场 · 真实有限军队':'探索奇遇'}</small><h2>${escape(modal.name)}</h2>${modal.eventType==='frontier'?`<div class="exp-frontier-preview"><p>敌军 ${modal.enemyCount} 人 · 等级 ${modal.difficulty} · ${ {plain:'平原',forest:'林地',bridge:'石桥'}[modal.terrain]}</p><p>当前出征 ${armySummary(p).deployed} 人。每方在场最多 ${WORLD.fieldCap}，其余为有限后备。</p><p>挑战本阶奖励：${modal.loot.gold} 金 · ${modal.loot.food} 粮 · ${modal.loot.materials} 营材 · ${modal.loot.spirit} 灵材</p><p>胜利开放兵种等级上限 ${modal.nextLevelCap}。阵亡会损失库存，失败或撤退不升阶。</p></div>`:''}<p>${modal.eventType==='frontier'?'可选择较低的已胜战场恢复兵力，不会继续升阶。':modal.eventType==='merchant'?'一支行商队愿意出售粮食。':modal.eventType==='ambush'?'遗迹中有敌军活动，是否靠近调查？':'你的小队发现了一批遗落物资。'}</p>${modal.eventType==='frontier'&&modal.wins>0?`<label class="exp-repeat-tier">重战难度 <select data-frontier-tier aria-label="选择已胜战场">${Array.from({length:Math.min(8,modal.wins)},(_,i)=>`<option value="${i+1}" ${i+1===frontierRepeatTier?'selected':''}>${i+1}阶 · ${FRONTIER[i].enemyCount}人 · ${frontierStatus(p,{repeat:true,tier:i+1}).loot.gold}金</option>`).join('')}</select></label>`:''}<div>${modal.choices.map(c=>button(modal.eventType==='frontier'&&c==='fight'?'挑战本阶':labels[c]||c,'event-choice',`data-choice="${c}"`)).join('')}</div></section></div>`}
  function setText(selector,value){const e=app.querySelector(selector);if(e&&e.textContent!==value)e.textContent=value}
  function updateHud(){if(mode==='world'){const c=dayClock(p),n=dailyPrediction(p);setText('#exp-time','日结剩余 '+c.remaining);const bar=app.querySelector('#exp-day-progress');if(bar){bar.value=c.elapsed;bar.setAttribute('value',c.elapsed);bar.setAttribute('aria-valuetext','当天已过 '+Math.floor(c.percent)+'%')}setText('#exp-clock-status',clockStatus({hidden:document.hidden,blocked,paused,modal:modal||clockHelp,receipt,mode,pendingEncounter:p.expedition.pendingEncounter}));setText('#exp-day-preview',`预计粮 ${signed(n.food)} / 金 ${signed(n.gold)}`);setText('#exp-day-result',lastDayResult);const goal=expeditionGoal(p);setText('#exp-goal',goal.title);setText('#exp-goal-detail',goal.detail);const s=resourceSummary(p);app.querySelector('#exp-day').textContent=`第 ${s.day} 日`;app.querySelector('#exp-food').textContent=`粮 ${s.food}`;app.querySelector('#exp-gold').textContent=`金 ${number(s.gold)}`;app.querySelector('#exp-army').textContent=`出征 ${s.deployed}`;app.querySelector('#exp-progress').textContent=activeRegion(p)==='north'?`已探索 ${Math.round(getFog(p).cells.length/198*100)}% · 连通驿站 ${connectedOutposts(p.expedition.north).length}/3 · 关隘 ${p.expedition.north.forts.length}/3`:`已探索 ${Math.round(getFog(p).cells.length/198*100)}% · 据点 ${p.expedition.forts.length}/3 · 奇遇 ${p.expedition.events.length}/4`;const dock=app.querySelector('#exp-near'),entity=getWorldEntities(p).filter(e=>e.visible&&e.kind!=='patrol'&&(e.kind==='outpost'||!e.cleared)&&!e.claimed).sort((a,b)=>Math.hypot(a.x-activePosition(p).x,a.y-activePosition(p).y)-Math.hypot(b.x-activePosition(p).x,b.y-activePosition(p).y))[0];near=entity&&Math.hypot(entity.x-activePosition(p).x,entity.y-activePosition(p).y)<90?entity:null;const markup=near?button((near.kind==='exit'?'返回河谷':near.kind==='outpost'?'查看 '+escape(near.name):near.kind==='camp'?'进入营地':near.kind==='frontier'?`边境远征 · ${near.tier}阶`:near.kind==='fort'?`进攻 ${escape(near.name)} · ${near.enemyCount} 人 · ${near.difficulty}级`:`调查 ${escape(near.name)}`),'interact'):'';if(dock.dataset.markup!==markup){dock.innerHTML=markup;dock.dataset.markup=markup}app.querySelector('#exp-save').textContent=(blocked?'保存失败，已暂停':savedLabel)+' · '+(paused?'已暂停':'离线不扣粮')}
-  else if(battle&&(mode==='battle'||mode==='deploy'))updateBattleHud(app,battle,{mode,paused,formation});
+  else if(battle&&(mode==='battle'||mode==='deploy'))updateBattleHud(app,battle,{mode,paused,formation,selected:selectedSquad});
  }
  function finishBattle(){const s=battle.summary(),id=p.expedition.pendingEncounter.id,r=settleEncounter(p,{id,result:s.result==='lose'?'loss':s.result,survivors:s.survivors,participatingTypes:[...battle.participatingTypes]});if(!r.ok){toast(r.message);blocked=true;return}lastReport=savedBattleReport(r.profile);if(!persist(r.profile))return;sound?.play(s.result==='win'?'win':'loss');mode='result';const loot=r.loot||{};toastText=r.message+(s.result==='win'?` · +${loot.gold||0} 金币 / +${loot.food||0} 粮食 / +${loot.materials||0} 营材 / +${loot.spirit||0} 灵材`:'');render()}
  function act(e){const el=e.target.closest('[data-exp]');if(!alive||!el||!el.isConnected||el.disabled)return;const a=el.dataset.exp,t=+el.dataset.type;if(blocked&&!['retry-save','export'].includes(a))return;if(receipt&&!blocked&&a!=='close-receipt')return;if(clockHelp&&!['clock-close','confirm-end-day'].includes(a))return;if(dismissRequest&&!['dismiss-cancel','dismiss-confirm'].includes(a))return;
  switch(a){
+ case 'command-select':
+  if(mode!=='battle'||paused||battle.fullAssault)return;
+  selectedSquad=Number(el.dataset.commandSlot);
+  toast('点己方半场守线，点敌方半场突击，点友队护卫');
+  updateHud();break;
+ case 'command-all':
+  selectedSquad=null;toast(battle.fullAssault?'全军正在总攻':'点地集结自由小队');updateHud();break;
+ case 'command-reset':
+  if(mode!=='battle'||paused)return;
+  if(selectedSquad===null&&battle.rally){battle.rally=null;toast('已解除集结')}
+  else if(restoreOrders(battle,selectedSquad))toast(selectedSquad===null?'全军已恢复战前指令':'本队已恢复战前指令');
+  else toast('护卫关系冲突，可选择全军复位');
+  updateHud();break;
+ case 'command-assault':
+  if(mode!=='battle'||paused)return;
+  toggleFullAssault(battle);selectedSquad=null;
+  toast(battle.fullAssault?'全军总攻':'已结束总攻，恢复各队指令');updateHud();break;
  case 'battle-speed':
   if(mode!=='battle')return;
   battleSpeedIndex=(battleSpeedIndex+1)%BATTLE_SPEEDS.length;
@@ -223,6 +243,8 @@ export function mountExpedition(app,{getProfile,commit,onGrowth,onSettings,onFra
  }
  case'skill-rally':if(battle.useSkill('rally'))sound?.play('rally');updateHud();break;case'skill-heal':if(battle.useSkill('heal'))sound?.play('heal');updateHud();break;case'retreat':battle.retreat();finishBattle();break;case'retry-save':if(persist(failedCandidate||p)){if(battle?.result){if(p.expedition.pendingEncounter)finishBattle();else{mode='result';toastText='战斗结算已恢复保存';render()}}else if(p.expedition.pendingEncounter)openBattle();else render()}break;case'export':{const blob=new Blob([JSON.stringify(failedCandidate||p)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='小兵远征备份.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);break}}}
  function bind(){
+ const commandRoster=app.querySelector('.exp-command-roster');
+ resetCommandDrag=commandRoster?bindCommandScroll(commandRoster):null;
  const formationBoard=app.querySelector('.has-formation');
  if(formationBoard&&!formation.cover)formationInput=bindFormationInput(formationBoard,{enabled:canArrange,onDrop:dropFormation});
  const countInput=app.querySelector('[data-formation-count]');
@@ -242,7 +264,14 @@ export function mountExpedition(app,{getProfile,commit,onGrowth,onSettings,onFra
   });
  }
  app.querySelector('[data-frontier-tier]')?.addEventListener('change',e=>{frontierRepeatTier=Number(e.target.value);render()});app.querySelector('[data-recruit-count]')?.addEventListener('change',e=>{const n=Number(e.target.value);if([1,10,50,100].includes(n)){recruitCount=n;render()}});app.querySelector('.exp-game').addEventListener('click',act);const canvas=app.querySelector('.exp-world');canvas?.addEventListener('pointerup',e=>{if(!alive||mode!=='world'||!canvas.isConnected||modal||clockHelp||receipt||blocked||stickId!==null)return;const r=canvas.getBoundingClientRect(),t=worldTransform(canvas,p,{overview});if(!Number.isFinite(t.scale)||t.scale<=0||!t.w||!t.h)return;target={x:Math.max(20,Math.min(1780,(e.clientX-r.left)/t.scale+t.x)),y:Math.max(20,Math.min(1080,(e.clientY-r.top)/t.scale+t.y))}});const joy=app.querySelector('.exp-joystick');if(joy){const update=e=>{const r=joy.getBoundingClientRect(),dx=(e.clientX-r.left-r.width/2)/(r.width*.36),dy=(e.clientY-r.top-r.height/2)/(r.height*.36),d=Math.max(1,Math.hypot(dx,dy));stick={x:dx/d,y:dy/d};joy.querySelector('span').style.transform=`translate(${stick.x*25}px,${stick.y*25}px)`;target=null};joy.addEventListener('pointerdown',e=>{if(!alive||mode!=='world'||!joy.isConnected||stickId!==null||modal||clockHelp||receipt||blocked||paused)return;e.preventDefault();stickId=e.pointerId;stickOwner=joy;try{joy.setPointerCapture(e.pointerId)}catch{releaseInput();return}update(e)});joy.addEventListener('pointermove',e=>{if(alive&&joy.isConnected&&stickOwner===joy&&stickId===e.pointerId){e.preventDefault();update(e)}});for(const name of ['pointerup','pointercancel','lostpointercapture'])joy.addEventListener(name,e=>{if(stickOwner===joy&&stickId===e.pointerId)releaseInput()})}
- const field=app.querySelector('.exp-field');if(field)fieldInput=bindFieldCamera(field,app,fieldCamera,{movable:mode==='battle',homeZoom:battle.wideField?WIDE_FIELD_ZOOM:1,base:()=>fieldProjection(field.clientWidth,field.clientHeight,battle,mode==='deploy'),enabled:()=>alive&&field.isConnected&&!blocked&&!document.hidden&&(mode==='battle'||mode==='deploy'&&(formation.cover||formation.edit!=null&&['hold','intercept'].includes(formation.slots[formation.edit]?.order?.kind))),onTap:({x,y})=>{if(paused)return;if(mode==='deploy'){if(formation.cover){if(!battle.deployCover(x,y))toast('请在蓝色虚线区域放置，最多 3 处，彼此留出间隔')}else{const group=formation.slots[formation.edit];if(group?.order?.kind==='hold'){group.order=normalizeSquadOrder(battle,formation.slots,formation.edit,{kind:'hold',x,y,label:'定点'});render();return}if(group?.order?.kind==='intercept'){const lanes=battlefieldSiteLayout(battle).lanes;if(lanes.length){const nearest=lanes.slice().sort((a,b)=>Math.hypot(a.intercept.x-x,a.intercept.y-y)-Math.hypot(b.intercept.x-x,b.intercept.y-y))[0];group.order=normalizeSquadOrder(battle,formation.slots,formation.edit,{kind:'intercept',laneId:nearest.id,label:nearest.name});render();return}}}}else battle.setRally(x,y);updateHud()}})}
+ const field=app.querySelector('.exp-field');if(field)fieldInput=bindFieldCamera(field,app,fieldCamera,{movable:mode==='battle',homeZoom:battle.wideField?WIDE_FIELD_ZOOM:1,base:()=>fieldProjection(field.clientWidth,field.clientHeight,battle,mode==='deploy'),enabled:()=>alive&&field.isConnected&&!blocked&&!document.hidden&&(mode==='battle'||mode==='deploy'&&(formation.cover||formation.edit!=null&&['hold','intercept'].includes(formation.slots[formation.edit]?.order?.kind))),onTap:({x,y},screen)=>{if(paused)return;if(mode==='deploy'){if(formation.cover){if(!battle.deployCover(x,y))toast('请在蓝色虚线区域放置，最多 3 处，彼此留出间隔')}else{const group=formation.slots[formation.edit];if(group?.order?.kind==='hold'){group.order=normalizeSquadOrder(battle,formation.slots,formation.edit,{kind:'hold',x,y,label:'定点'});render();return}if(group?.order?.kind==='intercept'){const lanes=battlefieldSiteLayout(battle).lanes;if(lanes.length){const nearest=lanes.slice().sort((a,b)=>Math.hypot(a.intercept.x-x,a.intercept.y-y)-Math.hypot(b.intercept.x-x,b.intercept.y-y))[0];group.order=normalizeSquadOrder(battle,formation.slots,formation.edit,{kind:'intercept',laneId:nearest.id,label:nearest.name});render();return}}}}else if(!battle.fullAssault){
+   if(selectedSquad===null){battle.setRally(x,y);toast('自由小队集结')}
+   else{
+    const ally=hitFriendlySquad(fieldTransform?.friendlyHits,screen,selectedSquad);
+    const order=commandSquad(battle,selectedSquad,{x,y},ally);
+    toast(order?.kind==='escort'?`第${selectedSquad+1}队护卫${ally<9?'第'+(ally+1)+'队':unitDisplayName(p,ally-9)+'后备队'}`:order?.kind==='hold'?'本队定点守线':order?.kind==='advance'?'本队向目标突击':'指令无效，请重新选择小队');
+   }
+  }updateHud()}})}
  const down=e=>{if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','w','a','s','d'].includes(e.key)){if(alive&&mode==='world'&&!document.hidden&&!paused&&!blocked&&!modal&&!clockHelp&&!receipt){e.preventDefault();keys.add(e.key);target=null}}};const up=e=>keys.delete(e.key);const release=()=>{releaseInput();lastTime=0;accum=0};window.addEventListener('keydown',down);window.addEventListener('keyup',up);window.addEventListener('blur',release);document.addEventListener('visibilitychange',release);
  function loop(time){if(!alive)return;let stepMs=0,paintMs=0;const dt=Math.min(.05,lastTime?(time-lastTime)/1000:0);lastTime=time;const active=!document.hidden&&!paused&&!blocked&&!modal&&!clockHelp&&!receipt;if(mode==='world'){if(active){accum+=dt;if(accum>=1/120){const vx=(keys.has('d')||keys.has('ArrowRight')?1:0)-(keys.has('a')||keys.has('ArrowLeft')?1:0),vy=(keys.has('s')||keys.has('ArrowDown')?1:0)-(keys.has('w')||keys.has('ArrowUp')?1:0);const vector=stick.x||stick.y?stick:vx||vy?{x:vx,y:vy}:null;const started=onFrameStats?performance.now():0;const r=advanceWorld(p,accum,{active:true,...(vector?{vector}:target?{target}:{})});if(onFrameStats)stepMs=performance.now()-started;const simulated=accum;accum=0;if(r.ok){p=r.profile;if(r.daySettlement){reportDay(r.daySettlement,p);updateHud();}if(r.encounter){if(persist())openBattle()}else if(target&&Math.hypot(target.x-activePosition(p).x,target.y-activePosition(p).y)<6)target=null}saveClock+=simulated;if(saveClock>=5){saveClock=0;persist()}}}const canvas=app.querySelector('.exp-world');if(canvas){const started=onFrameStats?performance.now():0;(activeRegion(p)==='north'?drawNorth:drawWorld)(canvas,p,{time:active?time/1000:0,target,overview});if(onFrameStats)paintMs=performance.now()-started}}
  else if(battle&&(mode==='battle'||mode==='deploy')){
@@ -258,7 +287,7 @@ export function mountExpedition(app,{getProfile,commit,onGrowth,onSettings,onFra
   const canvas=app.querySelector('.exp-field');
   if(canvas){
    const started=onFrameStats?performance.now():0;
-   fieldTransform=drawField(canvas,battle,fieldCamera,mode==='deploy'?formation:null);
+   fieldTransform=drawField(canvas,battle,fieldCamera,mode==='deploy'?formation:null,selectedSquad);
    const map=app.querySelector('[data-field-map]');
    if(map)drawFieldMap(map,battle,fieldCamera);
    if(onFrameStats)paintMs=performance.now()-started;

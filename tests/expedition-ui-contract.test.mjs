@@ -17,4 +17,4 @@ test('completed region gives an honest ending and continuing army goals',()=>{co
 
 test('first supply leads through optional training and upgrades before fort guidance',async()=>{const {interact,EVENTS,recruitTraining,CAMP}=await import('../src/expedition.js');let p=profile();p.expedition.player={...EVENTS[0]};p=interact(p,'event','event1','claim').profile;assert.match(expeditionGoal(p).title,/回营训练/);p.expedition.player={...CAMP};p=recruitTraining(p,0,1).profile;assert.match(expeditionGoal(p).title,/提升兵种等级/);p=upgradeUnit(p,0).profile;assert.match(expeditionGoal(p).title,/夺取据点/);assert.match(briefingMarkup(),/获得营材/)});
 
-test('north guidance explains paid connected supply and flank effects',()=>{const p=profile();p.expedition.currentRegion='north';const h=briefingMarkup(p);assert.match(h,/打通驿路/);assert.match(h,/60守军/);assert.match(h,/只有一个日结时钟/);assert.match(h,/等级、战技/)});
+test('north guidance explains paid connected supply and flank effects',()=>{const p=profile();p.expedition.currentRegion='north';const h=briefingMarkup(p);assert.match(h,/打通驿路/);assert.match(h,/30名重甲骑兵与30名御剑兵/);assert.match(h,/只有一个日结时钟/);assert.match(h,/等级、战技/)});

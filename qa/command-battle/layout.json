@@ -1,0 +1,183 @@
+{
+  "input": "Chromium touch emulation",
+  "checks": [
+    "select",
+    "hold",
+    "free rally preserves hold",
+    "cancel rally",
+    "full assault and release",
+    "pinch and cancellation do not issue orders",
+    "advance",
+    "reset"
+  ],
+  "layouts": [
+    {
+      "width": 844,
+      "height": 390,
+      "boxes": {
+        ".exp-war-title": {
+          "x": 14,
+          "y": 8,
+          "w": 232.140625,
+          "h": 47.71875,
+          "right": 246.140625,
+          "bottom": 55.71875
+        },
+        ".exp-war-power": {
+          "x": 255.6875,
+          "y": 8,
+          "w": 240.3125,
+          "h": 41,
+          "right": 496,
+          "bottom": 49
+        },
+        ".exp-war-camera": {
+          "x": 501,
+          "y": 8,
+          "w": 183,
+          "h": 50,
+          "right": 684,
+          "bottom": 58
+        },
+        ".exp-command-row": {
+          "x": 14,
+          "y": 284,
+          "w": 816,
+          "h": 48,
+          "right": 830,
+          "bottom": 332
+        },
+        ".exp-war-controls": {
+          "x": 14,
+          "y": 336,
+          "w": 816,
+          "h": 46,
+          "right": 830,
+          "bottom": 382
+        },
+        "[data-camera-map]": {
+          "x": 319.890625,
+          "y": 336,
+          "w": 185.671875,
+          "h": 46,
+          "right": 505.5625,
+          "bottom": 382
+        }
+      },
+      "overflow": false,
+      "allTargets": true
+    },
+    {
+      "width": 667,
+      "height": 375,
+      "boxes": {
+        ".exp-war-title": {
+          "x": 14,
+          "y": 8,
+          "w": 232.140625,
+          "h": 47,
+          "right": 246.140625,
+          "bottom": 55
+        },
+        ".exp-war-power": {
+          "x": 14,
+          "y": 52,
+          "w": 200,
+          "h": 41,
+          "right": 214,
+          "bottom": 93
+        },
+        ".exp-war-camera": {
+          "x": 324,
+          "y": 8,
+          "w": 183,
+          "h": 50,
+          "right": 507,
+          "bottom": 58
+        },
+        ".exp-command-row": {
+          "x": 14,
+          "y": 269,
+          "w": 639,
+          "h": 48,
+          "right": 653,
+          "bottom": 317
+        },
+        ".exp-war-controls": {
+          "x": 14,
+          "y": 321,
+          "w": 639,
+          "h": 46,
+          "right": 653,
+          "bottom": 367
+        },
+        "[data-camera-map]": {
+          "x": 250.71875,
+          "y": 321,
+          "w": 146.734375,
+          "h": 46,
+          "right": 397.453125,
+          "bottom": 367
+        }
+      },
+      "overflow": false,
+      "allTargets": true
+    },
+    {
+      "width": 1280,
+      "height": 720,
+      "boxes": {
+        ".exp-war-title": {
+          "x": 14,
+          "y": 8,
+          "w": 250.765625,
+          "h": 58,
+          "right": 264.765625,
+          "bottom": 66
+        },
+        ".exp-war-power": {
+          "x": 440,
+          "y": 8,
+          "w": 400,
+          "h": 52.09375,
+          "right": 840,
+          "bottom": 60.09375
+        },
+        ".exp-war-camera": {
+          "x": 1083,
+          "y": 8,
+          "w": 183,
+          "h": 50,
+          "right": 1266,
+          "bottom": 58
+        },
+        ".exp-command-row": {
+          "x": 14,
+          "y": 614,
+          "w": 1252,
+          "h": 48,
+          "right": 1266,
+          "bottom": 662
+        },
+        ".exp-war-controls": {
+          "x": 14,
+          "y": 666,
+          "w": 1252,
+          "h": 46,
+          "right": 1266,
+          "bottom": 712
+        },
+        "[data-camera-map]": {
+          "x": 512.015625,
+          "y": 666,
+          "w": 228,
+          "h": 46,
+          "right": 740.015625,
+          "bottom": 712
+        }
+      },
+      "overflow": false,
+      "allTargets": true
+    }
+  ]
+}

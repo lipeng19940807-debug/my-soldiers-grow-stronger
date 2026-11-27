@@ -1,3 +1,4 @@
+import {drawFieldObjectives} from './field-objective-art.js';
 import {formationCells} from './field-formation.js';
 import {livingSquads} from './field-squads.js';
 import {drawPreviewSquad,drawCombatSquads,drawSquadStrength} from './expedition-squad-art.js';
@@ -251,7 +252,7 @@ function drawHighlights(c,battle,p,base,zoom){
  }
  c.restore();
 }
-export function drawField(canvas,battle,camera=createFieldCamera(battle,battle.wideField?WIDE_FIELD_ZOOM:1),formation=null){
+export function drawField(canvas,battle,camera=createFieldCamera(battle,battle.wideField?WIDE_FIELD_ZOOM:1),formation=null,selectedSquad=null){
  const w=canvas.clientWidth,h=canvas.clientHeight,dpr=Math.min(globalThis.devicePixelRatio||1,2);if(!w||!h)return{scale:1,ox:0,oy:0};if(canvas.width!==Math.round(w*dpr)||canvas.height!==Math.round(h*dpr)){canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr)}
  const c=canvas.getContext('2d');
  const landscape=battlefieldLandscape(battle);
@@ -281,6 +282,9 @@ export function drawField(canvas,battle,camera=createFieldCamera(battle,battle.w
   c.font='bold 30px serif';c.fillStyle='#743b30';
   c.fillText('敌方增援入口',left-30,top-40);
  }
+ c.save();c.setTransform(dpr,0,0,dpr,0,0);
+ drawFieldObjectives(c,battle.objectives,p);
+ c.restore();
  for(const cv of battle.covers)cover(c,cv);
  if(formation){
   c.setTransform(dpr,0,0,dpr,0,0);
@@ -294,9 +298,10 @@ export function drawField(canvas,battle,camera=createFieldCamera(battle,battle.w
  }
  c.setTransform(dpr,0,0,dpr,0,0);
  drawTacticalTrails(c,battle,p);
+ const friendlyHits=[];
  let markers=[];
  if(battle.scenicField){
-  markers=drawCombatSquads(c,battle,p,base,camera.zoom,troop);
+  markers=drawCombatSquads(c,battle,p,base,camera.zoom,troop,selectedSquad,friendlyHits);
  }else{
   const sw=battle.units.length>250?18:battle.units.length>100?30:42,drawW=Math.max(battle.units.length>250?6:10,sw*scaleX),drawH=drawW*1.2;
   for(const u of battle.units){if(u.hp<=0)continue;const pose=u.walking?(Math.floor(battle.time*6+u.id)%2):0,x=ox+u.x*scaleX,y=oy+u.y*scaleY;const attackAge=battle.time-(u.lastAttack??-99),recoil=attackAge>=0&&attackAge<.16?Math.sin(attackAge/.16*Math.PI)*2:0,dir=u.attackTarget?Math.sign(u.attackTarget.x-u.x):1;if(x<base.ox-drawW||x>base.ox+W*base.scaleX+drawW||y<base.oy-drawH||y>base.oy+H*base.scaleY+drawH)continue;c.drawImage(troop(u.side,u.kind,pose,u.type),Math.round(x-drawW/2-dir*recoil),Math.round(y-drawH*.6),drawW,drawH);if(u.flash>0)ellipse(c,x,y,8*scaleX,8*scaleY,'#fff2bfa0');if(u.boost>0){c.strokeStyle='#b48b36';c.lineWidth=1;c.beginPath();c.arc(x,y,11*scaleX,0,Math.PI*2);c.stroke()}if(u.hp<u.maxHp*.5){c.fillStyle='#74422c';c.fillRect(x-7*scaleX,y+14*scaleY,14*scaleX,2);c.fillStyle='#c97943';c.fillRect(x-7*scaleX,y+14*scaleY,14*scaleX*Math.max(0,u.hp/u.maxHp),2)}}
@@ -310,8 +315,8 @@ export function drawField(canvas,battle,camera=createFieldCamera(battle,battle.w
  drawHighlights(c,battle,p,base,camera.zoom);
  const numbers=battle.damageNumbers||[];
  drawDamageNumbers(c,battle.scenicField&&battle.units.length>200?numbers.slice(-18):numbers,p,base,camera.zoom);
- if(battle.scenicField)drawSquadStrength(c,markers,{...base,oy:base.oy+76,fieldHeight:base.fieldHeight-130/base.scaleY});
+ if(battle.scenicField)drawSquadStrength(c,markers,{...base,oy:base.oy+76,fieldHeight:base.fieldHeight-(battle.deployedTypes?.length?182:130)/base.scaleY},selectedSquad,friendlyHits);
  c.restore();
  drawTacticalHud(c,battle,{...base,...(battle.scenicField?{ox:16,oy:58}:{}),width:W*base.scaleX});
- return{scale,scaleX,scaleY,ox,oy};
+ return{scale,scaleX,scaleY,ox,oy,friendlyHits};
 }

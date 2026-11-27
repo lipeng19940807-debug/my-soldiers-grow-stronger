@@ -1,0 +1,304 @@
+{
+  "seed": 7319,
+  "route": "via-frontier-one",
+  "formation": "auto",
+  "field": {
+    "width": 4320,
+    "height": 2160,
+    "wideField": true
+  },
+  "battles": [
+    {
+      "id": "patrol1",
+      "initial": [
+        43,
+        12
+      ],
+      "dead": [
+        1,
+        12
+      ],
+      "seconds": 20,
+      "result": "win"
+    },
+    {
+      "id": "fort1",
+      "initial": [
+        42,
+        16
+      ],
+      "dead": [
+        1,
+        16
+      ],
+      "seconds": 18,
+      "result": "win"
+    },
+    {
+      "id": "event2",
+      "initial": [
+        41,
+        10
+      ],
+      "dead": [
+        1,
+        10
+      ],
+      "seconds": 19,
+      "result": "win"
+    },
+    {
+      "id": "fort2",
+      "initial": [
+        62,
+        30
+      ],
+      "dead": [
+        4,
+        30
+      ],
+      "seconds": 19,
+      "result": "win"
+    },
+    {
+      "id": "patrol2",
+      "initial": [
+        58,
+        12
+      ],
+      "dead": [
+        1,
+        12
+      ],
+      "seconds": 20,
+      "result": "win"
+    },
+    {
+      "id": "scout3",
+      "initial": [
+        57,
+        12
+      ],
+      "dead": [
+        1,
+        12
+      ],
+      "seconds": 19,
+      "result": "win"
+    },
+    {
+      "id": "patrol3",
+      "initial": [
+        56,
+        12
+      ],
+      "dead": [
+        1,
+        12
+      ],
+      "seconds": 20,
+      "result": "win"
+    },
+    {
+      "id": "scout1",
+      "initial": [
+        55,
+        6
+      ],
+      "dead": [
+        0,
+        6
+      ],
+      "seconds": 19,
+      "result": "win"
+    },
+    {
+      "id": "fort3",
+      "initial": [
+        92,
+        52
+      ],
+      "dead": [
+        24,
+        52
+      ],
+      "seconds": 24,
+      "result": "win"
+    },
+    {
+      "id": "frontier",
+      "initial": [
+        78,
+        80
+      ],
+      "dead": [
+        32,
+        80
+      ],
+      "seconds": 27,
+      "result": "win"
+    },
+    {
+      "id": "north-relay-west",
+      "initial": [
+        130,
+        60
+      ],
+      "dead": [
+        16,
+        60
+      ],
+      "seconds": 22,
+      "result": "win"
+    },
+    {
+      "id": "north-scout-west",
+      "initial": [
+        143,
+        24
+      ],
+      "dead": [
+        1,
+        24
+      ],
+      "seconds": 19,
+      "result": "win"
+    },
+    {
+      "id": "north-scout-south",
+      "initial": [
+        142,
+        30
+      ],
+      "dead": [
+        2,
+        30
+      ],
+      "seconds": 18,
+      "result": "win"
+    },
+    {
+      "id": "north-pass",
+      "initial": [
+        156,
+        85
+      ],
+      "dead": [
+        70,
+        85
+      ],
+      "seconds": 28,
+      "result": "win"
+    },
+    {
+      "id": "north-relay-east",
+      "initial": [
+        167,
+        95
+      ],
+      "dead": [
+        27,
+        95
+      ],
+      "seconds": 24,
+      "result": "win"
+    },
+    {
+      "id": "north-event-ambush",
+      "initial": [
+        174,
+        90
+      ],
+      "dead": [
+        29,
+        90
+      ],
+      "seconds": 24,
+      "result": "win"
+    },
+    {
+      "id": "north-patrol-watch",
+      "initial": [
+        180,
+        100
+      ],
+      "dead": [
+        28,
+        100
+      ],
+      "seconds": 27,
+      "result": "win"
+    },
+    {
+      "id": "north-watch",
+      "initial": [
+        166,
+        150
+      ],
+      "dead": [
+        62,
+        150
+      ],
+      "seconds": 29,
+      "result": "win"
+    },
+    {
+      "id": "north-relay-ridge",
+      "initial": [
+        295,
+        135
+      ],
+      "dead": [
+        45,
+        135
+      ],
+      "seconds": 29,
+      "result": "win"
+    },
+    {
+      "id": "north-patrol-citadel",
+      "initial": [
+        252,
+        145
+      ],
+      "dead": [
+        53,
+        145
+      ],
+      "seconds": 32,
+      "result": "win"
+    },
+    {
+      "id": "north-citadel",
+      "initial": [
+        273,
+        160
+      ],
+      "dead": [
+        139,
+        160
+      ],
+      "seconds": 36,
+      "result": "win"
+    }
+  ],
+  "ledger": {
+    "trainingGold": 4820,
+    "trainingFood": 964,
+    "mercenaryGold": 1328,
+    "levelGold": 3185
+  },
+  "forts": [
+    "fort1",
+    "fort2",
+    "fort3"
+  ],
+  "northForts": [
+    "north-pass",
+    "north-watch",
+    "north-citadel"
+  ],
+  "gold": 4202,
+  "food": 1201,
+  "army": 134
+}

@@ -1,3 +1,4 @@
+import {visitFieldNeighbors} from './field-spatial.js';
 import {treeHas} from './tree-progression.js';
 // Stable new IDs 14–33. Old IDs 0–13 are never remapped.
 const specs=[
@@ -47,32 +48,99 @@ export function treeDamage(b,a,t,damage){
  const role=b.unitDefinitions[t.type]?.treeRole,ar=b.unitDefinitions[a.type]?.treeRole;
  if(t.qiUntil>b.time)damage*=.78;
  if(role==='bronzeSword'&&!a.ranged&&(t.parryReady||0)<=b.time){damage*=.65;t.parryReady=b.time+5;t.clock=0;b.event('parry',t)}
- if(['spear','ironSpear'].includes(role)&&!t.walking&&a.tactic==='charge'&&(a.x-t.x)*(t.side?-1:1)>0){damage*=role==='ironSpear'?.5:.7;const live=b.units.find(u=>u.id===a.id);if(live){live.stagger=treeStagger(b,live,.55);live.tactic='advance';live.chargeBurst=false}b.event('brace',t)}
+ if(['spear','ironSpear'].includes(role)&&!t.walking&&a.tactic==='charge'&&(a.x-t.x)*(t.side?-1:1)>0){damage*=role==='ironSpear'?.5:.7;const live=b.byId?.get(a.id)??b.units.find(u=>u.id===a.id);if(live){live.stagger=treeStagger(b,live,.55);live.tactic='advance';live.chargeBurst=false}b.event('brace',t)}
  if(ar==='crossbow'&&t.guard>0){t.guard=Math.max(0,t.guard-18);damage*=1.12}
  if(ar==='axe'){t.poise=(t.poise||0)+5;if(t.poise>=10){t.stagger=treeStagger(b,t,.35);t.poise=0;b.event('stagger',t)}}
  if(ar==='cavalry'&&a.tactic==='charge')damage*=1.35;
  if(!t.side&&treeHas(b.profile,'X22')&&!t.treeFirstGuard){damage*=.8;t.treeFirstGuard=true;b.event('aegis',t)}
  return damage;
 }
-export function treeTick(b,dt){
- if(!b.profile.tree)return;
- const live=b.units.filter(u=>u.hp>0),h=id=>treeHas(b.profile,id);
- for(const u of live){
-  u.treeNow=b.time;const role=b.unitDefinitions[u.type]?.treeRole;if(u.side)continue;
-  if(h('X05')&&b.time-(u.lastThreat||0)>3)u.guard=Math.min(u.guardMax,u.guard+dt*3);
-  if(role==='qiGuard'&&['rally','shout','charge'].includes(u.tactic)&&(u.qiReady||0)<=b.time){u.qiUntil=b.time+3+(h('X07')?1:0);u.qiSourceUntil=u.qiUntil;u.qiReady=b.time+12;b.event('aegis',u)}
-  if(role==='talisman'&&(u.qiReady||0)<=b.time){const ally=live.find(v=>!v.side&&v!==u&&['retreat','cover','wounded','rescue','kite','ambush'].includes(v.tactic)&&dist(v,u)<(h('X17')?230:160));if(ally){ally.qiUntil=b.time+3+(h('X07')?1:0);ally.qiSourceUntil=ally.qiUntil;u.qiReady=b.time+5;b.event('aegis',ally)}}
-  if(h('X10')&&u.qiSourceUntil>b.time){for(const v of live)if(!v.side&&v!==u&&dist(v,u)<(h('X16')?100:65))v.qiUntil=Math.max(v.qiUntil||0,Math.min(u.qiSourceUntil,b.time+.18))}
-  if(role==='qiSword'&&(u.dashReady||0)<=b.time){const ally=live.find(v=>!v.side&&v!==u&&b.time-(v.lastThreat||-99)<1&&dist(v,u)>50&&dist(v,u)<190);if(ally){u.escortId=ally.id;u.escortUntil=b.time+1.2;u.treeSupport=ally.id;u.dashReady=b.time+8;b.event('assist',u)}}
-  if(role==='bronzeShield'&&(u.swapReady||0)<=b.time&&u.guard>u.guardMax*.65&&u.rescueId==null&&u.rescuerId==null){const ally=live.find(v=>!v.side&&v!==u&&v.guardMax&&v.rescueId==null&&v.rescuerId==null&&v.guard<v.guardMax*.25&&dist(v,u)<64);if(ally&&!b.covers.some(c=>c.hp>0&&dist(c,u)<42)){[u.x,ally.x]=[ally.x,u.x];[u.y,ally.y]=[ally.y,u.y];u.swapReady=ally.swapReady=b.time+8;b.event('swap',u)}}
-  if(role==='cavalry'){if(u.tactic==='charge')u.treeCharged=true;else if(u.treeCharged&&u.tactic==='advance'){u.treeCharged=false;u.waypoint={x:Math.max(110,u.x-70),y:u.rallyCenter?.y||u.y};b.event('reform',u)}}
+// Select by stable unit ID so an index rebuild cannot change a simultaneous choice.
+function findAlly(b, source, radius, qualifies) {
+ let chosen = null;
+ visitFieldNeighbors(b, source.side, source, radius, ally => {
+  if (ally !== source && (!chosen || ally.id < chosen.id) && qualifies(ally)) chosen = ally;
+ });
+ return chosen;
+}
+const canReceiveTalisman = unit => ['retreat','cover','wounded','rescue','kite','ambush'].includes(unit.tactic);
+const needsShieldRelief = unit => unit.guardMax && unit.guard < unit.guardMax * .25 &&
+ unit.rescueId == null && unit.rescuerId == null;
+
+export function treeTick(b, dt) {
+ const research = b.profile.tree;
+ const regen = research && treeHas(b.profile,'X05');
+ const extendedQi = research && treeHas(b.profile,'X07');
+ const shareQi = research && treeHas(b.profile,'X10');
+ const shareRadius = shareQi && treeHas(b.profile,'X16') ? 100 : 65;
+ const longTalisman = research && treeHas(b.profile,'X17');
+ for (const u of b.units) {
+  if (u.hp <= 0) continue;
+  u.treeNow = b.time;
+  const role = b.unitDefinitions[u.type]?.treeRole;
+  if (!u.side && regen && b.time - (u.lastThreat || 0) > 3) u.guard = Math.min(u.guardMax,u.guard + dt * 3);
+  const qiDuration = !u.side && extendedQi ? 4 : 3;
+  if (role === 'qiGuard' && ['rally','shout','charge'].includes(u.tactic) && (u.qiReady || 0) <= b.time) {
+   u.qiUntil = u.qiSourceUntil = b.time + qiDuration;
+   u.qiReady = b.time + 12;
+   b.event('aegis',u);
+  }
+  if (role === 'talisman' && (u.qiReady || 0) <= b.time) {
+   const ally = findAlly(b,u,!u.side && longTalisman ? 230 : 160,canReceiveTalisman);
+   if (ally) {
+    ally.qiUntil = ally.qiSourceUntil = b.time + qiDuration;
+    u.qiReady = b.time + 5;
+    b.event('aegis',ally);
+   }
+  }
+  if (!u.side && shareQi && u.qiSourceUntil > b.time) {
+   visitFieldNeighbors(b,0,u,shareRadius,ally => {
+    if (ally !== u) ally.qiUntil = Math.max(ally.qiUntil || 0,Math.min(u.qiSourceUntil,b.time + .18));
+   });
+  }
+  if (role === 'qiSword' && (u.dashReady || 0) <= b.time) {
+   const ally = findAlly(b,u,190,v => b.time - (v.lastThreat ?? -Infinity) < 1 && dist(v,u) > 50);
+   if (ally) {
+    u.escortId = u.treeSupport = ally.id;
+    u.escortUntil = b.time + 1.2;
+    u.dashReady = b.time + 8;
+    b.event('assist',u);
+   }
+  }
+  if (role === 'bronzeShield' && (u.swapReady || 0) <= b.time && u.guard > u.guardMax * .65 &&
+      u.rescueId == null && u.rescuerId == null) {
+   const ally = findAlly(b,u,64,v => (v.swapReady || 0) <= b.time && needsShieldRelief(v));
+   if (ally && !b.covers.some(c => c.hp > 0 && dist(c,u) < 42)) {
+    [u.x,ally.x] = [ally.x,u.x];
+    [u.y,ally.y] = [ally.y,u.y];
+    b.spatial?.move(u);
+    b.spatial?.move(ally);
+    u.swapReady = ally.swapReady = b.time + 8;
+    b.event('swap',u);
+   }
+  }
+  if (role === 'cavalry') {
+   if (u.tactic === 'charge') u.treeCharged = true;
+   else if (u.treeCharged && u.tactic === 'advance') {
+    u.treeCharged = false;
+    u.waypoint = {x:u.side ? Math.min((b.width ?? 1600) - 110,u.x + 70) : Math.max(110,u.x - 70),y:u.rallyCenter?.y ?? u.y};
+    b.event('reform',u);
+   }
+  }
  }
 }
 export function treeHealingTarget(b,u){
  const role=b.unitDefinitions[u.type]?.treeRole;
  if(!['herbalist','spiritMedic'].includes(role))return null;
  if(role==='herbalist'&&!b.covers.some(c=>c.hp>0&&dist(c,u)<85))return null;
- const radius=role==='spiritMedic'?250:190;let best=null,score=-Infinity;for(const v of b.units){if(v===u||v.side!==u.side||v.hp<=0||v.maxHp-v.hp<8||(v.x-u.x)**2+(v.y-u.y)**2>=radius*radius)continue;const value=(['retreat','wounded'].includes(v.tactic)?2:0)+(1-v.hp/v.maxHp);if(value>score){score=value;best=v}}return best;
+ const radius=role==='spiritMedic'?250:190;
+ let best=null,score=-Infinity;
+ visitFieldNeighbors(b,u.side,u,radius,(v,d2)=>{
+  if(v===u||v.maxHp-v.hp<8||d2>=radius*radius)return;
+  const value=(['retreat','wounded'].includes(v.tactic)?2:0)+(1-v.hp/v.maxHp);
+  if(value>score||(value===score&&v.id<best.id)){score=value;best=v}
+ });
+ return best;
 }
 export function treeHealAmount(b,u){const r=b.unitDefinitions[u.type]?.treeRole;return (r==='spiritMedic'?42:r==='herbalist'?22:25)*(!u.side&&treeHas(b.profile,'X09')?1.15:1)}
 export function treeAfterHeal(b,source,target){if(!source.side&&treeHas(b.profile,'X15')||b.unitDefinitions[source.type]?.treeRole==='spiritMedic'){target.qiUntil=b.time+2;b.event('aegis',target)}}

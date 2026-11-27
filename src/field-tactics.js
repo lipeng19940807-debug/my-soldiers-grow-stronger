@@ -1,3 +1,4 @@
+import {receivesRally} from './field-command.js';
 import {fieldGeometry,fieldSegmentAllowed,clampFieldPoint,moveFieldUnit} from './field-geometry.js';
 // Deterministic local decisions, never persistent progression or economy.
 export const FIELD_TACTICS=Object.freeze({decision:.2,neighbors:48,rescueHp:.28,rescueTime:4,rescueCooldown:12,formationTime:1,chargeTime:2,chargeCooldown:10,kiteTime:1.1,kiteCooldown:4,retreatTime:2,retreatCooldown:8});
@@ -38,9 +39,7 @@ export function protectedBy(cover,from,to){
 function reset(u){u.tactic='advance';u.tacticalGoal=null;u.tacticalUntil=0;u.rescueId=null;u.rescuerId=null;u.chargeBurst=false}
 function release(b,u){const v=b.byId?.get(u.rescueId??u.rescuerId);reset(u);if(v)reset(v)}
 export function decideTactics(b){
- const bins=new Map();
- for(const u of b.units){if(u.hp<=0)continue;const k=`${u.side}:${u.x/96|0}:${u.y/96|0}`;if(!bins.has(k))bins.set(k,[]);bins.get(k).push(u)}
- const nearby=(u,side=u.side)=>{const result=[],x=u.x/96|0,y=u.y/96|0;for(const [dx,dy]of [[0,0],[1,0],[-1,0],[0,1],[0,-1],[1,1],[-1,1],[1,-1],[-1,-1]]){for(const v of bins.get(`${side}:${x+dx}:${y+dy}`)||[]){if(v!==u)result.push(v);if(result.length>=FIELD_TACTICS.neighbors)return result}}return result};
+ const nearby=(u,side=u.side)=>b.spatial.local(u,side,FIELD_TACTICS.neighbors);
  const threats=u=>{const near=nearby(u,1-u.side),t=b.byId.get(u.targetId);if(t?.hp>0&&!near.includes(t))near.push(t);return near};
  const readyGroups=new Map();for(const u of b.units)if(u.hp>0&&u.stagger<=0&&u.tactic==='form'&&u.tacticalGoal&&distance(u,u.tacticalGoal)<20)readyGroups.set(u.formationId,(readyGroups.get(u.formationId)||0)+1);
  const announcedCharges=new Set();
@@ -73,13 +72,13 @@ export function decideTactics(b){
   if(u.ranged&&!support(u)&&u.ammo!==0){
    if(!t.ranged&&d<65&&(u.kiteReady||0)<=b.time){const goal=safeGoal(b,u,threats(u),45);if(goal){u.tactic='kite';u.tacticalUntil=b.time+1.1;u.kiteReady=b.time+4;u.tacticalGoal=goal;continue}}
    if(['kite','ambush'].includes(u.tactic))continue;
-   if(!u.side&&b.rally&&!u.rallyArrived)continue;
+   if(receivesRally(b,u)&&!u.rallyArrived)continue;
    const cover=b.covers.find(c=>c.hp>0&&distance(c,u)<80&&protectedBy(c,t,{x:c.x+rear(u)*35,y:clamp(u.y,c.y-30,c.y+30)}));
    if(cover&&(u.coverReady||0)<=b.time){u.tactic='ambush';u.tacticalUntil=b.time+3;u.coverReady=b.time+6;u.tacticalCover=cover.id;u.tacticalGoal=constrain(b,{x:cover.x+rear(u)*35,y:clamp(u.y,cover.y-30,cover.y+30)})}
    continue;
   }
   if(u.tactic==='form'&&d<45){u.chargeReady=b.time+2;reset(u);continue}
-  if(!u.side&&b.rally&&!u.rallyArrived)continue;
+  if(receivesRally(b,u)&&!u.rallyArrived)continue;
   if(u.ranged||support(u)||u.tactic!=='advance'||(u.chargeReady||0)>b.time||u.hp/u.maxHp<.4||d<65||d>260)continue;
   const group=[u,...nearby(u).filter(v=>!v.ranged&&!support(v)&&v.hp/v.maxHp>=.4&&v.stagger<=0&&v.tactic==='advance'&&(v.chargeReady||0)<=b.time&&v.rescueId==null&&v.rescuerId==null&&distance(v,u)<100)].slice(0,6);
   if(group.length<3)continue;

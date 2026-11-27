@@ -62,9 +62,9 @@ test('healing-share and level facts are based on weighted actual counts; empty r
  assert.equal(empty.facts[0].id,'empty-army');assert.doesNotMatch(JSON.stringify(empty),/NaN|Infinity/);
 });
 
-test('enemy abilities do not advertise player-only treeTick effects',()=>{
- assert.doesNotMatch(enemyFieldAbility(23),/换位/);assert.doesNotMatch(enemyFieldAbility(21),/短冲|支援/);
- assert.doesNotMatch(enemyFieldAbility(25),/护气|护符/);
+test('enemy intel describes innate actions without player research bonuses',()=>{
+ assert.match(enemyFieldAbility(23),/换位/);assert.match(enemyFieldAbility(21),/短冲.*支援/);
+ assert.match(enemyFieldAbility(25),/护气/);assert.match(enemyFieldAbility(27),/冲锋后回队/);
  assert.match(enemyFieldAbility(22),/格挡/);assert.match(enemyFieldAbility(24),/护盾/);
  assert.match(enemyFieldAbility(28),/无视低掩体/);assert.match(enemyFieldAbility(29),/治疗.*护气/);
 });

@@ -1,19 +1,20 @@
+import {FieldSpatial,visitFieldNeighbors} from './field-spatial.js';
 import {treeHas} from './tree-progression.js';
 import {attackVisual} from './field-attack-visuals.js';
 // Transient, battle-local state. At most one in-flight spell per active caster.
 export const CHAPTER5_QUEUE_CAP=1000;
-const CELL=96;
+// Kept for callers that explicitly refresh the combat index.
 export function chapter5Index(b){
- const bins=[new Map(),new Map()];
- for(const u of b.units){if(u.hp<=0)continue;const key=`${Math.floor(u.x/CELL)}:${Math.floor(u.y/CELL)}`;let bucket=bins[u.side].get(key);if(!bucket)bins[u.side].set(key,bucket=[]);bucket.push(u)}
- b.chapter5Bins=bins;
+ b.spatial??=new FieldSpatial(b.width);
+ b.spatial.rebuild(b.units);
 }
-export function chapter5Nearby(b,side,point,radius,max=3,exclude=null){
- const found=[];if(!b.chapter5Bins)chapter5Index(b);
- for(let x=Math.floor((point.x-radius)/CELL);x<=Math.floor((point.x+radius)/CELL);x++)for(let y=Math.floor((point.y-radius)/CELL);y<=Math.floor((point.y+radius)/CELL);y++){
-  const bucket=b.chapter5Bins[side].get(`${x}:${y}`)||[];
-  for(const u of bucket)if(u.hp>0&&u!==exclude&&(u.x-point.x)**2+(u.y-point.y)**2<=radius*radius){found.push(u);if(found.length>=max)return found}
- }
+export function chapter5Nearby(b,side,point,radius,max=3,exclude=null,accept=null){
+ const found=[];
+ if(max<=0)return found;
+ visitFieldNeighbors(b,side,point,radius,u=>{
+  if(u!==exclude&&(!accept||accept(u)))found.push(u);
+  return found.length<max;
+ });
  return found;
 }
 export function chapter5GuardDamage(b,t,damage){
@@ -39,12 +40,11 @@ function ignite(b,source,target,attack){
 }
 export function chapter5Tick(b,dt=0){
  if(b.phase!=='battle'||!b.chapter5Enabled)return;
- chapter5Index(b);
- for(const u of b.units){
+ for(const u of b.guardCasters??b.units){
   if(u.hp<=0||u.type!==32||u.chapter5GuardCast)continue;
   if(!chapter5Nearby(b,1-u.side,u,230,1).length)continue;
   u.chapter5GuardCast=true;
-  const allies=chapter5Nearby(b,u.side,u,70,500,u).filter(v=>!v.chapter5GuardReceived).slice(0,3);
+  const allies=chapter5Nearby(b,u.side,u,70,3,u,v=>!v.chapter5GuardReceived);
   for(const v of [u,...allies]){if(v.chapter5GuardReceived)continue;v.chapter5GuardReceived=true;v.chapter5GuardUntil=b.time+(!u.side&&treeHas(b.profile,'X28')?10:8);v.chapter5GuardSpent=false;b.event('aegis',v)}
  }
  const waiting=[];
@@ -69,4 +69,4 @@ export function chapter5Tick(b,dt=0){
   if(b.time+1e-9>=burn.next){b.hit(burn.attack,burn.target,.08,{burn:true});burn.next+=1;burn.remaining--;if(!burn.remaining||burn.target.hp<=0)b.chapter5Burns.delete(id)}
  }
 }
-export function chapter5Clear(b){b.chapter5Pending=[];b.chapter5Burns?.clear();b.chapter5Bins=null}
+export function chapter5Clear(b){b.chapter5Pending=[];b.chapter5Burns?.clear()}

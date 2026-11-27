@@ -1,0 +1,175 @@
+{
+  "baselineCommit": "7e61a7cd17fab75f82f1d9e27cb2ab1eece8591d",
+  "runtime": "v24.11.1",
+  "platform": "darwin",
+  "scope": "Node CPU simulation per 3x frame; two wings per side, no rendering or device measurement",
+  "method": "Median of three fresh Node processes per version; identical seed and scenario, alternating run order. Units may survive for different times because mechanics differ.",
+  "command": "node scripts/benchmark-field-battle.mjs --600",
+  "cases": [
+    {
+      "terrain": "plain",
+      "phase": "approach",
+      "frames": 300,
+      "rate": 3,
+      "countPerSide": 600,
+      "simulatedSeconds": 15,
+      "rosterTypes": [
+        0,
+        1,
+        2,
+        6,
+        7,
+        21,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33
+      ],
+      "baseline": {
+        "p50ms": 2.913,
+        "p95ms": 8.043,
+        "meanMs": 3.961,
+        "activeAtEnd": [
+          600,
+          600
+        ],
+        "individualP95ms": [
+          8.196,
+          7.089,
+          8.043
+        ]
+      },
+      "current": {
+        "p50ms": 0.692,
+        "p95ms": 4.52,
+        "meanMs": 1.364,
+        "activeAtEnd": [
+          600,
+          600
+        ],
+        "individualP95ms": [
+          4.52,
+          4.483,
+          4.6
+        ]
+      }
+    },
+    {
+      "terrain": "plain",
+      "phase": "contact",
+      "frames": 300,
+      "rate": 3,
+      "countPerSide": 600,
+      "simulatedSeconds": 15,
+      "rosterTypes": [
+        0,
+        1,
+        2,
+        6,
+        7,
+        21,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33
+      ],
+      "baseline": {
+        "p50ms": 5.507,
+        "p95ms": 19.047,
+        "meanMs": 7.631,
+        "activeAtEnd": [
+          277,
+          148
+        ],
+        "individualP95ms": [
+          23.84,
+          19.047,
+          17.012
+        ]
+      },
+      "current": {
+        "p50ms": 4.547,
+        "p95ms": 15.364,
+        "meanMs": 6.331,
+        "activeAtEnd": [
+          221,
+          279
+        ],
+        "individualP95ms": [
+          15.33,
+          17.952,
+          15.364
+        ]
+      }
+    },
+    {
+      "terrain": "bridge",
+      "phase": "contact",
+      "frames": 300,
+      "rate": 3,
+      "countPerSide": 600,
+      "simulatedSeconds": 15,
+      "rosterTypes": [
+        0,
+        1,
+        2,
+        6,
+        7,
+        21,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33
+      ],
+      "baseline": {
+        "p50ms": 5.826,
+        "p95ms": 18.177,
+        "meanMs": 7.768,
+        "activeAtEnd": [
+          210,
+          192
+        ],
+        "individualP95ms": [
+          19.416,
+          17.124,
+          18.177
+        ]
+      },
+      "current": {
+        "p50ms": 5.456,
+        "p95ms": 16.618,
+        "meanMs": 7.075,
+        "activeAtEnd": [
+          249,
+          158
+        ],
+        "individualP95ms": [
+          16.618,
+          21.442,
+          15.987
+        ]
+      }
+    }
+  ]
+}

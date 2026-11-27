@@ -1,0 +1,263 @@
+{
+  "timestamp": "2026-11-27T02:04:07.446Z",
+  "host": {
+    "cpu": "Apple M4 Max",
+    "os": "darwin 25.5.0",
+    "arch": "arm64",
+    "browser": "158.0.8127.37",
+    "headless": true,
+    "deviceScaleFactor": 2
+  },
+  "method": "Isolated Playwright/desktop Chrome profile using the existing qa/battle-camera/render-benchmark.mjs launch settings. Offline intercepted same-origin source and art reads. 844x390 CSS viewport, DPR 2, wide bridge, seed 123, zoom 1.6, nine real formation squads per side, 600 each in one populated bridge crossing, gap 20 px between front ranks. Real requestAnimationFrame pacing and production min(50ms, dt) advance at rate 3, real drawField with a selected squad, minimap every frame, and updateBattleHud every 0.2s. Texture preload, then 45 warm-up frames on separate fresh battle. Normal-HP measurement stops on first battle result. The density trial scales HP by 1000 to keep all 1200 actors in combat, with attacks, movement, objective updates and real damage rendering enabled. Each measured scenario uses a fresh encounter. Canvas-command times measure JS submission only; requestAnimationFrame pacing also reflects scheduling and rendering on desktop headless Chrome. No instrumentation readback in timed sections, no mobile-device or TapTap extrapolation. >25ms RAF spacing detects substantially missed 60 Hz refreshes; >50ms counts long intervals. No real sound or save I/O.",
+  "sourceSha256": {
+    "/src/chapter5-battle.js": "ad16c5d80d694f7cb706907a05575c309ce7035f173435c207add659c0ae882d",
+    "/src/civilization-battle.js": "2a15f06deed79eb75102071657d739b27301a1d654efff45525f210bb40dcaff",
+    "/src/civilization.js": "40224f9998fb48cf91a1de67a954149a20b59c7ae47b3c816035b9d33b983815",
+    "/src/expedition-assets.js": "b198ab8d886ed83f591e752e93c155b7ec3a2fa56f634f6904ee49dd4e28d30d",
+    "/src/expedition-battle-art.js": "cb747735936923bcf6fab89bdbf0eab1990986b2cc6f8b6654a166e4b37461c1",
+    "/src/expedition-battle-ui.js": "87468a2bdd4f6dd39f4693978fb7f6ec8e6ef0ead43c792986e0b346dc89c74c",
+    "/src/expedition-command-ui.js": "dd2032bf71c836d1d6a8626dba55c121b4d40587c840283367b2037306b66303",
+    "/src/expedition-field-map.js": "d130bc6d1cbaee0130e3e062ba2a0d69a9a53589796e928bafe09a7cb1bab712",
+    "/src/expedition-formation-ui.js": "f19e090e9cfc6dd0a12e96312d2888d9ac3879be913eaf42aba35ad3cb612608",
+    "/src/expedition-report.js": "c5837be5875a2e93fc14fa3d7800f6c519059a2581d6bbd54931e558c70793b8",
+    "/src/expedition-squad-art.js": "200df5630d38095c75ef722e544b7fff4099b88527e6ccbb38e8670ba3157034",
+    "/src/expedition.js": "2762f6537c221987ec9b346a63593b31e2c9f370308c74b50aa862204f23fd88",
+    "/src/field-attack-visuals.js": "ff061c3158f881dccd47540c56896761759e597271b604b9f22c439e81c5ed75",
+    "/src/field-battle.js": "91dd99af789f9f99830f40a109c11f18ebd460e9c50df20680d9744973898727",
+    "/src/field-camera.js": "84e3b86a6a779c9f594dd7eca83290814f686372998b23ebb6183af40ad7b02b",
+    "/src/field-command.js": "5d27ed680a846b5fd4126c6c1da2331909c02313b70b6d40866e5537e47d38d6",
+    "/src/field-damage.js": "f2a50ec8af0a2665fdfee00d8ddc3bb721e965b35ce7ff65ad10f5f086674e55",
+    "/src/field-formation.js": "f35a05d5b073fc851df3b29e6d90834235efd5783f2f9ef40014351e43c347d9",
+    "/src/field-geometry.js": "38374f9dd0e291bf490d55697183bc45c3c3472f1319afa574d463214e5d182a",
+    "/src/field-healing.js": "98041850ef50deb4999951dc21307a5182e8af8baaf5d7eb36fa106d7a4fcbe3",
+    "/src/field-objective-art.js": "ebc39c8a1aba408c8694603edc406cdf45833543cb224d0d3412468e55d5a405",
+    "/src/field-objectives.js": "499f8fea6f7238927078a0b299dc2157e4f939a5d2270ec2daf2a85e9d4239e6",
+    "/src/field-power.js": "e012779ac161a8112d872f3e0f026d2a7d6891196119b7bc110e7436f727c85d",
+    "/src/field-spatial.js": "2ecbf84c682a2ffc2bba23b1d198270ca39d05e5f69893261b0c470f4439b8a3",
+    "/src/field-squads.js": "74463f995b401d877b0b2e80bb4ca972d9bae817fa8f503ab6e78c4fdd6bffd3",
+    "/src/field-tactics-art.js": "574a937a37c9d69013c031e0a177545cc27dfbbb624a9a67bd9cadd971530eb3",
+    "/src/field-tactics.js": "c5ca919a7000f193276f842d21aabefd5a90ad16ce9f21ea9ac53eb4d85836d2",
+    "/src/field-terrain-frames.js": "2bf50dabede4d0f73d4153fe50b1078d82f3adcf1854602c5fb13f66b32f80e4",
+    "/src/frontier-intel.js": "dafd13e7566297a13491f1af4cfb618bc5cbc5fdd08446bf8cf3e4e21f790f9d",
+    "/src/game.js": "76b8a02d149a1bca5c2c6707f0e194cbce218d0955aa65bb2c567beac1c868ea",
+    "/src/profile.js": "483de4da7b473e3294649ce6946c535a7b1f0ce77f76bab3270ce02977489bb1",
+    "/src/progression.js": "07dbb7b5fd6ff1128de15716896b684c8f07d55e6e251b1709801f6774190909",
+    "/src/region-north.js": "946d8132209c16d99d628186929dccf853c66b71f7b1f596ede1f8ddab8f6c47",
+    "/src/tree-art-frames.js": "3f0e887042b8058716c721a78d7c2de4bde67266d19e857c5922893cfb0fd5e2",
+    "/src/tree-battle.js": "026f49c8138b0bc998b15a1f832fae3fede1b737d83cbe63940360fe58f32117",
+    "/src/tree-data.js": "1e2bdc12eb847d61b7e65b8c237260a27458f4a037385c734e74172f9062fa8d",
+    "/src/tree-progression.js": "1b783a6178d5fe5bd0ca7a83ba9797498c0e0755c8f344a903ddb136193021a7"
+  },
+  "errors": [],
+  "results": [
+    {
+      "condition": "normal HP, natural casualties",
+      "frames": 185,
+      "activeAtStart": [
+        600,
+        600
+      ],
+      "activeAtEnd": [
+        150,
+        0
+      ],
+      "framesWithAll1200": 0,
+      "framesWithEffectsOrAudio": 185,
+      "combatAudioCueCount": 366,
+      "friendlyRenderedHitboxesSample": [
+        81,
+        65,
+        61,
+        55
+      ],
+      "modeledCombatSeconds": 9.22,
+      "wallSeconds": 3.08,
+      "measuredRafFps": 60,
+      "achievedSimSecondsPerWallSecond": 2.99,
+      "ms": {
+        "simulationAndAudioDrain": {
+          "mean": 0.93,
+          "p50": 0.7,
+          "p95": 2.4,
+          "p99": 5.1,
+          "max": 7.4
+        },
+        "squadFieldAndMinimapCanvasCommands": {
+          "mean": 0.84,
+          "p50": 0.8,
+          "p95": 1.1,
+          "p99": 1.5,
+          "max": 1.6
+        },
+        "periodicHud": {
+          "mean": 0.01,
+          "p50": 0,
+          "p95": 0.1,
+          "p99": 0.3,
+          "max": 0.3
+        },
+        "totalJsFrameWork": {
+          "mean": 1.78,
+          "p50": 1.6,
+          "p95": 3.5,
+          "p99": 6.2,
+          "max": 8.8
+        },
+        "rafSpacing": {
+          "mean": 16.67,
+          "p50": 16.7,
+          "p95": 16.7,
+          "p99": 16.8,
+          "max": 16.8
+        }
+      },
+      "frameCounts": {
+        "jsOver16_67": 0,
+        "rafOver25": 0,
+        "rafOver34": 0,
+        "rafOver50": 0
+      },
+      "canvas": {
+        "css": [
+          844,
+          390
+        ],
+        "backing": [
+          1688,
+          780
+        ],
+        "minimap": [
+          182,
+          42
+        ]
+      }
+    },
+    {
+      "condition": "sustained 600v600, 1000x initial/current HP only",
+      "frames": 240,
+      "activeAtStart": [
+        600,
+        600
+      ],
+      "activeAtEnd": [
+        600,
+        600
+      ],
+      "framesWithAll1200": 240,
+      "framesWithEffectsOrAudio": 240,
+      "combatAudioCueCount": 709,
+      "friendlyRenderedHitboxesSample": [
+        81,
+        81,
+        81,
+        81
+      ],
+      "modeledCombatSeconds": 11.98,
+      "wallSeconds": 4,
+      "measuredRafFps": 60,
+      "achievedSimSecondsPerWallSecond": 3,
+      "ms": {
+        "simulationAndAudioDrain": {
+          "mean": 1.2,
+          "p50": 1,
+          "p95": 2.7,
+          "p99": 5.4,
+          "max": 5.9
+        },
+        "squadFieldAndMinimapCanvasCommands": {
+          "mean": 0.87,
+          "p50": 0.8,
+          "p95": 1.1,
+          "p99": 1.2,
+          "max": 1.4
+        },
+        "periodicHud": {
+          "mean": 0.02,
+          "p50": 0,
+          "p95": 0.2,
+          "p99": 0.3,
+          "max": 0.5
+        },
+        "totalJsFrameWork": {
+          "mean": 2.09,
+          "p50": 1.9,
+          "p95": 3.8,
+          "p99": 6.5,
+          "max": 7
+        },
+        "rafSpacing": {
+          "mean": 16.67,
+          "p50": 16.7,
+          "p95": 16.7,
+          "p99": 16.8,
+          "max": 16.8
+        }
+      },
+      "frameCounts": {
+        "jsOver16_67": 0,
+        "rafOver25": 0,
+        "rafOver34": 0,
+        "rafOver50": 0
+      },
+      "canvas": {
+        "css": [
+          844,
+          390
+        ],
+        "backing": [
+          1688,
+          780
+        ],
+        "minimap": [
+          182,
+          42
+        ]
+      }
+    }
+  ],
+  "images": [
+    "expedition/wide-bridge.jpg",
+    "expedition/squad-troops.png",
+    "expedition/atlas.png",
+    "tree/troops.png",
+    "tree/chapter5-atlas.png"
+  ],
+  "roster": [
+    {
+      "type": 0,
+      "count": 67
+    },
+    {
+      "type": 1,
+      "count": 67
+    },
+    {
+      "type": 2,
+      "count": 67
+    },
+    {
+      "type": 7,
+      "count": 67
+    },
+    {
+      "type": 23,
+      "count": 67
+    },
+    {
+      "type": 26,
+      "count": 67
+    },
+    {
+      "type": 30,
+      "count": 66
+    },
+    {
+      "type": 31,
+      "count": 66
+    },
+    {
+      "type": 33,
+      "count": 66
+    }
+  ]
+}

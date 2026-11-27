@@ -96,12 +96,14 @@ test('wide reinforcements enter from dry roads outside the default camera, prese
  battle.deployFormation(slots);
  battle.arrangeEnemySquads();
  battle.start();
+ const firstReserveId=battle.nextId;
  const casualties=battle.units.filter(unit=>unit.id===1||unit.id===5);
  assert.equal(casualties.length,2);
  for(const unit of casualties)unit.hp=0;
  battle.step(1/60);
  const view=deploymentView(battle),g=fieldGeometry(battle);
- const arrivals=battle.units.filter(unit=>unit.squad>=9);
+ const arrivals=battle.units.filter(unit=>unit.id>=firstReserveId);
+ assert.equal(arrivals.find(unit=>!unit.side)?.squad,4);
  assert.equal(arrivals.length,2);
  for(const unit of arrivals){
   const {left,right,top,bottom}=reinforcementArea(battle,unit.side);
