@@ -15,6 +15,19 @@ import {treeUnitArt} from './tree-art-frames.js';
 import {asset,battlefieldLandscape,SQUAD_ATLAS,SQUAD_FRAMES} from './expedition-assets.js';
 const INK='#493a29',BLUE='#365f7b',RED='#993f2d';
 const backgrounds=new Map(),sprites=new Map();
+const hudLayouts=new WeakMap();
+function scenicTacticsOrigin(canvas,width,height){
+ const cached=hudLayouts.get(canvas);
+ if(cached?.width===width&&cached.height===height)return cached.origin;
+ const scene=canvas.parentElement;
+ const header=scene?.querySelector('.exp-war-title');
+ const rows=scene?.querySelectorAll('.exp-war-title,.exp-war-score,.exp-war-power')??[];
+ let bottom=0;
+ for(const row of rows)bottom=Math.max(bottom,row.offsetTop+row.offsetHeight);
+ const origin={ox:header?.offsetLeft??16,oy:bottom||58};
+ hudLayouts.set(canvas,{width,height,origin});
+ return origin;
+}
 function line(c,pts,color=INK,width=2){c.beginPath();pts.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));c.strokeStyle=color;c.lineWidth=width;c.lineCap='round';c.lineJoin='round';c.stroke()}
 function ellipse(c,x,y,rx,ry,color,stroke){c.beginPath();c.ellipse(x,y,rx,ry,0,0,Math.PI*2);c.fillStyle=color;c.fill();if(stroke){c.strokeStyle=stroke;c.lineWidth=1.4;c.stroke()}}
 function seeded(seed){return()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296}}
@@ -317,6 +330,6 @@ export function drawField(canvas,battle,camera=createFieldCamera(battle,battle.w
  drawDamageNumbers(c,battle.scenicField&&battle.units.length>200?numbers.slice(-18):numbers,p,base,camera.zoom);
  if(battle.scenicField)drawSquadStrength(c,markers,{...base,oy:base.oy+76,fieldHeight:base.fieldHeight-(battle.deployedTypes?.length?182:130)/base.scaleY},selectedSquad,friendlyHits);
  c.restore();
- drawTacticalHud(c,battle,{...base,...(battle.scenicField?{ox:16,oy:58}:{}),width:W*base.scaleX});
+ drawTacticalHud(c,battle,{...base,...(battle.scenicField?scenicTacticsOrigin(canvas,w,h):{}),width:W*base.scaleX});
  return{scale,scaleX,scaleY,ox,oy,friendlyHits};
 }

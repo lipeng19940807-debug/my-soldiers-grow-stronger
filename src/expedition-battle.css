@@ -314,6 +314,15 @@
 }
 .is-scenic .exp-command-row [aria-pressed=true] i { color:#fff3ce; background:#806124; }
 .exp-command-row button:disabled { opacity:.55; }
+/* In the stacked combat HUD, let the subtitle set the next row's position. */
+@media (orientation:landscape) and (min-width:751px) {
+ .is-scenic.is-combat .exp-war-title,
+ .is-scenic.is-combat .exp-war-score {
+  position:relative; top:auto; width:fit-content;
+ }
+ .is-scenic.is-combat .exp-war-title { margin-top:max(8px,env(safe-area-inset-top)); }
+ .is-scenic.is-combat .exp-war-score { margin-top:3px; }
+}
 @media (orientation:landscape) and (max-height:500px) and (min-width:751px) and (max-width:960px){
  .is-scenic.is-combat .exp-war-power {
   left:auto; right:calc(var(--war-camera-right) + 188px); transform:none;
