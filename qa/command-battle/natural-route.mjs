@@ -31,10 +31,11 @@ function fight() {
   }
   b.advance(1/60);
  }
- const s = b.summary();
+ const s = b.summary({tactics:true});
  apply(E.settleEncounter(profile,{id:enc.id,result:s.result === 'lose' ? 'loss' : s.result,
-  survivors:s.survivors,participatingTypes:s.participatingTypes}));
- battles.push({id:enc.targetId,initial:s.initial,dead:s.dead,seconds:Math.round(s.time),result:s.result});
+  survivors:s.survivors,participatingTypes:[...b.participatingTypes],
+  tactics:{controlledObjectives:s.controlledObjectives,zeroLossSquads:s.zeroLossSquads}}));
+ battles.push({id:enc.targetId,initial:s.initial,dead:s.dead,seconds:Math.round(s.time),result:s.result,honors:profile.expedition.lastSettlement.report.honors?.awards??[]});
  if (s.result !== 'win') throw Error('Lost '+enc.targetId);
 }
 const find = id => E.getWorldEntities(profile).find(t => t.id === id);

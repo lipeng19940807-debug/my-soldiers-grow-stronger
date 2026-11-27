@@ -1,0 +1,74 @@
+{
+  "runtime": "v24.11.1",
+  "activeSeconds": 60,
+  "hz": 60,
+  "rounds": 3,
+  "comparedWith": "previous build",
+  "scope": "Node map simulation and validation, excluding rendering and actual disk writes",
+  "regions": {
+    "valley": [
+      {
+        "previous": {
+          "clones": 3600,
+          "p95Ms": 0.08592
+        },
+        "live": {
+          "clones": 24,
+          "p95Ms": 0.00417
+        }
+      },
+      {
+        "previous": {
+          "clones": 3600,
+          "p95Ms": 0.13667
+        },
+        "live": {
+          "clones": 24,
+          "p95Ms": 0.00125
+        }
+      },
+      {
+        "previous": {
+          "clones": 3600,
+          "p95Ms": 0.10146
+        },
+        "live": {
+          "clones": 24,
+          "p95Ms": 0.00125
+        }
+      }
+    ],
+    "north": [
+      {
+        "previous": {
+          "clones": 104400,
+          "p95Ms": 0.3325
+        },
+        "live": {
+          "clones": 24,
+          "p95Ms": 0.08383
+        }
+      },
+      {
+        "previous": {
+          "clones": 104400,
+          "p95Ms": 0.245
+        },
+        "live": {
+          "clones": 24,
+          "p95Ms": 0.07821
+        }
+      },
+      {
+        "previous": {
+          "clones": 104400,
+          "p95Ms": 0.33483
+        },
+        "live": {
+          "clones": 24,
+          "p95Ms": 0.102
+        }
+      }
+    ]
+  }
+}

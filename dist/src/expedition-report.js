@@ -1,15 +1,16 @@
 // Only the latest committed settlement is retained. This is a receipt, never a
 // command to restore an army or grant resources.
+import {battleHonorXp,validateBattleHonors} from './expedition-honors.js';
 import {UNITS} from './game.js';
 const uint=(value,max=1e9)=>Number.isSafeInteger(value)&&value>=0&&value<=max;
 const resources=['gold','food','xp','materials','spirit'];
-export function makeBattleReport(encounter,outcome,loot,day,growth=new Map()){
+export function makeBattleReport(encounter,outcome,loot,day,growth=new Map(),honors){
  const returned=new Map(outcome.survivors.map(row=>[row.type,row.count]));
  const rows=encounter.army.map(row=>({type:row.type,level:row.level,skill:row.skill,initial:row.count,survivors:returned.get(row.type)||0,...growth.get(row.type)}));
  return {version:1,region:encounter.region==='north'?'north':'valley',kind:encounter.kind,targetId:encounter.targetId,
   day,enemyCount:encounter.enemyCount,difficulty:encounter.difficulty,terrain:encounter.terrain,
   initial:rows.reduce((sum,row)=>sum+row.initial,0),survivors:rows.reduce((sum,row)=>sum+row.survivors,0),
-  loot:Object.fromEntries(resources.map(key=>[key,loot[key]||0])),rows};
+  loot:Object.fromEntries(resources.map(key=>[key,loot[key]||0])),rows,...(honors?{honors}:{})};
 }
 export function validateBattleReport(report){
  if(!report||report.version!==1||!['north','valley'].includes(report.region)||!['fort','patrol','event','frontier'].includes(report.kind)||
@@ -18,10 +19,12 @@ export function validateBattleReport(report){
   !['plain','forest','bridge'].includes(report.terrain)||!uint(report.initial,1000)||!uint(report.survivors,report.initial)||
   !report.loot||Object.keys(report.loot).length!==resources.length||!resources.every(key=>uint(report.loot[key]))||
   !Array.isArray(report.rows)||!report.rows.length||report.rows.length>UNITS.length)return false;
+ if(report.honors!==undefined&&!validateBattleHonors(report.honors,report))return false;
+ const maxBattleXp=report.honors?Math.round((12+2*report.difficulty)*(100+battleHonorXp(report.honors))/100):172;
  const seen=new Set();let initial=0,survivors=0;
  for(const row of report.rows){if(!row||!uint(row.type,UNITS.length-1)||seen.has(row.type)||!uint(row.level,80)||row.level<1||!uint(row.skill,10)||!uint(row.initial,1000)||row.initial<1||!uint(row.survivors,row.initial))return false;
   if((row.battleXpGained!==undefined||row.levelAfter!==undefined)&&
-   (!uint(row.battleXpGained,172)||!uint(row.levelAfter,80)||row.levelAfter<row.level||(!row.battleXpGained&&row.levelAfter===row.level)))return false;
+   (!uint(row.battleXpGained,maxBattleXp)||!uint(row.levelAfter,80)||row.levelAfter<row.level||(!row.battleXpGained&&row.levelAfter===row.level)))return false;
   seen.add(row.type);initial+=row.initial;survivors+=row.survivors;}
  return initial===report.initial&&survivors===report.survivors;
 }

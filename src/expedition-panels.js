@@ -1,4 +1,6 @@
 import {PLAYABLE_TREE_NODES} from './tree-data.js';
+import {BATTLE_HONORS} from './expedition-honors.js';
+import {formationSlotName} from './expedition-formation-ui.js';
 import {savedBattleReport} from './expedition-report.js';
 import {UNITS} from './game.js';
 import {treeProgress} from './tree-progression.js';
@@ -48,6 +50,24 @@ export function resultMarkup(p,report=savedBattleReport(p)){
   </div></footer>
  </section>`;
 }
+function reportHonors(honors){
+ if(!honors)return '';
+ const {food,materials,spirit}=honors.bonusLoot;
+ return `<section class="exp-report-honors" aria-label="战术嘉奖">
+  ${honors.awards.map(id=>{
+   const {name,xp}=BATTLE_HONORS[id];
+   const qualifications=[`实战经验 +${xp}%`];
+   if(id==='elite'&&food>0)qualifications.push('粮食 +'+food);
+   if(id==='objective'){
+    qualifications.unshift('控点 '+honors.controlledObjectives);
+    if(materials>0)qualifications.push('营材 +'+materials);
+    if(spirit>0)qualifications.push('灵材 +'+spirit);
+   }
+   return `<article><b>${name}</b><span>${qualifications.join(' · ')}</span></article>`;
+  }).join('')}
+  ${honors.zeroLossSquads.length?`<p>零阵亡小队 · ${honors.zeroLossSquads.map(formationSlotName).join('、')}</p>`:''}
+ </section>`;
+}
 function reportOverview(report){
  const loot=Object.entries(labels).filter(([key])=>report.loot?.[key]>0);
  const lost=report.initial-report.survivors;
@@ -62,6 +82,7 @@ function reportOverview(report){
  </section>
  ${loot.length?`<dl class="exp-report-loot" aria-label="战利品">${loot.map(([key,label])=>
    '<div>'+resourceIcon(key)+'<dt>'+label+'</dt><dd>+'+report.loot[key]+'</dd></div>').join('')}</dl>`:'<p class="exp-report-no-loot">本场无战利品</p>'}
+ ${reportHonors(report.honors)}
  ${first?`<section class="exp-report-upgrade" aria-label="兵种升级">
   <canvas data-report-portrait="${first.type}" aria-hidden="true"></canvas>
   <div><p>${UNITS[first.type].name}</p><strong>Lv.${first.level} <span aria-hidden="true">→</span> <b>Lv.${first.levelAfter}</b></strong></div>

@@ -296,7 +296,7 @@ export function drawField(canvas,battle,camera=createFieldCamera(battle,battle.w
   c.fillText('敌方增援入口',left-30,top-40);
  }
  c.save();c.setTransform(dpr,0,0,dpr,0,0);
- drawFieldObjectives(c,battle.objectives,p);
+ drawFieldObjectives(c,battle.objectives,p,battle);
  c.restore();
  for(const cv of battle.covers)cover(c,cv);
  if(formation){

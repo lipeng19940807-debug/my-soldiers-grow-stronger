@@ -65,6 +65,7 @@ const name = (battle,type) => esc(unitDisplayName(battle.profile,type));
 const columns=['后排','中排','前排'];
 const lanes=['上路','中路','下路'];
 
+export const formationSlotName=index=>lanes[Math.floor(index/3)]+columns[index%3];
 export const formationPlacementLabel=(battle,state)=>`已上阵 ${formationTotal(state.slots)}/${Math.min(battle.initial[0],battle.playerCap)}`;
 export const formationCellLabel=(battle,index,group)=>`${lanes[Math.floor(index/3)]}${columns[index%3]}，${group?unitDisplayName(battle.profile,group.type)+' '+countText(group.count):'空位'}`;
 

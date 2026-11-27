@@ -1,3 +1,4 @@
+import {applyFieldWard} from './expedition-synergies.js';
 import {receivesRally} from './field-command.js';
 import {fieldGeometry,fieldSegmentAllowed,clampFieldPoint,moveFieldUnit} from './field-geometry.js';
 // Deterministic local decisions, never persistent progression or economy.
@@ -37,6 +38,12 @@ export function protectedBy(cover,from,to){
  return t>0&&t<1&&Math.abs(from.y+(to.y-from.y)*t-cover.y)<=45&&distance(cover,to)<100;
 }
 function reset(u){u.tactic='advance';u.tacticalGoal=null;u.tacticalUntil=0;u.rescueId=null;u.rescuerId=null;u.chargeBurst=false}
+function chargeMinimum(b,u){return u.side===0&&b.fieldGrowth?.synergies.has('charge')?2:3}
+function grantRescueWard(b,u){
+ if(u.side!==0||!b.fieldGrowth?.rescueWard||u.rescueWardUsed)return;
+ u.rescueWardUsed=true;
+ applyFieldWard(b,u,2.5);
+}
 function release(b,u){const v=b.byId?.get(u.rescueId??u.rescuerId);reset(u);if(v)reset(v)}
 export function decideTactics(b){
  const nearby=(u,side=u.side)=>b.spatial.local(u,side,FIELD_TACTICS.neighbors);
@@ -47,8 +54,8 @@ export function decideTactics(b){
  for(const u of b.units){if(u.hp<=0)continue;
   if(u.rescueId!=null||u.rescuerId!=null){const v=b.byId.get(u.rescueId??u.rescuerId);if(!v||v.hp<=0||u.stagger>0||v.stagger>0||b.time>=u.tacticalUntil)release(b,u);else continue}
   if(u.tacticalUntil&&u.tacticalUntil<=b.time){
-   if(u.tactic==='form'&&distance(u,u.tacticalGoal)<20&&(readyGroups.get(u.formationId)||0)>=3){
-    u.tactic='charge';u.tacticalUntil=b.time+2;u.chargeReady=b.time+10;u.tacticalGoal=null;u.chargeBurst=true;
+   if(u.tactic==='form'&&distance(u,u.tacticalGoal)<20&&(readyGroups.get(u.formationId)||0)>=chargeMinimum(b,u)){
+    u.tactic='charge';u.tacticalUntil=b.time+(u.side===0&&b.fieldGrowth?.chargeDuration?2.5:FIELD_TACTICS.chargeTime);u.chargeReady=b.time+FIELD_TACTICS.chargeCooldown;u.tacticalGoal=null;u.chargeBurst=true;
     if(!announcedCharges.has(u.formationId)){
      announcedCharges.add(u.formationId);
      b.pushHighlight?.({kind:'charge',x:u.x,y:u.y,side:u.side,life:.65,duration:.65});
@@ -63,14 +70,14 @@ export function decideTactics(b){
  for(const u of b.units){if(u.hp<=0||u.hp/u.maxHp>=.28||u.rescuerId!=null||u.rescueId!=null||(u.rescueReady||0)>b.time||u.stagger>0)continue;const t=b.byId.get(u.targetId);if(!t||t.hp<=0||distance(u,t)>220)continue;
   const helper=nearby(u).find(v=>v.hp/v.maxHp>.6&&!v.ranged&&!support(v)&&v.stagger<=0&&v.rescueId==null&&v.rescuerId==null&&(v.rescueReady||0)<=b.time&&distance(v,u)<=80);
   const danger=threats(u),goal=safeGoal(b,u,danger,95);
-  if(!helper){if(u.tactic!=='retreat'&&(u.retreatReady||0)<=b.time&&goal){u.tactic='retreat';u.tacticalGoal=goal;u.tacticalUntil=b.time+2;u.retreatReady=b.time+8}continue}if(!goal)continue;
+  if(!helper){if(u.tactic!=='retreat'&&(u.retreatReady||0)<=b.time&&goal){u.tactic='retreat';u.tacticalGoal=goal;u.tacticalUntil=b.time+2;u.retreatReady=b.time+8;grantRescueWard(b,u)}continue}if(!goal)continue;
   for(const v of [u,helper]){v.tacticalUntil=b.time+4;v.rescueReady=b.time+12;v.tacticalGoal=goal}
-  u.rescuerId=helper.id;u.tactic='wounded';helper.rescueId=u.id;helper.tactic='rescue';helper.rescueAttached=false;
+  u.rescuerId=helper.id;u.tactic='wounded';grantRescueWard(b,u);helper.rescueId=u.id;helper.tactic='rescue';helper.rescueAttached=false;
  }
  for(const u of b.units){if(u.hp<=0||u.stagger>0||u.rescuerId!=null||u.rescueId!=null)continue;const t=b.byId.get(u.targetId);if(!t||t.hp<=0)continue;const d=distance(u,t);
   if(u.tactic==='retreat')continue;
   if(u.ranged&&!support(u)&&u.ammo!==0){
-   if(!t.ranged&&d<65&&(u.kiteReady||0)<=b.time){const goal=safeGoal(b,u,threats(u),45);if(goal){u.tactic='kite';u.tacticalUntil=b.time+1.1;u.kiteReady=b.time+4;u.tacticalGoal=goal;continue}}
+   if(!t.ranged&&d<65&&(u.kiteReady||0)<=b.time){const goal=safeGoal(b,u,threats(u),45);if(goal){u.tactic='kite';u.tacticalUntil=b.time+1.1;u.kiteReady=b.time+(u.side===0&&b.fieldGrowth?.kite?3:FIELD_TACTICS.kiteCooldown);u.tacticalGoal=goal;continue}}
    if(['kite','ambush'].includes(u.tactic))continue;
    if(receivesRally(b,u)&&!u.rallyArrived)continue;
    const cover=b.covers.find(c=>c.hp>0&&distance(c,u)<80&&protectedBy(c,t,{x:c.x+rear(u)*35,y:clamp(u.y,c.y-30,c.y+30)}));
@@ -81,7 +88,7 @@ export function decideTactics(b){
   if(receivesRally(b,u)&&!u.rallyArrived)continue;
   if(u.ranged||support(u)||u.tactic!=='advance'||(u.chargeReady||0)>b.time||u.hp/u.maxHp<.4||d<65||d>260)continue;
   const group=[u,...nearby(u).filter(v=>!v.ranged&&!support(v)&&v.hp/v.maxHp>=.4&&v.stagger<=0&&v.tactic==='advance'&&(v.chargeReady||0)<=b.time&&v.rescueId==null&&v.rescuerId==null&&distance(v,u)<100)].slice(0,6);
-  if(group.length<3)continue;
+  if(group.length<chargeMinimum(b,u))continue;
   const cx=group.reduce((a,v)=>a+v.x,0)/group.length,cy=group.reduce((a,v)=>a+v.y,0)/group.length;
   group.sort((a,b)=>(b.guard>0)-(a.guard>0)||a.id-b.id).forEach((v,i)=>{v.formationId=u.id;v.tactic='form';v.chargeReady=b.time+10;v.tacticalGoal=constrain(b,{x:cx+rear(v)*(i<3?-12:12),y:cy+(i%3-1)*24})});
   // Slow or dispersed members get enough real movement time, bounded to avoid indefinite waiting.

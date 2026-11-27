@@ -9,6 +9,7 @@ import {recordDamage} from './field-damage.js';
 import {decideTactics,tacticalMove,protectedBy} from './field-tactics.js';
 import {attackVisual} from './field-attack-visuals.js';
 import {UNITS,rank} from './game.js';
+import {applyFieldWard, expeditionFieldGrowth, isFieldShield} from './expedition-synergies.js';
 import {spiritHealingAmount} from './field-healing.js';
 import {treeStats,treeGuard,treeDamage,treeTick,treeStagger,treeHealingTarget,treeHealAmount,treeAfterHeal} from './tree-battle.js';
 import {civilizationStats,civilizationLearned} from './civilization-battle.js';
@@ -29,6 +30,8 @@ export const CHARGE_BURST_MULTIPLIER=1.5;
 export class FieldBattle {
  constructor({player=[],enemy=[],initialCap=500,playerCap,enemyCap,terrain='plain',site=null,seed=1,profile=null,width,height,scenicField=false,wideField=false}={}){
   const geometry=fieldGeometry({width,height,wideField});this.width=geometry.width;this.height=geometry.height;this.seed=seed>>>0;this.terrain=terrain;this.site=site||null;this.initialCap=limit(Math.floor(initialCap)||200,1,500);this.phase='deploy';this.result=null;this.time=0;this.units=[];this.effects=[];this.highlights=[];this.audioQueue=[];this.shake={time:0,duration:0,power:0};this.squadLoss=new Map();this.squadPeaks=new Map();this.squadOrders=new Map();this.squadCenters=new Map();this.initialPower=null;this.damageNumbers=[];this.covers=[];this.reserves=[[],[]];this.dead=[0,0];this.participatingTypes=new Set();this.original=[[],[]];this.initial=[0,0];this.rally=null;this.cooldowns={rally:0,heal:0};this.nextId=1;this.highlightSeq=1;this.aiClock=0;this.reinforceClock=0;this.lastDamage=0;this.profile=profile||{};this.research=civilizationLearned(this.profile);this.unitDefinitions=UNITS;this.chapter5Enabled=[...player,...enemy].some(r=>r.type>=30&&r.type<=33);
+  this.fieldGrowth=expeditionFieldGrowth(this.profile);
+  this.friendlySquadLosses=new Set();
   this.woundedSide=[false,false];
   this.deployedTypes=[];
   this.startingOrders=new Map();
@@ -179,14 +182,15 @@ export class FieldBattle {
   const chargedHit=Boolean(!options.burn&&!u.ranged&&u.chargeBurst&&u.tactic==='charge');
   const chargeBurst=chargedHit&&!inFieldForest(this,t)&&!inFieldForest(this,u);
   if(chargedHit&&!chargeBurst)u.chargeBurst=false;
-  let damage=u.atk*multiplier*(u.boost>0?1.3:1)*(chargeBurst?CHARGE_BURST_MULTIPLIER:1);
+  let damage=u.atk*multiplier*(u.boost>0?1.3:1)*(chargeBurst?(u.side===0&&this.fieldGrowth.chargeBurst?1.65:CHARGE_BURST_MULTIPLIER):1);
   if(u.type===5&&t.ranged)damage*=1.35;
   if(u.ranged&&t.guard>0){const absorb=Math.min(t.guard,damage*.25);t.guard-=absorb;damage-=absorb;if(absorb>0)this.pushAudio('block',.6)}
   if(u.ranged&&inFieldForest(this,t))damage*=.65;
   const cover=!options.skipCover&&!options.burn&&u.ranged&&UNITS[u.type].treeRole!=='flyingSword'&&this.covers.find(c=>protectedBy(c,u,t));
   if(cover){
    const beforeCover=cover.hp;
-   const absorb=Math.min(cover.hp,damage*(u.type===3?.225:.45));
+   const coverShare=cover.owner===0&&t.side===0&&this.fieldGrowth.cover?.55:.45;
+   const absorb=Math.min(cover.hp,damage*coverShare*(u.type===3?.5:1));
    cover.hp-=absorb;damage-=absorb;
    if(absorb>0){
     this.pushHighlight({kind:'coverHit',coverId:cover.id,x:cover.x,y:cover.y,hitY:limit(t.y,cover.y-34,cover.y+34),fromSide:u.side,hp:cover.hp,maxHp:cover.maxHp,material:cover.material,life:1.1,duration:1.1});
@@ -231,7 +235,7 @@ export class FieldBattle {
   if(!ally)return false;
   const amount=u.type===6?25*(u.maxHp/UNITS[6].hp):treeHealAmount(this,u)*(u.maxHp/UNITS[u.type].hp);
   const received=u.type===29?spiritHealingAmount(ally,this.time,amount):amount;
-  ally.hp=Math.min(ally.maxHp,ally.hp+received);treeAfterHeal(this,u,ally);this.event('heal',ally);u.clock=u.rate;u.walking=false;return true;
+  this.healUnit(ally,received);treeAfterHeal(this,u,ally);this.event('heal',ally);u.clock=u.rate;u.walking=false;return true;
  }
 
  start(){
@@ -244,7 +248,16 @@ export class FieldBattle {
   this.checkResult();
   return true;
  }
- skillCooldown(kind){return kind==='heal'?(treeHas(this.profile,'B04')?24:28):22}
+ healUnit(unit,amount){
+  unit.hp=Math.min(unit.maxHp,unit.hp+amount);
+  if(unit.side===0&&isFieldShield(unit)&&this.fieldGrowth.synergies.has('shield')){
+   unit.guard=Math.min(unit.guardMax,unit.guard+unit.guardMax*.12);
+  }
+ }
+ skillCooldown(kind){
+  if(kind==='heal')return treeHas(this.profile,'B04')?24:28;
+  return this.fieldGrowth.rallyCooldown?19:22;
+ }
  coverMaterial(){return this.research.has('S17')||treeHas(this.profile,'B06')?'stone':'wood'}
  deployCover(x,y){
   const {left,right,top,bottom}=coverDeploymentArea(this);
@@ -256,7 +269,22 @@ export class FieldBattle {
  }
  removeCover(){if(this.phase!=='deploy')return false;return !!this.covers.pop()}
  setRally(x,y){if(this.phase!=='battle'||!Number.isFinite(x)||!Number.isFinite(y))return false;this.fullAssault=false;this.rally={x:limit(x,100,this.width-100),y:limit(y,60,this.height-60),issued:this.time};enforceFieldBounds(this,this.rally);for(const u of this.units)if(receivesRally(this,u))u.rallyArrived=false;this.aiClock=0;return true}
- useSkill(kind){if(this.phase!=='battle'||!Object.hasOwn(this.cooldowns,kind)||this.cooldowns[kind]>0)return false;this.cooldowns[kind]=this.skillCooldown(kind);for(const u of this.units)if(!u.side&&u.hp>0){if(kind==='heal')u.hp=Math.min(u.maxHp,u.hp+u.maxHp*.22);else u.boost=7}if(this.effects.length<75)this.effects.push({kind,x:240,y:this.height/2,life:1});return true}
+ useSkill(kind){
+  if(this.phase!=='battle'||!Object.hasOwn(this.cooldowns,kind)||this.cooldowns[kind]>0)return false;
+  this.cooldowns[kind]=this.skillCooldown(kind);
+  for(const u of this.units){
+   if(u.side!==0||u.hp<=0)continue;
+   if(kind==='heal'){
+    this.healUnit(u,u.maxHp*.22);
+    if(this.fieldGrowth.healWard){u.stagger=0;applyFieldWard(this,u,1.5)}
+   }else{
+    u.boost=7;
+    if(this.fieldGrowth.rallyWard)applyFieldWard(this,u,2.5);
+   }
+  }
+  if(this.effects.length<75)this.effects.push({kind,x:240,y:this.height/2,life:1});
+  return true;
+ }
  retreat(){if(this.result)return false;this.result='retreat';this.phase='result';chapter5Clear(this);return true}
  checkResult(alive=null){
   if(!alive){
@@ -350,7 +378,9 @@ export class FieldBattle {
  }
  actUnit(u,dt){
    if(u.hp<=0)return;
-   u.clock-=dt;
+   const protectedFirearm=u.side===0&&(u.type===30||u.type===31)&&this.fieldGrowth.synergies.has('firearm')&&
+    (u.qiUntil>this.time||(u.chapter5GuardUntil>this.time&&!u.chapter5GuardSpent));
+   u.clock-=protectedFirearm?dt/.88:dt;
    if(u.flash>0)u.flash=Math.max(0,u.flash-dt);
    if(u.boost>0)u.boost=Math.max(0,u.boost-dt);
    if(u.stagger>0)u.stagger=Math.max(0,u.stagger-dt);
@@ -455,6 +485,7 @@ export class FieldBattle {
    }
    living??=this.units.slice(0,i);
    this.dead[u.side]++;
+   if(u.side===0&&Number.isInteger(u.squad))this.friendlySquadLosses.add(u.squad);
    this.pushHighlight({kind:'death',x:u.x,y:u.y,side:u.side,life:.42,duration:.42});
    if(u.squad!=null){
     const key=`${u.side}:${u.squad}`;
@@ -496,5 +527,30 @@ export class FieldBattle {
   }
   this.checkResult(alive);
  }
- summary(){const living=[0,0],rows=new Map();for(const u of this.units){if(u.hp<=0)continue;living[u.side]++;if(u.side===0){const row=rows.get(u.type)||{type:u.type,count:0,merc:0};row.count++;if(u.merc)row.merc++;rows.set(u.type,row)}}for(const u of this.reserves[0]){const row=rows.get(u.type)||{type:u.type,count:0,merc:0};row.count++;if(u.merc)row.merc++;rows.set(u.type,row)}return {result:this.result,time:this.time,active:living,reserve:this.reserves.map(a=>a.length),dead:[...this.dead],initial:[...this.initial],survivors:[...rows.values()]}}
+ summary({tactics=false}={}){
+  const living=[0,0],rows=new Map(),intactSquads=new Set();
+  const recordSurvivor=unit=>{
+   const row=rows.get(unit.type)??{type:unit.type,count:0,merc:0};
+   row.count++;
+   if(unit.merc)row.merc++;
+   rows.set(unit.type,row);
+  };
+  for(const unit of this.units){
+   if(unit.hp<=0)continue;
+   living[unit.side]++;
+   if(unit.side!==0)continue;
+   recordSurvivor(unit);
+   if(tactics&&Number.isInteger(unit.squad)&&unit.squad>=0&&unit.squad<9&&
+      !this.friendlySquadLosses.has(unit.squad))intactSquads.add(unit.squad);
+  }
+  for(const unit of this.reserves[0])recordSurvivor(unit);
+  const reserve=this.reserves.map(rear=>rear.length);
+  const summary={result:this.result,time:this.time,active:living,reserve,dead:[...this.dead],initial:[...this.initial],survivors:[...rows.values()]};
+  if(tactics){
+   summary.survivalRate=this.initial[0]?(living[0]+reserve[0])/this.initial[0]:0;
+   summary.controlledObjectives=this.objectives.filter(point=>point.owner===0).length;
+   summary.zeroLossSquads=[...intactSquads].sort((a,b)=>a-b);
+  }
+  return summary;
+ }
 }

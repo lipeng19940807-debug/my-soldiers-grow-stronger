@@ -1,10 +1,14 @@
 import {visitFieldNeighbors} from './field-spatial.js';
+import {isAtHoldPost} from './expedition-synergies.js';
 import {effectiveSquadOrder,receivesRally} from './field-command.js';
 import {battlefieldSiteLayout,fieldGeometry,riverEdge} from './field-geometry.js';
 
 export const CAPTURE_RADIUS=140;
 export const CONTROL_RADIUS=240;
 export const CAPTURE_SECONDS=3;
+
+export const objectiveCaptureSeconds=(b,side)=>side===0&&b.fieldGrowth?.survey?2.3:CAPTURE_SECONDS;
+export const objectiveControlRadius=(b,side)=>side===0&&b.fieldGrowth?.synergies.has('objective')?280:CONTROL_RADIUS;
 
 export function fieldObjectives(b){
  const {lanes}=battlefieldSiteLayout(b);
@@ -36,23 +40,38 @@ export function advanceObjectives(b,dt){
   if(point.challenger!==leader)point.heldSeconds=0;
   point.challenger=leader;
   point.heldSeconds+=dt;
-  if(point.heldSeconds+1e-9>=CAPTURE_SECONDS){
+  if(point.heldSeconds+1e-9>=objectiveCaptureSeconds(b,leader)){
    point.owner=leader;
    point.challenger=null;
    point.heldSeconds=0;
   }
  }
+ if(!b.fieldGrowth?.synergies.has('objective'))return;
+ for(const unit of b.units){
+  if(unit.side!==0||unit.hp<=0)continue;
+  if(unit.stagger>0||!isAtHoldPost(unit,effectiveSquadOrder(b,unit))||!hasLocalControl(b,unit)){
+   unit.controlHoldTime=0;
+   continue;
+  }
+  unit.controlHoldTime=(unit.controlHoldTime||0)+dt;
+  if(unit.controlHoldTime+1e-9>=2){
+   unit.controlHoldTime=Math.max(0,unit.controlHoldTime-2);
+   unit.hp=Math.min(unit.maxHp,unit.hp+unit.maxHp*.015);
+  }
+ }
 }
 function hasLocalControl(b,unit){
+ const radius=objectiveControlRadius(b,unit.side);
  for(const point of b.objectives){
   if(point.owner!==unit.side)continue;
   const dx=unit.x-point.x,dy=unit.y-point.y;
-  if(dx*dx+dy*dy<=CONTROL_RADIUS*CONTROL_RADIUS)return true;
+  if(dx*dx+dy*dy<=radius*radius)return true;
  }
  return false;
 }
 export function fieldAttackRange(b,unit){
- return unit.ranged&&hasLocalControl(b,unit)?unit.range*1.12:unit.range;
+ if(!unit.ranged||!hasLocalControl(b,unit))return unit.range;
+ return unit.range*(unit.side===0&&b.fieldGrowth?.controlRange?1.18:1.12);
 }
 const bridgeDefenders=new Set([2,10,18,23,26]);
 function bracesAtCrossing(b,source,target){

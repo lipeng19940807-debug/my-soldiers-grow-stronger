@@ -202,10 +202,10 @@ export function northPath(from, to) {
   }
   return [];
 }
-function reveal(state) {
+function reveal(state,sight=NORTH.sight) {
   const seen = new Set(state.explored);
   for (let y = 0; y < rows; y++) for (let x = 0; x < columns; x++) {
-    if (distance(state.player, {x: x * NORTH.cell + NORTH.cell / 2, y: y * NORTH.cell + NORTH.cell / 2}) <= NORTH.sight) seen.add(y * columns + x);
+    if (distance(state.player, {x: x * NORTH.cell + NORTH.cell / 2, y: y * NORTH.cell + NORTH.cell / 2}) <= sight) seen.add(y * columns + x);
   }
   state.explored = [...seen].sort((a, b) => a - b);
 }
@@ -312,7 +312,10 @@ function moveToward(pos, target, amount, mayEnter = () => true) {
   }
 }
 export function northStep(state, dt, input = {}) {
-  const next = clone(state), result = {state: next, encounter: null, nearby: null};
+  return advanceNorthState(clone(state),dt,input);
+}
+export function advanceNorthState(next, dt, input = {}) {
+  const result = {state: next, encounter: null, nearby: null};
   if (!input.active || !finite(dt) || dt <= 0) return result;
   const delta = Math.min(.25, dt), speed = finite(input.speed) ? clamp(input.speed, 0, NORTH.speed * 2) : NORTH.speed;
   next.elapsed = Math.min(1e12, next.elapsed + delta);
@@ -320,7 +323,7 @@ export function northStep(state, dt, input = {}) {
     const length = Math.hypot(input.vector.x, input.vector.y);
     if (length > .0001) moveDirect(next.player, input.vector.x / length * speed * delta, input.vector.y / length * speed * delta);
   } else if (northWalkable(input.target)) moveToward(next.player, input.target, speed * delta);
-  reveal(next);
+  reveal(next,input.sight);
   const protectedPlayer = safePosition(next, next.player);
   for (const patrol of next.patrols) {
     const origin = NORTH.patrolOrigins.find(p => p.id === patrol.id);
@@ -350,7 +353,7 @@ export function northStep(state, dt, input = {}) {
       result.encounter = northTarget(next, 'patrol', patrol.id); break;
     }
   }
-  result.nearby = northEntities(next).find(p => p.kind !== 'patrol' && p.visible && !p.cleared && !p.claimed && distance(p, next.player) < 80 && northLineOfSight(p, next.player)) ?? null;
+  if(input.includeNearby!==false)result.nearby = northEntities(next).find(p => p.kind !== 'patrol' && p.visible && !p.cleared && !p.claimed && distance(p, next.player) < 80 && northLineOfSight(p, next.player)) ?? null;
   return result;
 }
 // Settlement calls these only after validating the parent encounter. Repeating

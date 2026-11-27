@@ -32,3 +32,17 @@
 .tree-detail-action>.tree-primary{padding:3px 6px;line-height:16px}.tree-button-cost{display:block;font-size:10px;line-height:12px;opacity:.92;font-weight:650}
 
 .tree-detail.has-hero .tree-detail-top{min-height:40px;padding-bottom:1px}.tree-detail.has-hero .tree-detail-top h2{margin:2px 0 3px}.tree-detail-hero-art{display:block;width:116px;height:72px;margin:0 auto 3px}.tree-detail.has-hero .tree-detail-scroll h3{margin-top:2px}.tree-detail.has-hero .tree-detail-scroll{padding-top:0}
+
+
+.tree-synergies{
+ display:flex;align-items:center;gap:7px;flex:none;overflow-x:auto;scrollbar-width:thin;
+ padding:2px var(--safe-right) 2px var(--safe-left);touch-action:pan-x;
+ color:#4f3c23;background:linear-gradient(90deg,#dfbc79b0,#f3e0b981);
+ border-bottom:1px solid #9d784b;font-size:12px;white-space:nowrap;
+}
+.tree-screen .tree-synergies button{
+ flex:none;border:1px solid #916d3b;border-radius:20px;background:#f5e6c4;
+ min-height:44px;padding:0 9px;color:#4f3c23;box-shadow:inset 0 0 0 2px #fff2d08a;
+}
+.tree-synergy-detail{margin:10px 0;color:#503e27;line-height:1.45}
+.tree-synergy-detail p{margin-bottom:5px}

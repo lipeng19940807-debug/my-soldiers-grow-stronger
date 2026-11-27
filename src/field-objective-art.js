@@ -1,10 +1,10 @@
-import {CAPTURE_RADIUS,CONTROL_RADIUS,CAPTURE_SECONDS} from './field-objectives.js';
+import {CAPTURE_RADIUS,objectiveControlRadius,objectiveCaptureSeconds} from './field-objectives.js';
 
 const neutral={cloth:'#a17a35',edge:'#ffdc89'};
 const teams=[{cloth:'#185b6d',edge:'#83eced'},{cloth:'#923e31',edge:'#ffb398'}];
 const colors=side=>teams[side]??neutral;
 
-export function drawFieldObjectives(c,points,p){
+export function drawFieldObjectives(c,points,p,battle={}){
  c.save();
  c.lineJoin='round';
  for(const point of points??[]){
@@ -13,7 +13,8 @@ export function drawFieldObjectives(c,points,p){
   const {edge,cloth}=colors(point.owner);
   if(point.owner!==null){
    c.beginPath();
-   c.ellipse(x,y,CONTROL_RADIUS*p.scaleX,CONTROL_RADIUS*p.scaleY,0,0,Math.PI*2);
+   const radius=objectiveControlRadius(battle,point.owner);
+   c.ellipse(x,y,radius*p.scaleX,radius*p.scaleY,0,0,Math.PI*2);
    c.strokeStyle=edge+'86';c.lineWidth=1;c.setLineDash([3,5]);c.stroke();c.setLineDash([]);
   }
   // Project the true capture circle, so a unit crossing the painted edge counts immediately.
@@ -22,7 +23,7 @@ export function drawFieldObjectives(c,points,p){
   c.strokeStyle='#49392195';c.lineWidth=3;c.stroke();
   c.strokeStyle=edge+'de';c.lineWidth=1.4;c.stroke();
   if(point.challenger!==null){
-   const progress=Math.min(1,point.heldSeconds/CAPTURE_SECONDS);
+   const progress=Math.min(1,point.heldSeconds/objectiveCaptureSeconds(battle,point.challenger));
    c.beginPath();c.ellipse(x,y,rx,ry,0,Math.PI/2,Math.PI/2+progress*Math.PI*2);
    c.strokeStyle=colors(point.challenger).edge;c.lineWidth=3.5;c.stroke();
   }

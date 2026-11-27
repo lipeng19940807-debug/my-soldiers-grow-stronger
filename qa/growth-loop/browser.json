@@ -1,0 +1,726 @@
+{
+  "screens": {
+    "tree-667": {
+      "view": [
+        667,
+        375
+      ],
+      "geometry": {
+        ".tree-synergies": [
+          [
+            0,
+            56,
+            667.5,
+            105.2
+          ]
+        ],
+        ".tree-synergies button": [
+          [
+            125,
+            58,
+            193.5,
+            102
+          ],
+          [
+            200.4,
+            58,
+            268.9,
+            102
+          ],
+          [
+            275.9,
+            58,
+            344.4,
+            102
+          ],
+          [
+            351.4,
+            58,
+            419.9,
+            102
+          ]
+        ],
+        ".tree-map": [
+          [
+            0,
+            105.2,
+            667.5,
+            303
+          ]
+        ],
+        ".tree-dock": [
+          [
+            0,
+            303,
+            667.5,
+            375
+          ]
+        ]
+      }
+    },
+    "tree-844": {
+      "view": [
+        843,
+        390
+      ],
+      "geometry": {
+        ".tree-synergies": [
+          [
+            0,
+            56,
+            843.8,
+            105.2
+          ]
+        ],
+        ".tree-synergies button": [
+          [
+            125,
+            58,
+            193.5,
+            102
+          ],
+          [
+            200.4,
+            58,
+            268.9,
+            102
+          ],
+          [
+            275.9,
+            58,
+            344.4,
+            102
+          ],
+          [
+            351.4,
+            58,
+            419.9,
+            102
+          ]
+        ],
+        ".tree-map": [
+          [
+            0,
+            105.2,
+            843.8,
+            318
+          ]
+        ],
+        ".tree-dock": [
+          [
+            0,
+            318,
+            843.8,
+            390
+          ]
+        ]
+      }
+    },
+    "deploy-667": {
+      "view": [
+        667,
+        375
+      ],
+      "geometry": {
+        ".exp-war-score": [
+          [
+            14,
+            51,
+            387.7,
+            69.5
+          ]
+        ],
+        ".exp-deploy-synergies span": [
+          [
+            169.6,
+            52.2,
+            220.1,
+            68.2
+          ],
+          [
+            223.1,
+            52.2,
+            273.6,
+            68.2
+          ],
+          [
+            276.6,
+            52.2,
+            327,
+            68.2
+          ],
+          [
+            330,
+            52.2,
+            380.5,
+            68.2
+          ]
+        ],
+        ".exp-war-title": [
+          [
+            14,
+            8,
+            155.4,
+            48.9
+          ]
+        ],
+        ".exp-war-power": [
+          [
+            160.4,
+            8,
+            380.7,
+            49.5
+          ]
+        ],
+        ".exp-battle-intel": [
+          [
+            391.4,
+            9,
+            507.5,
+            53.5
+          ]
+        ],
+        ".exp-form-col": [
+          [
+            84.4,
+            70.5,
+            120.9,
+            85
+          ],
+          [
+            157,
+            70.5,
+            193.5,
+            85
+          ],
+          [
+            229.5,
+            70.5,
+            266,
+            85
+          ]
+        ],
+        "[data-exp=\"start-battle\"]": [
+          [
+            571,
+            320.5,
+            653.5,
+            364.5
+          ]
+        ]
+      }
+    },
+    "deploy-844": {
+      "view": [
+        843,
+        390
+      ],
+      "geometry": {
+        ".exp-war-score": [
+          [
+            14,
+            51,
+            387.7,
+            69.5
+          ]
+        ],
+        ".exp-deploy-synergies span": [
+          [
+            169.6,
+            52.2,
+            220.1,
+            68.2
+          ],
+          [
+            223.1,
+            52.2,
+            273.6,
+            68.2
+          ],
+          [
+            276.6,
+            52.2,
+            327,
+            68.2
+          ],
+          [
+            330,
+            52.2,
+            380.5,
+            68.2
+          ]
+        ],
+        ".exp-war-title": [
+          [
+            14,
+            8,
+            202,
+            49.7
+          ]
+        ],
+        ".exp-war-power": [
+          [
+            263.8,
+            8,
+            529.8,
+            49.5
+          ]
+        ],
+        ".exp-battle-intel": [
+          [
+            567.6,
+            9,
+            683.8,
+            53.5
+          ]
+        ],
+        ".exp-form-col": [
+          [
+            111.5,
+            73.9,
+            148,
+            88.4
+          ],
+          [
+            203.2,
+            73.9,
+            239.7,
+            88.4
+          ],
+          [
+            294.9,
+            73.9,
+            331.4,
+            88.4
+          ]
+        ],
+        "[data-exp=\"start-battle\"]": [
+          [
+            729.4,
+            335.5,
+            829.8,
+            379.5
+          ]
+        ]
+      }
+    },
+    "deploy-1280": {
+      "view": [
+        1280,
+        720
+      ],
+      "geometry": {
+        ".exp-war-score": [
+          [
+            14,
+            72,
+            427.3,
+            99.6
+          ]
+        ],
+        ".exp-deploy-synergies span": [
+          [
+            182.1,
+            76.2,
+            238.6,
+            95.4
+          ],
+          [
+            242.5,
+            76.2,
+            299,
+            95.4
+          ],
+          [
+            303,
+            76.2,
+            359.5,
+            95.4
+          ],
+          [
+            363.5,
+            76.2,
+            420,
+            95.4
+          ]
+        ],
+        ".exp-war-title": [
+          [
+            14,
+            8,
+            236.1,
+            65.2
+          ]
+        ],
+        ".exp-war-power": [
+          [
+            440,
+            8,
+            840,
+            60.3
+          ]
+        ],
+        ".exp-battle-intel": [
+          [
+            1149.9,
+            9,
+            1266,
+            53.5
+          ]
+        ],
+        ".exp-form-col": [
+          [
+            177.6,
+            143.1,
+            216.1,
+            161.6
+          ],
+          [
+            316.7,
+            143.1,
+            355.2,
+            161.6
+          ],
+          [
+            455.8,
+            143.1,
+            494.3,
+            161.6
+          ]
+        ],
+        "[data-exp=\"start-battle\"]": [
+          [
+            1125.4,
+            665.5,
+            1266,
+            709.5
+          ]
+        ]
+      }
+    },
+    "report-667": {
+      "view": [
+        667,
+        375
+      ],
+      "geometry": {
+        ".exp-report-body": [
+          [
+            245.9,
+            10,
+            647.5,
+            316
+          ]
+        ],
+        ".exp-report-honors": [
+          [
+            257.9,
+            203.6,
+            645.5,
+            292.8
+          ]
+        ],
+        ".exp-report-honors article": [
+          [
+            257.9,
+            203.6,
+            645.5,
+            234.3
+          ],
+          [
+            257.9,
+            239.3,
+            645.5,
+            270
+          ]
+        ],
+        ".exp-report-upgrade": [],
+        ".exp-report-navigation": [
+          [
+            371.2,
+            321,
+            647.5,
+            365
+          ]
+        ],
+        ".exp-report-details summary": [
+          [
+            20,
+            321,
+            96.8,
+            365
+          ]
+        ]
+      }
+    },
+    "report-844": {
+      "view": [
+        843,
+        390
+      ],
+      "geometry": {
+        ".exp-report-body": [
+          [
+            309.3,
+            10,
+            823.8,
+            331
+          ]
+        ],
+        ".exp-report-honors": [
+          [
+            321.3,
+            226.4,
+            821.8,
+            315.6
+          ]
+        ],
+        ".exp-report-honors article": [
+          [
+            321.3,
+            226.4,
+            821.8,
+            257.1
+          ],
+          [
+            321.3,
+            262.1,
+            821.8,
+            292.8
+          ]
+        ],
+        ".exp-report-upgrade": [],
+        ".exp-report-navigation": [
+          [
+            478.7,
+            336,
+            823.8,
+            380
+          ]
+        ],
+        ".exp-report-details summary": [
+          [
+            20,
+            336,
+            117,
+            380
+          ]
+        ]
+      }
+    },
+    "report-1280": {
+      "view": [
+        1280,
+        720
+      ],
+      "geometry": {
+        ".exp-report-body": [
+          [
+            466.4,
+            10,
+            1260,
+            661
+          ]
+        ],
+        ".exp-report-honors": [
+          [
+            478.4,
+            291.6,
+            1258,
+            380.7
+          ]
+        ],
+        ".exp-report-honors article": [
+          [
+            478.4,
+            291.6,
+            1258,
+            322.3
+          ],
+          [
+            478.4,
+            327.3,
+            1258,
+            358
+          ]
+        ],
+        ".exp-report-upgrade": [],
+        ".exp-report-navigation": [
+          [
+            813,
+            666,
+            1260,
+            710
+          ]
+        ],
+        ".exp-report-details summary": [
+          [
+            20,
+            666,
+            148,
+            710
+          ]
+        ]
+      }
+    }
+  },
+  "checks": {
+    "oldJournal": {
+      "revision": 13,
+      "learned": 60,
+      "target": "patrol1"
+    },
+    "pending": {
+      "revision": 15,
+      "gold": 210,
+      "food": 118,
+      "day": 1,
+      "learned": 60,
+      "settlement": {
+        "id": "exp-7319-1",
+        "result": "win",
+        "report": {
+          "version": 1,
+          "region": "valley",
+          "kind": "patrol",
+          "targetId": "patrol1",
+          "day": 1,
+          "enemyCount": 12,
+          "difficulty": 1,
+          "terrain": "forest",
+          "initial": 24,
+          "survivors": 24,
+          "loot": {
+            "gold": 50,
+            "food": 18,
+            "xp": 20,
+            "materials": 17,
+            "spirit": 7
+          },
+          "rows": [
+            {
+              "type": 0,
+              "level": 1,
+              "skill": 0,
+              "initial": 12,
+              "survivors": 12,
+              "battleXpGained": 14,
+              "levelAfter": 1
+            },
+            {
+              "type": 1,
+              "level": 1,
+              "skill": 0,
+              "initial": 6,
+              "survivors": 6,
+              "battleXpGained": 14,
+              "levelAfter": 1
+            },
+            {
+              "type": 2,
+              "level": 1,
+              "skill": 0,
+              "initial": 6,
+              "survivors": 6,
+              "battleXpGained": 14,
+              "levelAfter": 1
+            }
+          ]
+        }
+      },
+      "pending": "fort1"
+    },
+    "touch": {
+      "longPressMs": 650,
+      "selection": "",
+      "zoomBefore": "1.6×",
+      "zoomAfter": "4.0×",
+      "cancelled": true
+    },
+    "battle": {
+      "beforeRevision": 15,
+      "afterRevision": 16,
+      "id": "exp-7319-2",
+      "result": "win",
+      "report": {
+        "version": 1,
+        "region": "valley",
+        "kind": "fort",
+        "targetId": "fort1",
+        "day": 1,
+        "enemyCount": 16,
+        "difficulty": 1,
+        "terrain": "plain",
+        "initial": 42,
+        "survivors": 40,
+        "loot": {
+          "gold": 100,
+          "food": 46,
+          "xp": 45,
+          "materials": 37,
+          "spirit": 16
+        },
+        "rows": [
+          {
+            "type": 0,
+            "level": 2,
+            "skill": 0,
+            "initial": 18,
+            "survivors": 17,
+            "battleXpGained": 21,
+            "levelAfter": 2
+          },
+          {
+            "type": 1,
+            "level": 2,
+            "skill": 0,
+            "initial": 12,
+            "survivors": 12,
+            "battleXpGained": 21,
+            "levelAfter": 2
+          },
+          {
+            "type": 2,
+            "level": 2,
+            "skill": 0,
+            "initial": 12,
+            "survivors": 11,
+            "battleXpGained": 21,
+            "levelAfter": 2
+          }
+        ],
+        "honors": {
+          "awards": [
+            "elite",
+            "objective"
+          ],
+          "controlledObjectives": 1,
+          "zeroLossSquads": [
+            3
+          ],
+          "bonusLoot": {
+            "food": 6,
+            "materials": 2,
+            "spirit": 1
+          }
+        }
+      }
+    },
+    "day": {
+      "beforeRevision": 16,
+      "afterRevision": 17,
+      "day": 2,
+      "anchor": {
+        "x": 650,
+        "y": 700,
+        "region": "valley"
+      }
+    },
+    "reload": {
+      "revision": 17,
+      "settlement": "exp-7319-2",
+      "sameHonors": true
+    },
+    "pageErrors": []
+  }
+}

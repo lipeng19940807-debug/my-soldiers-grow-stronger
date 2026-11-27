@@ -208,3 +208,14 @@
  .exp-report-navigation{gap:5px}
  .exp-report .exp-report-actions :is(button,summary){padding-inline:8px;font-size:13px}
 }
+
+
+.exp-report-honors{display:grid;gap:5px;margin:8px 0}
+.exp-report-honors article{
+ display:flex;flex-wrap:wrap;align-items:baseline;gap:3px 9px;min-width:0;
+ padding:5px 8px;border:1px solid #c9a967;border-radius:5px;
+ color:#ffe2a5;background:linear-gradient(90deg,#415344,#254347);
+}
+.exp-report-honors article b{font-size:13px;white-space:nowrap}
+.exp-report-honors article span{font-size:12px;color:#d7f0e3}
+.exp-report-honors p{margin:1px 0 0;color:var(--report-muted);font-size:12px}

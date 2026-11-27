@@ -1,4 +1,6 @@
 import {visitFieldNeighbors} from './field-spatial.js';
+import {isAtHoldPost, isFieldShield} from './expedition-synergies.js';
+import {effectiveSquadOrder} from './field-command.js';
 import {treeHas} from './tree-progression.js';
 // Stable new IDs 14–33. Old IDs 0–13 are never remapped.
 const specs=[
@@ -81,14 +83,16 @@ export function treeTick(b, dt) {
   if (!u.side && regen && b.time - (u.lastThreat || 0) > 3) u.guard = Math.min(u.guardMax,u.guard + dt * 3);
   const qiDuration = !u.side && extendedQi ? 4 : 3;
   if (role === 'qiGuard' && ['rally','shout','charge'].includes(u.tactic) && (u.qiReady || 0) <= b.time) {
-   u.qiUntil = u.qiSourceUntil = b.time + qiDuration;
+   u.qiSourceUntil = b.time + qiDuration;
+   u.qiUntil = Math.max(u.qiUntil||0,u.qiSourceUntil);
    u.qiReady = b.time + 12;
    b.event('aegis',u);
   }
   if (role === 'talisman' && (u.qiReady || 0) <= b.time) {
    const ally = findAlly(b,u,!u.side && longTalisman ? 230 : 160,canReceiveTalisman);
    if (ally) {
-    ally.qiUntil = ally.qiSourceUntil = b.time + qiDuration;
+    ally.qiSourceUntil = b.time + qiDuration;
+    ally.qiUntil = Math.max(ally.qiUntil||0,ally.qiSourceUntil);
     u.qiReady = b.time + 5;
     b.event('aegis',ally);
    }
@@ -143,7 +147,13 @@ export function treeHealingTarget(b,u){
  return best;
 }
 export function treeHealAmount(b,u){const r=b.unitDefinitions[u.type]?.treeRole;return (r==='spiritMedic'?42:r==='herbalist'?22:25)*(!u.side&&treeHas(b.profile,'X09')?1.15:1)}
-export function treeAfterHeal(b,source,target){if(!source.side&&treeHas(b.profile,'X15')||b.unitDefinitions[source.type]?.treeRole==='spiritMedic'){target.qiUntil=b.time+2;b.event('aegis',target)}}
+export function treeAfterHeal(b,source,target){if(!source.side&&treeHas(b.profile,'X15')||b.unitDefinitions[source.type]?.treeRole==='spiritMedic'){target.qiUntil=Math.max(target.qiUntil||0,b.time+2);b.event('aegis',target)}}
 
 // Shared hit-stun rule; only the four named cultivation troops receive X26.
-export function treeStagger(b,u,seconds){return seconds*(!u.side&&treeHas(b.profile,'X26')&&['qiSword','flyingSword','goldGuard','flameTalisman'].includes(b.unitDefinitions[u.type]?.treeRole)?.85:1)}
+export function treeStagger(b,u,seconds){
+ if(u.side!==0)return seconds;
+ const role=b.unitDefinitions[u.type]?.treeRole;
+ const cultivation=treeHas(b.profile,'X26')&&['qiSword','flyingSword','goldGuard','flameTalisman'].includes(role);
+ const braced=b.fieldGrowth?.brace&&(isFieldShield(u)||role==='spear')&&isAtHoldPost(u,effectiveSquadOrder(b,u));
+ return seconds*(cultivation?.85:1)*(braced?.9:1);
+ }
