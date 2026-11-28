@@ -1,0 +1,120 @@
+/* Army and camp share a quiet command desk. Scroll only the long roster. */
+.exp-game .ac-page {
+ --ac-edge:var(--ui-line,rgba(214,186,120,.54));
+ --ac-gold:var(--ui-gold,#f2cc7a);
+ --ac-ink:var(--ui-text,#fff3d6);
+ --ac-muted:var(--ui-muted,#cbb994);
+ --ac-card:var(--ui-panel,#112d2f);
+ color:var(--ac-ink);
+ background:radial-gradient(ellipse at 7% 20%,#204242,transparent 52%),var(--ui-bg,#0d2325);
+ display:grid;grid-template-rows:44px minmax(0,1fr) auto;
+ padding:max(10px,env(safe-area-inset-top)) max(18px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(18px,env(safe-area-inset-left));
+ gap:9px;font-variant-numeric:tabular-nums;
+}
+.exp-game .ac-page button,.ac-count-select,.ac-page summary {
+ color:var(--ac-ink);background:var(--ui-surface,#193c3e);border:1px solid var(--ac-edge);
+ box-shadow:none;border-radius:5px;min-height:44px;padding:5px 10px;
+ font:600 13px/1.2 system-ui,sans-serif;cursor:pointer;
+}
+.exp-game .ac-page button:disabled{opacity:.62;cursor:default}
+.exp-game .ac-page button:focus-visible,.ac-page summary:focus-visible{outline:2px solid var(--ac-gold);outline-offset:-3px}
+.exp-game .ac-page button[aria-pressed=true]{background:#e6cb91;color:#172c2a;border-color:#f2d089}
+.exp-game .ac-page button.exp-primary,.exp-game .ac-page button[data-exp=train-batch]:enabled,.exp-game .ac-muster button[data-exp=camp]{background:var(--ui-danger,#913f32);color:#fff3d6;border-color:#dbaa73}
+.exp-game .ac-page .ac-head {
+ display:flex;align-items:center;gap:12px;min-height:44px;padding:0 max(90px,env(safe-area-inset-right)) 0 0;
+ margin:0;border-bottom:1px solid var(--ac-edge);flex-wrap:nowrap;white-space:nowrap;
+}
+.exp-game .ac-page .ac-head h1{font:bold clamp(18px,2.2vw,27px)/1.1 "Songti SC",serif;color:var(--ac-ink);margin:0}
+.ac-wallet{margin-left:auto;display:flex;align-items:center;gap:9px;color:var(--ac-muted);font-size:12px}
+.ac-wallet b,.ac-clock{color:var(--ac-gold)}
+.ac-clock{font-size:12px}
+.ac-army-layout,.ac-camp-layout{display:grid;min-height:0;gap:12px}
+.ac-army-layout{grid-template-columns:minmax(0,28fr) minmax(0,72fr)}
+.ac-roster{display:flex;flex-direction:column;min-height:0;gap:6px}
+.ac-roster>div{min-height:0;overflow:auto;flex:1;touch-action:pan-y;scrollbar-width:thin}
+.exp-game .ac-roster>div>button{display:flex;align-items:center;gap:7px;width:100%;text-align:left;margin-bottom:5px;min-height:58px;padding:4px 8px}
+.ac-roster canvas{width:44px;height:48px;flex:none}
+.ac-roster span{min-width:0}
+.ac-roster b{font:700 clamp(13px,1.55vw,18px)/1.15 "Songti SC",serif}
+.ac-roster strong{margin-left:auto;font-weight:650}
+.exp-game .ac-roster small{font-size:10px;margin:2px 0 0}
+.exp-game .ac-roster strong small{display:inline}
+.ac-desk{display:grid;grid-template-rows:minmax(78px,96px) minmax(0,1fr);gap:8px;min-width:0;min-height:0}
+.ac-unit,.ac-orders>section,.ac-production article,.ac-production aside,.ac-camp-hero{border:1px solid var(--ac-edge);background:var(--ac-card);border-radius:7px}
+.ac-unit{display:flex;align-items:center;gap:8px;padding:5px 12px}
+.ac-unit>canvas{width:clamp(45px,7vw,86px);height:100%;max-height:86px;flex:none}
+.ac-identity{flex:1;min-width:0}
+.ac-identity h2,.ac-camp-caption h2,.ac-production h2{font:bold clamp(16px,2.35vw,26px)/1.15 "Songti SC",serif;margin:0}
+.ac-identity small,.ac-growth small,.ac-muster small,.ac-production small,.ac-camp-caption small{font-size:11px;color:var(--ac-muted)}
+.ac-unit-values{min-width:0}
+.ac-stats{display:flex;gap:clamp(7px,1.5vw,22px);font-size:11px;color:var(--ac-muted);text-align:center}
+.ac-stats b{font-size:18px;display:block;color:var(--ac-ink)}
+.ac-medals,.ac-ability{position:relative}
+.ac-page summary{display:inline-flex;align-items:center;min-height:26px;padding:2px 5px;font-size:11px;background:transparent;color:var(--ac-gold)}
+.ac-page summary::-webkit-details-marker{display:none}
+.ac-medals.exp-veteran-progress{display:block;margin:2px 0 0}
+.ac-medals b[data-medal]{margin-inline:2px}
+.ac-medals.exp-veteran-progress>div,.ac-ability>p{position:absolute;z-index:8;inset:auto 0 auto auto;display:block;min-width:150px;margin:0;padding:7px 10px;background:#143538;border:1px solid var(--ac-edge);color:var(--ac-ink);border-radius:5px;font-size:12px}
+.ac-medals p{margin:3px 0}
+.ac-ability>p{left:0;right:auto;width:min(240px,40vw)}
+.ac-orders{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:8px;min-height:0}
+.ac-orders>section{display:flex;flex-direction:column;justify-content:center;gap:5px;padding:8px 12px;min-width:0}
+.ac-orders h3{display:flex;align-items:center;justify-content:space-between;gap:3px;font:700 16px/1.2 "Songti SC",serif;color:var(--ac-gold);margin:0}
+.ac-orders h3 small{font:500 10px/1.2 system-ui,sans-serif}
+.ac-adjust,.ac-amount{display:flex;gap:4px}
+.exp-game .ac-adjust button,.exp-game .ac-amount button{flex:1;min-width:0;padding:4px 1px}
+.ac-count-select{display:none}
+.ac-training-label{margin-top:4px!important}
+.ac-growth button i{font-style:normal;color:var(--ac-muted)}
+.ac-xp progress{display:block;width:100%;height:5px;accent-color:#57b0a4;margin:2px 0}
+.ac-footer{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--ac-edge);font-size:11px;color:var(--ac-muted);height:22px}
+.exp-game .ac-page.exp-camp-redesign{grid-template-rows:44px minmax(0,1fr)}
+.ac-camp-layout{grid-template-columns:minmax(0,42fr) minmax(0,58fr)}
+.ac-camp-hero{display:flex;flex-direction:column;overflow:hidden}
+.ac-camp-art{position:relative;flex:1;min-height:0}
+.ac-camp-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ac-camp-caption{position:absolute;bottom:0;inset-inline:0;padding:24px 12px 8px;background:linear-gradient(transparent,#071b20);color:#fff3d6}
+.ac-camp-caption small{color:#ebdab0}
+.ac-built-icons{display:flex;gap:2px;position:absolute;top:8px;right:8px;padding:3px;background:#123032cf;border:1px solid var(--ac-edge);border-radius:4px}
+.ac-built-icons canvas{width:26px;height:26px}
+.exp-game .ac-camp-hero .exp-camp-buildings{text-align:left;background:transparent;color:var(--ac-muted);border:none;border-bottom:1px solid var(--ac-edge);border-radius:0;padding-left:12px}
+.ac-camp-actions{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:6px}
+.ac-production{display:grid;grid-template-rows:1fr 1fr auto;gap:8px;min-height:0}
+.ac-production article{display:flex;align-items:center;gap:12px;padding:10px 14px;min-width:0}
+.ac-production .exp-resource-art{width:42px;height:42px}
+.ac-production article>div:last-child{margin-left:auto;text-align:right}
+.ac-production article>div:last-child small{display:block;margin-top:4px}
+.ac-production h2 small{font:500 11px system-ui}
+.ac-production p{font-size:12px;color:var(--ac-muted);margin:5px 0}
+.ac-production strong{color:#9bd5be;font-size:14px}
+.ac-production aside{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:6px}
+@media(max-height:500px){
+ .exp-game .ac-page{padding-block:max(5px,env(safe-area-inset-top)) max(5px,env(safe-area-inset-bottom));gap:5px}
+ .exp-game .ac-page .ac-head{gap:8px;padding-right:max(85px,env(safe-area-inset-right))}
+ .ac-desk{grid-template-rows:80px minmax(0,1fr);gap:5px}
+ .ac-army-layout,.ac-camp-layout{gap:7px}
+ .ac-orders{gap:6px}
+ .ac-orders>section{padding:5px 8px;gap:3px}
+ .ac-footer{height:18px}
+ .ac-orders h3{font-size:14px}
+ .ac-roster>div>button{min-height:50px}
+ .exp-game .ac-page button{font-size:12px}
+ .ac-production aside{padding:3px}
+}
+@media(max-width:740px){
+ .exp-game .ac-page{padding-inline:max(12px,env(safe-area-inset-left)) max(12px,env(safe-area-inset-right))}
+ .exp-game .ac-page .ac-head{gap:5px;padding-right:max(70px,env(safe-area-inset-right))}
+ .ac-wallet{gap:6px;font-size:11px}
+ .ac-identity h2{font-size:16px}
+ .ac-orders>section{padding:5px 7px}
+ .ac-orders h3 small{font-size:9px}
+ .ac-production article{gap:7px;padding:8px}
+ .ac-production .exp-resource-art{width:29px;height:29px}
+ .ac-production p{font-size:11px}
+ .ac-roster canvas{width:31px;height:39px}
+}
+
+@media(max-width:590px){
+ .ac-amount{display:none}
+ .ac-count-select{display:block;min-height:44px;width:100%}
+}

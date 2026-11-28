@@ -1,0 +1,55 @@
+:root{
+ --ui-bg:#0d2325; --ui-panel:rgba(17,45,47,.96); --ui-surface:#193c3e;
+ --ui-line:rgba(214,186,120,.55); --ui-gold:#f2cc7a; --ui-text:#fff3d6;
+ --ui-muted:#cbb994; --ui-quiet:#aac2be; --ui-accent:#266f67; --ui-danger:#9c3c2c;
+ --ui-edge:7px; --ui-shadow:0 4px 16px #04181940; --ui-serif:"Songti SC","STSong",serif;
+ font-variant-numeric:tabular-nums;
+}
+.exp-game,.tree-screen,.shell,.title{color:var(--ui-text);font-variant-numeric:tabular-nums}
+.exp-game,.exp-game .exp-panel,.tree-screen,.shell{background:var(--ui-bg)}
+.exp-game :is(button,select),.shell :is(button,.file-button),:where(.tree-screen) button{
+ color:var(--ui-text);background:var(--ui-surface);border:1px solid var(--ui-line);
+ border-radius:var(--ui-edge);box-shadow:none;font-variant-numeric:tabular-nums;
+}
+.exp-game .exp-primary,.shell .primary,.tree-screen button.primary{
+ color:#fff8e8;background:var(--ui-accent);border-color:var(--ui-gold)
+}
+button:focus-visible,summary:focus-visible,select:focus-visible{outline:2px solid var(--ui-gold);outline-offset:1px}
+.exp-game button:disabled,.tree-screen button:disabled{opacity:.53}
+.ui-modal-backdrop,.exp-game .exp-modal-back{background:#0415199c}
+.exp-game .ui-modal,.tree-screen .ui-modal,.exp-game .exp-block{
+ position:relative;background:linear-gradient(145deg,#193b3b,#0e2628);color:var(--ui-text);
+ border:1px solid var(--ui-line);border-radius:12px;box-shadow:0 14px 52px #03101378;outline:none;
+}
+.exp-game .exp-block{position:absolute}
+.ui-modal :is(h1,h2,h3){color:var(--ui-text);font-family:var(--ui-serif)}
+.exp-game .ui-modal>h2{margin:0 40px 12px 0;padding-bottom:9px;border-bottom:1px solid var(--ui-line);text-align:left}
+.exp-game .ui-modal>small,.exp-game .ui-modal>p{color:var(--ui-muted)}
+.exp-game .ui-close,.ui-modal .frontier-close{position:absolute;inset:7px 9px auto auto;display:grid;place-items:center;
+ margin:0;padding:0;width:44px;min-width:44px;height:44px;font-size:23px;line-height:1;background:transparent;border:0;color:var(--ui-gold)}
+.exp-game .exp-clock-help>div,.exp-game .frontier-briefing>footer{background:#152f31}
+.exp-game .ui-modal :is(.exp-region-travel-routes article,.exp-loot-grid article,.frontier-columns>section,.frontier-roster li,.frontier-advice article,.frontier-repeat,.frontier-repeat select){
+ color:var(--ui-text);background:var(--ui-surface);border:1px solid var(--ui-line);border-radius:6px
+}
+.exp-game .ui-modal :is(.frontier-new,.frontier-roster strong,.frontier-advice b,.frontier-footnote,.exp-receipt-saved,.exp-region-travel-routes p){color:var(--ui-gold)}
+.exp-game .ui-modal [data-choice=repair],.exp-game .ui-modal [data-choice=claim]{background:var(--ui-accent);order:2}
+.exp-game .exp-toast{color:var(--ui-text);background:var(--ui-panel);border:1px solid var(--ui-line)}
+.exp-game:has(.ui-modal)>.exp-toast{visibility:hidden}
+.exp-title .exp-title-card,.exp-game .exp-brief-art,.exp-game .exp-steps li,.exp-game .exp-campaign,.shell .settings{
+ background:var(--ui-panel);color:var(--ui-text);border:1px solid var(--ui-line);border-radius:9px;outline:none;box-shadow:var(--ui-shadow)
+}
+.exp-title .exp-title-card h1{color:var(--ui-text)}
+.exp-title .exp-title-card :is(p,small,.exp-title-settings){color:var(--ui-muted)}
+.exp-title .exp-title-card [data-action=home]{background:var(--ui-danger);border:1px solid var(--ui-gold);border-radius:6px}
+.exp-game .exp-panel-head,.shell header{color:var(--ui-text);border-color:var(--ui-line)}
+.exp-game .exp-briefing :is(small,span,.exp-brief-note){color:var(--ui-muted)}
+.exp-game .exp-briefing .exp-steps li:before{background:var(--ui-accent);color:var(--ui-text)}
+.shell .settings{padding:clamp(12px,2vw,24px);max-width:800px;margin:auto}
+.shell .settings h2{font-family:var(--ui-serif);color:var(--ui-gold)}
+.shell .settings :is(p,small){color:var(--ui-muted)}
+.shell details summary{cursor:pointer;color:var(--ui-quiet);padding:10px 0}
+.exp-game .exp-campaign-status{background:var(--ui-surface);border-color:var(--ui-line)}
+.exp-game .exp-briefing .exp-brief-actions{position:sticky;bottom:0;background:var(--ui-bg);padding:4px 0}
+.exp-game .exp-brief-note summary{cursor:pointer;padding:7px 0}
+.exp-game .exp-desert-brief-art{background:linear-gradient(0deg,#112d2f30,#112d2f08),url('../assets/expedition/desert-world.jpg') center/cover}
+.settings-cloud .expedition-cloud-panel select,.settings-cloud [aria-label="云存档操作确认"]{background:var(--ui-surface);color:var(--ui-text);border:1px solid var(--ui-line)}

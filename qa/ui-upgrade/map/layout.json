@@ -1,0 +1,32 @@
+{
+  "rows": [
+    {
+      "width": 667,
+      "height": 375,
+      "overlaps": [],
+      "clipped": [],
+      "unreachable": [],
+      "free": 0.8248405797101449,
+      "infoHeight": 69
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "overlaps": [],
+      "clipped": [],
+      "unreachable": [],
+      "free": 0.856476523575161,
+      "infoHeight": 69
+    },
+    {
+      "width": 1280,
+      "height": 720,
+      "overlaps": [],
+      "clipped": [],
+      "unreachable": [],
+      "free": 0.9487389458550347,
+      "infoHeight": 69
+    }
+  ],
+  "errors": []
+}

@@ -13,5 +13,5 @@ export function drawTacticalCues(c,b,{scaleX,scaleY,ox,oy}){
 export function drawTacticalHud(c,b,{ox,oy,width=340}){
  const n=b.tacticalCounts;if(!n||b.phase==='deploy')return;
  const label=[['form','结阵'],['charge','冲锋'],['rescue','救援'],['ambush','伏击'],['kite','拉距'],['retreat','后撤']].filter(([k])=>n[k]).map(([k,v])=>`${v} ${n[k]}`).join(' · ');
- if(label){c.save();c.textAlign='left';c.textBaseline='alphabetic';c.font='11px sans-serif';c.fillStyle='#f5e6ccee';c.fillRect(ox,oy+3,Math.min(width,c.measureText(label).width+12),17);c.fillStyle='#493a29';c.fillText(label,ox+5,oy+16,Math.max(1,width-10));c.restore()}
+ if(label){c.save();c.textAlign='left';c.textBaseline='alphabetic';c.font='11px sans-serif';c.fillStyle='#173737ed';c.fillRect(ox,oy+3,Math.min(width,c.measureText(label).width+12),17);c.fillStyle='#f4e7c5';c.fillText(label,ox+5,oy+16,Math.max(1,width-10));c.restore()}
 }

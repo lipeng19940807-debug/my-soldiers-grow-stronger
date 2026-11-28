@@ -3,11 +3,11 @@ import {squadCounts} from './field-command.js';
 
 const orders={free:['自','自由'],hold:['守','守线'],advance:['突','突击'],escort:['护','护卫'],intercept:['拦','拦截'],assault:['攻','总攻']};
 
-export function commandBar(battle){
+export function commandBar(battle,collapsed=false){
  if(!battle.deployedTypes?.length)return '';
  const badges=battle.deployedTypes.map((type,slot)=>type==null?'':`<button type="button" class="exp-squad-badge" data-exp="command-select" data-command-slot="${slot}">
  <canvas data-formation-portrait="${type}" aria-hidden="true"></canvas><b data-command-count></b><i data-command-order></i></button>`).join('');
- return `<nav class="exp-command-row" aria-label="战中小队指挥">
+ return `<nav class="exp-command-row" id="exp-command-row" aria-label="战中小队指挥" ${collapsed?'hidden':''}>
  <button type="button" data-exp="command-all" title="点击地面集结自由小队">全军</button>
  <div class="exp-command-roster">${badges}</div>
  <button type="button" data-exp="command-reset">复位</button>

@@ -199,8 +199,11 @@ async function checkTree(viewport){
  await page.locator('.exp-nav [data-exp=growth]').tap();
  await searchTree(page,'U21');
  assert.equal(await page.locator('.tree-detail h2').innerText(),'线膛兵');
+ const resonance=page.locator('.tree-resonance summary');
+ await resonance.tap();
  assert.match(await page.locator('.tree-synergies').innerText(),/雷火破垒/);
  assert.match(await page.locator('.tree-synergies').innerText(),/战旗齐射/);
+ await resonance.tap();
  await page.waitForFunction(()=>{
   const c=document.querySelector('.tree-detail [data-tree-art=U21]');
   return c?.getContext('2d').getImageData(0,0,c.width,c.height).data.some((v,i)=>i%4===3&&v>0);

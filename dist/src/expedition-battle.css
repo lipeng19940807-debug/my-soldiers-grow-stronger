@@ -315,74 +315,123 @@
 }
 .is-scenic .exp-command-row [aria-pressed=true] i { color:#fff3ce; background:#806124; }
 .exp-command-row button:disabled { opacity:.55; }
-/* In the stacked combat HUD, let the subtitle set the next row's position. */
-@media (orientation:landscape) and (min-width:751px) {
- .is-scenic.is-combat .exp-war-title,
- .is-scenic.is-combat .exp-war-score {
-  position:relative; top:auto; width:fit-content;
- }
- .is-scenic.is-combat .exp-war-title { margin-top:max(8px,env(safe-area-inset-top)); }
- .is-scenic.is-combat .exp-war-score { margin-top:3px; }
+
+/* Shared header tracks reserve the host capsule and keep battle controls off the field. */
+.is-scenic .exp-hud-head{
+ position:absolute;z-index:4;top:max(6px,env(safe-area-inset-top));
+ left:var(--war-left);right:var(--war-camera-right,var(--war-right));max-width:1050px;
+ display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr) auto;
+ grid-template-rows:auto auto;align-items:start;column-gap:6px;pointer-events:none;
+ font-variant-numeric:tabular-nums;
 }
-@media (orientation:landscape) and (max-height:500px) and (min-width:751px) and (max-width:960px){
- .is-scenic.is-combat .exp-war-power {
-  left:auto; right:calc(var(--war-camera-right) + 188px); transform:none;
-  grid-template-columns:repeat(2,clamp(96px,14vw,125px));
- }
+.is-scenic .exp-hud-head > :is(.exp-war-title,.exp-war-score,.exp-war-power,.exp-war-camera,.exp-battle-intel){
+ position:relative;inset:auto;transform:none;width:auto;max-width:none;min-width:0;margin:0;
 }
-@media (orientation:landscape) and (max-height:500px) and (max-width:750px){
- .is-scenic.is-combat .exp-war-power {
-  left:var(--war-left); top:max(58px,calc(env(safe-area-inset-top) + 50px)); transform:none;
-  grid-template-columns:repeat(2,126px);
- }
- .is-scenic.is-combat .exp-war-score {
-  left:auto; right:var(--war-right); top:77px; font-size:10px;
- }
+.exp-hud-head .exp-war-title{grid-area:1/1}
+.is-scenic .exp-hud-head .exp-war-title{padding:3px 6px;gap:6px;border:0}
+.is-scenic .exp-war-title .exp-war-seal{font-size:13px;outline:none;padding:0 3px;margin:0}
+.is-scenic .exp-hud-head .exp-war-title h1{display:inline;font-size:clamp(14px,2vw,21px);letter-spacing:.05em}
+.is-scenic .exp-hud-head .exp-war-title p{display:inline;margin-left:.5em;font-size:11px;white-space:normal}
+.exp-hud-head .exp-war-power{grid-area:1/2/3/3}
+.is-scenic .exp-hud-head .exp-war-power{grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}
+.exp-hud-head .exp-war-power .exp-power-card{padding:3px 5px;min-width:0;border-width:1px}
+.exp-hud-head .exp-power-card span{font-size:10px}
+.exp-hud-head .exp-power-card strong{font-size:clamp(11px,1.4vw,19px)}
+.is-scenic .exp-hud-head .exp-war-score{
+ grid-area:2/1;justify-self:start;display:flex;gap:4px;align-items:center;padding:1px 4px;
+ white-space:nowrap;color:var(--ui-text,#fff3d6);background:#122e30ef;border-radius:3px;
+ line-height:1.2;font:600 clamp(10px,1.25vw,13px)/1.2 system-ui;
+}
+.is-scenic .exp-hud-head .exp-war-score>span{display:inline}
+.is-scenic .exp-hud-head #exp-battle-time{padding-left:4px}
+.exp-hud-head .exp-war-camera,.exp-hud-head .exp-battle-intel{grid-area:1/3/3/4;justify-self:end;pointer-events:auto}
+.is-scenic .exp-hud-head .exp-war-camera button{font-size:14px;padding:0 7px}
+.is-scenic .exp-hud-head .exp-battle-intel{z-index:6}
+.exp-hud-head .exp-battle-intel[open] .exp-battle-intel-body{
+ position:absolute;right:0;top:100%;width:min(340px,68vw);max-height:calc(100dvh - 110px);
+ border:1px solid var(--ui-line,#8b7952);padding:10px;border-radius:5px;
+ color:var(--ui-text,#fff3d6);background:var(--ui-surface,#193c3e);
+}
+.exp-hud-head .exp-battle-intel-body :is(h2,b,strong){color:var(--ui-gold,#f2cc7a)}
+.exp-hud-head .exp-battle-intel-body :is(p,small,li,article){color:var(--ui-muted,#cbb994)}
+.exp-hud-head .exp-battle-intel-body :is(li,article){background:#102d2f;border-color:#466163}
+.exp-deploy-synergies{pointer-events:auto;color:var(--ui-gold,#f2cc7a)}
+.exp-deploy-synergies summary{cursor:pointer;list-style:none;padding:4px 6px;border-left:1px solid #a58b5d}
+.exp-deploy-synergies summary::-webkit-details-marker{display:none}
+.exp-synergy-list{position:absolute;top:100%;left:0;width:min(310px,66vw);max-height:42vh;overflow:auto;
+ background:var(--ui-surface,#193c3e);color:var(--ui-text,#fff3d6);border:1px solid var(--ui-line,#8b7952);padding:8px 10px;
+ border-radius:4px;text-align:left;white-space:normal;font:12px/1.35 system-ui}
+.exp-synergy-list p{margin:0;padding:4px 0}
+.exp-synergy-list b{color:var(--ui-gold,#f2cc7a);margin-right:.5em}
+.is-scenic .exp-form-command,.is-scenic.is-combat .exp-war-command{
+ background:var(--ui-panel,#112d2ff7);border-top:1px solid var(--ui-line,#8b7952);
+}
+.is-scenic .exp-form-command button,.is-scenic .exp-war-command button{
+ outline:0;box-shadow:none;border-radius:4px;
+}
+.is-scenic .exp-form-roster{
+ scrollbar-width:thin;scrollbar-color:#aa9569 transparent;
+ mask-image:linear-gradient(90deg,#000 calc(100% - 9px),transparent);
+}
+.is-scenic .exp-form-command .exp-form-hint{
+ position:fixed;top:max(61px,calc(env(safe-area-inset-top) + 57px));bottom:auto;left:55%;
+ display:block;max-width:76vw;border:1px solid #aa9569;border-radius:4px;padding:3px 9px;
+}
+.is-scenic.is-combat .exp-war-command{
+ --dock-pad:max(2px,env(safe-area-inset-bottom));
+ gap:1px;padding:2px var(--war-right) var(--dock-pad) var(--war-left);
+}
+.is-scenic .exp-command-row{height:36px;padding-bottom:0;gap:4px}
+.is-scenic .exp-command-row[hidden]{display:none}
+.is-scenic .exp-command-row button,.is-scenic .exp-command-row .exp-squad-badge{
+ min-height:34px;height:34px;padding:1px 8px;font-size:12px;
+}
+.exp-command-roster .exp-squad-badge canvas{height:29px;width:24px}
+.is-scenic.is-combat .exp-war-controls button{height:44px;min-height:44px;padding:3px 8px;font-size:13px}
+.is-scenic.is-combat .exp-war-controls{gap:5px}
+.exp-game[data-view=battle] .exp-toast{
+ top:auto;bottom:calc(92px + max(2px,env(safe-area-inset-bottom)));padding:4px 10px;
+ background:#193537f5;color:var(--ui-text,#fff3d6);border:1px solid var(--ui-line,#8b7952);
+}
+.exp-game[data-view=battle][data-squads-collapsed=true] .exp-toast{bottom:calc(55px + max(2px,env(safe-area-inset-bottom)))}
+@media(orientation:landscape) and (max-width:750px){
+ .is-scenic .exp-hud-head{grid-template-columns:minmax(0,1fr) minmax(0,.83fr) auto;gap:0 4px}
+ .is-scenic .exp-hud-head .exp-war-camera button{min-width:34px;padding:2px 5px}
+ .is-scenic .exp-hud-head .exp-war-camera output{min-width:26px}
+ .exp-hud-head .exp-power-card>div:first-child{flex-direction:column;align-items:flex-start;gap:0}
+ .is-scenic .exp-hud-head .exp-war-title p{font-size:10px}
+ .is-scenic .exp-war-skill button{min-width:54px}
+ .is-scenic .exp-form-command .exp-form-type span{max-width:4.2em}
+}
+@media(orientation:portrait){
+ .is-scenic .exp-hud-head{grid-template-columns:minmax(0,1fr) auto}
+ .exp-hud-head .exp-war-camera,.exp-hud-head .exp-battle-intel{grid-area:1/2/3/3}
+ .exp-hud-head .exp-war-power{grid-area:3/1/4/3}
 }
 
+/* Surface the aggregate rewards; the receipt keeps the unit and bonus breakdown. */
+.exp-report .exp-report-highlights{
+ display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;
+ margin-top:6px;align-items:stretch;
+}
+.exp-report-highlights .exp-report-honors{display:contents}
+.exp-report .exp-report-highlights :is(article,.exp-report-veterans,.exp-report-upgrade,.exp-report-honors>p){
+ display:flex;align-items:center;flex-wrap:wrap;gap:2px 6px;min-width:0;margin:0;padding:4px 7px;
+ border:1px solid var(--ui-line,#8b7952);border-radius:4px;background:var(--ui-surface,#193c3e);
+ font-size:12px;color:var(--ui-text,#fff3d6);
+}
+.exp-report .exp-report-highlights b{color:var(--ui-gold,#f2cc7a)}
+.exp-report .exp-report-highlights article span{font-size:11px;white-space:nowrap}
+.exp-report .exp-report-highlights .exp-report-upgrade canvas{width:26px;height:26px}
+.exp-report .exp-report-highlights .exp-report-upgrade p{display:inline;margin-right:5px}
+.exp-report .exp-report-highlights .exp-report-upgrade strong{font-size:14px}
+.exp-report .exp-report-highlights .exp-veteran-medal{font-size:10px}
+@media(orientation:landscape) and (max-height:450px){
+ .exp-report .exp-report-body{padding:4px 0 0 6px}
+ .exp-report .exp-report-loot{padding:3px 0;gap:2px}
+ .exp-report .exp-report-highlights{gap:3px}
+}
 
-.exp-deploy-synergies{
- display:flex;min-width:0;align-items:center;gap:4px;color:#f9dfa3;
- font:650 11px/1.15 system-ui;white-space:nowrap;
-}
-.exp-deploy-synergies b{padding-inline:3px}
-.exp-deploy-synergies span{
- padding:2px 5px;border:1px solid #c5a672;border-radius:4px;background:#254545;
-}
-.is-deploy.has-synergies .exp-war-score{gap:6px;white-space:nowrap;padding:3px 6px}
-.is-scenic.is-deploy .exp-war-score{
- top:max(72px,calc(env(safe-area-inset-top) + 64px));left:var(--war-left);
-}
-@media(orientation:landscape) and (max-height:500px){
- .is-scenic.is-deploy{
-  --deploy-intel-width:clamp(96px,19vw,154px);
-  --deploy-power-width:clamp(162px,33vw,266px);
- }
- .is-scenic.is-deploy .exp-war-title{
-  max-width:calc(100% - var(--war-left) - var(--war-camera-right) - var(--deploy-intel-width) - var(--deploy-power-width) - 5px);
-  padding:3px 8px 4px 6px;gap:7px;
- }
- .is-scenic.is-deploy .exp-war-title h1{margin-bottom:2px;white-space:nowrap}
- .is-scenic.is-deploy .exp-war-power{
-  left:auto;right:calc(var(--war-camera-right) + var(--deploy-intel-width));top:max(8px,env(safe-area-inset-top));
-  width:var(--deploy-power-width);transform:none;grid-template-columns:repeat(2,minmax(0,1fr));
- }
- .is-scenic.is-deploy .exp-war-score{
-  top:max(51px,calc(env(safe-area-inset-top) + 43px));padding:0 6px;font-size:10px;
- }
- .is-scenic.is-deploy .exp-form-col{top:calc(var(--cell-y) - 15px);line-height:12px;font-size:10px}
- .exp-deploy-synergies{font-size:10px;gap:3px}
- .exp-deploy-synergies span{padding:1px 4px}
-}
-@media(orientation:landscape) and (max-width:650px){
- .is-scenic.is-deploy.has-synergies .exp-war-score{display:flex}
- .is-scenic.is-deploy.has-synergies .exp-war-score>span{display:none}
-}
-@media(orientation:landscape) and (max-height:350px){
- .is-scenic.is-deploy .exp-form-col{top:calc(var(--cell-y) - 3px)}
-}
-@media(orientation:portrait) and (max-width:650px){
- .is-deploy.has-synergies .exp-war-score{display:flex;flex-wrap:wrap;max-width:calc(100% - 2 * var(--war-left))}
- .is-scenic.is-deploy.has-synergies .exp-war-power{left:auto;right:var(--war-right);top:100px}
- .exp-deploy-synergies{flex-wrap:wrap}
-}
+.exp-report-highlights .exp-report-research{margin:0;padding:3px 6px;min-width:0;gap:3px}
+.exp-report-highlights .exp-report-research button{padding:0 5px}
+.exp-report-highlights .exp-report-research p{font-size:11px}

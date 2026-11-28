@@ -106,7 +106,7 @@ export function formationCommandMarkup(battle,state,button){
  if(group)hint=orderKind==='hold'?'已设守线：点地图可通行处改点，或再点「守线」切换':orderKind==='intercept'?'已设拦截：再点「拦截」或点地图切换通路':orderKind==='escort'?'已设护卫：再点「护卫」切换友队':'拖小队换位，或下方指定守线 / 拦截 / 护卫';
  if(state.move)hint='点目标格换位';
  if(state.cover)hint='点蓝区放掩体，减轻远程伤害';
- return `<div class="exp-form-command"><div class="exp-form-hint">${hint}</div>
+ return `<div class="exp-form-command">${group||state.cover||state.move?`<div class="exp-form-hint">${hint}</div>`:''}
  ${group&&!state.cover?`<div class="exp-form-edit" role="group" aria-label="调整小队"><strong>${name(battle,group.type)}</strong>
  <div class="exp-form-orders" role="group" aria-label="小队指令">${button('自由','order-free',`aria-pressed="${orderKind==='free'}"`)}${button(orderKind==='hold'&&group.order?.label?`守线·${esc(group.order.label)}`:'守线','order-hold',`aria-pressed="${orderKind==='hold'}"`)}${button(orderKind==='intercept'&&group.order?.label?`拦截·${esc(group.order.label)}`:'拦截','order-intercept',`aria-pressed="${orderKind==='intercept'}"`)}${button('护卫','order-escort',`aria-pressed="${orderKind==='escort'}" ${otherAllies?'':'disabled'}`)}</div>
  <div class="exp-form-edit-actions">
@@ -114,7 +114,7 @@ export function formationCommandMarkup(battle,state,button){
  ${button('＋','formation-plus',`aria-label="增加一人" ${group.count>=max?'disabled':''}`)}${button('一半','formation-half',`title="小队人数减半" ${group.count<=1?'disabled':''}`)}${button('全派','formation-max',max===group.count?'disabled':'')}
  ${button(state.move?'取消换位':'换位','formation-move',`aria-pressed="${state.move}"`)}${button('移除','formation-remove')}${button('×','formation-close','aria-label="收起小队调整"')}</div></div>`:''}
  <div class="exp-form-bar">
- ${state.previous?button('沿用上次布阵','formation-reuse'):button('一键布阵','formation-auto')}${button('清空','formation-clear',formationTotal(state.slots)?'':'disabled')}
+ ${button('自动','formation-auto','aria-label="一键布阵"')}${state.previous?button('沿用','formation-reuse','aria-label="沿用上次布阵"'):''}${button('清空','formation-clear',formationTotal(state.slots)?'':'disabled')}
  <div class="exp-form-roster" role="group" aria-label="选兵种">${battle.original[0].filter(r=>r.count>0).map(r=>{
   const {unassigned,remaining,title}=formationTypeAvailability(battle,state,r);
   return `<button type="button" data-exp="formation-type" data-type="${r.type}" class="exp-form-type" data-empty="${remaining<=0}" aria-pressed="${state.type===r.type&&!state.cover}" aria-label="${esc(title)}" title="${esc(title)}"><canvas data-formation-portrait="${r.type}" aria-hidden="true"></canvas><span>${name(battle,r.type)}</span><b data-formation-unassigned>${unassigned}</b></button>`;

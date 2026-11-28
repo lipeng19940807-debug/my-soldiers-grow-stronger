@@ -1,0 +1,934 @@
+{
+  "measurements": [
+    {
+      "viewport": {
+        "width": 667,
+        "height": 375
+      },
+      "commandHeight": 86,
+      "toastGap": 8,
+      "report": {
+        "viewportHeight": 306,
+        "contentHeight": 306
+      }
+    },
+    {
+      "viewport": {
+        "width": 844,
+        "height": 390
+      },
+      "commandHeight": 86,
+      "toastGap": 8,
+      "report": {
+        "viewportHeight": 321,
+        "contentHeight": 321
+      }
+    },
+    {
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "commandHeight": 86,
+      "toastGap": 8,
+      "report": {
+        "viewportHeight": 651,
+        "contentHeight": 651
+      }
+    }
+  ],
+  "results": [
+    {
+      "view": "deploy",
+      "viewport": {
+        "width": 667,
+        "height": 375
+      },
+      "items": [
+        {
+          "selector": "[data-exp=formation-auto]",
+          "index": 0,
+          "x": 14,
+          "y": 320.5,
+          "w": 44,
+          "h": 44,
+          "hit": true,
+          "fits": true
+        },
+        {
+          "selector": "[data-exp=formation-clear]",
+          "index": 0,
+          "x": 64,
+          "y": 320.5,
+          "w": 44,
+          "h": 44,
+          "hit": true,
+          "fits": true
+        },
+        {
+          "selector": "[data-exp=formation-cover]",
+          "index": 0,
+          "x": 455,
+          "y": 320.5,
+          "w": 60,
+          "h": 44,
+          "hit": true,
+          "fits": true
+        },
+        {
+          "selector": "[data-exp=retreat]",
+          "index": 0,
+          "x": 521,
+          "y": 320.5,
+          "w": 44,
+          "h": 44,
+          "hit": true,
+          "fits": true
+        },
+        {
+          "selector": "[data-exp=start-battle]",
+          "index": 0,
+          "x": 571,
+          "y": 320.5,
+          "w": 82,
+          "h": 44,
+          "hit": true,
+          "fits": true
+        },
+        {
+          "selector": ".exp-deploy-synergies summary",
+          "index": 0,
+          "x": 144.984375,
+          "y": 36,
+          "w": 50.265625,
+          "h": 20,
+          "hit": true,
+          "fits": true
+        },
+        {
+          "selector": ".exp-battle-intel summary",
+          "index": 0,
+          "x": 385.109375,
+          "y": 6,
+          "w": 121.890625,
+          "h": 44,
+          "hit": true,
+          "fits": true
+        }
+      ]
+    },
+    {
+      "view": "combat",
+      "viewport": {
+        "width": 667,
+        "height": 375
+      },
+      "items": [
+        {
+          "selector": "[data-exp=command-all]",
+          "index": 0,
+          "x": 14,
+          "y": 292.5,
+          "w": 50,
+          "h": 34,
+          "hit": true,
+          "fits": true
+        },
+        {
+          "selector": "[data-exp=command-reset]",
+          "index": 0,
+          "x": 549,
+          "y": 292.5,
+          "w": 50,
+          "h": 34,
+          "hit": true,
+          "fits": true
+        },
+        {
+          "selector": "[data-exp=command-assault]",
+          "index": 0,
+          "x": 603,
+          "y": 292.5,
+          "w": 50,
+          "h": 34,
+          "hit": true,
+          "fits": true
+        },
+        {
+          "selector": "[data-exp=command-toggle]",
+          "index": 0,
+          "x": 14,
+          "y": 329,
+          "w": 55.5625,
+          "h": 44,
+          "hit": true,
+          "fits": true
+        },
+        {
+          "selector": "[data-exp=skill-rally]",
+          "index": 0,
+          "x": 74.5625,
+          "y": 329,
+          "w": 54,
+          "h": 44,
+          "hit": true,
+          "fits": true
+        },
+        {
+          "selector": "[data-exp=skill-heal]",
+          "index": 0,
+          "x": 135.5625,
+          "y": 329,
+          "w": 54,
+          "h": 44,
+          "hit": true,
+          "fits": true
+        },
+        {
+          "selector": "[data-camera-map]",
+          "index": 0,
+          "x": 290.140625,
+          "y": 329,
+          "w": 146.734375,
+          "h": 44,
+          "hit": true,
+          "fits": true
+        },
+        {
+          "selector": "[data-exp=battle-speed]",
+          "index": 0,
+          "x": 488.640625,
+          "y": 329,
+          "w": 66.359375,
+          "h": 44,
+          "hit": true,
+          "fits": true
+        },
+        {
+          "selector": "[data-exp=pause]",
+          "index": 0,
+          "x": 560,
+          "y": 329,
+          "w": 44,
+          "h": 44,
+          "hit": true,
+          "fits": true
+        },
+        {
+          "selector": "[data-exp=retreat]",
+          "index": 0,
+          "x": 609,
+          "y": 329,
+          "w": 44,
+          "h": 44,
+          "hit": true,
+          "fits": true
+        }
+      ]
+    },
+    {
+      "view": "report",
+      "viewport": {
+        "width": 667,
+        "height": 375
+      },
+      "items": [
+        {
+          "selector": ".exp-report-actions summary",
+          "index": 0,
+          "x": 20,
+          "y": 321,
+          "w": 76.703125,
+          "h": 44,
+          "hit": true,
+          "fits": true
+        },
+        {
+          "selector": ".exp-report-actions button",
+          "index": 0,
+          "x": 370.875,
+          "y": 321,
+          "w": 76.703125,
+          "h": 44,
+          "hit": true,
+          "fits": true
+        },
+        {
+          "selector": ".exp-report-actions button",
+          "index": 1,
+          "x": 455.578125,
+          "y": 321,
+          "w": 76.703125,
+          "h": 44,
+          "hit": true,
+          "fits": true
+        },
+        {
+          "selector": ".exp-report-actions button",
+          "index": 2,
+          "x": 540.28125,
+          "y": 321,
+          "w": 106.71875,
+          "h": 44,
+          "hit": true,
+          "fits": true
+        },
+        {
+          "selector": ".exp-report-body .exp-report-honors article",
+          "index": 0,
+          "x": 251.71875,
+          "y": 151.109375,
+          "w": 196.140625,
+          "h": 28.1875,
+          "hit": true,
+          "fits": true
+        },
+        {
+          "selector": ".exp-report-body .exp-report-honors article",
+          "index": 1,
+          "x": 450.859375,
+          "y": 151.109375,
+          "w": 196.140625,
+          "h": 28.1875,
+          "hit": true,
+          "fits": true
+        },
+        {
+          "selector": ".exp-report-body .exp-report-honors p",
+          "index": 0,
+          "x": 251.71875,
+          "y": 182.296875,
+          "w": 196.140625,
+          "h": 46.796875,
+          "hit": true,
+          "fits": true
+        },
+        {
+          "selector": ".exp-report-upgrade",
+          "index": 0,
+          "x": 251.71875,
+          "y": 232.09375,
+          "w": 196.140625,
+          "h": 52,
+          "hit": true,
+          "fits": true
+        },
+        {
+          "selector": ".exp-report-veterans",
+          "index": 0,
+          "x": 450.859375,
+          "y": 182.296875,
+          "w": 196.140625,
+          "h": 46.796875,
+          "hit": true,
+          "fits": true
+        },
+        {
+          "selector": "[data-exp=research-target]",
+          "index": 0,
+          "x": 568,
+          "y": 236.09375,
+          "w": 72,
+          "h": 44,
+          "hit": true,
+          "fits": true
+        }
+      ]
+    },
+    {
+      "view": "deploy",
+      "viewport": {
+        "width": 844,
+        "height": 390
+      },
+      "items": [
+        {
+          "selector": "[data-exp=formation-auto]",
+          "index": 0,
+          "x": 14,
+          "y": 335.5,
+          "w": 44,
+          "h": 44,
+          "hit": true,
+          "fits": true
+        },
+        {
+          "selector": "[data-exp=formation-clear]",
+          "index": 0,
+          "x": 64,
+          "y": 335.5,
+          "w": 44,
+          "h": 44,
+          "hit": true,
+          "fits": true
+        },
+        {
+          "selector": "[data-exp=formation-cover]",
+          "index": 0,
+          "x": 604.140625,
+          "y": 335.5,
+          "w": 70,
+          "h": 44,
+          "hit": true,
+          "fits": true
+        },
+        {
+          "selector": "[data-exp=retreat]",
+          "index": 0,
+          "x": 680.140625,
+          "y": 335.5,
+          "w": 44,
+          "h": 44,
+          "hit": true,
+          "fits": true
+        },
+        {
+          "selector": "[data-exp=start-battle]",
+          "index": 0,
+          "x": 730.140625,
+          "y": 335.5,
+          "w": 99.859375,
+          "h": 44,
+          "hit": true,
+          "fits": true
+        },
+        {
+          "selector": ".exp-deploy-synergies summary",
+          "index": 0,
+          "x": 150.796875,
+          "y": 36,
+          "w": 52.1875,
+          "h": 20.65625,
+          "hit": true,
+          "fits": true
+        },
+        {
+          "selector": ".exp-battle-intel summary",
+          "index": 0,
+          "x": 562.109375,
+          "y": 6,
+          "w": 121.890625,
+          "h": 44,
+          "hit": true,
+          "fits": true
+        }
+      ]
+    },
+    {
+      "view": "combat",
+      "viewport": {
+        "width": 844,
+        "height": 390
+      },
+      "items": [
+        {
+          "selector": "[data-exp=command-all]",
+          "index": 0,
+          "x": 14,
+          "y": 307.5,
+          "w": 50,
+          "h": 34,
+          "hit": true,
+          "fits": true
+        },
+        {
+          "selector": "[data-exp=command-reset]",
+          "index": 0,
+          "x": 726,
+          "y": 307.5,
+          "w": 50,
+          "h": 34,
+          "hit": true,
+          "fits": true
+        },
+        {
+          "selector": "[data-exp=command-assault]",
+          "index": 0,
+          "x": 780,
+          "y": 307.5,
+          "w": 50,
+          "h": 34,
+          "hit": true,
+          "fits": true
+        },
+        {
+          "selector": "[data-exp=command-toggle]",
+          "index": 0,
+          "x": 14,
+          "y": 344,
+          "w": 55.5625,
+          "h": 44,
+          "hit": true,
+          "fits": true
+        },
+        {
+          "selector": "[data-exp=skill-rally]",
+          "index": 0,
+          "x": 74.5625,
+          "y": 344,
+          "w": 44,
+          "h": 44,
+          "hit": true,
+          "fits": true
+        },
+        {
+          "selector": "[data-exp=skill-heal]",
+          "index": 0,
+          "x": 128.5625,
+          "y": 344,
+          "w": 44,
+          "h": 44,
+          "hit": true,
+          "fits": true
+        },
+        {
+          "selector": "[data-camera-map]",
+          "index": 0,
+          "x": 352.171875,
+          "y": 344,
+          "w": 185.671875,
+          "h": 44,
+          "hit": true,
+          "fits": true
+        },
+        {
+          "selector": "[data-exp=battle-speed]",
+          "index": 0,
+          "x": 665.640625,
+          "y": 344,
+          "w": 66.359375,
+          "h": 44,
+          "hit": true,
+          "fits": true
+        },
+        {
+          "selector": "[data-exp=pause]",
+          "index": 0,
+          "x": 737,
+          "y": 344,
+          "w": 44,
+          "h": 44,
+          "hit": true,
+          "fits": true
+        },
+        {
+          "selector": "[data-exp=retreat]",
+          "index": 0,
+          "x": 786,
+          "y": 344,
+          "w": 44,
+          "h": 44,
+          "hit": true,
+          "fits": true
+        }
+      ]
+    },
+    {
+      "view": "report",
+      "viewport": {
+        "width": 844,
+        "height": 390
+      },
+      "items": [
+        {
+          "selector": ".exp-report-actions summary",
+          "index": 0,
+          "x": 20,
+          "y": 336,
+          "w": 97.046875,
+          "h": 44,
+          "hit": true,
+          "fits": true
+        },
+        {
+          "selector": ".exp-report-actions button",
+          "index": 0,
+          "x": 478.875,
+          "y": 336,
+          "w": 97.046875,
+          "h": 44,
+          "hit": true,
+          "fits": true
+        },
+        {
+          "selector": ".exp-report-actions button",
+          "index": 1,
+          "x": 583.921875,
+          "y": 336,
+          "w": 97.046875,
+          "h": 44,
+          "hit": true,
+          "fits": true
+        },
+        {
+          "selector": ".exp-report-actions button",
+          "index": 2,
+          "x": 688.96875,
+          "y": 336,
+          "w": 135.03125,
+          "h": 44,
+          "hit": true,
+          "fits": true
+        },
+        {
+          "selector": ".exp-report-body .exp-report-honors article",
+          "index": 0,
+          "x": 315.4375,
+          "y": 170.359375,
+          "w": 252.78125,
+          "h": 28.1875,
+          "hit": true,
+          "fits": true
+        },
+        {
+          "selector": ".exp-report-body .exp-report-honors article",
+          "index": 1,
+          "x": 571.21875,
+          "y": 170.359375,
+          "w": 252.78125,
+          "h": 28.1875,
+          "hit": true,
+          "fits": true
+        },
+        {
+          "selector": ".exp-report-body .exp-report-honors p",
+          "index": 0,
+          "x": 315.4375,
+          "y": 201.546875,
+          "w": 252.78125,
+          "h": 46.796875,
+          "hit": true,
+          "fits": true
+        },
+        {
+          "selector": ".exp-report-upgrade",
+          "index": 0,
+          "x": 315.4375,
+          "y": 251.34375,
+          "w": 252.78125,
+          "h": 52,
+          "hit": true,
+          "fits": true
+        },
+        {
+          "selector": ".exp-report-veterans",
+          "index": 0,
+          "x": 571.21875,
+          "y": 201.546875,
+          "w": 252.78125,
+          "h": 46.796875,
+          "hit": true,
+          "fits": true
+        },
+        {
+          "selector": "[data-exp=research-target]",
+          "index": 0,
+          "x": 745,
+          "y": 255.34375,
+          "w": 72,
+          "h": 44,
+          "hit": true,
+          "fits": true
+        }
+      ]
+    },
+    {
+      "view": "deploy",
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "items": [
+        {
+          "selector": "[data-exp=formation-auto]",
+          "index": 0,
+          "x": 14,
+          "y": 665.5,
+          "w": 44,
+          "h": 44,
+          "hit": true,
+          "fits": true
+        },
+        {
+          "selector": "[data-exp=formation-clear]",
+          "index": 0,
+          "x": 64,
+          "y": 665.5,
+          "w": 44,
+          "h": 44,
+          "hit": true,
+          "fits": true
+        },
+        {
+          "selector": "[data-exp=formation-cover]",
+          "index": 0,
+          "x": 999.9375,
+          "y": 665.5,
+          "w": 70,
+          "h": 44,
+          "hit": true,
+          "fits": true
+        },
+        {
+          "selector": "[data-exp=retreat]",
+          "index": 0,
+          "x": 1075.9375,
+          "y": 665.5,
+          "w": 44,
+          "h": 44,
+          "hit": true,
+          "fits": true
+        },
+        {
+          "selector": "[data-exp=start-battle]",
+          "index": 0,
+          "x": 1125.9375,
+          "y": 665.5,
+          "w": 140.0625,
+          "h": 44,
+          "hit": true,
+          "fits": true
+        },
+        {
+          "selector": ".exp-deploy-synergies summary",
+          "index": 0,
+          "x": 176.125,
+          "y": 37,
+          "w": 60.53125,
+          "h": 23.59375,
+          "hit": true,
+          "fits": true
+        },
+        {
+          "selector": ".exp-battle-intel summary",
+          "index": 0,
+          "x": 942.109375,
+          "y": 6,
+          "w": 121.890625,
+          "h": 44,
+          "hit": true,
+          "fits": true
+        }
+      ]
+    },
+    {
+      "view": "combat",
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "items": [
+        {
+          "selector": "[data-exp=command-all]",
+          "index": 0,
+          "x": 14,
+          "y": 637.5,
+          "w": 50,
+          "h": 34,
+          "hit": true,
+          "fits": true
+        },
+        {
+          "selector": "[data-exp=command-reset]",
+          "index": 0,
+          "x": 1162,
+          "y": 637.5,
+          "w": 50,
+          "h": 34,
+          "hit": true,
+          "fits": true
+        },
+        {
+          "selector": "[data-exp=command-assault]",
+          "index": 0,
+          "x": 1216,
+          "y": 637.5,
+          "w": 50,
+          "h": 34,
+          "hit": true,
+          "fits": true
+        },
+        {
+          "selector": "[data-exp=command-toggle]",
+          "index": 0,
+          "x": 14,
+          "y": 674,
+          "w": 55.5625,
+          "h": 44,
+          "hit": true,
+          "fits": true
+        },
+        {
+          "selector": "[data-exp=skill-rally]",
+          "index": 0,
+          "x": 74.5625,
+          "y": 674,
+          "w": 44,
+          "h": 44,
+          "hit": true,
+          "fits": true
+        },
+        {
+          "selector": "[data-exp=skill-heal]",
+          "index": 0,
+          "x": 128.5625,
+          "y": 674,
+          "w": 44,
+          "h": 44,
+          "hit": true,
+          "fits": true
+        },
+        {
+          "selector": "[data-camera-map]",
+          "index": 0,
+          "x": 549.015625,
+          "y": 674,
+          "w": 228,
+          "h": 44,
+          "hit": true,
+          "fits": true
+        },
+        {
+          "selector": "[data-exp=battle-speed]",
+          "index": 0,
+          "x": 1101.640625,
+          "y": 674,
+          "w": 66.359375,
+          "h": 44,
+          "hit": true,
+          "fits": true
+        },
+        {
+          "selector": "[data-exp=pause]",
+          "index": 0,
+          "x": 1173,
+          "y": 674,
+          "w": 44,
+          "h": 44,
+          "hit": true,
+          "fits": true
+        },
+        {
+          "selector": "[data-exp=retreat]",
+          "index": 0,
+          "x": 1222,
+          "y": 674,
+          "w": 44,
+          "h": 44,
+          "hit": true,
+          "fits": true
+        }
+      ]
+    },
+    {
+      "view": "report",
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "items": [
+        {
+          "selector": ".exp-report-actions summary",
+          "index": 0,
+          "x": 20,
+          "y": 666,
+          "w": 128,
+          "h": 44,
+          "hit": true,
+          "fits": true
+        },
+        {
+          "selector": ".exp-report-actions button",
+          "index": 0,
+          "x": 813,
+          "y": 666,
+          "w": 128,
+          "h": 44,
+          "hit": true,
+          "fits": true
+        },
+        {
+          "selector": ".exp-report-actions button",
+          "index": 1,
+          "x": 949,
+          "y": 666,
+          "w": 128,
+          "h": 44,
+          "hit": true,
+          "fits": true
+        },
+        {
+          "selector": ".exp-report-actions button",
+          "index": 2,
+          "x": 1085,
+          "y": 666,
+          "w": 175,
+          "h": 44,
+          "hit": true,
+          "fits": true
+        },
+        {
+          "selector": ".exp-report-body .exp-report-honors article",
+          "index": 0,
+          "x": 478.390625,
+          "y": 289.140625,
+          "w": 387.296875,
+          "h": 28.1875,
+          "hit": true,
+          "fits": true
+        },
+        {
+          "selector": ".exp-report-body .exp-report-honors article",
+          "index": 1,
+          "x": 870.6875,
+          "y": 289.140625,
+          "w": 387.3125,
+          "h": 28.1875,
+          "hit": true,
+          "fits": true
+        },
+        {
+          "selector": ".exp-report-body .exp-report-honors p",
+          "index": 0,
+          "x": 478.390625,
+          "y": 322.328125,
+          "w": 387.296875,
+          "h": 28,
+          "hit": true,
+          "fits": true
+        },
+        {
+          "selector": ".exp-report-upgrade",
+          "index": 0,
+          "x": 478.390625,
+          "y": 355.328125,
+          "w": 387.296875,
+          "h": 52,
+          "hit": true,
+          "fits": true
+        },
+        {
+          "selector": ".exp-report-veterans",
+          "index": 0,
+          "x": 870.6875,
+          "y": 322.328125,
+          "w": 387.3125,
+          "h": 28,
+          "hit": true,
+          "fits": true
+        },
+        {
+          "selector": "[data-exp=research-target]",
+          "index": 0,
+          "x": 1179,
+          "y": 359.328125,
+          "w": 72,
+          "h": 44,
+          "hit": true,
+          "fits": true
+        }
+      ]
+    }
+  ],
+  "errors": []
+}

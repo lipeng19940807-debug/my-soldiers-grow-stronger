@@ -21,11 +21,8 @@ function scenicTacticsOrigin(canvas,width,height){
  const cached=hudLayouts.get(canvas);
  if(cached?.width===width&&cached.height===height)return cached.origin;
  const scene=canvas.parentElement;
- const header=scene?.querySelector('.exp-war-title');
- const rows=scene?.querySelectorAll('.exp-war-title,.exp-war-score,.exp-war-power')??[];
- let bottom=0;
- for(const row of rows)bottom=Math.max(bottom,row.offsetTop+row.offsetHeight);
- const origin={ox:header?.offsetLeft??16,oy:bottom||58};
+ const header=scene?.querySelector('.exp-hud-head');
+ const origin={ox:header?.offsetLeft??16,oy:header?header.offsetTop+header.offsetHeight:58};
  hudLayouts.set(canvas,{width,height,origin});
  return origin;
 }
@@ -357,7 +354,8 @@ export function drawField(canvas,battle,camera=createFieldCamera(battle,battle.w
   if(reveal&&battle.wideField){
    const markerY=h*(isDesertField(battle)?.75:.20);
    c.font='700 11px system-ui';c.fillStyle='#642f26e8';c.fillRect(w-114,markerY,102,20);
-   c.fillStyle='#fff0cc';c.fillText('敌方增援入口 →',w-107,markerY+14);
+   c.textAlign='center';c.textBaseline='middle';
+   c.fillStyle='#fff0cc';c.fillText('敌方增援入口 →',w-63,markerY+10);
   }
   c.restore();
   return{scale,scaleX,scaleY,ox,oy};

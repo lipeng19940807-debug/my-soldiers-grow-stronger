@@ -19,12 +19,12 @@ export function expeditionMapProgress(profile){
 }
 
 export function regionTravelMarkup(current,routes){
- return `<div class="exp-modal-back"><section class="exp-modal exp-region-travel" role="dialog" aria-modal="true" aria-labelledby="region-travel-title">
+ return `<div class="exp-modal-back ui-modal-backdrop"><section class="exp-modal ui-modal exp-region-travel" role="dialog" aria-modal="true" aria-labelledby="region-travel-title">
   <h2 id="region-travel-title">${regionNames[current]}</h2>
   <div class="exp-region-travel-routes">${routes.map(route=>`<article>
    <div><b>${routeLabel(current,route.to)}</b><p>${route.unlocked?(route.nearby?'已到达入口':'可自动行军至入口'):route.locked}</p></div>
    <button data-exp="region-travel-choice" data-region="${route.to}" ${route.unlocked?'':'disabled'}>${route.unlocked?(route.nearby?'穿过入口':'前往入口'):'未开放'}</button>
   </article>`).join('')}</div>
-  <button data-exp="region-travel-close" class="exp-region-travel-close">返回地图</button>
+  <button data-exp="region-travel-close" class="exp-region-travel-close ui-close" aria-label="返回地图">×</button>
  </section></div>`;
 }

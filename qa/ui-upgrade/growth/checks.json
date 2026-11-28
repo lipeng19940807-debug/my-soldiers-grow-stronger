@@ -1,0 +1,62 @@
+{
+  "observations": [
+    {
+      "width": 667,
+      "height": 375,
+      "campShortcutRoundtrip": true,
+      "railWidth": 48,
+      "railRight": 70,
+      "mapLeft": 70,
+      "mapRight": 445,
+      "drawerLeft": 445,
+      "headerHeight": 46,
+      "columns": 6,
+      "rows": 4,
+      "count": 24,
+      "scrolled": false,
+      "pinch": true,
+      "drag": true,
+      "synergyJump": true,
+      "purchasedPlot": 24
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "campShortcutRoundtrip": true,
+      "railWidth": 48,
+      "railRight": 70,
+      "mapLeft": 70,
+      "mapRight": 585.6875,
+      "drawerLeft": 585.6875,
+      "headerHeight": 46,
+      "columns": 6,
+      "rows": 4,
+      "count": 24,
+      "scrolled": false,
+      "pinch": true,
+      "drag": true,
+      "synergyJump": true,
+      "purchasedPlot": 24
+    },
+    {
+      "width": 1280,
+      "height": 720,
+      "campShortcutRoundtrip": true,
+      "railWidth": 48,
+      "railRight": 60,
+      "mapLeft": 60,
+      "mapRight": 958,
+      "drawerLeft": 958,
+      "headerHeight": 50,
+      "columns": 6,
+      "rows": 4,
+      "count": 24,
+      "scrolled": false,
+      "pinch": true,
+      "drag": true,
+      "synergyJump": true,
+      "purchasedPlot": 24
+    }
+  ],
+  "errors": []
+}

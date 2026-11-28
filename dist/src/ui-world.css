@@ -1,0 +1,42 @@
+.exp-game[data-view=world]{--left:max(16px,env(safe-area-inset-left));--right:max(16px,env(safe-area-inset-right));--bottom:max(10px,env(safe-area-inset-bottom))}
+.exp-game .exp-map-info{width:max-content;max-width:calc(100% - 240px);gap:3px;top:max(7px,env(safe-area-inset-top));z-index:2;color:var(--ui-text)}
+.exp-game .exp-map-info .exp-wallet,.map-controls>button,.map-tools>summary,.exp-game .exp-nav{
+ background:var(--ui-panel);color:var(--ui-text);border:1px solid var(--ui-line);box-shadow:var(--ui-shadow)
+}
+.exp-game .exp-map-info .exp-wallet{pointer-events:auto;align-self:start;gap:0;padding:0 3px;min-height:38px;border-radius:20px;line-height:1}
+.exp-game .exp-wallet button{background:transparent;border:0;min-height:36px;min-width:0;padding:0 9px;border-radius:20px;font-size:13px}
+.exp-game .exp-map-info .exp-wallet>span{font-size:12px;padding:0 8px;border-left:1px solid #debd7438;font-weight:600;color:var(--ui-text)}
+.exp-wallet i{color:var(--ui-gold);font-style:normal}
+.exp-game .exp-map-info .exp-day-clock{display:inline-flex;position:relative;align-items:center;gap:5px;min-width:0;width:auto;border-left:1px solid #debd7438;border-radius:0 16px 16px 0}
+.exp-game .exp-map-info .exp-day-clock :is(b,strong){font:600 12px system-ui;color:var(--ui-gold)}
+.exp-game .exp-day-clock progress{position:absolute;height:2px;width:calc(100% - 19px);bottom:3px;left:7px;opacity:.65;accent-color:var(--ui-gold)}
+.map-goal{align-self:flex-start;max-width:100%;pointer-events:auto;position:relative}
+.map-goal summary,.map-tools summary{cursor:pointer;list-style:none}
+.map-goal summary::-webkit-details-marker,.map-tools summary::-webkit-details-marker{display:none}
+.map-goal summary{display:flex;align-items:center;gap:7px;background:#112d2fe8;border-radius:5px;color:var(--ui-text);padding:0 9px;height:28px;font-weight:650;font-size:12px}
+.map-goal summary:before{content:'◆';color:var(--ui-gold);font-size:9px}
+.map-goal summary:after{content:'⌄';color:var(--ui-gold)}
+.map-goal[open] summary:after{transform:rotate(180deg)}
+.map-goal>div,.map-tools>div{position:absolute;z-index:3;top:calc(100% + 3px);width:min(265px,70vw);padding:12px;background:#102e30;border:1px solid var(--ui-line);border-radius:6px;box-shadow:var(--ui-shadow)}
+.map-goal p,.map-goal small{margin:0;line-height:1.6;font-size:12px}.map-goal small,.map-tools small{color:var(--ui-muted)}
+.map-controls{position:absolute;z-index:3;display:flex;gap:5px;right:max(145px,calc(env(safe-area-inset-right) + 130px));top:max(7px,env(safe-area-inset-top))}
+.exp-game .map-controls>button,.map-tools>summary{width:38px;height:38px;min-width:0;min-height:0;padding:0;display:grid;place-items:center;border-radius:50%;font:700 17px system-ui;color:var(--ui-gold)}
+.exp-game .map-controls>button[aria-pressed=true]{background:var(--ui-accent)}
+.map-tools>div{right:0;width:170px;display:grid;gap:5px}.map-tools small{font-size:11px}
+.exp-game .exp-nav{gap:0;padding:1px 3px;border-radius:8px;overflow:hidden}
+.exp-game .exp-nav button{height:44px;min-height:44px;min-width:46px;padding:0 9px;border:0;background:none;border-radius:0;color:var(--ui-text);font-size:13px}
+.exp-game .exp-nav button+button{border-left:1px solid #d6ba7830}
+.exp-game .exp-near{bottom:calc(var(--bottom) + 53px)}
+.exp-game .exp-near button{background:var(--ui-danger);color:var(--ui-text);border:1px solid var(--ui-gold);min-height:44px;box-shadow:var(--ui-shadow)}
+.exp-game .exp-joystick{height:76px;width:76px;background:#12333230;border:2px solid #f6ddaa99;box-shadow:inset 0 0 0 2px #1d402d52}
+.exp-game .exp-joystick span{height:34px;width:34px;background:#ded2ab99;border-color:#534d39a1}
+.exp-game .exp-day-result{background:var(--ui-panel);color:var(--ui-text);align-self:start}
+@media(max-width:750px){
+ .exp-game .exp-map-info .exp-wallet>span{font-size:11px;padding:0 5px}
+ .exp-game .exp-wallet button{font-size:12px;padding:0 6px}
+ .exp-game .exp-map-info .exp-day-clock :is(b,strong){font-size:11px}
+ .exp-game .exp-joystick{height:66px;width:66px}
+}
+.exp-game .exp-wallet .exp-day-clock progress{margin:0;border:0}
+.exp-game .exp-wallet progress::-webkit-progress-bar{background:#284849}
+.exp-game .exp-wallet progress::-webkit-progress-value{background:var(--ui-gold)}
