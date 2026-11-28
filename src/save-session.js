@@ -2,8 +2,10 @@
 // transaction spanning the journal. Keep one browser-managed writer for the
 // entire page session, including migration, restore, staging and finalization.
 // A suspended writer keeps its lock. A terminated page cannot resume writing.
-// There is deliberately no localStorage lease/timeout fallback.
+// Shared localStorage always uses a native lock. The LAN preview uses a
+// different journal in top-level, tab-scoped sessionStorage.
 const sessions=new WeakMap();
+export const LAN_PREVIEW_SAVE_PREFIX='dadao.regions.lan-preview.save';
 const problem=(code,message)=>Object.assign(new Error(message),{code});
 const unavailable=()=>problem('save-lock-unavailable','此浏览器不支持安全存档锁，请使用支持 Web Locks 的浏览器；原存档未改动');
 const busy=()=>problem('save-lock-busy','其他页面正在使用此存档，请关闭其他游戏页面后刷新');
@@ -29,6 +31,23 @@ export function runSaveOperation(session,prefix,operation){
  try{return operation()}finally{state.writing=false;finishRelease(state)}
 }
 
+function registerSession(state){
+ const session=Object.freeze({
+  prefix:state.prefix,
+  get active(){return state.held&&!state.closing},
+  assertActive(expectedPrefix=state.prefix){assertSaveSession(session,expectedPrefix)},
+  release(){state.closing=true;finishRelease(state)},
+ });
+ sessions.set(session,state);
+ return session;
+}
+
+export function createLanPreviewSession(){
+ return registerSession({
+  prefix:LAN_PREVIEW_SAVE_PREFIX,held:true,closing:false,writing:false,releaseNative(){},
+ });
+}
+
 export function acquireSaveSession(prefix,{locks=globalThis.navigator?.locks,timeoutMs=5000}={}){
  if(typeof prefix!=='string'||!prefix)return Promise.reject(problem('save-lock-mismatch','存档命名空间无效'));
  if(typeof locks?.request!=='function')return Promise.reject(unavailable());
@@ -45,13 +64,8 @@ export function acquireSaveSession(prefix,{locks=globalThis.navigator?.locks,tim
     let releaseNative;
     const held=new Promise(done=>{releaseNative=done});
     state={prefix,held:true,closing:false,writing:false,releaseNative};
-    const session=Object.freeze({
-     prefix,
-     get active(){return state.held&&!state.closing},
-     assertActive(expectedPrefix=prefix){assertSaveSession(session,expectedPrefix)},
-     release(){state.closing=true;finishRelease(state)},
-    });
-    sessions.set(session,state);settled=true;clearTimeout(timer);resolve(session);return held;
+    const session=registerSession(state);
+    settled=true;clearTimeout(timer);resolve(session);return held;
    });
    // Unexpected lock-manager failure/loss also invalidates the capability.
    Promise.resolve(pending).then(()=>{
