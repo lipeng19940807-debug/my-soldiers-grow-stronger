@@ -219,3 +219,55 @@
 .exp-report-honors article b{font-size:13px;white-space:nowrap}
 .exp-report-honors article span{font-size:12px;color:#d7f0e3}
 .exp-report-honors p{margin:1px 0 0;color:var(--report-muted);font-size:12px}
+
+.exp-camp-era{justify-content:flex-start;overflow:auto;touch-action:pan-y;gap:0;padding:0}
+.exp-camp-illustration>.exp-camp-scene{display:block;position:relative;width:100%;flex:1 0 98px;min-height:98px;overflow:hidden;background:#b49a6c}
+.exp-camp-scene img{width:100%;height:100%;position:absolute;inset:0;object-fit:cover;object-position:50% 52%}
+.exp-camp-era-title{position:absolute;bottom:0;inset-inline:0;padding:18px 8px 5px;color:#fff4d7;text-shadow:0 1px 2px #281c12;background:linear-gradient(transparent,#382a1bd9)}
+.exp-camp-era-title h2{margin:0;font-weight:750}
+.exp-camp-era-title p,.exp-camp-era .exp-camp-buildings{margin:0;padding:0;text-align:left}
+.exp-camp-era .exp-camp-buildings{padding:4px 5px;text-align:center;color:#594629}
+.exp-camp-illustration>.exp-camp-era-actions{display:flex;flex:0 0 auto;flex-direction:row;flex-wrap:wrap;justify-content:center;gap:4px;padding:0 4px 5px}
+.exp-camp-era-actions button{min-height:44px;white-space:nowrap}
+.exp-veteran-progress{display:grid;gap:4px;margin:5px 0;text-align:left;color:#463c2d;font-size:10px}
+.exp-veteran-progress>div{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:1px 5px;line-height:1.2}
+.exp-veteran-progress span{white-space:nowrap;font-variant-numeric:tabular-nums}
+.exp-veteran-progress progress{grid-column:1/-1;width:100%;height:5px;accent-color:#a77d39}
+.exp-veteran-medal{display:inline-block;padding:1px 4px;border:1px solid #a29275;border-radius:4px;font-size:10px;white-space:nowrap}
+.exp-veteran-medal[data-medal=hundred]{border-color:#a56b32;background:#97603d;color:#fff3d8}
+.exp-veteran-medal[data-medal=elite]{border-color:#ad915e;background:#385a72;color:#fff4d5}
+.exp-report-veterans,.exp-report-research{border:1px solid #a48b59;border-radius:6px;background:#294346;margin:8px 0 0;padding:6px 8px}
+.exp-report-veterans{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;font-size:12px}
+.exp-report-veterans>strong,.exp-report-research strong{color:#ffe4a8}
+.exp-report-research{display:flex;align-items:center;justify-content:space-between;gap:7px}
+.exp-report-research p{margin:2px 0 0;color:var(--report-accent);font-size:12px}
+.exp-report .exp-report-research button{min-height:44px;background:#28494b;color:var(--report-ink);border:1px solid #ac945f;box-shadow:none;padding:3px 8px;font-size:12px;white-space:nowrap}
+.exp-camp-illustration>.exp-camp-built-icons{
+ position:absolute;top:7px;right:7px;gap:3px;padding:3px;border-radius:5px;
+ background:#f5e4bfde;border:1px solid #a08455;
+}
+.exp-camp-era{position:relative}
+.exp-camp-built-icons canvas{
+ width:24px;height:24px;min-height:0;flex:none;
+}
+@media(max-height:500px){
+ .exp-camp-illustration .exp-camp-built-icons canvas{width:22px;height:22px;min-height:0;flex:0 0 22px}
+}
+
+@media (orientation:landscape) and (max-height:500px){
+ .exp-unit-overview:has(.exp-veteran-progress) .exp-unit-hero{height:64px}
+ .exp-report-body{padding-block:10px 3px}
+ .exp-report-strength{padding-bottom:7px}
+ .exp-report-loot .exp-resource-art{width:34px;height:34px}
+ .exp-report-loot{padding-block:4px}
+ .exp-report-honors{gap:3px;margin:5px 0}
+ .exp-report-honors article{padding:3px 7px}
+ .exp-report-veterans,.exp-report-research{margin-top:5px}
+ .exp-report-research{padding-block:4px}
+}
+@media (orientation:landscape) and (max-height:380px){
+ .exp-report-body{padding-block:5px 2px}
+ .exp-report-strength{padding-bottom:4px}
+ .exp-report-loot .exp-resource-art{width:30px;height:30px}
+ .exp-report-veterans{padding-block:4px}
+}

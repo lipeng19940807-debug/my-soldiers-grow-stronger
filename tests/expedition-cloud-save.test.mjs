@@ -58,13 +58,19 @@ test('mock cloud roundtrip retains battle experience, the settled report and sco
  let p=profile();const scout=p.expedition.patrols.find(x=>x.id==='scout1');p.expedition.player={x:scout.x,y:scout.y};
  p.expedition.army[0].battleXp=26;
  const start=beginEncounter(p,'patrol','scout1');assert.ok(start.ok);p=start.profile;
- const settled=settleEncounter(p,{id:p.expedition.pendingEncounter.id,result:'win',participatingTypes:[0],survivors:[{type:0,count:9,merc:0},{type:1,count:6,merc:0},{type:2,count:6,merc:0}]});assert.ok(settled.ok);p=settled.profile;
+ const settled=settleEncounter(p,{id:p.expedition.pendingEncounter.id,result:'win',participatingTypes:[0],tactics:{controlledObjectives:0,zeroLossSquads:[1]},survivors:[{type:0,count:9,merc:0},{type:1,count:6,merc:0},{type:2,count:6,merc:0}]});assert.ok(settled.ok);p=settled.profile;
  assert.equal(p.expedition.army[0].battleXp,4);
  assert.equal(p.expedition.lastSettlement.report.rows[0].levelAfter,2);
+ assert.deepEqual(p.expedition.army[0].veteran,{wins:1,flawless:0});
+ assert.deepEqual(p.expedition.lastSettlement.report.rows[0].veteran,p.expedition.army[0].veteran);
  assert.ok(p.expedition.patrols.find(x=>x.id==='scout1').respawnAt>0);assert.equal(p.expedition.lastSettlement.report.survivors,21);
  const s=setup(),before=JSON.stringify(p),r=await s.client.createSnapshot(p,{confirm:()=>true});assert.equal(r.status,'verified');
  assert.deepEqual((await s.client.readSnapshot(r.archive)).profile,p);assert.equal(JSON.stringify(p),before);
  assert.equal(s.calls.filter(x=>x==='create').length,1);
+ const illegal=structuredClone(p),isolated=setup();
+ illegal.expedition.lastSettlement.report.rows[0].veteran.unrelated='private';
+ await assert.rejects(isolated.client.createSnapshot(illegal,{confirm:()=>true}),e=>e.code==='invalid');
+ assert.deepEqual(isolated.calls,[]);
 });
 test('report cloud allowlist still rejects nested unrelated fields before transmission',async()=>{
  const {beginEncounter,settleEncounter,FORTS}=await import('../src/expedition.js');let p=profile();p.expedition.player={x:FORTS[0].x,y:FORTS[0].y};p=beginEncounter(p,'fort','fort1').profile;p=settleEncounter(p,{id:p.expedition.pendingEncounter.id,result:'loss',survivors:[]}).profile;
@@ -76,4 +82,19 @@ test('chapter-five buildings and stable unit IDs survive strict mock cloud snaps
  let p={...profile(),gold:100000,materials:100000,spirit:100000},slot=0;for(const n of PLAYABLE_TREE_NODES){const r=transactTree(p,{id:n.id,kind:n.lane==='B'?'build':n.lane==='U'?'recruit':'research',slot:n.lane==='B'?slot++:undefined});assert.ok(r.ok);p=r.profile}
  for(let type=30;type<=33;type++){const r=recruitTraining(p,type,2);assert.ok(r.ok);p=r.profile}
  const s=setup(),before=JSON.stringify(p),r=await s.client.createSnapshot(p,{confirm:()=>true});assert.equal(r.status,'verified');const q=(await s.client.readSnapshot(r.archive)).profile;assert.deepEqual(q,p);assert.equal(Object.keys(q.tree.buildings).length,20);assert.equal(q.expedition.army[33].trained,2);assert.equal(JSON.stringify(p),before);
+});
+
+test('mock cloud roundtrip keeps an open themed frontier encounter and its exact roster',async()=>{
+ const {FORTS,beginEncounter,encounterArmy}=await import('../src/expedition.js');
+ const p=profile();
+ p.expedition.forts=FORTS.map(fort=>fort.id);
+ p.expedition.player={x:FORTS[2].x,y:FORTS[2].y};
+ p.expedition.frontierWins=7;
+ const start=beginEncounter(p,'frontier','frontier');
+ assert.ok(start.ok);
+ const s=setup();
+ const saved=await s.client.createSnapshot(start.profile,{confirm:()=>true});
+ const loaded=await s.client.readSnapshot(saved.archive);
+ assert.deepEqual(loaded.profile,start.profile);
+ assert.deepEqual(encounterArmy(loaded.profile.expedition.pendingEncounter),encounterArmy(start.encounter));
 });

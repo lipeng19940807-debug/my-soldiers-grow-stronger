@@ -29,7 +29,7 @@ try{
 // BFCache returns reload above: the old in-memory profile never regains a lease.
 const store=boot.store;let p=boot.ok?boot.profile:null,bootFailure=boot.ok?null:boot;
 let cleanupCloud=null;
-let expeditionEntry='world';let cleanupExpedition=null;let cleanupTree=null;const treeView={};
+let expeditionEntry='world';let cleanupExpedition=null;let cleanupTree=null;const treeView={};let treeEntry=null;
 let view='title';
 const btn=(label,act,cls='')=>`<button class="${cls}" data-action="${act}">${label}</button>`;
 for(const type of ['contextmenu','selectstart','dragstart']){
@@ -38,7 +38,26 @@ for(const type of ['contextmenu','selectstart','dragstart']){
  });
 }
 function render(){cleanupCloud?.();cleanupCloud=null;cleanupExpedition?.();cleanupExpedition=null;cleanupTree?.();cleanupTree=null;if(bootFailure){app.innerHTML='<main class="shell"><div class="settings"><h1>进度暂未载入</h1><p>为保护旧进度，当前不能进入游戏。请先查看下方原因。若另一页面正在游戏，请关闭它后刷新本页；不要同时打开两个游戏页面。</p><p id="boot-error"></p><button data-action="export-raw">导出原始备份</button>'+(saveSession?.active?'<label class="file-button">导入有效存档<input type="file" id="import-save" accept="application/json,.json"></label>':'')+'<button data-action="reload-save">重新读取</button><p>新旧版本使用独立存档空间，旧进度未被覆盖。</p></div></main>';app.querySelector('#boot-error').textContent=bootFailure.error?.message||String(bootFailure.error||'读取失败');return}if(view==='title'){app.innerHTML='<main class="title exp-title"><section class="exp-title-card"><small>垂直俯视探索 · 科技与修仙成长</small><h1>我的小兵<br>越打越强</h1><p>探索河谷与北境，打通驿路补给。</p><button data-action="home" aria-label="开始游戏">'+(p.expedition?'继续远征':'开始远征')+'</button><button class="exp-title-settings" data-action="settings">设置与存档</button><small>进度保存在当前设备 · 建议横屏游玩</small></section><div class="portrait-warning">请旋转手机，横屏体验</div></main>';return}
-if(view==='home'){cleanupExpedition=mountExpedition(app,{sound,initialMode:expeditionEntry,getProfile:()=>p,commit:candidate=>{const ok=store.save(candidate);if(ok)p=candidate;return {ok,message:store.status}},onGrowth:()=>{view='growth';render()},onSettings:()=>{view='settings';render()}});expeditionEntry='world';return}
-if(view==='growth'){cleanupTree=mountTree(app,{getProfile:()=>p,state:treeView,commit:candidate=>{const ok=store.save(candidate);if(ok)p=candidate;return {ok,message:store.status}},onExit:()=>{view='home';render()},onDeploy:()=>{expeditionEntry='army';view='home';render()}});return}
+if(view==='home'){
+ cleanupExpedition=mountExpedition(app,{
+  sound,initialMode:expeditionEntry,getProfile:()=>p,
+  commit:candidate=>{const ok=store.save(candidate);if(ok)p=candidate;return {ok,message:store.status}},
+  onGrowth:(entry=null)=>{treeEntry=entry;view='growth';render()},
+  onSettings:()=>{view='settings';render()},
+ });
+ expeditionEntry='world';
+ return;
+}
+if(view==='growth'){
+ const entry=treeEntry;
+ treeEntry=null;
+ cleanupTree=mountTree(app,{
+  getProfile:()=>p,state:treeView,initialNode:entry?.node,exitLabel:entry?.fromReport?'返回战报':undefined,
+  commit:candidate=>{const ok=store.save(candidate);if(ok)p=candidate;return {ok,message:store.status}},
+  onExit:()=>{expeditionEntry=entry?.fromReport?'result':'world';view='home';render()},
+  onDeploy:()=>{expeditionEntry='army';view='home';render()},
+ });
+ return;
+}
 if(view==='settings'){app.innerHTML=`<main class="shell"><header>${btn('‹ 营地','home')}<b>设置与存档</b></header><div class="settings"><h2>游戏设置</h2>${btn(sound.enabled?'音效：开 · 点击关闭':'音效：关 · 点击开启','toggle-sound')}<small>轻量操作音效，首次点击后播放；切到后台自动停止。</small><p>远征战斗可点击「战速」在 1×、1.5×、2× 和 3× 之间切换；探索与战斗均可暂停。</p><h2>本地存档</h2><p>${store.status}。存档仅保存在当前浏览器；导出备份可手动带到其他设备。</p>${btn('导出存档','export')}${readRestoreBackup(store)?btn('导出恢复前备份','export-rescue'):''}<label class="file-button">导入存档<input type="file" id="import-save" accept="application/json,.json"></label><small>导入会覆盖当前进度，请先备份。</small><p>远征候选版 0.7.0-dev.1（第五章火药初燃、本地开发候选）：垂直俯视地图、探索与奇遇、有限军队、粮食军饷和营地生产。已开放前五章100节点，后140节点仍为规划。第五章效果仅用于远征。多地区自测候选；旧版本地进度保留，跨宿主可能需手动导出导入。真实云存档及手机宿主仍未验收。</p><p>区域版云快照与旧版分开显示。旧云档可先在旧版恢复并导出，再到本版导入；不要删除旧档。</p><section id="cloud-save-panel"></section></div></main>`;cleanupCloud=mountCloudSavePanel(document.querySelector('#cloud-save-panel'),{getProfile:()=>p,restore:incoming=>{try{p=restoreWithBackup(store,p,incoming);return {ok:true}}catch(error){if(store.blocked){bootFailure={error,rawBackup:error.rawBackup};render()}throw error}}});return}}
 app.addEventListener('click',e=>{let b=e.target.closest('button');if(!b||b.disabled)return;if(b.dataset.action==='reload-save'){location.reload();return}if(b.dataset.action==='export-raw'){const blob=new Blob([JSON.stringify(bootFailure?.rawBackup||{},null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),link=document.createElement('a');link.href=url;link.download='小兵原始存档保护备份.json';link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);return}if(bootFailure)return;let a=b.dataset.action;if(a==='toggle-sound'){sound.setEnabled(!sound.enabled);render();return}if(a)sound.play('click');if(['home','growth','settings'].includes(a)){view=a;render()}else if(a==='export'||a==='export-rescue'){const exported=a==='export-rescue'?readRestoreBackup(store):p;if(!exported)return;const blob=new Blob([JSON.stringify(exported,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=exported===p?'小兵存档.json':'小兵恢复前备份.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}});app.addEventListener('change',async e=>{if(e.target.id!=='import-save'||!e.target.files[0])return;try{const data=JSON.parse(await e.target.files[0].text());if(!validate(data))throw Error('存档格式无效');if(confirm('导入将覆盖当前本地进度，确定继续？')){const candidate=normalizeProfile(data);candidate.revision=Math.max(candidate.revision,p?.revision||0);const restored=importRegionProfile(store,candidate,{normalize:normalizeProfile,validate});if(!restored.ok){if(store.blocked){bootFailure=restored;render()}throw restored.error}p=restored.profile;bootFailure=null;render()}}catch(err){alert('导入失败：'+err.message)}});render();

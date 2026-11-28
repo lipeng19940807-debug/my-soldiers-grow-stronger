@@ -13,9 +13,40 @@ const gates=new WeakMap();
 class CloudSaveError extends Error { constructor(code,message){super(message);this.code=code;} }
 const failure=(code,message)=>new CloudSaveError(code,message);
 const fields=s=>Object.fromEntries(s.split(' ').map(k=>[k,true]));
-const row=fields('trained merc deployed level skill battleXp');
-const report={...fields('version region kind targetId day enemyCount difficulty terrain initial survivors'),loot:fields('gold food xp materials spirit'),rows:[fields('type level skill initial survivors battleXpGained levelAfter')]};
-const shape={...fields('schema revision gold xp materials spirit branch tech cleared wins upgrades lastBattle updated loadout'),items:fields('medkit crate'),progression:fields('version learned'),tree:{...fields('version learned blueprints recruited veteranUnits migratedFrom legacyLearned'),buildings:{'*':true}},expedition:{...fields('version seed food day dayProgress explored forts events encounterSerial supportUsed frontierWins currentRegion'),north:{...fields('version explored forts events outposts retreatId elapsed'),player:fields('x y'),patrols:[fields('id x y alive mode lostSeconds routeIndex')]},army:{'*':row},production:fields('farm shop'),player:fields('x y'),patrols:[fields('id x y alive respawnDay respawnAt')],lastSettlement:{...fields('id result'),report},pendingEncounter:{...fields('id kind seed enemyCount difficulty targetId terrain region contentVersion name'),army:[fields('type count merc level skill')]}}};
+const veteran=fields('wins flawless');
+const row={...fields('trained merc deployed level skill battleXp'),veteran};
+const honors={...fields('awards controlledObjectives zeroLossSquads'),bonusLoot:fields('food materials spirit')};
+const report={
+ ...fields('version region kind targetId day enemyCount difficulty terrain initial survivors'),
+ loot:fields('gold food xp materials spirit'),
+ honors,
+ rows:[{...fields('type level skill initial survivors battleXpGained levelAfter'),veteran}],
+};
+const shape={
+ ...fields('schema revision gold xp materials spirit branch tech cleared wins upgrades lastBattle updated loadout'),
+ items:fields('medkit crate'),
+ progression:fields('version learned'),
+ tree:{...fields('version learned blueprints recruited veteranUnits migratedFrom legacyLearned'),buildings:{'*':true}},
+ expedition:{
+  ...fields('version seed food day dayProgress explored forts events encounterSerial supportUsed frontierWins currentRegion'),
+  north:{
+   ...fields('version explored forts events outposts retreatId elapsed'),
+   player:fields('x y'),
+   patrols:[fields('id x y alive mode lostSeconds routeIndex')],
+  },
+  army:{'*':row},
+  endDayAnchor:fields('x y region'),
+  formationDraft:{key:true,slots:[{type:true,count:true,order:fields('kind x y laneId targetSlot')}]},
+  production:fields('farm shop'),
+  player:fields('x y'),
+  patrols:[fields('id x y alive respawnDay respawnAt')],
+  lastSettlement:{...fields('id result'),report},
+  pendingEncounter:{
+   ...fields('id kind seed enemyCount difficulty targetId terrain region contentVersion name frontierRoster'),
+   army:[fields('type count merc level skill')],
+  },
+ },
+};
 // Reject unknown fields rather than accidentally uploading browser/session data.
 // A new game schema must explicitly extend this allowlist before it can upload.
 function allowed(value,spec){

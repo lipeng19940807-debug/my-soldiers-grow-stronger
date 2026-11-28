@@ -3,7 +3,7 @@ export const signed=n=>(n>=0?'+':'')+n;
 export function dayClock(p){const elapsed=Math.max(0,Math.min(WORLD.daySeconds,p.expedition.dayProgress)),seconds=Math.ceil(WORLD.daySeconds-elapsed-1e-9);return {day:p.expedition.day,elapsed,percent:elapsed/WORLD.daySeconds*100,remaining:`${String(Math.floor(seconds/60)).padStart(2,'0')}:${String(seconds%60).padStart(2,'0')}`}}
 export function dailyPrediction(p){const s=resourceSummary(p),clamp=n=>Math.max(0,Math.min(1e9,n));return {food:clamp(s.food+s.foodIncome-s.foodUpkeep)-s.food,gold:clamp(s.gold+s.goldIncome-s.goldUpkeep)-s.gold}}
 export function clockStatus({hidden=false,blocked=false,paused=false,modal=false,receipt=false,mode='world',pendingEncounter=false}={}){if(hidden)return '已暂停 · 游戏在后台';if(blocked)return '已暂停 · 等待保存';if(modal)return '已暂停 · 处理当前事件';if(receipt)return '已暂停 · 查看物资';if(mode!=='world'||pendingEncounter)return '已暂停 · 回地图继续';if(paused)return '已暂停 · 点击继续';return '时间流动中'}
-export function campClockMarkup(p){const c=dayClock(p),n=dailyPrediction(p);return `<section class="exp-camp-clock"><b>第 ${c.day} 日 · 日结剩余 ${c.remaining}</b><progress max="120" value="${c.elapsed}" aria-label="当天已过时间"></progress><small>已暂停 · 回地图继续 ｜ 预计粮 ${signed(n.food)} / 金 ${signed(n.gold)}</small></section>`}
+export function campClockMarkup(p){const c=dayClock(p),n=dailyPrediction(p);return `<section class="exp-camp-clock" aria-label="营地内时间暂停"><b>第 ${c.day} 日 · 日结剩余 ${c.remaining}</b><progress max="120" value="${c.elapsed}" aria-label="当天已过时间"></progress><small>已暂停 · 回地图继续 ｜ 预计粮 ${signed(n.food)} / 金 ${signed(n.gold)}</small></section>`}
 
 export function endDayRestriction(profile){
  const anchor=profile.expedition.endDayAnchor;

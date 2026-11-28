@@ -1,0 +1,1743 @@
+{
+  "seed": 7319,
+  "frontierWins": 8,
+  "gold": 24007,
+  "food": 11855,
+  "army": [
+    {
+      "type": 0,
+      "trained": 296,
+      "merc": 0,
+      "deployed": 296,
+      "level": 54,
+      "skill": 10,
+      "battleXp": 6,
+      "veteran": {
+        "wins": 35,
+        "flawless": 10
+      },
+      "count": 296,
+      "reserve": 0
+    },
+    {
+      "type": 1,
+      "trained": 0,
+      "merc": 0,
+      "deployed": 0,
+      "level": 19,
+      "skill": 0,
+      "battleXp": 46,
+      "veteran": {
+        "wins": 34,
+        "flawless": 31
+      },
+      "count": 0,
+      "reserve": 0
+    },
+    {
+      "type": 2,
+      "trained": 0,
+      "merc": 0,
+      "deployed": 0,
+      "level": 6,
+      "skill": 0,
+      "battleXp": 9,
+      "veteran": {
+        "wins": 11,
+        "flawless": 9
+      },
+      "count": 0,
+      "reserve": 0
+    },
+    {
+      "type": 29,
+      "trained": 15,
+      "merc": 0,
+      "deployed": 15,
+      "level": 20,
+      "skill": 4,
+      "battleXp": 39,
+      "veteran": {
+        "wins": 16,
+        "flawless": 7
+      },
+      "count": 15,
+      "reserve": 0
+    },
+    {
+      "type": 30,
+      "trained": 92,
+      "merc": 0,
+      "deployed": 92,
+      "level": 26,
+      "skill": 4,
+      "battleXp": 63,
+      "veteran": {
+        "wins": 18,
+        "flawless": 16
+      },
+      "count": 92,
+      "reserve": 0
+    },
+    {
+      "type": 31,
+      "trained": 45,
+      "merc": 0,
+      "deployed": 45,
+      "level": 26,
+      "skill": 4,
+      "battleXp": 63,
+      "veteran": {
+        "wins": 18,
+        "flawless": 18
+      },
+      "count": 45,
+      "reserve": 0
+    },
+    {
+      "type": 32,
+      "trained": 49,
+      "merc": 0,
+      "deployed": 49,
+      "level": 22,
+      "skill": 4,
+      "battleXp": 119,
+      "veteran": {
+        "wins": 17,
+        "flawless": 12
+      },
+      "count": 49,
+      "reserve": 0
+    },
+    {
+      "type": 33,
+      "trained": 49,
+      "merc": 0,
+      "deployed": 49,
+      "level": 20,
+      "skill": 4,
+      "battleXp": 91,
+      "veteran": {
+        "wins": 17,
+        "flawless": 15
+      },
+      "count": 49,
+      "reserve": 0
+    }
+  ],
+  "ledger": {
+    "trainingGold": 36699,
+    "trainingFood": 5530,
+    "mercenaryGold": 280,
+    "upgradeGold": 66955,
+    "treeGold": 3054,
+    "treeMaterials": 340,
+    "treeSpirit": 251
+  },
+  "research": [
+    "T01",
+    "T02",
+    "T03",
+    "T05",
+    "T06",
+    "T07",
+    "T08",
+    "T09",
+    "T11",
+    "T12",
+    "T13",
+    "T14",
+    "T15",
+    "T17",
+    "T18",
+    "T19",
+    "T20",
+    "T21",
+    "T23",
+    "T24",
+    "X01",
+    "X04",
+    "X02",
+    "X05",
+    "X06",
+    "X07",
+    "X08",
+    "T25",
+    "T26",
+    "X10",
+    "X11",
+    "X12",
+    "X13",
+    "X16",
+    "X14",
+    "X17",
+    "X18",
+    "X19",
+    "X22",
+    "X20",
+    "X23",
+    "X24",
+    "X25",
+    "X26",
+    "T27",
+    "B17",
+    "U17",
+    "T29",
+    "B18",
+    "U18",
+    "B19",
+    "U19",
+    "X27",
+    "X29",
+    "B20",
+    "U20",
+    "X21",
+    "B16",
+    "U16",
+    "T16",
+    "X15",
+    "T04",
+    "X28",
+    "X30",
+    "T30"
+  ],
+  "battleCount": 35,
+  "repeatWins": 12,
+  "allWon": true,
+  "battles": [
+    {
+      "id": "patrol1",
+      "tier": null,
+      "enemy": [
+        {
+          "type": 0,
+          "count": 7,
+          "level": 1
+        },
+        {
+          "type": 1,
+          "count": 3,
+          "level": 1
+        },
+        {
+          "type": 2,
+          "count": 2,
+          "level": 1
+        }
+      ],
+      "participated": [
+        1,
+        0,
+        2
+      ],
+      "protectedFirearmTicks": 0,
+      "initial": [
+        43,
+        12
+      ],
+      "dead": [
+        1,
+        12
+      ],
+      "seconds": 20,
+      "result": "win",
+      "honors": [
+        "elite"
+      ]
+    },
+    {
+      "id": "fort1",
+      "tier": null,
+      "enemy": [
+        {
+          "type": 0,
+          "count": 12,
+          "level": 1
+        },
+        {
+          "type": 1,
+          "count": 4,
+          "level": 1
+        }
+      ],
+      "participated": [
+        1,
+        0,
+        2
+      ],
+      "protectedFirearmTicks": 0,
+      "initial": [
+        42,
+        16
+      ],
+      "dead": [
+        1,
+        16
+      ],
+      "seconds": 18,
+      "result": "win",
+      "honors": [
+        "elite",
+        "objective"
+      ]
+    },
+    {
+      "id": "event2",
+      "tier": null,
+      "enemy": [
+        {
+          "type": 0,
+          "count": 6,
+          "level": 1
+        },
+        {
+          "type": 1,
+          "count": 2,
+          "level": 1
+        },
+        {
+          "type": 2,
+          "count": 2,
+          "level": 1
+        }
+      ],
+      "participated": [
+        1,
+        0,
+        2
+      ],
+      "protectedFirearmTicks": 0,
+      "initial": [
+        41,
+        10
+      ],
+      "dead": [
+        1,
+        10
+      ],
+      "seconds": 18,
+      "result": "win",
+      "honors": [
+        "objective"
+      ]
+    },
+    {
+      "id": "fort2",
+      "tier": null,
+      "enemy": [
+        {
+          "type": 2,
+          "count": 12,
+          "level": 2
+        },
+        {
+          "type": 18,
+          "count": 11,
+          "level": 2
+        },
+        {
+          "type": 1,
+          "count": 7,
+          "level": 2
+        }
+      ],
+      "participated": [
+        1,
+        0,
+        2
+      ],
+      "protectedFirearmTicks": 0,
+      "initial": [
+        62,
+        30
+      ],
+      "dead": [
+        3,
+        30
+      ],
+      "seconds": 19,
+      "result": "win",
+      "honors": [
+        "elite",
+        "objective"
+      ]
+    },
+    {
+      "id": "patrol2",
+      "tier": null,
+      "enemy": [
+        {
+          "type": 0,
+          "count": 7,
+          "level": 1
+        },
+        {
+          "type": 1,
+          "count": 3,
+          "level": 1
+        },
+        {
+          "type": 2,
+          "count": 2,
+          "level": 1
+        }
+      ],
+      "participated": [
+        1,
+        0,
+        2
+      ],
+      "protectedFirearmTicks": 0,
+      "initial": [
+        59,
+        12
+      ],
+      "dead": [
+        0,
+        12
+      ],
+      "seconds": 20,
+      "result": "win",
+      "honors": [
+        "elite"
+      ]
+    },
+    {
+      "id": "scout3",
+      "tier": null,
+      "enemy": [
+        {
+          "type": 0,
+          "count": 7,
+          "level": 1
+        },
+        {
+          "type": 1,
+          "count": 3,
+          "level": 1
+        },
+        {
+          "type": 2,
+          "count": 2,
+          "level": 1
+        }
+      ],
+      "participated": [
+        1,
+        0,
+        2
+      ],
+      "protectedFirearmTicks": 0,
+      "initial": [
+        59,
+        12
+      ],
+      "dead": [
+        0,
+        12
+      ],
+      "seconds": 20,
+      "result": "win",
+      "honors": [
+        "elite"
+      ]
+    },
+    {
+      "id": "patrol3",
+      "tier": null,
+      "enemy": [
+        {
+          "type": 0,
+          "count": 7,
+          "level": 1
+        },
+        {
+          "type": 1,
+          "count": 3,
+          "level": 1
+        },
+        {
+          "type": 2,
+          "count": 2,
+          "level": 1
+        }
+      ],
+      "participated": [
+        1,
+        0,
+        2
+      ],
+      "protectedFirearmTicks": 0,
+      "initial": [
+        59,
+        12
+      ],
+      "dead": [
+        0,
+        12
+      ],
+      "seconds": 20,
+      "result": "win",
+      "honors": [
+        "elite"
+      ]
+    },
+    {
+      "id": "scout1",
+      "tier": null,
+      "enemy": [
+        {
+          "type": 0,
+          "count": 4,
+          "level": 1
+        },
+        {
+          "type": 1,
+          "count": 1,
+          "level": 1
+        },
+        {
+          "type": 2,
+          "count": 1,
+          "level": 1
+        }
+      ],
+      "participated": [
+        1,
+        0,
+        2
+      ],
+      "protectedFirearmTicks": 0,
+      "initial": [
+        59,
+        6
+      ],
+      "dead": [
+        0,
+        6
+      ],
+      "seconds": 19,
+      "result": "win",
+      "honors": []
+    },
+    {
+      "id": "fort3",
+      "tier": null,
+      "enemy": [
+        {
+          "type": 14,
+          "count": 29,
+          "level": 3
+        },
+        {
+          "type": 20,
+          "count": 18,
+          "level": 3
+        },
+        {
+          "type": 23,
+          "count": 5,
+          "level": 3
+        }
+      ],
+      "participated": [
+        1,
+        0,
+        2
+      ],
+      "protectedFirearmTicks": 0,
+      "initial": [
+        96,
+        52
+      ],
+      "dead": [
+        19,
+        52
+      ],
+      "seconds": 24,
+      "result": "win",
+      "honors": [
+        "steady",
+        "objective"
+      ]
+    },
+    {
+      "id": "frontier",
+      "tier": 1,
+      "enemy": [
+        {
+          "type": 0,
+          "count": 44,
+          "level": 3
+        },
+        {
+          "type": 1,
+          "count": 20,
+          "level": 3
+        },
+        {
+          "type": 2,
+          "count": 16,
+          "level": 3
+        }
+      ],
+      "participated": [
+        1,
+        0,
+        2
+      ],
+      "protectedFirearmTicks": 0,
+      "initial": [
+        109,
+        80
+      ],
+      "dead": [
+        16,
+        80
+      ],
+      "seconds": 28,
+      "result": "win",
+      "honors": [
+        "elite",
+        "objective"
+      ]
+    },
+    {
+      "id": "frontier",
+      "tier": 2,
+      "enemy": [
+        {
+          "type": 18,
+          "count": 77,
+          "level": 6
+        },
+        {
+          "type": 20,
+          "count": 35,
+          "level": 6
+        },
+        {
+          "type": 2,
+          "count": 28,
+          "level": 6
+        }
+      ],
+      "participated": [
+        0,
+        1,
+        2
+      ],
+      "protectedFirearmTicks": 0,
+      "initial": [
+        142,
+        140
+      ],
+      "dead": [
+        62,
+        140
+      ],
+      "seconds": 26,
+      "result": "win",
+      "honors": [
+        "objective"
+      ]
+    },
+    {
+      "id": "frontier-repeat-2",
+      "tier": 2,
+      "enemy": [
+        {
+          "type": 18,
+          "count": 77,
+          "level": 6
+        },
+        {
+          "type": 20,
+          "count": 35,
+          "level": 6
+        },
+        {
+          "type": 2,
+          "count": 28,
+          "level": 6
+        }
+      ],
+      "participated": [
+        0,
+        1
+      ],
+      "protectedFirearmTicks": 0,
+      "initial": [
+        182,
+        140
+      ],
+      "dead": [
+        42,
+        140
+      ],
+      "seconds": 25,
+      "result": "win",
+      "honors": [
+        "steady",
+        "objective"
+      ]
+    },
+    {
+      "id": "frontier",
+      "tier": 3,
+      "enemy": [
+        {
+          "type": 18,
+          "count": 132,
+          "level": 10
+        },
+        {
+          "type": 20,
+          "count": 60,
+          "level": 10
+        },
+        {
+          "type": 2,
+          "count": 48,
+          "level": 10
+        }
+      ],
+      "participated": [
+        0,
+        1
+      ],
+      "protectedFirearmTicks": 0,
+      "initial": [
+        241,
+        240
+      ],
+      "dead": [
+        186,
+        240
+      ],
+      "seconds": 39,
+      "result": "win",
+      "honors": [
+        "objective"
+      ]
+    },
+    {
+      "id": "frontier-repeat-3",
+      "tier": 3,
+      "enemy": [
+        {
+          "type": 18,
+          "count": 132,
+          "level": 10
+        },
+        {
+          "type": 20,
+          "count": 60,
+          "level": 10
+        },
+        {
+          "type": 2,
+          "count": 48,
+          "level": 10
+        }
+      ],
+      "participated": [
+        0,
+        1
+      ],
+      "protectedFirearmTicks": 0,
+      "initial": [
+        217,
+        240
+      ],
+      "dead": [
+        100,
+        240
+      ],
+      "seconds": 32,
+      "result": "win",
+      "honors": [
+        "objective"
+      ]
+    },
+    {
+      "id": "frontier-repeat-3",
+      "tier": 3,
+      "enemy": [
+        {
+          "type": 18,
+          "count": 132,
+          "level": 10
+        },
+        {
+          "type": 20,
+          "count": 60,
+          "level": 10
+        },
+        {
+          "type": 2,
+          "count": 48,
+          "level": 10
+        }
+      ],
+      "participated": [
+        0,
+        1
+      ],
+      "protectedFirearmTicks": 0,
+      "initial": [
+        316,
+        240
+      ],
+      "dead": [
+        82,
+        240
+      ],
+      "seconds": 29,
+      "result": "win",
+      "honors": [
+        "steady",
+        "objective"
+      ]
+    },
+    {
+      "id": "scout1",
+      "tier": null,
+      "enemy": [
+        {
+          "type": 0,
+          "count": 4,
+          "level": 1
+        },
+        {
+          "type": 1,
+          "count": 1,
+          "level": 1
+        },
+        {
+          "type": 2,
+          "count": 1,
+          "level": 1
+        }
+      ],
+      "participated": [
+        0,
+        1
+      ],
+      "protectedFirearmTicks": 0,
+      "initial": [
+        471,
+        6
+      ],
+      "dead": [
+        0,
+        6
+      ],
+      "seconds": 13,
+      "result": "win",
+      "honors": [
+        "objective"
+      ]
+    },
+    {
+      "id": "frontier",
+      "tier": 4,
+      "enemy": [
+        {
+          "type": 22,
+          "count": 221,
+          "level": 16
+        },
+        {
+          "type": 24,
+          "count": 100,
+          "level": 16
+        },
+        {
+          "type": 23,
+          "count": 79,
+          "level": 16
+        }
+      ],
+      "participated": [
+        0,
+        1
+      ],
+      "protectedFirearmTicks": 0,
+      "initial": [
+        471,
+        400
+      ],
+      "dead": [
+        241,
+        400
+      ],
+      "seconds": 35,
+      "result": "win",
+      "honors": [
+        "objective"
+      ]
+    },
+    {
+      "id": "frontier-repeat-3",
+      "tier": 3,
+      "enemy": [
+        {
+          "type": 18,
+          "count": 132,
+          "level": 10
+        },
+        {
+          "type": 20,
+          "count": 60,
+          "level": 10
+        },
+        {
+          "type": 2,
+          "count": 48,
+          "level": 10
+        }
+      ],
+      "participated": [
+        31,
+        0,
+        30,
+        1
+      ],
+      "protectedFirearmTicks": 149,
+      "initial": [
+        364,
+        240
+      ],
+      "dead": [
+        40,
+        240
+      ],
+      "seconds": 26,
+      "result": "win",
+      "honors": [
+        "elite",
+        "objective"
+      ]
+    },
+    {
+      "id": "frontier-repeat-3",
+      "tier": 3,
+      "enemy": [
+        {
+          "type": 18,
+          "count": 132,
+          "level": 10
+        },
+        {
+          "type": 20,
+          "count": 60,
+          "level": 10
+        },
+        {
+          "type": 2,
+          "count": 48,
+          "level": 10
+        }
+      ],
+      "participated": [
+        31,
+        32,
+        30,
+        0,
+        1,
+        33
+      ],
+      "protectedFirearmTicks": 149,
+      "initial": [
+        421,
+        240
+      ],
+      "dead": [
+        42,
+        240
+      ],
+      "seconds": 24,
+      "result": "win",
+      "honors": [
+        "elite",
+        "objective"
+      ]
+    },
+    {
+      "id": "frontier-repeat-3",
+      "tier": 3,
+      "enemy": [
+        {
+          "type": 18,
+          "count": 132,
+          "level": 10
+        },
+        {
+          "type": 20,
+          "count": 60,
+          "level": 10
+        },
+        {
+          "type": 2,
+          "count": 48,
+          "level": 10
+        }
+      ],
+      "participated": [
+        33,
+        32,
+        1,
+        30,
+        0,
+        29,
+        31
+      ],
+      "protectedFirearmTicks": 149,
+      "initial": [
+        461,
+        240
+      ],
+      "dead": [
+        33,
+        240
+      ],
+      "seconds": 24,
+      "result": "win",
+      "honors": [
+        "elite",
+        "objective"
+      ]
+    },
+    {
+      "id": "scout1",
+      "tier": null,
+      "enemy": [
+        {
+          "type": 0,
+          "count": 4,
+          "level": 1
+        },
+        {
+          "type": 1,
+          "count": 1,
+          "level": 1
+        },
+        {
+          "type": 2,
+          "count": 1,
+          "level": 1
+        }
+      ],
+      "participated": [
+        33,
+        32,
+        1,
+        30,
+        0,
+        29,
+        31
+      ],
+      "protectedFirearmTicks": 0,
+      "initial": [
+        485,
+        6
+      ],
+      "dead": [
+        0,
+        6
+      ],
+      "seconds": 16,
+      "result": "win",
+      "honors": []
+    },
+    {
+      "id": "frontier-repeat-3",
+      "tier": 3,
+      "enemy": [
+        {
+          "type": 18,
+          "count": 132,
+          "level": 10
+        },
+        {
+          "type": 20,
+          "count": 60,
+          "level": 10
+        },
+        {
+          "type": 2,
+          "count": 48,
+          "level": 10
+        }
+      ],
+      "participated": [
+        33,
+        32,
+        1,
+        30,
+        0,
+        29,
+        31
+      ],
+      "protectedFirearmTicks": 179,
+      "initial": [
+        485,
+        240
+      ],
+      "dead": [
+        28,
+        240
+      ],
+      "seconds": 24,
+      "result": "win",
+      "honors": [
+        "elite",
+        "objective"
+      ]
+    },
+    {
+      "id": "frontier-repeat-3",
+      "tier": 3,
+      "enemy": [
+        {
+          "type": 18,
+          "count": 132,
+          "level": 10
+        },
+        {
+          "type": 20,
+          "count": 60,
+          "level": 10
+        },
+        {
+          "type": 2,
+          "count": 48,
+          "level": 10
+        }
+      ],
+      "participated": [
+        33,
+        32,
+        1,
+        30,
+        0,
+        29,
+        31
+      ],
+      "protectedFirearmTicks": 149,
+      "initial": [
+        509,
+        240
+      ],
+      "dead": [
+        18,
+        240
+      ],
+      "seconds": 23,
+      "result": "win",
+      "honors": [
+        "elite",
+        "objective"
+      ]
+    },
+    {
+      "id": "frontier-repeat-3",
+      "tier": 3,
+      "enemy": [
+        {
+          "type": 18,
+          "count": 132,
+          "level": 10
+        },
+        {
+          "type": 20,
+          "count": 60,
+          "level": 10
+        },
+        {
+          "type": 2,
+          "count": 48,
+          "level": 10
+        }
+      ],
+      "participated": [
+        33,
+        32,
+        1,
+        30,
+        0,
+        29,
+        31
+      ],
+      "protectedFirearmTicks": 238,
+      "initial": [
+        554,
+        240
+      ],
+      "dead": [
+        12,
+        240
+      ],
+      "seconds": 23,
+      "result": "win",
+      "honors": [
+        "elite",
+        "objective"
+      ]
+    },
+    {
+      "id": "frontier-repeat-3",
+      "tier": 3,
+      "enemy": [
+        {
+          "type": 18,
+          "count": 132,
+          "level": 10
+        },
+        {
+          "type": 20,
+          "count": 60,
+          "level": 10
+        },
+        {
+          "type": 2,
+          "count": 48,
+          "level": 10
+        }
+      ],
+      "participated": [
+        33,
+        32,
+        1,
+        30,
+        0,
+        29,
+        31
+      ],
+      "protectedFirearmTicks": 149,
+      "initial": [
+        614,
+        240
+      ],
+      "dead": [
+        8,
+        240
+      ],
+      "seconds": 23,
+      "result": "win",
+      "honors": [
+        "elite",
+        "objective"
+      ]
+    },
+    {
+      "id": "frontier",
+      "tier": 5,
+      "enemy": [
+        {
+          "type": 22,
+          "count": 330,
+          "level": 24
+        },
+        {
+          "type": 24,
+          "count": 150,
+          "level": 24
+        },
+        {
+          "type": 23,
+          "count": 120,
+          "level": 24
+        }
+      ],
+      "participated": [
+        33,
+        32,
+        1,
+        30,
+        0,
+        29,
+        31
+      ],
+      "protectedFirearmTicks": 149,
+      "initial": [
+        720,
+        600
+      ],
+      "dead": [
+        187,
+        600
+      ],
+      "seconds": 28,
+      "result": "win",
+      "honors": [
+        "steady",
+        "objective"
+      ]
+    },
+    {
+      "id": "scout1",
+      "tier": null,
+      "enemy": [
+        {
+          "type": 0,
+          "count": 4,
+          "level": 1
+        },
+        {
+          "type": 1,
+          "count": 1,
+          "level": 1
+        },
+        {
+          "type": 2,
+          "count": 1,
+          "level": 1
+        }
+      ],
+      "participated": [
+        33,
+        32,
+        1,
+        30,
+        0,
+        29,
+        31
+      ],
+      "protectedFirearmTicks": 0,
+      "initial": [
+        682,
+        6
+      ],
+      "dead": [
+        0,
+        6
+      ],
+      "seconds": 16,
+      "result": "win",
+      "honors": [
+        "objective"
+      ]
+    },
+    {
+      "id": "patrol2",
+      "tier": null,
+      "enemy": [
+        {
+          "type": 0,
+          "count": 7,
+          "level": 1
+        },
+        {
+          "type": 1,
+          "count": 3,
+          "level": 1
+        },
+        {
+          "type": 2,
+          "count": 2,
+          "level": 1
+        }
+      ],
+      "participated": [
+        33,
+        32,
+        1,
+        30,
+        0,
+        29,
+        31
+      ],
+      "protectedFirearmTicks": 149,
+      "initial": [
+        682,
+        12
+      ],
+      "dead": [
+        0,
+        12
+      ],
+      "seconds": 15,
+      "result": "win",
+      "honors": [
+        "elite",
+        "objective"
+      ]
+    },
+    {
+      "id": "patrol3",
+      "tier": null,
+      "enemy": [
+        {
+          "type": 0,
+          "count": 7,
+          "level": 1
+        },
+        {
+          "type": 1,
+          "count": 3,
+          "level": 1
+        },
+        {
+          "type": 2,
+          "count": 2,
+          "level": 1
+        }
+      ],
+      "participated": [
+        33,
+        32,
+        1,
+        30,
+        0,
+        29,
+        31
+      ],
+      "protectedFirearmTicks": 149,
+      "initial": [
+        682,
+        12
+      ],
+      "dead": [
+        0,
+        12
+      ],
+      "seconds": 15,
+      "result": "win",
+      "honors": [
+        "elite",
+        "objective"
+      ]
+    },
+    {
+      "id": "frontier-repeat-4",
+      "tier": 4,
+      "enemy": [
+        {
+          "type": 22,
+          "count": 221,
+          "level": 16
+        },
+        {
+          "type": 24,
+          "count": 100,
+          "level": 16
+        },
+        {
+          "type": 23,
+          "count": 79,
+          "level": 16
+        }
+      ],
+      "participated": [
+        33,
+        32,
+        1,
+        30,
+        0,
+        29,
+        31
+      ],
+      "protectedFirearmTicks": 209,
+      "initial": [
+        682,
+        400
+      ],
+      "dead": [
+        70,
+        400
+      ],
+      "seconds": 28,
+      "result": "win",
+      "honors": [
+        "elite",
+        "objective"
+      ]
+    },
+    {
+      "id": "patrol1",
+      "tier": null,
+      "enemy": [
+        {
+          "type": 0,
+          "count": 7,
+          "level": 1
+        },
+        {
+          "type": 1,
+          "count": 3,
+          "level": 1
+        },
+        {
+          "type": 2,
+          "count": 2,
+          "level": 1
+        }
+      ],
+      "participated": [
+        33,
+        32,
+        1,
+        30,
+        0,
+        29,
+        31
+      ],
+      "protectedFirearmTicks": 90,
+      "initial": [
+        612,
+        12
+      ],
+      "dead": [
+        0,
+        12
+      ],
+      "seconds": 15,
+      "result": "win",
+      "honors": [
+        "elite",
+        "objective"
+      ]
+    },
+    {
+      "id": "frontier-repeat-4",
+      "tier": 4,
+      "enemy": [
+        {
+          "type": 22,
+          "count": 221,
+          "level": 16
+        },
+        {
+          "type": 24,
+          "count": 100,
+          "level": 16
+        },
+        {
+          "type": 23,
+          "count": 79,
+          "level": 16
+        }
+      ],
+      "participated": [
+        33,
+        32,
+        1,
+        30,
+        0,
+        29,
+        31
+      ],
+      "protectedFirearmTicks": 149,
+      "initial": [
+        777,
+        400
+      ],
+      "dead": [
+        53,
+        400
+      ],
+      "seconds": 25,
+      "result": "win",
+      "honors": [
+        "elite",
+        "objective"
+      ]
+    },
+    {
+      "id": "frontier",
+      "tier": 6,
+      "enemy": [
+        {
+          "type": 23,
+          "count": 320,
+          "level": 34
+        },
+        {
+          "type": 22,
+          "count": 160,
+          "level": 34
+        },
+        {
+          "type": 30,
+          "count": 200,
+          "level": 34
+        },
+        {
+          "type": 31,
+          "count": 120,
+          "level": 34
+        }
+      ],
+      "participated": [
+        33,
+        32,
+        1,
+        30,
+        0,
+        29,
+        31
+      ],
+      "protectedFirearmTicks": 410,
+      "initial": [
+        889,
+        800
+      ],
+      "dead": [
+        198,
+        800
+      ],
+      "seconds": 51,
+      "result": "win",
+      "honors": [
+        "steady",
+        "objective"
+      ]
+    },
+    {
+      "id": "frontier",
+      "tier": 7,
+      "enemy": [
+        {
+          "type": 26,
+          "count": 330,
+          "level": 46
+        },
+        {
+          "type": 32,
+          "count": 200,
+          "level": 46
+        },
+        {
+          "type": 33,
+          "count": 200,
+          "level": 46
+        },
+        {
+          "type": 28,
+          "count": 150,
+          "level": 46
+        },
+        {
+          "type": 29,
+          "count": 120,
+          "level": 46
+        }
+      ],
+      "participated": [
+        33,
+        32,
+        1,
+        30,
+        0,
+        29,
+        31
+      ],
+      "protectedFirearmTicks": 941,
+      "initial": [
+        947,
+        1000
+      ],
+      "dead": [
+        403,
+        1000
+      ],
+      "seconds": 60,
+      "result": "win",
+      "honors": [
+        "objective"
+      ]
+    },
+    {
+      "id": "frontier",
+      "tier": 8,
+      "enemy": [
+        {
+          "type": 26,
+          "count": 250,
+          "level": 60
+        },
+        {
+          "type": 32,
+          "count": 200,
+          "level": 60
+        },
+        {
+          "type": 30,
+          "count": 220,
+          "level": 60
+        },
+        {
+          "type": 31,
+          "count": 140,
+          "level": 60
+        },
+        {
+          "type": 33,
+          "count": 140,
+          "level": 60
+        },
+        {
+          "type": 29,
+          "count": 50,
+          "level": 60
+        }
+      ],
+      "participated": [
+        33,
+        32,
+        0,
+        30,
+        29,
+        31
+      ],
+      "protectedFirearmTicks": 1297,
+      "initial": [
+        978,
+        1000
+      ],
+      "dead": [
+        432,
+        1000
+      ],
+      "seconds": 63,
+      "result": "win",
+      "honors": [
+        "objective"
+      ]
+    }
+  ],
+  "northRoutes": [
+    {
+      "route": "via-frontier-one",
+      "battles": 21,
+      "forts": [
+        "fort1",
+        "fort2",
+        "fort3"
+      ],
+      "northForts": [
+        "north-pass",
+        "north-watch",
+        "north-citadel"
+      ],
+      "allWon": true
+    },
+    {
+      "route": "direct-north",
+      "battles": 21,
+      "forts": [
+        "fort1",
+        "fort2",
+        "fort3"
+      ],
+      "northForts": [
+        "north-pass",
+        "north-watch",
+        "north-citadel"
+      ],
+      "allWon": true
+    }
+  ]
+}

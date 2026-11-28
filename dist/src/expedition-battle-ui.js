@@ -4,7 +4,7 @@ import {objectiveCaptureSeconds,objectiveControlRadius} from './field-objectives
 import {commandBar,updateCommandBar} from './expedition-command-ui.js';
 import {formationBoardMarkup,formationCommandMarkup,formationPlacementLabel} from './expedition-formation-ui.js';
 import {estimateFormationPower,liveBattlePower} from './field-power.js';
-import {frontierIntel} from './frontier-intel.js';
+import {frontierIntel,visibleIntelFacts} from './frontier-intel.js';
 import {FORTS,FRONTIER} from './expedition.js';
 const escape=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const button=(label,action,extra='')=>`<button data-exp="${action}" ${extra}>${label}</button>`;
@@ -31,7 +31,7 @@ function battleTitle(encounter){
 function battleIntelMarkup(battle,encounter,compact=false){
  if(!encounter?.enemyCount)return '';
  const intel=frontierIntel(battle.profile,encounter,{playerRows:battle.original[0]});
- return `<details class="exp-battle-intel"><summary>${compact?`敌军情报<span class="exp-intel-total"> · ${intel.enemy.total} 人</span>`:`敌军情报 · ${intel.enemy.total} 人 · ${intel.enemy.roster.length} 种兵<span>查看编成与提示</span>`}</summary><div class="exp-battle-intel-body"><h2>敌军编成</h2><ul class="exp-intel-roster">${intel.enemy.roster.map(r=>`<li><div><b>${escape(r.name)}</b><strong>${r.count} 人</strong><small>${r.level}级</small></div><p>${escape(r.ability)}</p></li>`).join('')}</ul><p class="exp-intel-own">我军：前排 ${intel.player.roles.frontline} · 远程 ${intel.player.roles.ranged} · 治疗 ${intel.player.roles.healing}</p>${intel.facts.slice(0,2).map(f=>`<article class="exp-intel-fact"><b>${escape(f.title)}</b><p>${escape(f.fact)}</p><small>${escape(f.advice)}</small></article>`).join('')}<p class="exp-intel-note">旗圈内连续保持人数优势可夺点，我军需 ${objectiveCaptureSeconds(battle,0)} 秒。控制区半径 ${objectiveControlRadius(battle,0)}，我军远程射程 +${battle.fieldGrowth?.controlRange?18:12}%，驻守承伤 −10%。</p>${battle.covers.some(c=>c.preset)?'<p class="exp-intel-note">红旗工事保护守军，浅金旗掩体双方可用。石槌可近身拆障，爆破与投弹可破坏预设工事。</p>':''}<p class="exp-intel-note">${escape(intel.notes[0])}</p></div></details>`;
+ return `<details class="exp-battle-intel"><summary>${compact?`敌军情报<span class="exp-intel-total"> · ${intel.enemy.total} 人</span>`:`敌军情报 · ${intel.enemy.total} 人 · ${intel.enemy.roster.length} 种兵<span>查看编成与提示</span>`}</summary><div class="exp-battle-intel-body"><h2>敌军编成</h2><ul class="exp-intel-roster">${intel.enemy.roster.map(r=>`<li><div><b>${escape(r.name)}</b><strong>${r.count} 人</strong><small>${r.level}级</small></div><p>${escape(r.ability)}</p></li>`).join('')}</ul><p class="exp-intel-own">我军：前排 ${intel.player.roles.frontline} · 远程 ${intel.player.roles.ranged} · 治疗 ${intel.player.roles.healing}</p>${visibleIntelFacts(intel.facts).map(f=>`<article class="exp-intel-fact"><b>${escape(f.title)}</b><p>${escape(f.fact)}</p><small>${escape(f.advice)}</small></article>`).join('')}<p class="exp-intel-note">旗圈内连续保持人数优势可夺点，我军需 ${objectiveCaptureSeconds(battle,0)} 秒。控制区半径 ${objectiveControlRadius(battle,0)}，我军远程射程 +${battle.fieldGrowth?.controlRange?18:12}%，驻守承伤 −10%。</p>${battle.covers.some(c=>c.preset)?'<p class="exp-intel-note">红旗工事保护守军，浅金旗掩体双方可用。石槌可近身拆障，爆破与投弹可破坏预设工事。</p>':''}<p class="exp-intel-note">${escape(intel.notes[0])}</p></div></details>`;
 }
 export function battleMarkup({battle,mode=battle.phase,paused=false,initialRatio=1,battleSpeed=1,encounter={},formation=null}){
  const scenic=battle.scenicField,wide=battle.wideField;

@@ -1,6 +1,9 @@
 import {PLAYABLE_TREE_NODES} from './tree-data.js';
 import {BATTLE_HONORS} from './expedition-honors.js';
 import {formationSlotName} from './expedition-formation-ui.js';
+import {expeditionCampEra} from './expedition-camp.js';
+import {earnedVeteranMedals} from './expedition-veterans.js';
+import {expeditionResearchTarget,researchTargetStatus} from './expedition-research.js';
 import {savedBattleReport} from './expedition-report.js';
 import {UNITS} from './game.js';
 import {treeProgress} from './tree-progression.js';
@@ -25,7 +28,21 @@ export function expeditionGoal(p){
  return {title:'夺取据点 · 已占领 '+e.forts.length+'/'+FORTS.length,detail:next.name+'：'+next.enemyCount+'敌军 / '+next.difficulty+'级；阵亡会减员，战后回营补兵'};
 }
 export function briefingMarkup(p){if(p?.expedition?.currentRegion==='north')return northBriefing(p);return '<section class="exp-panel exp-briefing"><header class="exp-panel-head"><div><small>我的小兵越打越强</small><h1>踏出营地，探索河谷</h1></div></header><div class="exp-brief-layout"><div class="exp-brief-art"><canvas data-camp-art></canvas><p>一支小队，一段征程</p></div><div><ol class="exp-steps"><li><b>探索迷雾</b><span>拖动左下摇杆，或点击地图目的地。</span></li><li><b>发现奇遇</b><span>靠近物资、商人或遗迹，再点击调查。</span></li><li><b>攻占据点</b><span>先收补给、击败游荡小队，回营训练后再攻坚。</span></li></ol><p class="exp-brief-note">这是有限军队：阵亡会扣除人数。点「营地」自动返程，用战利品训练补兵并提升兵种等级。获得营材后，可进「成长」查看研究与兵种训练许可。战前放掩体、战中用鼓舞和治疗。不要连续硬闯据点；生产是额外收入，不必原地等待。</p>'+campaignMarkup(p)+'<div class="exp-brief-actions">'+button('出发探索','map','class="exp-primary"')+button('先去整编','army')+reportButton(p)+'</div></div></div></section>'}
-export function campMarkup(p){const s=resourceSummary(p),e=p.expedition,a=armySummary(p);return '<section class="exp-panel exp-camp-redesign"><header class="exp-panel-head"><div><small>生产补给 · 军队休整</small><h1>河谷营地</h1></div><div class="exp-resource-chips"><span>金币 <b>'+p.gold+'</b></span><span>粮食 <b>'+e.food+'</b></span></div>'+button('返回地图','map')+'</header>'+campClockMarkup(p)+'<div class="exp-camp-workspace"><div class="exp-camp-illustration"><canvas data-camp-art></canvas><h2>第 '+e.day+' 日 · 安全休整</h2><p>此页时间暂停，不扣粮食军饷。</p><div>'+button('整编军队','army','class="exp-primary"')+button('进阶解锁','growth')+'</div></div><div class="exp-production-list">'+[['farm','粮田','粮食',s.foodIncome,s.foodUpkeep,18],['shop','商店','金币',s.goldIncome,s.goldUpkeep,12]].map(([kind,title,resource,income,cost,gain])=>{const price=productionCost(p,kind),reason=e.production[kind]>=productionLimit(kind)?'已达 '+productionLimit(kind)+' 处上限':p.gold<price?'金币不足':'';return '<article><div class="exp-production-icon">'+resourceIcon(kind)+'</div><div><h2>'+title+'<small>已建 '+e.production[kind]+' 处</small></h2><p>每日生产 <b>+'+income+'</b> '+resource+' · 全军消耗 '+cost+'</p><strong>预计日结净变化 '+signed(dailyPrediction(p)[kind==='farm'?'food':'gold'])+'</strong></div><div>'+button((kind==='farm'?'开垦':'建造')+' · '+price+' 金','build-'+kind,reason?'disabled':'')+'<small>'+(reason||'每日再增加 '+gain+' '+resource)+'</small></div></article>'}).join('')+'<aside><b>补给与援助</b><p>总兵力不足18人，可补足至18人并补足最低36粮。只补基础兵，不发金币，不能叠加领取。</p>'+button(a.total<WORLD.reliefArmy?'领取基础援助':'兵力充足，无需援助','relief',a.total>=WORLD.reliefArmy?'disabled':'')+button('设置与存档','settings')+reportButton(p)+'</aside></div></div><footer class="exp-army-foot"><span>每 '+WORLD.daySeconds+' 秒活跃探索 = 1 游戏日 · 离线不扣粮</span><span>巡逻敌军被击败 '+WORLD.patrolRespawnDays+' 日后会在远处重生</span></footer></section>'}
+function campIllustration(p){
+ const era=expeditionCampEra(p);
+ const art=new URL('../assets/expedition/camp-'+era.art+'.jpg',import.meta.url).href;
+ return `<div class="exp-camp-illustration exp-camp-era" data-camp-era="${era.art}">
+  <div class="exp-camp-scene"><img src="${art}" alt="${era.landmark}" draggable="false">
+   <div class="exp-camp-era-title"><h2>${era.stage}</h2><p>第 ${era.chapter+1} 章 · ${era.chapterName}</p></div>
+  </div>
+  ${era.recentBuildings.length?`<div class="exp-camp-built-icons" aria-label="近期建成 ${era.recentBuildings.map(node=>node.name).join('、')}">
+   ${era.recentBuildings.map(node=>`<canvas data-camp-building="${node.id}" title="${node.name}" aria-hidden="true"></canvas>`).join('')}
+  </div>`:''}
+  <p class="exp-camp-buildings">成长建筑 ${era.buildings} 座 · 生产设施 ${era.productionSites} 处</p>
+  <div class="exp-camp-era-actions">${button('整编军队','army','class="exp-primary"')}${button('进阶解锁','growth')}</div>
+ </div>`;
+}
+export function campMarkup(p){const s=resourceSummary(p),e=p.expedition,a=armySummary(p);return '<section class="exp-panel exp-camp-redesign"><header class="exp-panel-head"><div><small>生产补给 · 军队休整</small><h1>河谷营地</h1></div><div class="exp-resource-chips"><span>金币 <b>'+p.gold+'</b></span><span>粮食 <b>'+e.food+'</b></span></div>'+button('返回地图','map')+'</header>'+campClockMarkup(p)+'<div class="exp-camp-workspace">'+campIllustration(p)+'<div class="exp-production-list">'+[['farm','粮田','粮食',s.foodIncome,s.foodUpkeep,18],['shop','商店','金币',s.goldIncome,s.goldUpkeep,12]].map(([kind,title,resource,income,cost,gain])=>{const price=productionCost(p,kind),reason=e.production[kind]>=productionLimit(kind)?'已达 '+productionLimit(kind)+' 处上限':p.gold<price?'金币不足':'';return '<article><div class="exp-production-icon">'+resourceIcon(kind)+'</div><div><h2>'+title+'<small>已建 '+e.production[kind]+' 处</small></h2><p>每日生产 <b>+'+income+'</b> '+resource+' · 全军消耗 '+cost+'</p><strong>预计日结净变化 '+signed(dailyPrediction(p)[kind==='farm'?'food':'gold'])+'</strong></div><div>'+button((kind==='farm'?'开垦':'建造')+' · '+price+' 金','build-'+kind,reason?'disabled':'')+'<small>'+(reason||'每日再增加 '+gain+' '+resource)+'</small></div></article>'}).join('')+'<aside><b>补给与援助</b><p>总兵力不足18人，可补足至18人并补足最低36粮。只补基础兵，不发金币，不能叠加领取。</p>'+button(a.total<WORLD.reliefArmy?'领取基础援助':'兵力充足，无需援助','relief',a.total>=WORLD.reliefArmy?'disabled':'')+button('设置与存档','settings')+reportButton(p)+'</aside></div></div><footer class="exp-army-foot"><span>每 '+WORLD.daySeconds+' 秒活跃探索 = 1 游戏日 · 离线不扣粮</span><span>巡逻敌军被击败 '+WORLD.patrolRespawnDays+' 日后会在远处重生</span></footer></section>'}
 export function resultMarkup(p,report=savedBattleReport(p)){
  const e=p.expedition,result=e.lastSettlement?.result,north=(report?.region||e.currentRegion)==='north';
  const status=result==='win'
@@ -35,7 +52,7 @@ export function resultMarkup(p,report=savedBattleReport(p)){
  const details=report?`<details class="exp-report-details">
   <summary>详情</summary>
   <div class="exp-report-detail-body">
-   ${reportGrowth(report)}${reportRows(report)}${reportAdvice(p,report)}
+   ${reportGrowth(report)}${reportVeterans(report,true)}${reportRows(report)}${reportAdvice(p,report)}
    ${status==='河谷远征完成'?'<p>可重战培养 80级军队，或从山口前往北境驿路。</p>':''}
    <p class="exp-report-note">战报只保留最近一场，查看不会再次结算。</p>
   </div>
@@ -43,7 +60,7 @@ export function resultMarkup(p,report=savedBattleReport(p)){
  return `<section class="exp-panel exp-report" data-result="${result||'retreat'}">
   <header class="exp-report-header"><h1>${status}</h1><p>${metadata}</p></header>
   <div class="exp-report-body">
-   ${report?reportOverview(report):'<p>这场战斗没有可查看的详细记录。</p>'}
+   ${report?reportOverview(report)+reportResearch(p):'<p>这场战斗没有可查看的详细记录。</p>'}
   </div>
   <footer class="exp-report-actions">${details}<div class="exp-report-navigation">
    ${button('整编','army')}${button('回营','camp')}${button('继续探索','map','class="exp-primary"')}
@@ -68,6 +85,23 @@ function reportHonors(honors){
   ${honors.zeroLossSquads.length?`<p>零阵亡小队 · ${honors.zeroLossSquads.map(formationSlotName).join('、')}</p>`:''}
  </section>`;
 }
+function reportVeterans(report,details=false){
+ const records=(report.rows??[]).filter(row=>row.veteran).map(row=>({row,medals:earnedVeteranMedals(row.veteran)}));
+ const withMedals=({row,medals})=>`<span>${UNITS[row.type].name} ${medals.map(medal=>
+  `<b class="exp-veteran-medal" data-medal="${medal.id}">${medal.name}</b>`).join(' ')}</span>`;
+ const names=records.filter(entry=>entry.medals.length).map(withMedals);
+ if(details)return records.length?`<section><h2>老兵荣誉</h2>${records.map(entry=>
+  `<p>${withMedals(entry)} · 参战胜利 ${entry.row.veteran.wins} · 无折损胜利 ${entry.row.veteran.flawless}</p>`).join('')}</section>`:'';
+ return names.length?`<section class="exp-report-veterans" aria-label="老兵荣誉"><strong>老兵荣誉</strong>${names.slice(0,3).join('')}${names.length>3?`<small>另 ${names.length-3} 类见详情</small>`:''}</section>`:'';
+}
+function reportResearch(profile){
+ const target=expeditionResearchTarget(profile);
+ if(!target)return '';
+ return `<section class="exp-report-research" aria-label="下一步研究">
+  <div><strong>${target.pair?.name??'下一步研究'}</strong><p>${target.node.name} · ${researchTargetStatus(target)}</p></div>
+  ${button('查看成长树','research-target',`data-node="${target.node.id}"`)}
+ </section>`;
+}
 function reportOverview(report){
  const loot=Object.entries(labels).filter(([key])=>report.loot?.[key]>0);
  const lost=report.initial-report.survivors;
@@ -83,6 +117,7 @@ function reportOverview(report){
  ${loot.length?`<dl class="exp-report-loot" aria-label="战利品">${loot.map(([key,label])=>
    '<div>'+resourceIcon(key)+'<dt>'+label+'</dt><dd>+'+report.loot[key]+'</dd></div>').join('')}</dl>`:'<p class="exp-report-no-loot">本场无战利品</p>'}
  ${reportHonors(report.honors)}
+ ${reportVeterans(report)}
  ${first?`<section class="exp-report-upgrade" aria-label="兵种升级">
   <canvas data-report-portrait="${first.type}" aria-hidden="true"></canvas>
   <div><p>${UNITS[first.type].name}</p><strong>Lv.${first.level} <span aria-hidden="true">→</span> <b>Lv.${first.levelAfter}</b></strong></div>

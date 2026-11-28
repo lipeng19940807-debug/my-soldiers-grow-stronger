@@ -1,0 +1,34 @@
+{
+  "base": "e4c433d",
+  "states": [
+    {
+      "tier": 6,
+      "legacyEnemyTypes": [
+        23,
+        22,
+        24,
+        28,
+        29
+      ],
+      "savedEncounterCompatible": true
+    },
+    {
+      "tier": 7,
+      "legacyEnemyTypes": [
+        26,
+        28,
+        29
+      ],
+      "savedEncounterCompatible": true
+    },
+    {
+      "tier": 8,
+      "legacyEnemyTypes": [
+        26,
+        28,
+        29
+      ],
+      "savedEncounterCompatible": true
+    }
+  ]
+}

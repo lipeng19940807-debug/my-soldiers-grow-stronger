@@ -14,11 +14,17 @@ test('max farming supports 1000 trained troops without reducing active inventory
 
 test('any completed lower frontier tier remains available for rebuilding after costly victories',()=>{const p=ready();p.expedition.frontierWins=7;const r=interact(p,'frontier','frontier','repeat-1');assert.ok(r.ok);assert.equal(r.encounter.enemyCount,80);assert.equal(r.encounter.difficulty,3);assert.ok(validate(r.profile));const won=win(r.profile);assert.equal(won.profile.expedition.frontierWins,7);assert.equal(won.loot.gold,800);assert.equal(interact(p,'frontier','frontier','repeat-8').ok,false);assert.equal(interact(p,'frontier','frontier','repeat-9').ok,false)});
 
-test('tier six introduces advanced troops gradually without changing saved encounter dimensions',()=>{
+test('tier six introduces firearms with a matching preview and preserves older pending armies',()=>{
  const p=ready();p.expedition.frontierWins=5;const r=beginEncounter(p,'frontier','frontier');assert.ok(r.ok);const e=r.encounter;
  assert.equal(e.enemyCount,800);assert.equal(e.difficulty,34);assert.equal(e.terrain,'plain');assert.ok(validate(r.profile));
- assert.deepEqual(encounterArmy(e).map(({type,count})=>({type,count})),[{type:23,count:320},{type:22,count:160},{type:24,count:120},{type:28,count:120},{type:29,count:80}]);
- assert.deepEqual(encounterArmy({kind:'frontier',difficulty:46,enemyCount:1000}).map(x=>x.type),[26,28,29]);
+ assert.deepEqual(encounterArmy(e),encounterArmy(frontierStatus(p)));
+ assert.deepEqual(encounterArmy(e).map(({type,count})=>({type,count})),[{type:23,count:320},{type:22,count:160},{type:30,count:200},{type:31,count:120}]);
+ const old=structuredClone(r.profile);delete old.expedition.pendingEncounter.frontierRoster;
+ assert.ok(validate(old));
+ const resumed=beginEncounter(old,'frontier','frontier');
+ assert.deepEqual(encounterArmy(resumed.encounter).map(x=>x.type),[23,22,24,28,29]);
+ old.expedition.pendingEncounter.frontierRoster=999;
+ assert.equal(validate(old),false);
 });
 
 test('eighth victory completes the region and subsequent battles do not invent new tiers',()=>{

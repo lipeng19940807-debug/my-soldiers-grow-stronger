@@ -46,3 +46,5 @@
 }
 .tree-synergy-detail{margin:10px 0;color:#503e27;line-height:1.45}
 .tree-synergy-detail p{margin-bottom:5px}
+.tree-screen .tree-synergies .tree-research-target{font-weight:750;border-radius:7px;background:#ead09a;color:#5d351f}
+.tree-research-target span{margin-left:8px;padding-left:8px;border-left:1px solid #9d784b;font-size:11px}

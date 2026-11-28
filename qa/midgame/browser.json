@@ -1,0 +1,177 @@
+{
+  "snapshots": [
+    {
+      "view": "camp",
+      "key": "fire",
+      "viewport": {
+        "width": 844,
+        "height": 390
+      },
+      "image": [
+        265,
+        122
+      ],
+      "actions": [
+        52,
+        44
+      ],
+      "buildings": "成长建筑 4 座 · 生产设施 1 处"
+    },
+    {
+      "view": "camp",
+      "key": "iron",
+      "viewport": {
+        "width": 844,
+        "height": 390
+      },
+      "image": [
+        265,
+        122
+      ],
+      "actions": [
+        52,
+        44
+      ],
+      "buildings": "成长建筑 3 座 · 生产设施 1 处"
+    },
+    {
+      "view": "camp",
+      "key": "wood",
+      "viewport": {
+        "width": 844,
+        "height": 390
+      },
+      "image": [
+        265,
+        122
+      ],
+      "actions": [
+        52,
+        44
+      ],
+      "buildings": "成长建筑 0 座 · 生产设施 1 处"
+    },
+    {
+      "view": "camp",
+      "key": "bronze",
+      "viewport": {
+        "width": 844,
+        "height": 390
+      },
+      "image": [
+        265,
+        122
+      ],
+      "actions": [
+        52,
+        44
+      ],
+      "buildings": "成长建筑 2 座 · 生产设施 1 处"
+    },
+    {
+      "view": "camp",
+      "key": "stone",
+      "viewport": {
+        "width": 844,
+        "height": 390
+      },
+      "image": [
+        265,
+        122
+      ],
+      "actions": [
+        52,
+        44
+      ],
+      "buildings": "成长建筑 1 座 · 生产设施 1 处"
+    },
+    {
+      "view": "camp",
+      "key": "fire",
+      "viewport": {
+        "width": 667,
+        "height": 375
+      },
+      "image": [
+        167,
+        107
+      ],
+      "actions": [
+        52,
+        44
+      ],
+      "buildings": "成长建筑 4 座 · 生产设施 1 处"
+    },
+    {
+      "view": "army-report-tree",
+      "viewport": {
+        "width": 667,
+        "height": 375
+      },
+      "initialTarget": "X26",
+      "visited": true,
+      "returned": true,
+      "afterResearch": "符阵固点\n\n营地测距 · 可进行\n\n查看成长树",
+      "retainedMedals": {
+        "wins": 100,
+        "flawless": 5
+      }
+    },
+    {
+      "view": "army-report-tree",
+      "viewport": {
+        "width": 844,
+        "height": 390
+      },
+      "initialTarget": "X26",
+      "visited": true,
+      "returned": true,
+      "afterResearch": "符阵固点\n\n营地测距 · 可进行\n\n查看成长树",
+      "retainedMedals": {
+        "wins": 100,
+        "flawless": 5
+      }
+    },
+    {
+      "view": "camp",
+      "key": "fire",
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "image": [
+        442,
+        427
+      ],
+      "actions": [
+        78,
+        44
+      ],
+      "buildings": "成长建筑 4 座 · 生产设施 1 处"
+    },
+    {
+      "view": "army-report-tree",
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "initialTarget": "X26",
+      "visited": true,
+      "returned": true,
+      "afterResearch": "符阵固点\n\n营地测距 · 可进行\n\n查看成长树",
+      "retainedMedals": {
+        "wins": 100,
+        "flawless": 5
+      }
+    },
+    {
+      "view": "frontier",
+      "viewport": {
+        "width": 667,
+        "height": 375
+      },
+      "present": true
+    }
+  ],
+  "errors": []
+}
