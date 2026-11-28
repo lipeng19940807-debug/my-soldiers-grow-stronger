@@ -7,6 +7,11 @@ export function encounterSite(encounter){
  return Object.hasOwn(siteIds,encounter.targetId)?siteIds[encounter.targetId]:null;
 }
 
+export function encounterUsesTactics(encounter){
+ return encounter.kind==='frontier'||(encounter.kind==='fort'&&encounter.targetId!=='fort1')||
+  (encounter.region==='desert'&&encounter.targetId==='desert-convoy');
+}
+
 const defences={
  'north-pass':[[.558,.481,'stone',1],[.559,.809,'wood',1],[.418,.481,'wood',null]],
  'desert-citadel':[[.548,.428,'stone',1],[.575,.598,'stone',1],[.473,.598,'wood',null]],
@@ -55,13 +60,13 @@ export function shakeMorale(battle,side,point){
 
 // Assign paths on AI ticks, keeping per-soldier movement free of formation scans.
 export function updateSiegeOrders(battle){
- if(!siegeSites.has(battle.site))return;
+ if(!battle.enemyTactics)return;
  const points=battle.objectives;
  if(points.length<2)return;
  const shieldCount=points.map(point=>{
   let count=0;
   visitFieldNeighbors(battle,0,point,360,u=>{
-   if(u.kind==='shield'||u.type===18||u.type===10)count++;
+   if(u.kind==='shield'||[10,18,23,26].includes(u.type))count++;
   });
   return count;
  });
@@ -76,7 +81,7 @@ export function updateSiegeOrders(battle){
    if(u.x<crossing.x-100)u.siegeCrossed=true;
    u.siegeOrder={kind:'flank',x:u.siegeCrossed?Math.max(battle.width*.08,(rear?.x??crossing.x)-180):crossing.x-135,
     y:u.siegeCrossed&&rear?.n?rear.y:crossing.y};
-  }else if(u.kind==='shield'||u.type===18||u.type===10){
+  }else if(u.kind==='shield'||[10,18,23,26].includes(u.type)){
    const point=points[index];
    u.siegeOrder={kind:'hold',x:point.x+(u.id%7-3)*14,y:point.y+(Math.floor(u.id/7)%7-3)*14};
   }

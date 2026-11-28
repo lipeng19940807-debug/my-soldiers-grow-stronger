@@ -1,6 +1,7 @@
 export const VETERAN_MEDALS=Object.freeze([
- {id:'hundred',name:'百战',field:'wins',threshold:100,label:'胜场',condition:'参战胜利'},
- {id:'elite',name:'精锐',field:'flawless',threshold:5,label:'无折损',condition:'参战无折损胜利'},
+ {id:'veteran',name:'老兵',field:'wins',threshold:10,label:'胜场',condition:'参战胜利'},
+ {id:'hundred',name:'百战',field:'wins',threshold:25,label:'胜场',condition:'参战胜利'},
+ {id:'elite',name:'精锐',field:'flawless',threshold:3,label:'无折损',condition:'参战无折损胜利'},
 ]);
 
 const MAX_WINS=1e9;
@@ -18,4 +19,10 @@ export function recordVeteranVictory(previous,flawless){
 
 export function earnedVeteranMedals(record){
  return VETERAN_MEDALS.filter(medal=>(record?.[medal.field]??0)>=medal.threshold);
+}
+
+export const VETERAN_XP_PERCENT=10;
+export function veteranExperienceBonus(record,award){
+ return earnedVeteranMedals(record).some(medal=>medal.id==='hundred'||medal.id==='elite')
+  ?Math.round(award*VETERAN_XP_PERCENT/100):0;
 }

@@ -40,7 +40,7 @@ export function armFieldGun(battle,unit,dt){
   unit.gunY=unit.y;
   unit.gunSetup=0;
  }
- const required=!unit.side&&treeHas(battle.profile,'T34')?.5:.65;
+ const required=!unit.side&&treeHas(battle.profile,'T34')?.9:1.2;
  unit.gunSetup=Math.min(required,unit.gunSetup+dt);
  return unit.gunSetup+1e-9>=required;
 }
@@ -109,7 +109,8 @@ function cannonImpact(battle,shell){
  const combo=source.side===0&&battle.fieldGrowth.synergies.has('thunderSiege');
  const shocked=unit=>unit.shockedUntil>battle.time;
  const breach=combo&&victims.some(shocked);
- blastFortifications(battle,source,shell,CANNON_RADIUS,breach?2.24:1.6);
+ const workshop=source.side===0&&battle.fieldGrowth.cannonWorkshop?1.15:1;
+ blastFortifications(battle,source,shell,CANNON_RADIUS,(breach?2.24:1.6)*workshop);
  for(const unit of victims){
   const pierce=combo&&shocked(unit)&&unit.guard>0;
   if(pierce)unit.guard=Math.max(0,unit.guard-Math.max(18,source.atk*.3));

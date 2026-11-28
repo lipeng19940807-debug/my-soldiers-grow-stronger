@@ -1,0 +1,2034 @@
+{
+  "scope": "All static HTML/CSS/module refs plus dynamic atlas registry; all built files HTTP 200 and byte-identical. No platform/container claim.",
+  "referenceCount": 287,
+  "fileCount": 118,
+  "refs": [
+    {
+      "source": "index.html",
+      "ref": "./src/style.css?v=0.7.0-dev.2",
+      "resolved": "src/style.css"
+    },
+    {
+      "source": "index.html",
+      "ref": "./src/tree.css?v=0.7.0-dev.2",
+      "resolved": "src/tree.css"
+    },
+    {
+      "source": "index.html",
+      "ref": "./src/expedition.css?v=0.7.0-dev.2",
+      "resolved": "src/expedition.css"
+    },
+    {
+      "source": "index.html",
+      "ref": "./src/expedition-battle.css?v=20261115-wide-field",
+      "resolved": "src/expedition-battle.css"
+    },
+    {
+      "source": "index.html",
+      "ref": "./src/main.js?v=0.7.0-dev.2",
+      "resolved": "src/main.js"
+    },
+    {
+      "source": "src/art.js",
+      "ref": "./tree-progression.js",
+      "resolved": "src/tree-progression.js"
+    },
+    {
+      "source": "src/chapter5-battle.js",
+      "ref": "./field-siege.js",
+      "resolved": "src/field-siege.js"
+    },
+    {
+      "source": "src/chapter5-battle.js",
+      "ref": "./field-spatial.js",
+      "resolved": "src/field-spatial.js"
+    },
+    {
+      "source": "src/chapter5-battle.js",
+      "ref": "./tree-progression.js",
+      "resolved": "src/tree-progression.js"
+    },
+    {
+      "source": "src/chapter5-battle.js",
+      "ref": "./field-attack-visuals.js",
+      "resolved": "src/field-attack-visuals.js"
+    },
+    {
+      "source": "src/chapter6-battle.js",
+      "ref": "./field-geometry.js",
+      "resolved": "src/field-geometry.js"
+    },
+    {
+      "source": "src/chapter6-battle.js",
+      "ref": "./field-siege.js",
+      "resolved": "src/field-siege.js"
+    },
+    {
+      "source": "src/chapter6-battle.js",
+      "ref": "./field-spatial.js",
+      "resolved": "src/field-spatial.js"
+    },
+    {
+      "source": "src/chapter6-battle.js",
+      "ref": "./field-attack-visuals.js",
+      "resolved": "src/field-attack-visuals.js"
+    },
+    {
+      "source": "src/chapter6-battle.js",
+      "ref": "./tree-progression.js",
+      "resolved": "src/tree-progression.js"
+    },
+    {
+      "source": "src/expedition-army-ui.js",
+      "ref": "./expedition-veterans.js",
+      "resolved": "src/expedition-veterans.js"
+    },
+    {
+      "source": "src/expedition-army-ui.js",
+      "ref": "./game.js",
+      "resolved": "src/game.js"
+    },
+    {
+      "source": "src/expedition-army-ui.js",
+      "ref": "./expedition.js",
+      "resolved": "src/expedition.js"
+    },
+    {
+      "source": "src/expedition-army-ui.js",
+      "ref": "./field-battle.js",
+      "resolved": "src/field-battle.js"
+    },
+    {
+      "source": "src/expedition-art.js",
+      "ref": "./map-patrol-art.js",
+      "resolved": "src/map-patrol-art.js"
+    },
+    {
+      "source": "src/expedition-art.js",
+      "ref": "./expedition-assets.js",
+      "resolved": "src/expedition-assets.js"
+    },
+    {
+      "source": "src/expedition-art.js",
+      "ref": "./expedition.js",
+      "resolved": "src/expedition.js"
+    },
+    {
+      "source": "src/expedition-assets.js",
+      "ref": "./tree-art-frames.js",
+      "resolved": "src/tree-art-frames.js"
+    },
+    {
+      "source": "src/expedition-battle-art.js",
+      "ref": "./chapter6-battle.js",
+      "resolved": "src/chapter6-battle.js"
+    },
+    {
+      "source": "src/expedition-battle-art.js",
+      "ref": "./field-objective-art.js",
+      "resolved": "src/field-objective-art.js"
+    },
+    {
+      "source": "src/expedition-battle-art.js",
+      "ref": "./field-formation.js",
+      "resolved": "src/field-formation.js"
+    },
+    {
+      "source": "src/expedition-battle-art.js",
+      "ref": "./field-squads.js",
+      "resolved": "src/field-squads.js"
+    },
+    {
+      "source": "src/expedition-battle-art.js",
+      "ref": "./expedition-squad-art.js",
+      "resolved": "src/expedition-squad-art.js"
+    },
+    {
+      "source": "src/expedition-battle-art.js",
+      "ref": "./game.js",
+      "resolved": "src/game.js"
+    },
+    {
+      "source": "src/expedition-battle-art.js",
+      "ref": "./field-terrain-frames.js",
+      "resolved": "src/field-terrain-frames.js"
+    },
+    {
+      "source": "src/expedition-battle-art.js",
+      "ref": "./field-geometry.js",
+      "resolved": "src/field-geometry.js"
+    },
+    {
+      "source": "src/expedition-battle-art.js",
+      "ref": "./field-power.js",
+      "resolved": "src/field-power.js"
+    },
+    {
+      "source": "src/expedition-battle-art.js",
+      "ref": "./field-camera.js",
+      "resolved": "src/field-camera.js"
+    },
+    {
+      "source": "src/expedition-battle-art.js",
+      "ref": "./field-damage.js",
+      "resolved": "src/field-damage.js"
+    },
+    {
+      "source": "src/expedition-battle-art.js",
+      "ref": "./field-tactics-art.js",
+      "resolved": "src/field-tactics-art.js"
+    },
+    {
+      "source": "src/expedition-battle-art.js",
+      "ref": "./field-attack-visuals.js",
+      "resolved": "src/field-attack-visuals.js"
+    },
+    {
+      "source": "src/expedition-battle-art.js",
+      "ref": "./tree-progression.js",
+      "resolved": "src/tree-progression.js"
+    },
+    {
+      "source": "src/expedition-battle-art.js",
+      "ref": "./tree-art-frames.js",
+      "resolved": "src/tree-art-frames.js"
+    },
+    {
+      "source": "src/expedition-battle-art.js",
+      "ref": "./expedition-assets.js",
+      "resolved": "src/expedition-assets.js"
+    },
+    {
+      "source": "src/expedition-battle-ui.js",
+      "ref": "./field-geometry.js",
+      "resolved": "src/field-geometry.js"
+    },
+    {
+      "source": "src/expedition-battle-ui.js",
+      "ref": "./expedition-synergies.js",
+      "resolved": "src/expedition-synergies.js"
+    },
+    {
+      "source": "src/expedition-battle-ui.js",
+      "ref": "./field-objectives.js",
+      "resolved": "src/field-objectives.js"
+    },
+    {
+      "source": "src/expedition-battle-ui.js",
+      "ref": "./expedition-command-ui.js",
+      "resolved": "src/expedition-command-ui.js"
+    },
+    {
+      "source": "src/expedition-battle-ui.js",
+      "ref": "./expedition-formation-ui.js",
+      "resolved": "src/expedition-formation-ui.js"
+    },
+    {
+      "source": "src/expedition-battle-ui.js",
+      "ref": "./field-power.js",
+      "resolved": "src/field-power.js"
+    },
+    {
+      "source": "src/expedition-battle-ui.js",
+      "ref": "./frontier-intel.js",
+      "resolved": "src/frontier-intel.js"
+    },
+    {
+      "source": "src/expedition-battle-ui.js",
+      "ref": "./expedition.js",
+      "resolved": "src/expedition.js"
+    },
+    {
+      "source": "src/expedition-camp.js",
+      "ref": "./tree-data.js",
+      "resolved": "src/tree-data.js"
+    },
+    {
+      "source": "src/expedition-clock.js",
+      "ref": "./expedition.js",
+      "resolved": "src/expedition.js"
+    },
+    {
+      "source": "src/expedition-cloud-save.js",
+      "ref": "./save.js",
+      "resolved": "src/save.js"
+    },
+    {
+      "source": "src/expedition-cloud-ui.js",
+      "ref": "./expedition-cloud-save.js",
+      "resolved": "src/expedition-cloud-save.js"
+    },
+    {
+      "source": "src/expedition-command-ui.js",
+      "ref": "./game.js",
+      "resolved": "src/game.js"
+    },
+    {
+      "source": "src/expedition-command-ui.js",
+      "ref": "./field-command.js",
+      "resolved": "src/field-command.js"
+    },
+    {
+      "source": "src/expedition-field-map.js",
+      "ref": "./expedition-assets.js",
+      "resolved": "src/expedition-assets.js"
+    },
+    {
+      "source": "src/expedition-field-map.js",
+      "ref": "./field-objective-art.js",
+      "resolved": "src/field-objective-art.js"
+    },
+    {
+      "source": "src/expedition-field-map.js",
+      "ref": "./field-camera.js",
+      "resolved": "src/field-camera.js"
+    },
+    {
+      "source": "src/expedition-field-map.js",
+      "ref": "./field-geometry.js",
+      "resolved": "src/field-geometry.js"
+    },
+    {
+      "source": "src/expedition-field-map.js",
+      "ref": "./tree-progression.js",
+      "resolved": "src/tree-progression.js"
+    },
+    {
+      "source": "src/expedition-formation-ui.js",
+      "ref": "./game.js",
+      "resolved": "src/game.js"
+    },
+    {
+      "source": "src/expedition-formation-ui.js",
+      "ref": "./field-formation.js",
+      "resolved": "src/field-formation.js"
+    },
+    {
+      "source": "src/expedition-formation-ui.js",
+      "ref": "./field-geometry.js",
+      "resolved": "src/field-geometry.js"
+    },
+    {
+      "source": "src/expedition-formation-ui.js",
+      "ref": "./field-power.js",
+      "resolved": "src/field-power.js"
+    },
+    {
+      "source": "src/expedition-panels.js",
+      "ref": "./tree-data.js",
+      "resolved": "src/tree-data.js"
+    },
+    {
+      "source": "src/expedition-panels.js",
+      "ref": "./expedition-honors.js",
+      "resolved": "src/expedition-honors.js"
+    },
+    {
+      "source": "src/expedition-panels.js",
+      "ref": "./expedition-formation-ui.js",
+      "resolved": "src/expedition-formation-ui.js"
+    },
+    {
+      "source": "src/expedition-panels.js",
+      "ref": "./expedition-camp.js",
+      "resolved": "src/expedition-camp.js"
+    },
+    {
+      "source": "src/expedition-panels.js",
+      "ref": "./expedition-veterans.js",
+      "resolved": "src/expedition-veterans.js"
+    },
+    {
+      "source": "src/expedition-panels.js",
+      "ref": "./expedition-research.js",
+      "resolved": "src/expedition-research.js"
+    },
+    {
+      "source": "src/expedition-panels.js",
+      "ref": "./expedition-report.js",
+      "resolved": "src/expedition-report.js"
+    },
+    {
+      "source": "src/expedition-panels.js",
+      "ref": "./game.js",
+      "resolved": "src/game.js"
+    },
+    {
+      "source": "src/expedition-panels.js",
+      "ref": "./tree-progression.js",
+      "resolved": "src/tree-progression.js"
+    },
+    {
+      "source": "src/expedition-panels.js",
+      "ref": "./expedition-clock.js",
+      "resolved": "src/expedition-clock.js"
+    },
+    {
+      "source": "src/expedition-panels.js",
+      "ref": "./region-desert.js",
+      "resolved": "src/region-desert.js"
+    },
+    {
+      "source": "src/expedition-panels.js",
+      "ref": "./regions/registry.js",
+      "resolved": "src/regions/registry.js"
+    },
+    {
+      "source": "src/expedition-panels.js",
+      "ref": "./region-north.js",
+      "resolved": "src/region-north.js"
+    },
+    {
+      "source": "src/expedition-panels.js",
+      "ref": "./expedition.js",
+      "resolved": "src/expedition.js"
+    },
+    {
+      "source": "src/expedition-regional-ui.js",
+      "ref": "./regions/registry.js",
+      "resolved": "src/regions/registry.js"
+    },
+    {
+      "source": "src/expedition-report.js",
+      "ref": "./expedition-honors.js",
+      "resolved": "src/expedition-honors.js"
+    },
+    {
+      "source": "src/expedition-report.js",
+      "ref": "./expedition-veterans.js",
+      "resolved": "src/expedition-veterans.js"
+    },
+    {
+      "source": "src/expedition-report.js",
+      "ref": "./regions/registry.js",
+      "resolved": "src/regions/registry.js"
+    },
+    {
+      "source": "src/expedition-report.js",
+      "ref": "./game.js",
+      "resolved": "src/game.js"
+    },
+    {
+      "source": "src/expedition-research.js",
+      "ref": "./expedition-synergies.js",
+      "resolved": "src/expedition-synergies.js"
+    },
+    {
+      "source": "src/expedition-research.js",
+      "ref": "./tree-data.js",
+      "resolved": "src/tree-data.js"
+    },
+    {
+      "source": "src/expedition-research.js",
+      "ref": "./tree-progression.js",
+      "resolved": "src/tree-progression.js"
+    },
+    {
+      "source": "src/expedition-restore.js",
+      "ref": "./region-save-migration.js",
+      "resolved": "src/region-save-migration.js"
+    },
+    {
+      "source": "src/expedition-restore.js",
+      "ref": "./save.js",
+      "resolved": "src/save.js"
+    },
+    {
+      "source": "src/expedition-restore.js",
+      "ref": "./profile.js",
+      "resolved": "src/profile.js"
+    },
+    {
+      "source": "src/expedition-squad-art.js",
+      "ref": "./field-geometry.js",
+      "resolved": "src/field-geometry.js"
+    },
+    {
+      "source": "src/expedition-squad-art.js",
+      "ref": "./field-squads.js",
+      "resolved": "src/field-squads.js"
+    },
+    {
+      "source": "src/expedition-synergies.js",
+      "ref": "./tree-progression.js",
+      "resolved": "src/tree-progression.js"
+    },
+    {
+      "source": "src/expedition-ui.js",
+      "ref": "./tree-art.js",
+      "resolved": "src/tree-art.js"
+    },
+    {
+      "source": "src/expedition-ui.js",
+      "ref": "./tree-data.js",
+      "resolved": "src/tree-data.js"
+    },
+    {
+      "source": "src/expedition-ui.js",
+      "ref": "./formation-draft.js",
+      "resolved": "src/formation-draft.js"
+    },
+    {
+      "source": "src/expedition-ui.js",
+      "ref": "./field-siege.js",
+      "resolved": "src/field-siege.js"
+    },
+    {
+      "source": "src/expedition-ui.js",
+      "ref": "./field-command.js",
+      "resolved": "src/field-command.js"
+    },
+    {
+      "source": "src/expedition-ui.js",
+      "ref": "./expedition-command-ui.js",
+      "resolved": "src/expedition-command-ui.js"
+    },
+    {
+      "source": "src/expedition-ui.js",
+      "ref": "./expedition-formation-ui.js",
+      "resolved": "src/expedition-formation-ui.js"
+    },
+    {
+      "source": "src/expedition-ui.js",
+      "ref": "./expedition-formation-input.js",
+      "resolved": "src/expedition-formation-input.js"
+    },
+    {
+      "source": "src/expedition-ui.js",
+      "ref": "./expedition-report.js",
+      "resolved": "src/expedition-report.js"
+    },
+    {
+      "source": "src/expedition-ui.js",
+      "ref": "./field-geometry.js",
+      "resolved": "src/field-geometry.js"
+    },
+    {
+      "source": "src/expedition-ui.js",
+      "ref": "./field-power.js",
+      "resolved": "src/field-power.js"
+    },
+    {
+      "source": "src/expedition-ui.js",
+      "ref": "./expedition-clock.js",
+      "resolved": "src/expedition-clock.js"
+    },
+    {
+      "source": "src/expedition-ui.js",
+      "ref": "./regions/registry.js",
+      "resolved": "src/regions/registry.js"
+    },
+    {
+      "source": "src/expedition-ui.js",
+      "ref": "./expedition-regional-ui.js",
+      "resolved": "src/expedition-regional-ui.js"
+    },
+    {
+      "source": "src/expedition-ui.js",
+      "ref": "./region-desert-art.js",
+      "resolved": "src/region-desert-art.js"
+    },
+    {
+      "source": "src/expedition-ui.js",
+      "ref": "./region-north-art.js",
+      "resolved": "src/region-north-art.js"
+    },
+    {
+      "source": "src/expedition-ui.js",
+      "ref": "./frontier-briefing.js",
+      "resolved": "src/frontier-briefing.js"
+    },
+    {
+      "source": "src/expedition-ui.js",
+      "ref": "./expedition-panels.js",
+      "resolved": "src/expedition-panels.js"
+    },
+    {
+      "source": "src/expedition-ui.js",
+      "ref": "./expedition-assets.js",
+      "resolved": "src/expedition-assets.js"
+    },
+    {
+      "source": "src/expedition-ui.js",
+      "ref": "./expedition-battle-ui.js",
+      "resolved": "src/expedition-battle-ui.js"
+    },
+    {
+      "source": "src/expedition-ui.js",
+      "ref": "./field-camera.js",
+      "resolved": "src/field-camera.js"
+    },
+    {
+      "source": "src/expedition-ui.js",
+      "ref": "./expedition-battle-art.js",
+      "resolved": "src/expedition-battle-art.js"
+    },
+    {
+      "source": "src/expedition-ui.js",
+      "ref": "./expedition-field-map.js",
+      "resolved": "src/expedition-field-map.js"
+    },
+    {
+      "source": "src/expedition-ui.js",
+      "ref": "./expedition-army-ui.js",
+      "resolved": "src/expedition-army-ui.js"
+    },
+    {
+      "source": "src/expedition-ui.js",
+      "ref": "./expedition-assets.js",
+      "resolved": "src/expedition-assets.js"
+    },
+    {
+      "source": "src/expedition-ui.js",
+      "ref": "./game.js",
+      "resolved": "src/game.js"
+    },
+    {
+      "source": "src/expedition-ui.js",
+      "ref": "./expedition.js",
+      "resolved": "src/expedition.js"
+    },
+    {
+      "source": "src/expedition-ui.js",
+      "ref": "./expedition-art.js",
+      "resolved": "src/expedition-art.js"
+    },
+    {
+      "source": "src/expedition-ui.js",
+      "ref": "./field-battle.js",
+      "resolved": "src/field-battle.js"
+    },
+    {
+      "source": "src/expedition.css",
+      "ref": "./frontier-briefing.css",
+      "resolved": "src/frontier-briefing.css"
+    },
+    {
+      "source": "src/expedition.css",
+      "ref": "./frontier-intel.css",
+      "resolved": "src/frontier-intel.css"
+    },
+    {
+      "source": "src/expedition.css",
+      "ref": "../assets/tree/paper.webp",
+      "resolved": "assets/tree/paper.webp"
+    },
+    {
+      "source": "src/expedition.css",
+      "ref": "../assets/expedition/resources.webp",
+      "resolved": "assets/expedition/resources.webp"
+    },
+    {
+      "source": "src/expedition.css",
+      "ref": "../assets/expedition/world-ground.webp",
+      "resolved": "assets/expedition/world-ground.webp"
+    },
+    {
+      "source": "src/expedition.css",
+      "ref": "../assets/expedition/report-hero.jpg",
+      "resolved": "assets/expedition/report-hero.jpg"
+    },
+    {
+      "source": "src/expedition.css",
+      "ref": "../assets/expedition/report-hero.jpg",
+      "resolved": "assets/expedition/report-hero.jpg"
+    },
+    {
+      "source": "src/expedition.css",
+      "ref": "../assets/expedition/desert-world.jpg",
+      "resolved": "assets/expedition/desert-world.jpg"
+    },
+    {
+      "source": "src/expedition.js",
+      "ref": "./formation-draft.js",
+      "resolved": "src/formation-draft.js"
+    },
+    {
+      "source": "src/expedition.js",
+      "ref": "./expedition-honors.js",
+      "resolved": "src/expedition-honors.js"
+    },
+    {
+      "source": "src/expedition.js",
+      "ref": "./expedition-veterans.js",
+      "resolved": "src/expedition-veterans.js"
+    },
+    {
+      "source": "src/expedition.js",
+      "ref": "./expedition-report.js",
+      "resolved": "src/expedition-report.js"
+    },
+    {
+      "source": "src/expedition.js",
+      "ref": "./region-north.js",
+      "resolved": "src/region-north.js"
+    },
+    {
+      "source": "src/expedition.js",
+      "ref": "./regions/registry.js",
+      "resolved": "src/regions/registry.js"
+    },
+    {
+      "source": "src/expedition.js",
+      "ref": "./tree-progression.js",
+      "resolved": "src/tree-progression.js"
+    },
+    {
+      "source": "src/expedition.js",
+      "ref": "./game.js",
+      "resolved": "src/game.js"
+    },
+    {
+      "source": "src/expedition.js",
+      "ref": "./field-geometry.js",
+      "resolved": "src/field-geometry.js"
+    },
+    {
+      "source": "src/field-battle.js",
+      "ref": "./field-siege.js",
+      "resolved": "src/field-siege.js"
+    },
+    {
+      "source": "src/field-battle.js",
+      "ref": "./field-command.js",
+      "resolved": "src/field-command.js"
+    },
+    {
+      "source": "src/field-battle.js",
+      "ref": "./field-spatial.js",
+      "resolved": "src/field-spatial.js"
+    },
+    {
+      "source": "src/field-battle.js",
+      "ref": "./field-objectives.js",
+      "resolved": "src/field-objectives.js"
+    },
+    {
+      "source": "src/field-battle.js",
+      "ref": "./chapter6-battle.js",
+      "resolved": "src/chapter6-battle.js"
+    },
+    {
+      "source": "src/field-battle.js",
+      "ref": "./chapter5-battle.js",
+      "resolved": "src/chapter5-battle.js"
+    },
+    {
+      "source": "src/field-battle.js",
+      "ref": "./field-geometry.js",
+      "resolved": "src/field-geometry.js"
+    },
+    {
+      "source": "src/field-battle.js",
+      "ref": "./field-power.js",
+      "resolved": "src/field-power.js"
+    },
+    {
+      "source": "src/field-battle.js",
+      "ref": "./field-formation.js",
+      "resolved": "src/field-formation.js"
+    },
+    {
+      "source": "src/field-battle.js",
+      "ref": "./field-damage.js",
+      "resolved": "src/field-damage.js"
+    },
+    {
+      "source": "src/field-battle.js",
+      "ref": "./field-tactics.js",
+      "resolved": "src/field-tactics.js"
+    },
+    {
+      "source": "src/field-battle.js",
+      "ref": "./field-attack-visuals.js",
+      "resolved": "src/field-attack-visuals.js"
+    },
+    {
+      "source": "src/field-battle.js",
+      "ref": "./game.js",
+      "resolved": "src/game.js"
+    },
+    {
+      "source": "src/field-battle.js",
+      "ref": "./expedition-synergies.js",
+      "resolved": "src/expedition-synergies.js"
+    },
+    {
+      "source": "src/field-battle.js",
+      "ref": "./field-healing.js",
+      "resolved": "src/field-healing.js"
+    },
+    {
+      "source": "src/field-battle.js",
+      "ref": "./tree-battle.js",
+      "resolved": "src/tree-battle.js"
+    },
+    {
+      "source": "src/field-battle.js",
+      "ref": "./civilization-battle.js",
+      "resolved": "src/civilization-battle.js"
+    },
+    {
+      "source": "src/field-battle.js",
+      "ref": "./tree-progression.js",
+      "resolved": "src/tree-progression.js"
+    },
+    {
+      "source": "src/field-battle.js",
+      "ref": "./field-unit-stats.js",
+      "resolved": "src/field-unit-stats.js"
+    },
+    {
+      "source": "src/field-battle.js",
+      "ref": "./field-unit-stats.js",
+      "resolved": "src/field-unit-stats.js"
+    },
+    {
+      "source": "src/field-command.js",
+      "ref": "./field-geometry.js",
+      "resolved": "src/field-geometry.js"
+    },
+    {
+      "source": "src/field-formation.js",
+      "ref": "./field-geometry.js",
+      "resolved": "src/field-geometry.js"
+    },
+    {
+      "source": "src/field-objective-art.js",
+      "ref": "./field-objectives.js",
+      "resolved": "src/field-objectives.js"
+    },
+    {
+      "source": "src/field-objectives.js",
+      "ref": "./chapter6-battle.js",
+      "resolved": "src/chapter6-battle.js"
+    },
+    {
+      "source": "src/field-objectives.js",
+      "ref": "./field-siege.js",
+      "resolved": "src/field-siege.js"
+    },
+    {
+      "source": "src/field-objectives.js",
+      "ref": "./field-spatial.js",
+      "resolved": "src/field-spatial.js"
+    },
+    {
+      "source": "src/field-objectives.js",
+      "ref": "./expedition-synergies.js",
+      "resolved": "src/expedition-synergies.js"
+    },
+    {
+      "source": "src/field-objectives.js",
+      "ref": "./field-command.js",
+      "resolved": "src/field-command.js"
+    },
+    {
+      "source": "src/field-objectives.js",
+      "ref": "./field-geometry.js",
+      "resolved": "src/field-geometry.js"
+    },
+    {
+      "source": "src/field-power.js",
+      "ref": "./field-geometry.js",
+      "resolved": "src/field-geometry.js"
+    },
+    {
+      "source": "src/field-power.js",
+      "ref": "./game.js",
+      "resolved": "src/game.js"
+    },
+    {
+      "source": "src/field-siege.js",
+      "ref": "./field-spatial.js",
+      "resolved": "src/field-spatial.js"
+    },
+    {
+      "source": "src/field-squads.js",
+      "ref": "./field-geometry.js",
+      "resolved": "src/field-geometry.js"
+    },
+    {
+      "source": "src/field-tactics.js",
+      "ref": "./field-siege.js",
+      "resolved": "src/field-siege.js"
+    },
+    {
+      "source": "src/field-tactics.js",
+      "ref": "./expedition-synergies.js",
+      "resolved": "src/expedition-synergies.js"
+    },
+    {
+      "source": "src/field-tactics.js",
+      "ref": "./field-command.js",
+      "resolved": "src/field-command.js"
+    },
+    {
+      "source": "src/field-tactics.js",
+      "ref": "./field-geometry.js",
+      "resolved": "src/field-geometry.js"
+    },
+    {
+      "source": "src/field-unit-stats.js",
+      "ref": "./game.js",
+      "resolved": "src/game.js"
+    },
+    {
+      "source": "src/field-unit-stats.js",
+      "ref": "./civilization-battle.js",
+      "resolved": "src/civilization-battle.js"
+    },
+    {
+      "source": "src/field-unit-stats.js",
+      "ref": "./tree-battle.js",
+      "resolved": "src/tree-battle.js"
+    },
+    {
+      "source": "src/field-unit-stats.js",
+      "ref": "./tree-progression.js",
+      "resolved": "src/tree-progression.js"
+    },
+    {
+      "source": "src/formation-draft.js",
+      "ref": "./field-geometry.js",
+      "resolved": "src/field-geometry.js"
+    },
+    {
+      "source": "src/formation-draft.js",
+      "ref": "./field-power.js",
+      "resolved": "src/field-power.js"
+    },
+    {
+      "source": "src/formation-draft.js",
+      "ref": "./field-command.js",
+      "resolved": "src/field-command.js"
+    },
+    {
+      "source": "src/frontier-briefing.js",
+      "ref": "./frontier-intel.js",
+      "resolved": "src/frontier-intel.js"
+    },
+    {
+      "source": "src/frontier-briefing.js",
+      "ref": "./expedition.js",
+      "resolved": "src/expedition.js"
+    },
+    {
+      "source": "src/frontier-intel.js",
+      "ref": "./game.js",
+      "resolved": "src/game.js"
+    },
+    {
+      "source": "src/frontier-intel.js",
+      "ref": "./region-desert.js",
+      "resolved": "src/region-desert.js"
+    },
+    {
+      "source": "src/frontier-intel.js",
+      "ref": "./regions/registry.js",
+      "resolved": "src/regions/registry.js"
+    },
+    {
+      "source": "src/frontier-intel.js",
+      "ref": "./region-north.js",
+      "resolved": "src/region-north.js"
+    },
+    {
+      "source": "src/frontier-intel.js",
+      "ref": "./expedition.js",
+      "resolved": "src/expedition.js"
+    },
+    {
+      "source": "src/frontier-intel.js",
+      "ref": "./field-healing.js",
+      "resolved": "src/field-healing.js"
+    },
+    {
+      "source": "src/game.js",
+      "ref": "./tree-progression.js",
+      "resolved": "src/tree-progression.js"
+    },
+    {
+      "source": "src/game.js",
+      "ref": "./tree-battle.js",
+      "resolved": "src/tree-battle.js"
+    },
+    {
+      "source": "src/game.js",
+      "ref": "./progression.js",
+      "resolved": "src/progression.js"
+    },
+    {
+      "source": "src/game.js",
+      "ref": "./civilization-battle.js",
+      "resolved": "src/civilization-battle.js"
+    },
+    {
+      "source": "src/growth-ui.js",
+      "ref": "./progression.js",
+      "resolved": "src/progression.js"
+    },
+    {
+      "source": "src/growth-ui.js",
+      "ref": "./game.js",
+      "resolved": "src/game.js"
+    },
+    {
+      "source": "src/main.js",
+      "ref": "./region-save-migration.js",
+      "resolved": "src/region-save-migration.js"
+    },
+    {
+      "source": "src/main.js",
+      "ref": "./save-session.js",
+      "resolved": "src/save-session.js"
+    },
+    {
+      "source": "src/main.js",
+      "ref": "./expedition-sound.js",
+      "resolved": "src/expedition-sound.js"
+    },
+    {
+      "source": "src/main.js",
+      "ref": "./expedition-cloud-ui.js",
+      "resolved": "src/expedition-cloud-ui.js"
+    },
+    {
+      "source": "src/main.js",
+      "ref": "./expedition-restore.js",
+      "resolved": "src/expedition-restore.js"
+    },
+    {
+      "source": "src/main.js",
+      "ref": "./expedition-ui.js",
+      "resolved": "src/expedition-ui.js"
+    },
+    {
+      "source": "src/main.js",
+      "ref": "./tree-ui.js",
+      "resolved": "src/tree-ui.js"
+    },
+    {
+      "source": "src/main.js",
+      "ref": "./save.js",
+      "resolved": "src/save.js"
+    },
+    {
+      "source": "src/main.js",
+      "ref": "./profile.js",
+      "resolved": "src/profile.js"
+    },
+    {
+      "source": "src/map-patrol-art.js",
+      "ref": "./expedition-assets.js",
+      "resolved": "src/expedition-assets.js"
+    },
+    {
+      "source": "src/profile.js",
+      "ref": "./expedition.js",
+      "resolved": "src/expedition.js"
+    },
+    {
+      "source": "src/profile.js",
+      "ref": "./tree-progression.js",
+      "resolved": "src/tree-progression.js"
+    },
+    {
+      "source": "src/profile.js",
+      "ref": "./game.js",
+      "resolved": "src/game.js"
+    },
+    {
+      "source": "src/progression.js",
+      "ref": "./civilization.js",
+      "resolved": "src/civilization.js"
+    },
+    {
+      "source": "src/region-desert-art.js",
+      "ref": "./region-desert.js",
+      "resolved": "src/region-desert.js"
+    },
+    {
+      "source": "src/region-desert-art.js",
+      "ref": "./regions/registry.js",
+      "resolved": "src/regions/registry.js"
+    },
+    {
+      "source": "src/region-desert-art.js",
+      "ref": "./expedition.js",
+      "resolved": "src/expedition.js"
+    },
+    {
+      "source": "src/region-desert-art.js",
+      "ref": "./expedition-art.js",
+      "resolved": "src/expedition-art.js"
+    },
+    {
+      "source": "src/region-desert-art.js",
+      "ref": "./expedition-assets.js",
+      "resolved": "src/expedition-assets.js"
+    },
+    {
+      "source": "src/region-desert-art.js",
+      "ref": "./map-patrol-art.js",
+      "resolved": "src/map-patrol-art.js"
+    },
+    {
+      "source": "src/region-desert.js",
+      "ref": "./regions/region-engine.js",
+      "resolved": "src/regions/region-engine.js"
+    },
+    {
+      "source": "src/region-north-art.js",
+      "ref": "./map-patrol-art.js",
+      "resolved": "src/map-patrol-art.js"
+    },
+    {
+      "source": "src/region-north-art.js",
+      "ref": "./region-north.js",
+      "resolved": "src/region-north.js"
+    },
+    {
+      "source": "src/region-north-art.js",
+      "ref": "./expedition-art.js",
+      "resolved": "src/expedition-art.js"
+    },
+    {
+      "source": "src/region-north-art.js",
+      "ref": "./expedition.js",
+      "resolved": "src/expedition.js"
+    },
+    {
+      "source": "src/region-north-art.js",
+      "ref": "./expedition-assets.js",
+      "resolved": "src/expedition-assets.js"
+    },
+    {
+      "source": "src/region-north.js",
+      "ref": "./regions/region-engine.js",
+      "resolved": "src/regions/region-engine.js"
+    },
+    {
+      "source": "src/region-save-migration.js",
+      "ref": "./save.js",
+      "resolved": "src/save.js"
+    },
+    {
+      "source": "src/region-save-migration.js",
+      "ref": "./game.js",
+      "resolved": "src/game.js"
+    },
+    {
+      "source": "src/regions/registry.js",
+      "ref": "../region-north.js",
+      "resolved": "src/region-north.js"
+    },
+    {
+      "source": "src/regions/registry.js",
+      "ref": "../region-desert.js",
+      "resolved": "src/region-desert.js"
+    },
+    {
+      "source": "src/save.js",
+      "ref": "./save-session.js",
+      "resolved": "src/save-session.js"
+    },
+    {
+      "source": "src/save.js",
+      "ref": "./expedition.js",
+      "resolved": "src/expedition.js"
+    },
+    {
+      "source": "src/save.js",
+      "ref": "./tree-progression.js",
+      "resolved": "src/tree-progression.js"
+    },
+    {
+      "source": "src/save.js",
+      "ref": "./game.js",
+      "resolved": "src/game.js"
+    },
+    {
+      "source": "src/tree-art.js",
+      "ref": "./tree-art-frames.js",
+      "resolved": "src/tree-art-frames.js"
+    },
+    {
+      "source": "src/tree-battle.js",
+      "ref": "./chapter6-battle.js",
+      "resolved": "src/chapter6-battle.js"
+    },
+    {
+      "source": "src/tree-battle.js",
+      "ref": "./field-spatial.js",
+      "resolved": "src/field-spatial.js"
+    },
+    {
+      "source": "src/tree-battle.js",
+      "ref": "./expedition-synergies.js",
+      "resolved": "src/expedition-synergies.js"
+    },
+    {
+      "source": "src/tree-battle.js",
+      "ref": "./field-command.js",
+      "resolved": "src/field-command.js"
+    },
+    {
+      "source": "src/tree-battle.js",
+      "ref": "./tree-progression.js",
+      "resolved": "src/tree-progression.js"
+    },
+    {
+      "source": "src/tree-graph.js",
+      "ref": "./tree-data.js",
+      "resolved": "src/tree-data.js"
+    },
+    {
+      "source": "src/tree-progression.js",
+      "ref": "./tree-data.js",
+      "resolved": "src/tree-data.js"
+    },
+    {
+      "source": "src/tree-progression.js",
+      "ref": "./progression.js",
+      "resolved": "src/progression.js"
+    },
+    {
+      "source": "src/tree-ui.js",
+      "ref": "./expedition-research.js",
+      "resolved": "src/expedition-research.js"
+    },
+    {
+      "source": "src/tree-ui.js",
+      "ref": "./expedition-growth-effects.js",
+      "resolved": "src/expedition-growth-effects.js"
+    },
+    {
+      "source": "src/tree-ui.js",
+      "ref": "./expedition-synergies.js",
+      "resolved": "src/expedition-synergies.js"
+    },
+    {
+      "source": "src/tree-ui.js",
+      "ref": "./tree-art.js",
+      "resolved": "src/tree-art.js"
+    },
+    {
+      "source": "src/tree-ui.js",
+      "ref": "./tree-graph.js",
+      "resolved": "src/tree-graph.js"
+    },
+    {
+      "source": "src/tree-ui.js",
+      "ref": "./tree-data.js",
+      "resolved": "src/tree-data.js"
+    },
+    {
+      "source": "src/tree-ui.js",
+      "ref": "./tree-progression.js",
+      "resolved": "src/tree-progression.js"
+    },
+    {
+      "source": "src/tree-ui.js",
+      "ref": "./game.js",
+      "resolved": "src/game.js"
+    },
+    {
+      "source": "src/tree.css",
+      "ref": "../assets/tree/paper.webp",
+      "resolved": "assets/tree/paper.webp"
+    },
+    {
+      "source": "src/tree.css",
+      "ref": "../assets/tree/panel.webp",
+      "resolved": "assets/tree/panel.webp"
+    },
+    {
+      "source": "src/tree.css",
+      "ref": "../assets/tree/paper.webp",
+      "resolved": "assets/tree/paper.webp"
+    },
+    {
+      "source": "dynamic asset registry",
+      "ref": "expedition/enemy-patrol.png",
+      "resolved": "assets/expedition/enemy-patrol.png"
+    },
+    {
+      "source": "dynamic asset registry",
+      "ref": "expedition/atlas.webp",
+      "resolved": "assets/expedition/atlas.webp"
+    },
+    {
+      "source": "dynamic asset registry",
+      "ref": "expedition/enemy-patrol.png",
+      "resolved": "assets/expedition/enemy-patrol.png"
+    },
+    {
+      "source": "dynamic asset registry",
+      "ref": "expedition/battle-ground.webp",
+      "resolved": "assets/expedition/battle-ground.webp"
+    },
+    {
+      "source": "dynamic asset registry",
+      "ref": "expedition/squad-bridge.jpg",
+      "resolved": "assets/expedition/squad-bridge.jpg"
+    },
+    {
+      "source": "dynamic asset registry",
+      "ref": "expedition/squad-plain.jpg",
+      "resolved": "assets/expedition/squad-plain.jpg"
+    },
+    {
+      "source": "dynamic asset registry",
+      "ref": "expedition/squad-forest.jpg",
+      "resolved": "assets/expedition/squad-forest.jpg"
+    },
+    {
+      "source": "dynamic asset registry",
+      "ref": "expedition/wide-bridge.jpg",
+      "resolved": "assets/expedition/wide-bridge.jpg"
+    },
+    {
+      "source": "dynamic asset registry",
+      "ref": "expedition/wide-plain.jpg",
+      "resolved": "assets/expedition/wide-plain.jpg"
+    },
+    {
+      "source": "dynamic asset registry",
+      "ref": "expedition/wide-forest.jpg",
+      "resolved": "assets/expedition/wide-forest.jpg"
+    },
+    {
+      "source": "dynamic asset registry",
+      "ref": "expedition/region-east-camp.jpg",
+      "resolved": "assets/expedition/region-east-camp.jpg"
+    },
+    {
+      "source": "dynamic asset registry",
+      "ref": "expedition/squad-troops.png",
+      "resolved": "assets/expedition/squad-troops.png"
+    },
+    {
+      "source": "dynamic asset registry",
+      "ref": "expedition/world-ground.webp",
+      "resolved": "assets/expedition/world-ground.webp"
+    },
+    {
+      "source": "dynamic asset registry",
+      "ref": "tree/troops.webp",
+      "resolved": "assets/tree/troops.webp"
+    },
+    {
+      "source": "dynamic asset registry",
+      "ref": "tree/technology.webp",
+      "resolved": "assets/tree/technology.webp"
+    },
+    {
+      "source": "dynamic asset registry",
+      "ref": "tree/cultivation.webp",
+      "resolved": "assets/tree/cultivation.webp"
+    },
+    {
+      "source": "dynamic asset registry",
+      "ref": "tree/buildings.webp",
+      "resolved": "assets/tree/buildings.webp"
+    },
+    {
+      "source": "dynamic asset registry",
+      "ref": "tree/troops.webp",
+      "resolved": "assets/tree/troops.webp"
+    },
+    {
+      "source": "dynamic asset registry",
+      "ref": "tree/chapter5-atlas.webp",
+      "resolved": "assets/tree/chapter5-atlas.webp"
+    },
+    {
+      "source": "dynamic asset registry",
+      "ref": "tree/chapter5-atlas.webp",
+      "resolved": "assets/tree/chapter5-atlas.webp"
+    },
+    {
+      "source": "dynamic asset registry",
+      "ref": "tree/chapter5-atlas.webp",
+      "resolved": "assets/tree/chapter5-atlas.webp"
+    },
+    {
+      "source": "dynamic asset registry",
+      "ref": "tree/chapter5-atlas.webp",
+      "resolved": "assets/tree/chapter5-atlas.webp"
+    },
+    {
+      "source": "dynamic asset registry",
+      "ref": "tree/chapter5-atlas.webp",
+      "resolved": "assets/tree/chapter5-atlas.webp"
+    },
+    {
+      "source": "dynamic asset registry",
+      "ref": "tree/chapter5-atlas.webp",
+      "resolved": "assets/tree/chapter5-atlas.webp"
+    },
+    {
+      "source": "dynamic asset registry",
+      "ref": "tree/chapter5-atlas.webp",
+      "resolved": "assets/tree/chapter5-atlas.webp"
+    },
+    {
+      "source": "dynamic asset registry",
+      "ref": "tree/chapter5-atlas.webp",
+      "resolved": "assets/tree/chapter5-atlas.webp"
+    },
+    {
+      "source": "dynamic asset registry",
+      "ref": "tree/chapter5-atlas.webp",
+      "resolved": "assets/tree/chapter5-atlas.webp"
+    },
+    {
+      "source": "dynamic asset registry",
+      "ref": "tree/chapter5-atlas.webp",
+      "resolved": "assets/tree/chapter5-atlas.webp"
+    },
+    {
+      "source": "dynamic asset registry",
+      "ref": "tree/chapter5-atlas.webp",
+      "resolved": "assets/tree/chapter5-atlas.webp"
+    },
+    {
+      "source": "dynamic asset registry",
+      "ref": "tree/chapter5-atlas.webp",
+      "resolved": "assets/tree/chapter5-atlas.webp"
+    },
+    {
+      "source": "dynamic asset registry",
+      "ref": "tree/chapter5-atlas.webp",
+      "resolved": "assets/tree/chapter5-atlas.webp"
+    },
+    {
+      "source": "dynamic asset registry",
+      "ref": "tree/chapter5-atlas.webp",
+      "resolved": "assets/tree/chapter5-atlas.webp"
+    },
+    {
+      "source": "dynamic asset registry",
+      "ref": "tree/chapter5-atlas.webp",
+      "resolved": "assets/tree/chapter5-atlas.webp"
+    },
+    {
+      "source": "dynamic asset registry",
+      "ref": "tree/chapter5-atlas.webp",
+      "resolved": "assets/tree/chapter5-atlas.webp"
+    },
+    {
+      "source": "dynamic asset registry",
+      "ref": "tree/chapter5-atlas.webp",
+      "resolved": "assets/tree/chapter5-atlas.webp"
+    },
+    {
+      "source": "dynamic asset registry",
+      "ref": "tree/chapter5-atlas.webp",
+      "resolved": "assets/tree/chapter5-atlas.webp"
+    },
+    {
+      "source": "dynamic asset registry",
+      "ref": "tree/chapter5-atlas.webp",
+      "resolved": "assets/tree/chapter5-atlas.webp"
+    },
+    {
+      "source": "dynamic asset registry",
+      "ref": "tree/chapter5-atlas.webp",
+      "resolved": "assets/tree/chapter5-atlas.webp"
+    }
+  ],
+  "fetched": [
+    {
+      "file": "assets/expedition/atlas.webp",
+      "status": 200,
+      "bytes": 533836
+    },
+    {
+      "file": "assets/expedition/battle-ground.webp",
+      "status": 200,
+      "bytes": 429350
+    },
+    {
+      "file": "assets/expedition/camp-bronze.jpg",
+      "status": 200,
+      "bytes": 112928
+    },
+    {
+      "file": "assets/expedition/camp-fire.jpg",
+      "status": 200,
+      "bytes": 118385
+    },
+    {
+      "file": "assets/expedition/camp-iron.jpg",
+      "status": 200,
+      "bytes": 105227
+    },
+    {
+      "file": "assets/expedition/camp-rifle.jpg",
+      "status": 200,
+      "bytes": 174714
+    },
+    {
+      "file": "assets/expedition/camp-stone.jpg",
+      "status": 200,
+      "bytes": 121039
+    },
+    {
+      "file": "assets/expedition/camp-wood.jpg",
+      "status": 200,
+      "bytes": 112807
+    },
+    {
+      "file": "assets/expedition/desert-approach.jpg",
+      "status": 200,
+      "bytes": 376614
+    },
+    {
+      "file": "assets/expedition/desert-beacon.png",
+      "status": 200,
+      "bytes": 24885
+    },
+    {
+      "file": "assets/expedition/desert-citadel.jpg",
+      "status": 200,
+      "bytes": 389337
+    },
+    {
+      "file": "assets/expedition/desert-convoy.png",
+      "status": 200,
+      "bytes": 23232
+    },
+    {
+      "file": "assets/expedition/desert-world.jpg",
+      "status": 200,
+      "bytes": 200176
+    },
+    {
+      "file": "assets/expedition/enemy-patrol.png",
+      "status": 200,
+      "bytes": 54286
+    },
+    {
+      "file": "assets/expedition/north-citadel.jpg",
+      "status": 200,
+      "bytes": 673955
+    },
+    {
+      "file": "assets/expedition/north-pass.jpg",
+      "status": 200,
+      "bytes": 690084
+    },
+    {
+      "file": "assets/expedition/region-east-camp.jpg",
+      "status": 200,
+      "bytes": 1505239
+    },
+    {
+      "file": "assets/expedition/report-hero.jpg",
+      "status": 200,
+      "bytes": 175983
+    },
+    {
+      "file": "assets/expedition/resources.webp",
+      "status": 200,
+      "bytes": 659756
+    },
+    {
+      "file": "assets/expedition/squad-bridge.jpg",
+      "status": 200,
+      "bytes": 679636
+    },
+    {
+      "file": "assets/expedition/squad-forest.jpg",
+      "status": 200,
+      "bytes": 456615
+    },
+    {
+      "file": "assets/expedition/squad-plain.jpg",
+      "status": 200,
+      "bytes": 447920
+    },
+    {
+      "file": "assets/expedition/squad-troops.png",
+      "status": 200,
+      "bytes": 331074
+    },
+    {
+      "file": "assets/expedition/terrain-atlas.webp",
+      "status": 200,
+      "bytes": 527406
+    },
+    {
+      "file": "assets/expedition/wide-bridge.jpg",
+      "status": 200,
+      "bytes": 972113
+    },
+    {
+      "file": "assets/expedition/wide-forest.jpg",
+      "status": 200,
+      "bytes": 803596
+    },
+    {
+      "file": "assets/expedition/wide-plain.jpg",
+      "status": 200,
+      "bytes": 785944
+    },
+    {
+      "file": "assets/expedition/world-ground.webp",
+      "status": 200,
+      "bytes": 666786
+    },
+    {
+      "file": "assets/tree/buildings.webp",
+      "status": 200,
+      "bytes": 579724
+    },
+    {
+      "file": "assets/tree/chapter5-atlas.webp",
+      "status": 200,
+      "bytes": 442276
+    },
+    {
+      "file": "assets/tree/chapter6-atlas.webp",
+      "status": 200,
+      "bytes": 613998
+    },
+    {
+      "file": "assets/tree/cultivation.webp",
+      "status": 200,
+      "bytes": 402056
+    },
+    {
+      "file": "assets/tree/panel.webp",
+      "status": 200,
+      "bytes": 139256
+    },
+    {
+      "file": "assets/tree/paper.webp",
+      "status": 200,
+      "bytes": 24594
+    },
+    {
+      "file": "assets/tree/technology.webp",
+      "status": 200,
+      "bytes": 352968
+    },
+    {
+      "file": "assets/tree/troops.webp",
+      "status": 200,
+      "bytes": 504556
+    },
+    {
+      "file": "index.html",
+      "status": 200,
+      "bytes": 675
+    },
+    {
+      "file": "src/art.js",
+      "status": 200,
+      "bytes": 16416
+    },
+    {
+      "file": "src/chapter5-battle.js",
+      "status": 200,
+      "bytes": 4174
+    },
+    {
+      "file": "src/chapter6-battle.js",
+      "status": 200,
+      "bytes": 4941
+    },
+    {
+      "file": "src/civilization-battle.js",
+      "status": 200,
+      "bytes": 3362
+    },
+    {
+      "file": "src/civilization.js",
+      "status": 200,
+      "bytes": 9048
+    },
+    {
+      "file": "src/expedition-army-ui.js",
+      "status": 200,
+      "bytes": 6589
+    },
+    {
+      "file": "src/expedition-art.js",
+      "status": 200,
+      "bytes": 10456
+    },
+    {
+      "file": "src/expedition-assets.js",
+      "status": 200,
+      "bytes": 3424
+    },
+    {
+      "file": "src/expedition-battle-art.js",
+      "status": 200,
+      "bytes": 25494
+    },
+    {
+      "file": "src/expedition-battle-ui.js",
+      "status": 200,
+      "bytes": 10948
+    },
+    {
+      "file": "src/expedition-battle.css",
+      "status": 200,
+      "bytes": 28865
+    },
+    {
+      "file": "src/expedition-camp.js",
+      "status": 200,
+      "bytes": 1203
+    },
+    {
+      "file": "src/expedition-clock.js",
+      "status": 200,
+      "bytes": 2677
+    },
+    {
+      "file": "src/expedition-cloud-save.js",
+      "status": 200,
+      "bytes": 10505
+    },
+    {
+      "file": "src/expedition-cloud-ui.js",
+      "status": 200,
+      "bytes": 7381
+    },
+    {
+      "file": "src/expedition-command-ui.js",
+      "status": 200,
+      "bytes": 4770
+    },
+    {
+      "file": "src/expedition-field-map.js",
+      "status": 200,
+      "bytes": 3404
+    },
+    {
+      "file": "src/expedition-formation-input.js",
+      "status": 200,
+      "bytes": 5254
+    },
+    {
+      "file": "src/expedition-formation-ui.js",
+      "status": 200,
+      "bytes": 11971
+    },
+    {
+      "file": "src/expedition-growth-effects.js",
+      "status": 200,
+      "bytes": 6589
+    },
+    {
+      "file": "src/expedition-honors.js",
+      "status": 200,
+      "bytes": 2911
+    },
+    {
+      "file": "src/expedition-panels.js",
+      "status": 200,
+      "bytes": 20778
+    },
+    {
+      "file": "src/expedition-regional-ui.js",
+      "status": 200,
+      "bytes": 2069
+    },
+    {
+      "file": "src/expedition-report.js",
+      "status": 200,
+      "bytes": 3496
+    },
+    {
+      "file": "src/expedition-research.js",
+      "status": 200,
+      "bytes": 1876
+    },
+    {
+      "file": "src/expedition-restore.js",
+      "status": 200,
+      "bytes": 1156
+    },
+    {
+      "file": "src/expedition-sound.js",
+      "status": 200,
+      "bytes": 12982
+    },
+    {
+      "file": "src/expedition-squad-art.js",
+      "status": 200,
+      "bytes": 11327
+    },
+    {
+      "file": "src/expedition-synergies.js",
+      "status": 200,
+      "bytes": 2176
+    },
+    {
+      "file": "src/expedition-ui.js",
+      "status": 200,
+      "bytes": 42887
+    },
+    {
+      "file": "src/expedition-veterans.js",
+      "status": 200,
+      "bytes": 1227
+    },
+    {
+      "file": "src/expedition.css",
+      "status": 200,
+      "bytes": 42117
+    },
+    {
+      "file": "src/expedition.js",
+      "status": 200,
+      "bytes": 45436
+    },
+    {
+      "file": "src/field-attack-visuals.js",
+      "status": 200,
+      "bytes": 7402
+    },
+    {
+      "file": "src/field-battle.js",
+      "status": 200,
+      "bytes": 32284
+    },
+    {
+      "file": "src/field-camera.js",
+      "status": 200,
+      "bytes": 6582
+    },
+    {
+      "file": "src/field-command.js",
+      "status": 200,
+      "bytes": 3130
+    },
+    {
+      "file": "src/field-damage.js",
+      "status": 200,
+      "bytes": 2277
+    },
+    {
+      "file": "src/field-formation.js",
+      "status": 200,
+      "bytes": 2060
+    },
+    {
+      "file": "src/field-geometry.js",
+      "status": 200,
+      "bytes": 15409
+    },
+    {
+      "file": "src/field-healing.js",
+      "status": 200,
+      "bytes": 603
+    },
+    {
+      "file": "src/field-objective-art.js",
+      "status": 200,
+      "bytes": 2466
+    },
+    {
+      "file": "src/field-objectives.js",
+      "status": 200,
+      "bytes": 4690
+    },
+    {
+      "file": "src/field-power.js",
+      "status": 200,
+      "bytes": 7011
+    },
+    {
+      "file": "src/field-siege.js",
+      "status": 200,
+      "bytes": 3944
+    },
+    {
+      "file": "src/field-spatial.js",
+      "status": 200,
+      "bytes": 3768
+    },
+    {
+      "file": "src/field-squads.js",
+      "status": 200,
+      "bytes": 1658
+    },
+    {
+      "file": "src/field-tactics-art.js",
+      "status": 200,
+      "bytes": 1835
+    },
+    {
+      "file": "src/field-tactics.js",
+      "status": 200,
+      "bytes": 8935
+    },
+    {
+      "file": "src/field-terrain-frames.js",
+      "status": 200,
+      "bytes": 979
+    },
+    {
+      "file": "src/field-unit-stats.js",
+      "status": 200,
+      "bytes": 1564
+    },
+    {
+      "file": "src/formation-draft.js",
+      "status": 200,
+      "bytes": 2873
+    },
+    {
+      "file": "src/frontier-briefing.css",
+      "status": 200,
+      "bytes": 5263
+    },
+    {
+      "file": "src/frontier-briefing.js",
+      "status": 200,
+      "bytes": 4344
+    },
+    {
+      "file": "src/frontier-intel.css",
+      "status": 200,
+      "bytes": 2464
+    },
+    {
+      "file": "src/frontier-intel.js",
+      "status": 200,
+      "bytes": 10931
+    },
+    {
+      "file": "src/game.js",
+      "status": 200,
+      "bytes": 41538
+    },
+    {
+      "file": "src/growth-ui.js",
+      "status": 200,
+      "bytes": 8064
+    },
+    {
+      "file": "src/main.js",
+      "status": 200,
+      "bytes": 8649
+    },
+    {
+      "file": "src/map-patrol-art.js",
+      "status": 200,
+      "bytes": 2923
+    },
+    {
+      "file": "src/platform.js",
+      "status": 200,
+      "bytes": 587
+    },
+    {
+      "file": "src/profile.js",
+      "status": 200,
+      "bytes": 659
+    },
+    {
+      "file": "src/progression.js",
+      "status": 200,
+      "bytes": 5168
+    },
+    {
+      "file": "src/region-desert-art.js",
+      "status": 200,
+      "bytes": 5186
+    },
+    {
+      "file": "src/region-desert.js",
+      "status": 200,
+      "bytes": 5503
+    },
+    {
+      "file": "src/region-north-art.js",
+      "status": 200,
+      "bytes": 5603
+    },
+    {
+      "file": "src/region-north.js",
+      "status": 200,
+      "bytes": 7324
+    },
+    {
+      "file": "src/region-save-migration.js",
+      "status": 200,
+      "bytes": 12439
+    },
+    {
+      "file": "src/regions/region-engine.js",
+      "status": 200,
+      "bytes": 22005
+    },
+    {
+      "file": "src/regions/registry.js",
+      "status": 200,
+      "bytes": 3148
+    },
+    {
+      "file": "src/save-session.js",
+      "status": 200,
+      "bytes": 3801
+    },
+    {
+      "file": "src/save.js",
+      "status": 200,
+      "bytes": 7011
+    },
+    {
+      "file": "src/style.css",
+      "status": 200,
+      "bytes": 13228
+    },
+    {
+      "file": "src/tree-art-frames.js",
+      "status": 200,
+      "bytes": 6459
+    },
+    {
+      "file": "src/tree-art.js",
+      "status": 200,
+      "bytes": 1135
+    },
+    {
+      "file": "src/tree-battle.js",
+      "status": 200,
+      "bytes": 11692
+    },
+    {
+      "file": "src/tree-data.js",
+      "status": 200,
+      "bytes": 61692
+    },
+    {
+      "file": "src/tree-graph.js",
+      "status": 200,
+      "bytes": 2593
+    },
+    {
+      "file": "src/tree-progression.js",
+      "status": 200,
+      "bytes": 5293
+    },
+    {
+      "file": "src/tree-ui.js",
+      "status": 200,
+      "bytes": 25364
+    },
+    {
+      "file": "src/tree.css",
+      "status": 200,
+      "bytes": 27344
+    }
+  ]
+}

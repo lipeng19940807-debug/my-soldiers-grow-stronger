@@ -49,7 +49,8 @@ export function advanceObjectives(b,dt){
     return false;
    });
   }
-  point.heldSeconds+=dt*(bannerSupport?BANNER_CAPTURE_RATE:1);
+  const trainedBanner=leader===0&&b.fieldGrowth?.bannerGround;
+  point.heldSeconds+=dt*(bannerSupport?(trainedBanner?1.3:BANNER_CAPTURE_RATE):1);
   if(point.heldSeconds+1e-9>=objectiveCaptureSeconds(b,leader)){
    if(point.owner!==null)shakeMorale(b,point.owner,point);
    point.owner=leader;

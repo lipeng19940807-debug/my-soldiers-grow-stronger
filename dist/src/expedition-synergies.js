@@ -27,6 +27,8 @@ export function expeditionFieldGrowth(profile) {
   brace:treeHas(profile,'T21'),
   chargeDuration:treeHas(profile,'T23'),
   healWard:treeHas(profile,'B19'),
+  cannonWorkshop:treeHas(profile,'B22'),
+  bannerGround:treeHas(profile,'B24'),
  };
 }
 

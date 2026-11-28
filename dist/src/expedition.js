@@ -1,6 +1,6 @@
 import {formationEncounterKey,recordFormationDraft,validFormationDraft} from './formation-draft.js';
 import {addHonorLoot,battleHonors,battleHonorXp,validBattleTactics} from './expedition-honors.js';
-import {recordVeteranVictory, validVeteranRecord} from './expedition-veterans.js';
+import {recordVeteranVictory, validVeteranRecord, veteranExperienceBonus} from './expedition-veterans.js';
 import {makeBattleReport,validateBattleReport} from './expedition-report.js';
 import {NORTH,defaultNorth} from './region-north.js';
 import {activeRegionId,regionEngine,regionDefinition,regionState,setRegionState,createRegionRoutes,regionalLevelCap,validateRegions} from './regions/registry.js';
@@ -269,14 +269,18 @@ function applyBattleExperience(p,encounter,result,types,honors){
   const row=p.expedition.army[type],initialLevel=row.level;
   if(initialLevel>=80)continue;
   const previousXp=row.battleXp??0;
-  let xp=previousXp+award,spent=0;
+  const bonus=result==='win'?veteranExperienceBonus(row.veteran,award):0;
+  let xp=previousXp+award+bonus,spent=0;
   while(row.level<cap&&xp>=unitBattleXpRequired(row.level)){
    const cost=unitBattleXpRequired(row.level);
    xp-=cost;spent+=cost;row.level++;
   }
   row.battleXp=row.level===80?0:Math.min(xp,unitBattleXpRequired(row.level));
   const battleXpGained=spent+row.battleXp-previousXp;
-  if(battleXpGained>0||row.level>initialLevel)growth.set(type,{battleXpGained,levelAfter:row.level});
+  const veteranXp=Math.max(0,battleXpGained-award);
+  if(battleXpGained>0||row.level>initialLevel)growth.set(type,{
+   battleXpGained,levelAfter:row.level,...(veteranXp?{veteranXp}:{})
+  });
  }
  return growth;
 }
@@ -347,7 +351,14 @@ function citadelArmy(count, level) {
 
 export function encounterArmy(b) {
  const garrison=regionDefinition(b.region??b.regionId)?.engine?.garrisonCompanies(b.targetId??b.id);
- if(garrison)return companyRows(garrison,b.enemyCount,b.difficulty);
+ if(garrison){
+  const id=b.targetId??b.id;
+  const desertFlank=(b.region??b.regionId)==='desert'&&b.contentVersion!==1&&
+   (id==='desert-convoy'||id!=='desert-citadel'&&(b.kind==='fort'||b.kind==='outpost'));
+  // Keep the original garrison for battles already pending in WP-4 saves.
+  const companies=desertFlank?[[garrison[0][0],garrison[0][1]-10],...garrison.slice(1),[27,10]]:garrison;
+  return companyRows(companies,b.enemyCount,b.difficulty);
+ }
  const legacyFort = b.region === 'north' ? b.contentVersion === 1 : b.id && b.contentVersion === undefined;
  if (b.kind === 'fort' && !legacyFort) {
   if (b.targetId === NORTH.boss.id) return citadelArmy(b.enemyCount, b.difficulty);

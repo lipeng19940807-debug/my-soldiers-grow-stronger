@@ -17,7 +17,7 @@
 .exp-receipt .exp-primary{background:#3d647d;min-width:180px;border-color:#26485f}
 @media(max-height:400px){.exp-receipt{padding:14px}.exp-receipt h2{font-size:24px;margin:7px 0 10px;padding-bottom:8px}.exp-loot-grid article{padding:10px}.exp-loot-grid article strong{font-size:26px}.exp-receipt-saved{margin:9px 0}}
 /* Round 2: a single selected troop, with clearly separated actions. */
-.exp-panel{background:#e4d2ad url('../assets/tree/paper.png') center/cover}
+.exp-panel{background:#e4d2ad url('../assets/tree/paper.webp') center/cover}
 .exp-game button:disabled{opacity:.5;box-shadow:none;filter:grayscale(.7)}
 .exp-army-redesign{gap:8px}.exp-army-redesign .exp-panel-head{padding-right:112px;gap:14px}
 .exp-resource-chips{display:flex;gap:14px;font-size:12px;margin-left:auto}.exp-resource-chips span{white-space:nowrap}
@@ -59,13 +59,13 @@
 
 @media(max-height:500px){.exp-objective{max-width:290px;top:64px}.exp-objective small{font-size:9px}.exp-status{top:129px}.exp-brief-layout{gap:15px}.exp-brief-art p{font-size:15px}.exp-steps li{margin-bottom:7px;padding:7px 8px 7px 39px}.exp-steps li:before{left:8px;top:10px;width:22px;height:22px;line-height:22px}.exp-steps b{font-size:15px}.exp-steps span{font-size:10px;margin-top:3px}.exp-brief-note{font-size:10px;margin:6px 0}.exp-camp-workspace{gap:10px}.exp-camp-illustration h2{font-size:17px}.exp-camp-illustration p{font-size:10px}.exp-camp-illustration>div{gap:6px}.exp-camp-illustration button{font-size:11px;padding:6px}.exp-production-list{gap:8px}.exp-production-list article{padding:8px;gap:8px}.exp-production-icon{width:35px;height:35px;font-size:24px}.exp-production-list h2{font-size:18px}.exp-production-list h2 small{font-size:9px;margin-left:6px}.exp-production-list article button{font-size:11px;padding:6px}.exp-production-list aside{padding:7px}.exp-nav{gap:5px}.exp-nav button{min-width:44px;padding:6px}}
 @media(max-width:740px){.exp-camp-workspace{grid-template-columns:30% 1fr}.exp-camp-illustration>div{flex-direction:column}.exp-production-icon{display:none}.exp-camp-illustration h2{font-size:14px}.exp-camp-illustration p{padding:0 6px;text-align:center}.exp-brief-layout{grid-template-columns:30% 1fr}.exp-brief-art p{font-size:12px;padding:0 7px}.exp-nav button{font-size:11px}}
-.exp-resource-art{display:inline-block;width:54px;height:54px;flex:none;background-image:url('../assets/expedition/resources.png');background-size:400% 200%;background-repeat:no-repeat}
+.exp-resource-art{display:inline-block;width:54px;height:54px;flex:none;background-image:url('../assets/expedition/resources.webp');background-size:400% 200%;background-repeat:no-repeat}
 .resource-food{background-position:0 0}.resource-gold{background-position:33.3333% 0}.resource-materials{background-position:66.6667% 0}.resource-spirit{background-position:100% 0}.resource-xp{background-position:0 100%}.resource-farm{background-position:33.3333% 100%}.resource-shop{background-position:66.6667% 100%}
 .exp-loot-grid .exp-resource-art{grid-row:1/4;width:60px;height:60px;margin-left:-6px}
 .exp-production-icon{background:transparent;width:62px;height:62px}.exp-production-icon .exp-resource-art{width:62px;height:62px}
 
 @media(max-height:500px){.exp-production-icon,.exp-production-icon .exp-resource-art{width:47px;height:47px}}
-.exp-title{background:#c7b68d url('../assets/expedition/world-ground.png') center/cover no-repeat;display:flex;justify-content:center;align-items:center}
+.exp-title{background:#c7b68d url('../assets/expedition/world-ground.webp') center/cover no-repeat;display:flex;justify-content:center;align-items:center}
 .exp-title:before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#2e322d40,#e3cca233,#2e322d44);box-shadow:inset 0 0 100px #3c312c66;pointer-events:none}
 .exp-title-card{position:relative;width:min(440px,70%);padding:28px 40px;text-align:center;background:#f0dfbadf;border:4px double #6b5234;box-shadow:0 12px 45px #40332666;outline:2px solid #e1c890;outline-offset:5px}
 .exp-title-card h1{font:bold clamp(36px,6vw,64px)/1.15 'Songti SC',serif;letter-spacing:4px;color:#3b352b;margin:15px 0}.exp-title-card>small{display:block;font-size:11px;color:#6c573c}.exp-title-card p{font-size:14px;color:#645037}

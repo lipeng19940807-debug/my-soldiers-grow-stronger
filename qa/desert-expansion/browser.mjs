@@ -12,7 +12,8 @@ import {validate} from '../../src/save.js';
 
 const {chromium}=await import(pathToFileURL(process.env.PLAYWRIGHT_ENTRY??'/Users/lipeng1/baozi-game/node_modules/playwright/index.mjs'));
 const browser=await chromium.launch({headless:true,executablePath:process.env.CHROME_BIN??'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'});
-const output=new URL('./browser/',import.meta.url);
+const evidenceRoot=process.env.QA_EVIDENCE_DIR?pathToFileURL(process.env.QA_EVIDENCE_DIR+'/'):new URL('./',import.meta.url);
+const output=new URL('./browser/',evidenceRoot);
 mkdirSync(output,{recursive:true});
 const browserEvidence=[],errors=[];
 const entry=process.env.DESERT_BROWSER_URL??'http://127.0.0.1:43924/?test=1';
@@ -235,5 +236,5 @@ try{
  assert.deepEqual(errors,[]);
 }finally{
  await browser.close();
- writeFileSync(new URL('./browser.json',import.meta.url),JSON.stringify({browserEvidence,errors},null,2)+'\n');
+ writeFileSync(new URL('./browser.json',evidenceRoot),JSON.stringify({browserEvidence,errors},null,2)+'\n');
 }

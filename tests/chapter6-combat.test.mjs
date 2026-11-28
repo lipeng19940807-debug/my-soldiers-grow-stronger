@@ -61,6 +61,11 @@ test('light cannon needs continuous arming, traverses a high wall in flight and 
  moveFieldUnit(b,gun,{x:gun.x+20,y:gun.y},.1,100);
  assert.equal(gun.gunSetup,0);
  for(let i=0;i<12;i++)b.actUnit(gun,.05);
+ gun.stagger=.1;
+ b.actUnit(gun,.05);
+ assert.equal(gun.gunSetup,0);
+ b.actUnit(gun,.05);
+ for(let i=0;i<22;i++)b.actUnit(gun,.05);
  assert.equal(b.chapter6Shells,undefined);
  b.actUnit(gun,.05);
  assert.equal(b.chapter6Shells.length,1);
@@ -79,9 +84,9 @@ test('artillery engineering only accelerates friendly arming and pending fire is
  b.start();
  b.updateTargets();
  friendly.clock=enemy.clock=0;
- for(let i=0;i<10;i++)for(const u of [friendly,enemy])b.actUnit(u,.05);
+ for(let i=0;i<18;i++)for(const u of [friendly,enemy])b.actUnit(u,.05);
  assert.deepEqual(b.chapter6Shells.map(shell=>shell.source.side),[0]);
- for(let i=0;i<3;i++)b.actUnit(enemy,.05);
+ for(let i=0;i<6;i++)b.actUnit(enemy,.05);
  assert.deepEqual(b.chapter6Shells.map(shell=>shell.source.side),[0,1]);
  assert.ok(b.retreat());
  assert.equal(b.chapter6Shells.length,0);
@@ -106,8 +111,9 @@ test('lightning chains to two nearest distinct same-side enemies within 85 of th
 });
 
 test('cannon and lightning combo adds fortification damage and shield penetration only for player research',()=>{
- function fire(side,combo,shocked){
+ function fire(side,combo,shocked,workshop=false){
   const b=make(side?[2]:[35],side?[35]:[2],{profile:profile(...(combo?['T34','X33']:[]))});
+  if(workshop)b.fieldGrowth.cannonWorkshop=true;
   const gun=setUnit(unit(b,side,35),700+side*200,450);
   const victim=setUnit(unit(b,1-side,2),700+(1-side)*200,450);
   victim.shockedUntil=shocked?2:0;
@@ -122,6 +128,8 @@ test('cannon and lightning combo adds fortification damage and shield penetratio
  assert.ok(breach.guard>normal.guard&&breach.hp>normal.hp);
  assert.deepEqual(fire(0,true,false),normal);
  assert.deepEqual(fire(1,true,true),fire(1,false,true));
+ assert.ok(Math.abs(fire(0,true,true,true).fort/breach.fort-1.15)<1e-9);
+ assert.deepEqual(fire(1,true,true,true),fire(1,true,true));
 });
 
 test('living same-side flags reduce stagger without stacking and improve capture without inventing soldiers',()=>{
@@ -200,4 +208,17 @@ test('chapter six mixed combat is deterministic under three display speeds',()=>
  });
  assert.deepEqual(battles[1],battles[0]);
  assert.deepEqual(battles[2],battles[0]);
+});
+
+test('banner drill ground accelerates friendly capture by ten additional percentage points',()=>{
+ const p=profile();
+ p.tree.buildings.B24=23;
+ const b=make([0,37],[1],{profile:p});
+ const point=b.objectives[0];
+ setUnit(unit(b,0,0),point.x,point.y);
+ setUnit(unit(b,0,37),point.x-80,point.y);
+ setUnit(unit(b,1,1),point.x+200,point.y);
+ b.start();b.updateTargets();
+ advanceObjectives(b,2.35);
+ assert.equal(point.owner,0);
 });

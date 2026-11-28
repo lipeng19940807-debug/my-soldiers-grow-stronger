@@ -1,0 +1,67 @@
+[
+  {
+    "file": "expedition/atlas.webp",
+    "width": 1536,
+    "height": 1024
+  },
+  {
+    "file": "expedition/battle-ground.webp",
+    "width": 1672,
+    "height": 941
+  },
+  {
+    "file": "expedition/resources.webp",
+    "width": 1774,
+    "height": 887
+  },
+  {
+    "file": "expedition/terrain-atlas.webp",
+    "width": 1254,
+    "height": 1254
+  },
+  {
+    "file": "expedition/world-ground.webp",
+    "width": 1605,
+    "height": 980
+  },
+  {
+    "file": "tree/buildings.webp",
+    "width": 1254,
+    "height": 1254
+  },
+  {
+    "file": "tree/chapter5-atlas.webp",
+    "width": 1122,
+    "height": 1402
+  },
+  {
+    "file": "tree/chapter6-atlas.webp",
+    "width": 1122,
+    "height": 1402
+  },
+  {
+    "file": "tree/cultivation.webp",
+    "width": 1536,
+    "height": 1024
+  },
+  {
+    "file": "tree/panel.webp",
+    "width": 1086,
+    "height": 1448
+  },
+  {
+    "file": "tree/paper.webp",
+    "width": 1844,
+    "height": 853
+  },
+  {
+    "file": "tree/technology.webp",
+    "width": 1536,
+    "height": 1024
+  },
+  {
+    "file": "tree/troops.webp",
+    "width": 1254,
+    "height": 1254
+  }
+]

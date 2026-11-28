@@ -15,7 +15,7 @@ import {treeHas} from './tree-progression.js';
 import {treeUnitArt} from './tree-art-frames.js';
 import {asset,battlefieldLandscape,SQUAD_ATLAS,SQUAD_FRAMES} from './expedition-assets.js';
 const INK='#493a29',BLUE='#365f7b',RED='#993f2d';
-const backgrounds=new Map(),sprites=new Map();
+const backgrounds=new WeakMap(),sprites=new Map();
 const hudLayouts=new WeakMap();
 function scenicTacticsOrigin(canvas,width,height){
  const cached=hudLayouts.get(canvas);
@@ -33,12 +33,12 @@ function line(c,pts,color=INK,width=2){c.beginPath();pts.forEach(([x,y],i)=>i?c.
 function ellipse(c,x,y,rx,ry,color,stroke){c.beginPath();c.ellipse(x,y,rx,ry,0,0,Math.PI*2);c.fillStyle=color;c.fill();if(stroke){c.strokeStyle=stroke;c.lineWidth=1.4;c.stroke()}}
 function seeded(seed){return()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296}}
 function tree(c,x,y,r,rand){ellipse(c,x+5,y+8,r,r*.7,'#4b472632');for(let i=0;i<9;i++){const a=i*2.4,rr=r*(.26+rand()*.22);ellipse(c,x+Math.cos(a)*r*.55,y+Math.sin(a)*r*.45,rr,rr*.9,i%3===0?'#a6a270':i%3===1?'#7c8450':'#93935c',INK)}line(c,[[x-4,y+12],[x+4,y-5]],'#646345',2)}
-function background(battle,ground){const {width:W,height:H,cx,cy,forestY}=fieldGeometry(battle),terrain=battle.terrain,atlas=asset('expedition/terrain-atlas.png');const key=(atlas?'atlas':'fallback')+terrain+W+'x'+H+(ground?'art':'fallback');if(backgrounds.has(key))return backgrounds.get(key);const canvas=document.createElement('canvas');canvas.width=W;canvas.height=H;const c=canvas.getContext('2d'),rand=seeded(83);c.fillStyle='#dec394';c.fillRect(0,0,W,H);if(ground){c.globalAlpha=.7;c.drawImage(ground,0,0,W,H);c.globalAlpha=1}
+function background(battle,ground){const {width:W,height:H,cx,cy,forestY}=fieldGeometry(battle),terrain=battle.terrain,atlas=asset('expedition/terrain-atlas.webp');const key=(atlas?'atlas':'fallback')+(ground?'art':'fallback');const cached=backgrounds.get(battle);if(cached?.key===key)return cached.canvas;const canvas=document.createElement('canvas');canvas.width=W;canvas.height=H;const c=canvas.getContext('2d'),rand=seeded(83);c.fillStyle='#dec394';c.fillRect(0,0,W,H);if(ground){c.globalAlpha=.7;c.drawImage(ground,0,0,W,H);c.globalAlpha=1}
  if(terrain==='forest'){c.fillStyle='#667d4630';c.fillRect(0,0,W,forestY);for(let i=0;i<72;i++)tree(c,rand()*W,40+rand()*(forestY-90),18+rand()*12,rand);c.font='20px serif';c.fillStyle='#3f5737';c.fillText('林地 · 移速降低 / 远程掩护',cx-185,forestY-20)}
  if(terrain==='bridge'){c.save();c.translate(cx-800,cy-450);c.fillStyle='#526f6b';c.fillRect(761,450-cy,78,H);c.fillStyle='#8fa5a0';c.fillRect(770,450-cy,60,H);for(let y=450-cy;y<H+450-cy;y+=33){line(c,[[781,y],[786,y+12],[780,y+24]],'#d6dfc17a',2);line(c,[[812,y+10],[818,y+22]],'#d6dfc17a',2)}c.fillStyle='#bdab81';c.strokeStyle=INK;c.lineWidth=3;c.fillRect(746,350,108,200);c.strokeRect(746,350,108,200);for(let y=355;y<550;y+=20){line(c,[[750,y],[850,y]],'#6e6049',2);line(c,[[y%40?782:815,y],[y%40?782:815,y+20]],'#8e7b56',1)}for(const y of[350,543]){c.fillStyle='#e3d0a2';c.fillRect(740,y,120,7);c.strokeRect(740,y,120,7)}c.restore()}
  // Low contrast border planting preserves the center and does not create obstacles.
  if(atlas){const stamp=(name,x,y,width)=>{const f=TERRAIN_FRAMES[name],height=width*f.h/f.w;c.drawImage(atlas,f.x,f.y,f.w,f.h,x-width/2,y-height*.8,width,height)};c.globalAlpha=.55;for(let i=0;i<85;i++){const x=40+rand()*(W-80),y=i%2?35+rand()*75:H-25-rand()*65;stamp(i%7===0?'boulder':i%3===0?'bush':'grass',x,y,35+rand()*38)}for(let i=0;i<18;i++){const x=50+rand()*(W-100);if(terrain==='bridge'&&Math.abs(x-cx)<75)continue;stamp(i%2?'broadTree':'pineCluster',x,50+rand()*80,80+rand()*35)}c.globalAlpha=1}
- backgrounds.set(key,canvas);return canvas}
+ backgrounds.set(battle,{key,canvas});return canvas}
 /** Cached tiny ink sprites: two teams × three roles × two animation poses. */
 function troop(side,kind,pose,type){const sheet=type<3&&asset(SQUAD_ATLAS);
  if(sheet){
@@ -50,7 +50,7 @@ function troop(side,kind,pose,type){const sheet=type<3&&asset(SQUAD_ATLAS);
   }
   return sprites.get(key);
  }
- const info=treeUnitArt(type),art=type<3?asset('expedition/atlas.png'):info?asset('tree/'+info.file+'.png'):null;
+ const info=treeUnitArt(type),art=type<3?asset('expedition/atlas.webp'):info?asset('tree/'+info.file+'.webp'):null;
  const key=`${side}-${kind}-${pose}-${type}-${art?'art':'ink'}`;if(sprites.has(key))return sprites.get(key);const a=document.createElement('canvas');a.width=40;a.height=48;const c=a.getContext('2d'),color=side?RED:BLUE;if(art){const f=type<3?{x:type*art.naturalWidth/3,y:0,w:art.naturalWidth/3,h:art.naturalHeight/2}:info.frame,scale=Math.min(39/f.w,44/f.h);c.drawImage(art,f.x,f.y,f.w,f.h,(40-f.w*scale)/2,(46-f.h*scale)/2+pose,f.w*scale,f.h*scale);if(side){c.globalCompositeOperation='source-atop';c.fillStyle='#b6432850';c.fillRect(0,0,40,48);c.globalCompositeOperation='source-over'}c.fillStyle=color;c.fillRect(16,44,8,2);sprites.set(key,a);return a}c.translate(20,24);ellipse(c,1,10,10,4,'#59442e35');line(c,[[-3,3],[-4-pose,11]],'#3c342c',3);line(c,[[3,3],[5+pose,10]],'#3c342c',3);ellipse(c,0,0,7,9,color,INK);ellipse(c,-1,-6,5,5,'#d9bd8a',INK);ellipse(c,0,-9,6,3,side?'#913e2e':'#456980',INK);line(c,[[-4,-9],[4,-9]],'#d1c190',1);line(c,[[-5,0],[6,0]],'#cbb885',1.4);if(kind==='shield'){ellipse(c,5,3,6,8,color,INK);line(c,[[5,-3],[5,9]],'#d6bc80',1.5);ellipse(c,5,3,1.4,1.4,'#ead9aa');line(c,[[-8,-17],[-8,10]],INK,2);line(c,[[-11,-12],[-8,-19],[-5,-12]],'#d2d3bb',2)}else if(kind==='ranged'){c.strokeStyle='#5e432c';c.lineWidth=2;c.beginPath();c.arc(4,0,11,-1.1,1.1);c.stroke();line(c,[[9,-10],[9,10]],'#dfca95',1);line(c,[[1,0],[13,0]],'#433521',1.5)}else{line(c,[[8,-17],[8,10]],'#5d4932',2);line(c,[[5,-14],[8,-20],[11,-14]],'#d5d1ad',2);line(c,[[2,-2],[8,2]],color,3)}sprites.set(key,a);return a}
 function cover(c,cv){c.save();c.translate(cv.x,cv.y);
  if(cv.preset&&cv.hp>0){
@@ -313,7 +313,7 @@ export function drawField(canvas,battle,camera=createFieldCamera(battle,battle.w
  const w=canvas.clientWidth,h=canvas.clientHeight,dpr=Math.min(globalThis.devicePixelRatio||1,2);if(!w||!h)return{scale:1,ox:0,oy:0};if(canvas.width!==Math.round(w*dpr)||canvas.height!==Math.round(h*dpr)){canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr)}
  const c=canvas.getContext('2d');
  const landscape=battlefieldLandscape(battle);
- const ground=landscape||battle.wideField?null:asset('expedition/battle-ground.png');
+ const ground=landscape||battle.wideField?null:asset('expedition/battle-ground.webp');
  c.setTransform(dpr,0,0,dpr,0,0);c.fillStyle='#dec394';c.fillRect(0,0,w,h);
  const {width:W,height:H}=fieldGeometry(battle);
  const base=fieldProjection(w,h,battle,Boolean(formation)),rawP=cameraProjection(base,camera);

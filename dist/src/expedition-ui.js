@@ -1,7 +1,7 @@
 import {drawTreeIcon} from './tree-art.js';
 import {TREE_BY_ID} from './tree-data.js';
 import {reuseFormationDraft} from './formation-draft.js';
-import {encounterSite} from './field-siege.js';
+import {encounterSite,encounterUsesTactics} from './field-siege.js';
 import {commandSquad,toggleFullAssault,restoreOrders} from './field-command.js';
 import {bindCommandScroll,hitFriendlySquad} from './expedition-command-ui.js';
 import {autoFormation,formationCount,formationRemaining,formationTotal,updateFormationNumbers,patchFormation} from './expedition-formation-ui.js';
@@ -61,7 +61,7 @@ export function mountExpedition(app,{getProfile,commit,onGrowth,onSettings,onFra
   const site=encounterSite(encounter);
   battle=new FieldBattle({
    ...WIDE_FIELD,player:encounter.army,enemy:encounterArmy(encounter),profile:p,
-   playerCap:WORLD.fieldCap,enemyCap:WORLD.fieldCap,scenicField:true,site,
+   playerCap:WORLD.fieldCap,enemyCap:WORLD.fieldCap,scenicField:true,site,enemyTactics:encounterUsesTactics(encounter),
    terrain:['plain','forest','bridge'].includes(encounter.terrain)?encounter.terrain:'plain',seed:encounter.seed,
   });
   resetFormationCamera();

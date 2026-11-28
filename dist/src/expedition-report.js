@@ -1,7 +1,7 @@
 // Only the latest committed settlement is retained. This is a receipt, never a
 // command to restore an army or grant resources.
 import {battleHonorXp,validateBattleHonors} from './expedition-honors.js';
-import {validVeteranRecord} from './expedition-veterans.js';
+import {validVeteranRecord, veteranExperienceBonus} from './expedition-veterans.js';
 import {regionDefinition} from './regions/registry.js';
 import {UNITS} from './game.js';
 const uint=(value,max=1e9)=>Number.isSafeInteger(value)&&value>=0&&value<=max;
@@ -22,9 +22,13 @@ export function validateBattleReport(report){
   !report.loot||Object.keys(report.loot).length!==resources.length||!resources.every(key=>uint(report.loot[key]))||
   !Array.isArray(report.rows)||!report.rows.length||report.rows.length>UNITS.length)return false;
  if(report.honors!==undefined&&!validateBattleHonors(report.honors,report))return false;
- const maxBattleXp=report.honors?Math.round((12+2*report.difficulty)*(100+battleHonorXp(report.honors))/100):172;
+ const victoryXp=Math.round((12+2*report.difficulty)*(100+battleHonorXp(report.honors))/100);
  const seen=new Set();let initial=0,survivors=0;
  for(const row of report.rows){if(!row||!uint(row.type,UNITS.length-1)||seen.has(row.type)||!uint(row.level,80)||row.level<1||!uint(row.skill,10)||!uint(row.initial,1000)||row.initial<1||!uint(row.survivors,row.initial))return false;
+  const veteranBonus=veteranExperienceBonus(row.veteran,victoryXp);
+  if(row.veteranXp!==undefined&&(!uint(row.veteranXp,veteranBonus)||row.veteranXp<1||
+   row.veteranXp!==row.battleXpGained-victoryXp))return false;
+  const maxBattleXp=row.veteranXp?victoryXp+veteranBonus:report.honors?victoryXp:172;
   if((row.battleXpGained!==undefined||row.levelAfter!==undefined)&&
    (!uint(row.battleXpGained,maxBattleXp)||!uint(row.levelAfter,80)||row.levelAfter<row.level||(!row.battleXpGained&&row.levelAfter===row.level)))return false;
   if(row.veteran!==undefined&&(!validVeteranRecord(row.veteran)||row.veteran.wins===0||

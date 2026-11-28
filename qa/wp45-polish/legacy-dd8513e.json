@@ -1,0 +1,14 @@
+{
+  "sourceCommit": "dd8513e",
+  "target": "desert-salt-fort",
+  "contentVersion": 1,
+  "profileRestoredUnchanged": true,
+  "rosterPreserved": true,
+  "originalSlotPreserved": true,
+  "settlementReloadVerified": true,
+  "veteran": {
+    "wins": 106,
+    "flawless": 4
+  },
+  "veteranXp": 5
+}

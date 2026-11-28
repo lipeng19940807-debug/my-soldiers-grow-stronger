@@ -1,0 +1,93 @@
+[
+  {
+    "asset": "expedition/atlas.webp",
+    "dimensions": "1536,1024",
+    "originalBytes": 2787119,
+    "webpBytes": 533836,
+    "ssim": 0.951786
+  },
+  {
+    "asset": "expedition/battle-ground.webp",
+    "dimensions": "1672,941",
+    "originalBytes": 2992196,
+    "webpBytes": 429350,
+    "ssim": 0.97634
+  },
+  {
+    "asset": "expedition/resources.webp",
+    "dimensions": "1774,887",
+    "originalBytes": 2565872,
+    "webpBytes": 659756,
+    "ssim": 0.830025
+  },
+  {
+    "asset": "expedition/terrain-atlas.webp",
+    "dimensions": "1254,1254",
+    "originalBytes": 1659162,
+    "webpBytes": 527406,
+    "ssim": 0.89498
+  },
+  {
+    "asset": "expedition/world-ground.webp",
+    "dimensions": "1605,980",
+    "originalBytes": 3761349,
+    "webpBytes": 666786,
+    "ssim": 0.983067
+  },
+  {
+    "asset": "tree/buildings.webp",
+    "dimensions": "1254,1254",
+    "originalBytes": 1791281,
+    "webpBytes": 579724,
+    "ssim": 0.938718
+  },
+  {
+    "asset": "tree/chapter5-atlas.webp",
+    "dimensions": "1122,1402",
+    "originalBytes": 1381869,
+    "webpBytes": 442276,
+    "ssim": 0.931539
+  },
+  {
+    "asset": "tree/chapter6-atlas.webp",
+    "dimensions": "1122,1402",
+    "originalBytes": 1756177,
+    "webpBytes": 613998,
+    "ssim": 0.925522
+  },
+  {
+    "asset": "tree/cultivation.webp",
+    "dimensions": "1536,1024",
+    "originalBytes": 2157305,
+    "webpBytes": 402056,
+    "ssim": 0.883818
+  },
+  {
+    "asset": "tree/panel.webp",
+    "dimensions": "1086,1448",
+    "originalBytes": 2318914,
+    "webpBytes": 139256,
+    "ssim": 0.941864
+  },
+  {
+    "asset": "tree/paper.webp",
+    "dimensions": "1844,853",
+    "originalBytes": 1714663,
+    "webpBytes": 24594,
+    "ssim": 0.989354
+  },
+  {
+    "asset": "tree/technology.webp",
+    "dimensions": "1536,1024",
+    "originalBytes": 2036146,
+    "webpBytes": 352968,
+    "ssim": 0.906599
+  },
+  {
+    "asset": "tree/troops.webp",
+    "dimensions": "1254,1254",
+    "originalBytes": 1549830,
+    "webpBytes": 504556,
+    "ssim": 0.937536
+  }
+]

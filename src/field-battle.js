@@ -26,7 +26,7 @@ export function fieldAbility(type){
  const role=UNITS[type]?.treeRole;
  const chapterSix={
   rifle:'远距齐射，静止目标承伤 +15%，额外磨损护盾',
-  fieldGun:'架设 0.65 秒后曲射，移动需重新架设。爆炸半径 100，最多命中 6 名敌军，可破工事并震退轻步兵',
+  fieldGun:'架设 1.2 秒后曲射，移动或受到硬直需重新架设。爆炸半径 100，最多命中 6 名敌军，可破工事并震退轻步兵',
   stormCaller:'命中后向 85 内至多 2 名其他敌军传导雷击，留下 2 秒受震标记',
   bannerGuard:'110 内友军硬直时间缩短 25%，占点进度加快 20%。效果不叠加',
  };
@@ -38,7 +38,7 @@ export const HIGHLIGHT_CAP=48;
 export const AUDIO_QUEUE_CAP=16;
 export const CHARGE_BURST_MULTIPLIER=1.5;
 export class FieldBattle {
- constructor({player=[],enemy=[],initialCap=500,playerCap,enemyCap,terrain='plain',site=null,seed=1,profile=null,width,height,scenicField=false,wideField=false}={}){
+ constructor({player=[],enemy=[],initialCap=500,playerCap,enemyCap,terrain='plain',site=null,seed=1,profile=null,width,height,scenicField=false,wideField=false,enemyTactics=null}={}){
   const geometry=fieldGeometry({width,height,wideField});this.width=geometry.width;this.height=geometry.height;this.seed=seed>>>0;this.terrain=terrain;this.site=site||null;this.initialCap=limit(Math.floor(initialCap)||200,1,500);this.phase='deploy';this.result=null;this.time=0;this.units=[];this.effects=[];this.highlights=[];this.audioQueue=[];this.shake={time:0,duration:0,power:0};this.squadLoss=new Map();this.squadPeaks=new Map();this.squadOrders=new Map();this.squadCenters=new Map();this.initialPower=null;this.damageNumbers=[];this.covers=siteCovers(this);this.nextCoverId=this.covers.length;this.reserves=[[],[]];this.dead=[0,0];this.participatingTypes=new Set();this.original=[[],[]];this.initial=[0,0];this.rally=null;this.cooldowns={rally:0,heal:0};this.nextId=1;this.highlightSeq=1;this.aiClock=0;this.reinforceClock=0;this.lastDamage=0;this.profile=profile||{};this.research=civilizationLearned(this.profile);this.unitDefinitions=UNITS;this.chapter5Enabled=[...player,...enemy].some(r=>r.type>=30&&r.type<=33);
   this.fieldGrowth=expeditionFieldGrowth(this.profile);
   if([player,enemy].some(rows=>rows.some(row=>row.type===37&&row.count>0))){
@@ -52,6 +52,7 @@ export class FieldBattle {
   this.scenicField=scenicField;
   this.wideField=wideField;
   this.objectives=fieldObjectives(this);
+  this.enemyTactics=enemyTactics??(siegeSites.has(this.site)||this.site==='east-camp'||this.site==='desert-approach');
   // Explicit side limits override the legacy shared cap; neither side borrows the other's limit.
   const maxCap=scenicField||wideField?EXPEDITION_FIELD_CAP:500;
   this.playerCap=playerCap==null?this.initialCap:limit(Math.floor(playerCap)||1,1,maxCap);
@@ -389,7 +390,10 @@ export class FieldBattle {
    u.clock-=(protectedFirearm?dt/.88:bannerVolley?dt/.9:dt)*(u.shakenUntil>this.time?.9:1);
    if(u.flash>0)u.flash=Math.max(0,u.flash-dt);
    if(u.boost>0)u.boost=Math.max(0,u.boost-dt);
-   if(u.stagger>0)u.stagger=Math.max(0,u.stagger-dt);
+   if(u.stagger>0){
+    if(u.type===35)u.gunSetup=0;
+    u.stagger=Math.max(0,u.stagger-dt);
+   }
    if(u.stagger>0){u.walking=false;return}
    const order=effectiveSquadOrder(this,u);
    const post=order?.kind==='escort'?this.squadCenters.get(order.targetSlot):order;

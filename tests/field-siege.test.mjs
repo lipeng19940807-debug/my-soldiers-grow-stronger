@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {FieldBattle} from '../src/field-battle.js';
 import {WIDE_FIELD,fieldGeometry,fieldSegmentAllowed,moveFieldUnit,battlefieldSiteLayout} from '../src/field-geometry.js';
-import {updateSiegeOrders,blastFortifications} from '../src/field-siege.js';
+import {updateSiegeOrders,blastFortifications,encounterSite,encounterUsesTactics} from '../src/field-siege.js';
 import {advanceObjectives} from '../src/field-objectives.js';
 import {reuseFormationDraft} from '../src/formation-draft.js';
 import {beginEncounter,FORTS,settleEncounter,normalizeExpeditionProfile,validateExpedition} from '../src/expedition.js';
@@ -107,4 +107,25 @@ test('settlement stores bounded drafts, restart reloads them, and reuse respects
  assert.equal(draft.slots[3].count,12);
  assert.ok(b.deployFormation(restored));
  assert.equal(settleEncounter(loaded,{id:encounter.id,result:'win',survivors:[]}).ok,false);
+});
+
+test('two-point strongholds and the desert convoy get tactical orders while early patrols keep advancing',()=>{
+ for(const encounter of [
+  {kind:'fort',targetId:'fort2',terrain:'bridge'},
+  {kind:'frontier',targetId:'frontier',terrain:'forest'},
+  {kind:'fort',targetId:'north-watch',region:'north'},
+  {kind:'fort',targetId:'desert-beacon-west',region:'desert'},
+  {kind:'patrol',targetId:'desert-convoy',region:'desert'},
+  {kind:'fort',targetId:'fort1'},
+  {kind:'patrol',targetId:'scout1',terrain:'forest'},
+  {kind:'patrol',targetId:'desert-patrol-salt',region:'desert'},
+ ]){
+  const enabled=encounterUsesTactics(encounter);
+  assert.equal(enabled,!['fort1','scout1','desert-patrol-salt'].includes(encounter.targetId));
+  const b=new FieldBattle({...WIDE_FIELD,site:encounterSite(encounter),terrain:encounter.terrain,enemyTactics:enabled,
+   player:[row(2)],enemy:[row(23),row(27)]});
+  b.arrangeEnemySquads();b.start();b.updateTargets();
+  assert.equal(b.units.find(unit=>unit.type===23).siegeOrder?.kind,enabled?'hold':undefined);
+  assert.equal(b.units.find(unit=>unit.type===27).siegeOrder?.kind,enabled?'flank':undefined);
+ }
 });

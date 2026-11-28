@@ -10,7 +10,7 @@ const regions=new Map([
   encounterVersions:[1,NORTH.configVersion]}],
  ['desert',{id:'desert',name:DESERT.name,engine:desertRegionEngine,
   canEnter:e=>Array.isArray(e.north?.forts)&&e.north.forts.includes(NORTH.boss.id),
-  encounterVersions:[DESERT.configVersion]}],
+  encounterVersions:[1,DESERT.configVersion]}],
 ]);
 export const regionDefinition=id=>regions.get(id);
 export const activeRegionId=e=>e?.currentRegion||'valley';

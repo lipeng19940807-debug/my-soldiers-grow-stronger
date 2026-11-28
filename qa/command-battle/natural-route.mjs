@@ -1,4 +1,4 @@
-import {encounterSite} from '../../src/field-siege.js';
+import {encounterSite,encounterUsesTactics} from '../../src/field-siege.js';
 // Replay the supply-and-upgrade route with the same default formation and map as expedition-ui.
 import {fresh} from '../../src/game.js';
 import {normalizeProfile} from '../../src/profile.js';
@@ -25,7 +25,7 @@ function apply(result) {
 function fight() {
  const enc = profile.expedition.pendingEncounter;
  const b = new FieldBattle({...WIDE_FIELD, scenicField:true, profile, player:enc.army,
-  site:encounterSite(enc), terrain:enc.terrain, seed:enc.seed,
+  site:encounterSite(enc),enemyTactics:encounterUsesTactics(enc), terrain:enc.terrain, seed:enc.seed,
   enemy:E.encounterArmy(enc), playerCap:E.WORLD.fieldCap, enemyCap:E.WORLD.fieldCap});
  b.arrangeEnemySquads();
  if (!b.deployFormation(autoFormation(b)) || !b.start()) throw Error('Invalid deployment');

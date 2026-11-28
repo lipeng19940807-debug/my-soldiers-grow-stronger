@@ -1,0 +1,1554 @@
+{
+  "seed": 7319,
+  "route": "three-regions",
+  "formation": "auto",
+  "field": {
+    "width": 4320,
+    "height": 2160,
+    "wideField": true
+  },
+  "battles": [
+    {
+      "id": "patrol1",
+      "region": "valley",
+      "enemy": [
+        {
+          "type": 0,
+          "count": 7,
+          "level": 1
+        },
+        {
+          "type": 1,
+          "count": 3,
+          "level": 1
+        },
+        {
+          "type": 2,
+          "count": 2,
+          "level": 1
+        }
+      ],
+      "participants": [
+        1,
+        0,
+        2
+      ],
+      "synergies": [],
+      "terrain": "forest",
+      "initial": [
+        43,
+        12
+      ],
+      "dead": [
+        1,
+        12
+      ],
+      "seconds": 20,
+      "result": "win",
+      "honors": [
+        "elite"
+      ]
+    },
+    {
+      "id": "fort1",
+      "region": "valley",
+      "enemy": [
+        {
+          "type": 0,
+          "count": 12,
+          "level": 1
+        },
+        {
+          "type": 1,
+          "count": 4,
+          "level": 1
+        }
+      ],
+      "participants": [
+        1,
+        0,
+        2
+      ],
+      "synergies": [],
+      "terrain": "plain",
+      "initial": [
+        42,
+        16
+      ],
+      "dead": [
+        1,
+        16
+      ],
+      "seconds": 18,
+      "result": "win",
+      "honors": [
+        "elite",
+        "objective"
+      ]
+    },
+    {
+      "id": "event2",
+      "region": "valley",
+      "enemy": [
+        {
+          "type": 0,
+          "count": 6,
+          "level": 1
+        },
+        {
+          "type": 1,
+          "count": 2,
+          "level": 1
+        },
+        {
+          "type": 2,
+          "count": 2,
+          "level": 1
+        }
+      ],
+      "participants": [
+        1,
+        0,
+        2
+      ],
+      "synergies": [],
+      "terrain": "plain",
+      "initial": [
+        41,
+        10
+      ],
+      "dead": [
+        1,
+        10
+      ],
+      "seconds": 18,
+      "result": "win",
+      "honors": [
+        "objective"
+      ]
+    },
+    {
+      "id": "fort2",
+      "region": "valley",
+      "enemy": [
+        {
+          "type": 2,
+          "count": 12,
+          "level": 2
+        },
+        {
+          "type": 18,
+          "count": 11,
+          "level": 2
+        },
+        {
+          "type": 1,
+          "count": 7,
+          "level": 2
+        }
+      ],
+      "participants": [
+        1,
+        0,
+        2
+      ],
+      "synergies": [],
+      "terrain": "bridge",
+      "initial": [
+        62,
+        30
+      ],
+      "dead": [
+        3,
+        30
+      ],
+      "seconds": 21,
+      "result": "win",
+      "honors": [
+        "elite",
+        "objective"
+      ]
+    },
+    {
+      "id": "patrol2",
+      "region": "valley",
+      "enemy": [
+        {
+          "type": 0,
+          "count": 7,
+          "level": 1
+        },
+        {
+          "type": 1,
+          "count": 3,
+          "level": 1
+        },
+        {
+          "type": 2,
+          "count": 2,
+          "level": 1
+        }
+      ],
+      "participants": [
+        1,
+        0,
+        2
+      ],
+      "synergies": [],
+      "terrain": "forest",
+      "initial": [
+        59,
+        12
+      ],
+      "dead": [
+        0,
+        12
+      ],
+      "seconds": 20,
+      "result": "win",
+      "honors": [
+        "elite"
+      ]
+    },
+    {
+      "id": "scout3",
+      "region": "valley",
+      "enemy": [
+        {
+          "type": 0,
+          "count": 7,
+          "level": 1
+        },
+        {
+          "type": 1,
+          "count": 3,
+          "level": 1
+        },
+        {
+          "type": 2,
+          "count": 2,
+          "level": 1
+        }
+      ],
+      "participants": [
+        1,
+        0,
+        2
+      ],
+      "synergies": [],
+      "terrain": "forest",
+      "initial": [
+        59,
+        12
+      ],
+      "dead": [
+        0,
+        12
+      ],
+      "seconds": 20,
+      "result": "win",
+      "honors": [
+        "elite"
+      ]
+    },
+    {
+      "id": "patrol3",
+      "region": "valley",
+      "enemy": [
+        {
+          "type": 0,
+          "count": 7,
+          "level": 1
+        },
+        {
+          "type": 1,
+          "count": 3,
+          "level": 1
+        },
+        {
+          "type": 2,
+          "count": 2,
+          "level": 1
+        }
+      ],
+      "participants": [
+        1,
+        0,
+        2
+      ],
+      "synergies": [],
+      "terrain": "forest",
+      "initial": [
+        59,
+        12
+      ],
+      "dead": [
+        0,
+        12
+      ],
+      "seconds": 20,
+      "result": "win",
+      "honors": [
+        "elite"
+      ]
+    },
+    {
+      "id": "scout1",
+      "region": "valley",
+      "enemy": [
+        {
+          "type": 0,
+          "count": 4,
+          "level": 1
+        },
+        {
+          "type": 1,
+          "count": 1,
+          "level": 1
+        },
+        {
+          "type": 2,
+          "count": 1,
+          "level": 1
+        }
+      ],
+      "participants": [
+        1,
+        0,
+        2
+      ],
+      "synergies": [],
+      "terrain": "forest",
+      "initial": [
+        59,
+        6
+      ],
+      "dead": [
+        0,
+        6
+      ],
+      "seconds": 19,
+      "result": "win",
+      "honors": []
+    },
+    {
+      "id": "fort3",
+      "region": "valley",
+      "enemy": [
+        {
+          "type": 14,
+          "count": 29,
+          "level": 3
+        },
+        {
+          "type": 20,
+          "count": 18,
+          "level": 3
+        },
+        {
+          "type": 23,
+          "count": 5,
+          "level": 3
+        }
+      ],
+      "participants": [
+        1,
+        0,
+        2
+      ],
+      "synergies": [],
+      "terrain": "plain",
+      "initial": [
+        96,
+        52
+      ],
+      "dead": [
+        24,
+        52
+      ],
+      "seconds": 26,
+      "result": "win",
+      "honors": [
+        "steady",
+        "objective"
+      ]
+    },
+    {
+      "id": "frontier",
+      "region": "valley",
+      "enemy": [
+        {
+          "type": 0,
+          "count": 44,
+          "level": 3
+        },
+        {
+          "type": 1,
+          "count": 20,
+          "level": 3
+        },
+        {
+          "type": 2,
+          "count": 16,
+          "level": 3
+        }
+      ],
+      "participants": [
+        1,
+        0,
+        2
+      ],
+      "synergies": [],
+      "terrain": "forest",
+      "initial": [
+        103,
+        80
+      ],
+      "dead": [
+        27,
+        80
+      ],
+      "seconds": 31,
+      "result": "win",
+      "honors": [
+        "steady",
+        "objective"
+      ]
+    },
+    {
+      "id": "north-relay-west",
+      "region": "north",
+      "enemy": [
+        {
+          "type": 0,
+          "count": 33,
+          "level": 5
+        },
+        {
+          "type": 1,
+          "count": 15,
+          "level": 5
+        },
+        {
+          "type": 2,
+          "count": 12,
+          "level": 5
+        }
+      ],
+      "participants": [
+        0,
+        2
+      ],
+      "synergies": [],
+      "terrain": "plain",
+      "initial": [
+        161,
+        60
+      ],
+      "dead": [
+        14,
+        60
+      ],
+      "seconds": 22,
+      "result": "win",
+      "honors": [
+        "elite",
+        "objective"
+      ]
+    },
+    {
+      "id": "north-scout-west",
+      "region": "north",
+      "enemy": [
+        {
+          "type": 0,
+          "count": 14,
+          "level": 3
+        },
+        {
+          "type": 1,
+          "count": 6,
+          "level": 3
+        },
+        {
+          "type": 2,
+          "count": 4,
+          "level": 3
+        }
+      ],
+      "participants": [
+        0,
+        2
+      ],
+      "synergies": [],
+      "terrain": "plain",
+      "initial": [
+        191,
+        24
+      ],
+      "dead": [
+        1,
+        24
+      ],
+      "seconds": 18,
+      "result": "win",
+      "honors": [
+        "elite",
+        "objective"
+      ]
+    },
+    {
+      "id": "north-scout-south",
+      "region": "north",
+      "enemy": [
+        {
+          "type": 0,
+          "count": 17,
+          "level": 4
+        },
+        {
+          "type": 1,
+          "count": 7,
+          "level": 4
+        },
+        {
+          "type": 2,
+          "count": 6,
+          "level": 4
+        }
+      ],
+      "participants": [
+        0,
+        2
+      ],
+      "synergies": [],
+      "terrain": "forest",
+      "initial": [
+        190,
+        30
+      ],
+      "dead": [
+        2,
+        30
+      ],
+      "seconds": 17,
+      "result": "win",
+      "honors": [
+        "elite",
+        "objective"
+      ]
+    },
+    {
+      "id": "north-pass",
+      "region": "north",
+      "enemy": [
+        {
+          "type": 23,
+          "count": 38,
+          "level": 8
+        },
+        {
+          "type": 26,
+          "count": 30,
+          "level": 8
+        },
+        {
+          "type": 24,
+          "count": 17,
+          "level": 8
+        }
+      ],
+      "participants": [
+        0,
+        2
+      ],
+      "synergies": [],
+      "terrain": "bridge",
+      "initial": [
+        204,
+        85
+      ],
+      "dead": [
+        36,
+        85
+      ],
+      "seconds": 34,
+      "result": "win",
+      "honors": [
+        "steady",
+        "objective"
+      ]
+    },
+    {
+      "id": "north-relay-east",
+      "region": "north",
+      "enemy": [
+        {
+          "type": 0,
+          "count": 53,
+          "level": 8
+        },
+        {
+          "type": 1,
+          "count": 23,
+          "level": 8
+        },
+        {
+          "type": 2,
+          "count": 19,
+          "level": 8
+        }
+      ],
+      "participants": [
+        0,
+        2
+      ],
+      "synergies": [],
+      "terrain": "bridge",
+      "initial": [
+        315,
+        95
+      ],
+      "dead": [
+        14,
+        95
+      ],
+      "seconds": 21,
+      "result": "win",
+      "honors": [
+        "elite",
+        "objective"
+      ]
+    },
+    {
+      "id": "north-event-ambush",
+      "region": "north",
+      "enemy": [
+        {
+          "type": 0,
+          "count": 50,
+          "level": 7
+        },
+        {
+          "type": 1,
+          "count": 22,
+          "level": 7
+        },
+        {
+          "type": 2,
+          "count": 18,
+          "level": 7
+        }
+      ],
+      "participants": [
+        0,
+        2
+      ],
+      "synergies": [],
+      "terrain": "forest",
+      "initial": [
+        335,
+        90
+      ],
+      "dead": [
+        19,
+        90
+      ],
+      "seconds": 18,
+      "result": "win",
+      "honors": [
+        "elite",
+        "objective"
+      ]
+    },
+    {
+      "id": "north-patrol-watch",
+      "region": "north",
+      "enemy": [
+        {
+          "type": 0,
+          "count": 56,
+          "level": 10
+        },
+        {
+          "type": 1,
+          "count": 25,
+          "level": 10
+        },
+        {
+          "type": 2,
+          "count": 19,
+          "level": 10
+        }
+      ],
+      "participants": [
+        0,
+        2
+      ],
+      "synergies": [],
+      "terrain": "forest",
+      "initial": [
+        385,
+        100
+      ],
+      "dead": [
+        18,
+        100
+      ],
+      "seconds": 21,
+      "result": "win",
+      "honors": [
+        "elite",
+        "objective"
+      ]
+    },
+    {
+      "id": "north-watch",
+      "region": "north",
+      "enemy": [
+        {
+          "type": 14,
+          "count": 60,
+          "level": 14
+        },
+        {
+          "type": 5,
+          "count": 45,
+          "level": 14
+        },
+        {
+          "type": 20,
+          "count": 38,
+          "level": 14
+        },
+        {
+          "type": 17,
+          "count": 7,
+          "level": 14
+        }
+      ],
+      "participants": [
+        0,
+        2
+      ],
+      "synergies": [],
+      "terrain": "forest",
+      "initial": [
+        377,
+        150
+      ],
+      "dead": [
+        84,
+        150
+      ],
+      "seconds": 25,
+      "result": "win",
+      "honors": [
+        "steady",
+        "objective"
+      ]
+    },
+    {
+      "id": "north-relay-ridge",
+      "region": "north",
+      "enemy": [
+        {
+          "type": 0,
+          "count": 75,
+          "level": 12
+        },
+        {
+          "type": 1,
+          "count": 33,
+          "level": 12
+        },
+        {
+          "type": 2,
+          "count": 27,
+          "level": 12
+        }
+      ],
+      "participants": [
+        0,
+        2
+      ],
+      "synergies": [],
+      "terrain": "forest",
+      "initial": [
+        524,
+        135
+      ],
+      "dead": [
+        48,
+        135
+      ],
+      "seconds": 25,
+      "result": "win",
+      "honors": [
+        "elite",
+        "objective"
+      ]
+    },
+    {
+      "id": "north-patrol-citadel",
+      "region": "north",
+      "enemy": [
+        {
+          "type": 0,
+          "count": 80,
+          "level": 15
+        },
+        {
+          "type": 1,
+          "count": 36,
+          "level": 15
+        },
+        {
+          "type": 2,
+          "count": 29,
+          "level": 15
+        }
+      ],
+      "participants": [
+        0,
+        2
+      ],
+      "synergies": [],
+      "terrain": "plain",
+      "initial": [
+        523,
+        145
+      ],
+      "dead": [
+        36,
+        145
+      ],
+      "seconds": 26,
+      "result": "win",
+      "honors": [
+        "elite",
+        "objective"
+      ]
+    },
+    {
+      "id": "north-citadel",
+      "region": "north",
+      "enemy": [
+        {
+          "type": 26,
+          "count": 104,
+          "level": 22
+        },
+        {
+          "type": 23,
+          "count": 40,
+          "level": 22
+        },
+        {
+          "type": 29,
+          "count": 16,
+          "level": 22
+        }
+      ],
+      "participants": [
+        0,
+        2
+      ],
+      "synergies": [],
+      "terrain": "plain",
+      "initial": [
+        560,
+        160
+      ],
+      "dead": [
+        62,
+        160
+      ],
+      "seconds": 27,
+      "result": "win",
+      "honors": [
+        "elite",
+        "objective"
+      ]
+    },
+    {
+      "id": "desert-salt-fort",
+      "region": "desert",
+      "enemy": [
+        {
+          "type": 26,
+          "count": 61,
+          "level": 20
+        },
+        {
+          "type": 34,
+          "count": 59,
+          "level": 20
+        },
+        {
+          "type": 35,
+          "count": 47,
+          "level": 20
+        },
+        {
+          "type": 27,
+          "count": 18,
+          "level": 20
+        }
+      ],
+      "participants": [
+        35,
+        0,
+        37,
+        34,
+        2,
+        36
+      ],
+      "synergies": [
+        "charge",
+        "firearm",
+        "thunderSiege",
+        "bannerVolley"
+      ],
+      "terrain": "plain",
+      "initial": [
+        510,
+        185
+      ],
+      "dead": [
+        111,
+        185
+      ],
+      "seconds": 36,
+      "result": "win",
+      "honors": [
+        "steady",
+        "objective"
+      ]
+    },
+    {
+      "id": "desert-convoy",
+      "region": "desert",
+      "enemy": [
+        {
+          "type": 32,
+          "count": 51,
+          "level": 18
+        },
+        {
+          "type": 34,
+          "count": 34,
+          "level": 18
+        },
+        {
+          "type": 35,
+          "count": 22,
+          "level": 18
+        },
+        {
+          "type": 37,
+          "count": 21,
+          "level": 18
+        },
+        {
+          "type": 27,
+          "count": 14,
+          "level": 18
+        }
+      ],
+      "participants": [
+        35,
+        0,
+        34,
+        37,
+        36
+      ],
+      "synergies": [
+        "charge",
+        "firearm",
+        "thunderSiege",
+        "bannerVolley"
+      ],
+      "terrain": "plain",
+      "initial": [
+        438,
+        142
+      ],
+      "dead": [
+        41,
+        142
+      ],
+      "seconds": 26,
+      "result": "win",
+      "honors": [
+        "elite",
+        "objective"
+      ]
+    },
+    {
+      "id": "desert-patrol-ash",
+      "region": "desert",
+      "enemy": [
+        {
+          "type": 32,
+          "count": 63,
+          "level": 18
+        },
+        {
+          "type": 36,
+          "count": 42,
+          "level": 18
+        },
+        {
+          "type": 33,
+          "count": 30,
+          "level": 18
+        }
+      ],
+      "participants": [
+        35,
+        0,
+        34,
+        37,
+        36
+      ],
+      "synergies": [
+        "charge",
+        "firearm",
+        "thunderSiege",
+        "bannerVolley"
+      ],
+      "terrain": "plain",
+      "initial": [
+        397,
+        135
+      ],
+      "dead": [
+        44,
+        135
+      ],
+      "seconds": 27,
+      "result": "win",
+      "honors": [
+        "elite",
+        "objective"
+      ]
+    },
+    {
+      "id": "desert-ash-fort",
+      "region": "desert",
+      "enemy": [
+        {
+          "type": 32,
+          "count": 75,
+          "level": 24
+        },
+        {
+          "type": 34,
+          "count": 47,
+          "level": 24
+        },
+        {
+          "type": 36,
+          "count": 54,
+          "level": 24
+        },
+        {
+          "type": 37,
+          "count": 36,
+          "level": 24
+        },
+        {
+          "type": 27,
+          "count": 23,
+          "level": 24
+        }
+      ],
+      "participants": [
+        0,
+        35,
+        37
+      ],
+      "synergies": [
+        "charge",
+        "firearm",
+        "thunderSiege",
+        "bannerVolley"
+      ],
+      "terrain": "plain",
+      "initial": [
+        353,
+        235
+      ],
+      "dead": [
+        129,
+        235
+      ],
+      "seconds": 29,
+      "result": "win",
+      "honors": [
+        "objective"
+      ]
+    },
+    {
+      "id": "desert-patrol-gate",
+      "region": "desert",
+      "enemy": [
+        {
+          "type": 26,
+          "count": 60,
+          "level": 21
+        },
+        {
+          "type": 34,
+          "count": 41,
+          "level": 21
+        },
+        {
+          "type": 35,
+          "count": 24,
+          "level": 21
+        },
+        {
+          "type": 37,
+          "count": 33,
+          "level": 21
+        }
+      ],
+      "participants": [
+        35,
+        0,
+        34,
+        37,
+        36
+      ],
+      "synergies": [
+        "charge",
+        "firearm",
+        "thunderSiege",
+        "bannerVolley"
+      ],
+      "terrain": "plain",
+      "initial": [
+        838,
+        158
+      ],
+      "dead": [
+        61,
+        158
+      ],
+      "seconds": 25,
+      "result": "win",
+      "honors": [
+        "elite",
+        "objective"
+      ]
+    },
+    {
+      "id": "desert-citadel",
+      "region": "desert",
+      "enemy": [
+        {
+          "type": 26,
+          "count": 94,
+          "level": 30
+        },
+        {
+          "type": 34,
+          "count": 86,
+          "level": 30
+        },
+        {
+          "type": 35,
+          "count": 54,
+          "level": 30
+        },
+        {
+          "type": 36,
+          "count": 72,
+          "level": 30
+        },
+        {
+          "type": 37,
+          "count": 54,
+          "level": 30
+        }
+      ],
+      "participants": [
+        35,
+        0,
+        34,
+        37,
+        36
+      ],
+      "synergies": [
+        "charge",
+        "firearm",
+        "thunderSiege",
+        "bannerVolley"
+      ],
+      "terrain": "plain",
+      "initial": [
+        777,
+        360
+      ],
+      "dead": [
+        257,
+        360
+      ],
+      "seconds": 36,
+      "result": "win",
+      "honors": [
+        "objective"
+      ]
+    }
+  ],
+  "ledger": {
+    "trainingGold": 16289,
+    "trainingFood": 2298,
+    "mercenaryGold": 3048,
+    "levelGold": 1120
+  },
+  "forts": [
+    "fort1",
+    "fort2",
+    "fort3"
+  ],
+  "northForts": [
+    "north-pass",
+    "north-watch",
+    "north-citadel"
+  ],
+  "gold": 10091,
+  "food": 2420,
+  "army": 520,
+  "regions": [
+    "valley",
+    "north",
+    "desert",
+    "north",
+    "valley",
+    "north",
+    "desert"
+  ],
+  "purchases": [
+    "T01",
+    "T02",
+    "T03",
+    "T05",
+    "T06",
+    "T07",
+    "T08",
+    "T09",
+    "T11",
+    "T12",
+    "T13",
+    "T14",
+    "T15",
+    "T17",
+    "T18",
+    "T19",
+    "T20",
+    "T21",
+    "T23",
+    "T24",
+    "T25",
+    "T26",
+    "T27",
+    "T29",
+    "T30",
+    "T31",
+    "T34",
+    "X01",
+    "X04",
+    "X02",
+    "X05",
+    "X06",
+    "X07",
+    "X10",
+    "X08",
+    "X11",
+    "X12",
+    "X13",
+    "X16",
+    "X14",
+    "X17",
+    "X18",
+    "X19",
+    "X22",
+    "X20",
+    "X23",
+    "X24",
+    "X25",
+    "X28",
+    "X26",
+    "X29",
+    "X30",
+    "X31",
+    "X32",
+    "X33",
+    "T32",
+    "X34",
+    "X35",
+    "X36",
+    "T33",
+    "B21",
+    "U21",
+    "T35",
+    "B22",
+    "U22",
+    "B23",
+    "U23",
+    "B24",
+    "U24"
+  ],
+  "desertSteps": [
+    {
+      "beacon": "desert-beacon-west",
+      "revealed": 27,
+      "after": 84,
+      "settledBy": "repair"
+    },
+    {
+      "beacon": "desert-beacon-east",
+      "revealed": 113,
+      "after": 155,
+      "settledBy": "repair"
+    }
+  ],
+  "desert": {
+    "version": 1,
+    "player": {
+      "x": 180,
+      "y": 865
+    },
+    "explored": [
+      21,
+      22,
+      23,
+      25,
+      26,
+      27,
+      28,
+      31,
+      32,
+      33,
+      34,
+      35,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50,
+      51,
+      52,
+      53,
+      54,
+      55,
+      56,
+      57,
+      58,
+      59,
+      60,
+      61,
+      62,
+      63,
+      64,
+      65,
+      66,
+      67,
+      68,
+      69,
+      70,
+      71,
+      72,
+      73,
+      74,
+      75,
+      76,
+      77,
+      78,
+      79,
+      80,
+      81,
+      82,
+      83,
+      84,
+      85,
+      86,
+      87,
+      88,
+      90,
+      91,
+      92,
+      93,
+      94,
+      95,
+      96,
+      97,
+      98,
+      99,
+      100,
+      101,
+      102,
+      103,
+      104,
+      105,
+      106,
+      108,
+      109,
+      110,
+      111,
+      112,
+      113,
+      114,
+      115,
+      116,
+      117,
+      118,
+      119,
+      120,
+      121,
+      122,
+      123,
+      124,
+      125,
+      126,
+      127,
+      128,
+      129,
+      130,
+      131,
+      132,
+      133,
+      134,
+      135,
+      136,
+      137,
+      138,
+      139,
+      140,
+      141,
+      142,
+      143,
+      144,
+      145,
+      146,
+      147,
+      148,
+      149,
+      150,
+      151,
+      152,
+      153,
+      154,
+      155,
+      156,
+      157,
+      158,
+      159,
+      160,
+      161,
+      162,
+      163,
+      164,
+      165,
+      166,
+      167,
+      168,
+      169,
+      170,
+      171,
+      172,
+      173,
+      174,
+      175,
+      176,
+      177,
+      178,
+      179,
+      180,
+      181,
+      182,
+      183,
+      184,
+      185,
+      186,
+      187,
+      188,
+      189,
+      190,
+      191,
+      192,
+      193,
+      194,
+      195,
+      196
+    ],
+    "forts": [
+      "desert-salt-fort",
+      "desert-ash-fort",
+      "desert-citadel"
+    ],
+    "events": [
+      "desert-supply",
+      "desert-cache"
+    ],
+    "outposts": [
+      "desert-beacon-west",
+      "desert-beacon-east"
+    ],
+    "patrols": [
+      {
+        "id": "desert-patrol-salt",
+        "x": 752.1115809778148,
+        "y": 505.56487346465315,
+        "alive": false,
+        "mode": "return",
+        "lostSeconds": 0,
+        "routeIndex": 2
+      },
+      {
+        "id": "desert-patrol-ash",
+        "x": 1415.254041615496,
+        "y": 663.2435896074659,
+        "alive": false,
+        "mode": "return",
+        "lostSeconds": 0,
+        "routeIndex": 0
+      },
+      {
+        "id": "desert-patrol-gate",
+        "x": 1596.4944682746593,
+        "y": 346.94550039344097,
+        "alive": false,
+        "mode": "return",
+        "lostSeconds": 0,
+        "routeIndex": 2
+      },
+      {
+        "id": "desert-convoy",
+        "x": 957.7823827694274,
+        "y": 234.76813476921438,
+        "alive": false,
+        "mode": "return",
+        "lostSeconds": 0,
+        "routeIndex": 2
+      }
+    ],
+    "retreatId": "desert-beacon-east",
+    "elapsed": 40.5,
+    "disruptedConvoys": [
+      "desert-convoy"
+    ]
+  }
+}

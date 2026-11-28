@@ -20,7 +20,7 @@ const report={
  ...fields('version region kind targetId day enemyCount difficulty terrain initial survivors'),
  loot:fields('gold food xp materials spirit'),
  honors,
- rows:[{...fields('type level skill initial survivors battleXpGained levelAfter'),veteran}],
+ rows:[{...fields('type level skill initial survivors battleXpGained levelAfter veteranXp'),veteran}],
 };
 const regionalState={
  ...fields('version explored forts events outposts retreatId elapsed'),

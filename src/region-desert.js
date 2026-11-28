@@ -17,7 +17,7 @@ export const NORTH_DESERT_EXIT = freeze({
 });
 
 export const DESERT = freeze({
- id: 'desert', name: '赤沙焦土', configVersion: 1,
+ id: 'desert', name: '赤沙焦土', configVersion: 2,
  width: 1800, height: 1100, cell: 100, sight: 190, speed: 150,
  actorRadius: 14, interactionRadius: 100, supplyRadius: 100,
  detectionRadius: 230, captureRadius: 38, chaseSpeed: 84,

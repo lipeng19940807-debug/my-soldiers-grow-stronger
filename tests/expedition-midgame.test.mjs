@@ -96,7 +96,7 @@ test('research target resolves achievable prerequisites, displays a shortage, an
 
 test('veteran medals are awarded only to deployed types participating in a durable win',()=>{
  const profile=frontierAt(0);
- assert.match(armyMarkup(profile,0,false),/title="参战胜利">胜场 0\/100/);
+ assert.match(armyMarkup(profile,0,false),/title="参战胜利">胜场 0\/25/);
  profile.expedition.army[0].veteran={wins:99,flawless:4};
  profile.expedition.army[1].veteran={wins:4,flawless:4};
  const pending=beginEncounter(profile,'frontier','frontier').profile;
@@ -113,8 +113,15 @@ test('veteran medals are awarded only to deployed types participating in a durab
  assert.equal(army[2].veteran,undefined);
  assert.deepEqual(report.rows[0].veteran,army[0].veteran);
  assert.notEqual(report.rows[0].veteran,army[0].veteran);
- assert.deepEqual(earnedVeteranMedals(army[0].veteran).map(m=>m.name),['百战','精锐']);
- assert.doesNotMatch(armyMarkup(settled.profile,1,false),/data-medal=/);
+ assert.deepEqual(earnedVeteranMedals(army[0].veteran).map(m=>m.name),['老兵','百战','精锐']);
+ assert.match(armyMarkup(settled.profile,1,false),/data-medal="elite"/);
+ assert.equal(report.rows[0].veteranXp,2);
+ assert.equal(report.rows[1].veteranXp,2);
+ assert.equal(report.rows[2].veteranXp,undefined);
+ assert.match(resultMarkup(settled.profile),/百战／精锐加成 \+2/);
+ assert.deepEqual(earnedVeteranMedals({wins:9,flawless:2}),[]);
+ assert.deepEqual(earnedVeteranMedals({wins:10,flawless:2}).map(m=>m.id),['veteran']);
+ assert.deepEqual(earnedVeteranMedals({wins:25,flawless:3}).map(m=>m.id),['veteran','hundred','elite']);
  const markup=resultMarkup(settled.profile);
  assert.match(markup,/百战/);
  assert.match(markup,/精锐/);

@@ -12,6 +12,6 @@ test('H5 CSS image URLs resolve relative to CSS and stay in the package',()=>{
  for(const f of ['src/style.css','src/tree.css'])for(const [,ref] of text(f).matchAll(/url\(['"]?([^'"\)]+)/g)){assert.ok(ref.startsWith('../assets/'),ref);assert.ok(fs.existsSync(path.resolve('public',path.dirname(f),ref)),ref)}
 });
 test('H5 illustrated atlas uses module-relative URL without depending on origin root',()=>{
- assert.match(text('src/tree-art.js'),/new URL\('\.\.\/assets\/tree\/'\+file\+'\.png',import\.meta\.url\)/);
- assert.equal(new URL('../assets/tree/buildings.png','https://host.example/packages/version/game/src/tree-art.js').pathname,'/packages/version/game/assets/tree/buildings.png');
+ assert.match(text('src/tree-art.js'),/new URL\('\.\.\/assets\/tree\/'\+file\+'\.webp',import\.meta\.url\)/);
+ assert.equal(new URL('../assets/tree/buildings.webp','https://host.example/packages/version/game/src/tree-art.js').pathname,'/packages/version/game/assets/tree/buildings.webp');
 });

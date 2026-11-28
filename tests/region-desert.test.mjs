@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {fresh,UNITS} from '../src/game.js';
 import {normalizeProfile} from '../src/profile.js';
+import {transactTree} from '../src/tree-progression.js';
 import {validate} from '../src/save.js';
 import {NORTH,northComplete} from '../src/region-north.js';
 import {endCurrentDay,endDayRestriction} from '../src/expedition-clock.js';
@@ -284,4 +285,27 @@ test('forged desert state, delayed convoy, and changed pending counts are reject
  const pending=expectOk(beginEncounter(p,'fort',DESERT.boss.id));
  pending.expedition.pendingEncounter.enemyCount++;
  assert.equal(validate(pending),false);
+});
+
+test('WP-4 pending desert encounters retain their roster while new attacks include mounted flankers',()=>{
+ const p=enterDesert(),fort=DESERT.forts[0];
+ map(p).player=coordinates(fort);
+ const started=beginEncounter(p,'fort',fort.id);
+ const modern=expectOk(started),old=structuredClone(modern);
+ old.expedition.pendingEncounter.contentVersion=1;
+ assert.ok(validate(old));
+ assert.equal(encounterArmy(old.expedition.pendingEncounter).some(row=>row.type===27),false);
+ assert.ok(encounterArmy(modern.expedition.pendingEncounter).some(row=>row.type===27&&row.count>0));
+ assert.equal(encounterArmy(modern.expedition.pendingEncounter).reduce((n,row)=>n+row.count,0),fort.enemyCount);
+});
+
+test('the meditation platform increases actual fog reveal in the desert',()=>{
+ const p=enterDesert();
+ Object.assign(p,{gold:20000,materials:2000,spirit:2000});
+ let upgraded=structuredClone(p);
+ for(const id of ['X01','X02','X03'])upgraded=expectOk(transactTree(upgraded,{id,kind:'research'}));
+ upgraded=expectOk(transactTree(upgraded,{id:'B03',kind:'build',slot:0}));
+ const reveal=profile=>expectOk(advanceWorld(profile,.25,{active:true}));
+ assert.equal(getFog(upgraded).sight,218);
+ assert.ok(map(reveal(upgraded)).explored.length>map(reveal(p)).explored.length);
 });

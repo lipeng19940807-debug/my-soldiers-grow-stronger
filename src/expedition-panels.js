@@ -2,7 +2,7 @@ import {PLAYABLE_TREE_NODES} from './tree-data.js';
 import {BATTLE_HONORS} from './expedition-honors.js';
 import {formationSlotName} from './expedition-formation-ui.js';
 import {expeditionCampEra} from './expedition-camp.js';
-import {earnedVeteranMedals} from './expedition-veterans.js';
+import {earnedVeteranMedals,VETERAN_XP_PERCENT} from './expedition-veterans.js';
 import {expeditionResearchTarget,researchTargetStatus} from './expedition-research.js';
 import {savedBattleReport} from './expedition-report.js';
 import {UNITS} from './game.js';
@@ -151,6 +151,7 @@ function reportGrowth(report){
  if(!rows.length)return '<section class="exp-report-growth">'+heading+'<p>本次未增加兵种经验。</p></section>';
  return '<section class="exp-report-growth">'+heading+rows.map(row=>
   '<p>'+UNITS[row.type].name+(row.battleXpGained?' +' +row.battleXpGained+' 经验':'')+
+  (row.veteranXp?' · 百战／精锐加成 +'+row.veteranXp+'（'+VETERAN_XP_PERCENT+'%）':'')+
   (row.levelAfter>row.level?' · '+row.level+' → '+row.levelAfter+' 级':'')+'</p>').join('')+'</section>';
 }
 function reportRows(r){if(!r?.rows)return '';return '<section class="exp-report-rows"><h2>逐兵种战损 · '+r.rows.length+' 类出征兵种</h2><ul>'+r.rows.map(row=>'<li><b>'+UNITS[row.type].name+'</b><span>'+row.level+'级 · 出征 '+row.initial+' → 归队 '+row.survivors+'</span><strong>阵亡 '+(row.initial-row.survivors)+'</strong></li>').join('')+'</ul></section>'}
