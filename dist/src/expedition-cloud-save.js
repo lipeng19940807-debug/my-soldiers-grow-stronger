@@ -22,6 +22,11 @@ const report={
  honors,
  rows:[{...fields('type level skill initial survivors battleXpGained levelAfter'),veteran}],
 };
+const regionalState={
+ ...fields('version explored forts events outposts retreatId elapsed'),
+ player:fields('x y'),
+ patrols:[fields('id x y alive mode lostSeconds routeIndex respawnAt')],
+};
 const shape={
  ...fields('schema revision gold xp materials spirit branch tech cleared wins upgrades lastBattle updated loadout'),
  items:fields('medkit crate'),
@@ -29,11 +34,11 @@ const shape={
  tree:{...fields('version learned blueprints recruited veteranUnits migratedFrom legacyLearned'),buildings:{'*':true}},
  expedition:{
   ...fields('version seed food day dayProgress explored forts events encounterSerial supportUsed frontierWins currentRegion'),
-  north:{
-   ...fields('version explored forts events outposts retreatId elapsed'),
-   player:fields('x y'),
-   patrols:[fields('id x y alive mode lostSeconds routeIndex')],
-  },
+  north:regionalState,
+  regions:{desert:{
+   ...regionalState,disruptedConvoys:true,
+   patrols:[fields('id x y alive mode lostSeconds routeIndex departAt respawnAt')],
+  }},
   army:{'*':row},
   endDayAnchor:fields('x y region'),
   formationDraft:{key:true,slots:[{type:true,count:true,order:fields('kind x y laneId targetSlot')}]},

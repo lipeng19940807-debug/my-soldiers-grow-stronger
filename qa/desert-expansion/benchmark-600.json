@@ -1,0 +1,34 @@
+[
+  {
+    "scenario": "mixed-contact",
+    "starting": [
+      600,
+      600
+    ],
+    "simulated": 15.000000000000325,
+    "frames": 300,
+    "p50": 3.905,
+    "p95": 10.452,
+    "max": 17.273,
+    "dead": [
+      560,
+      451
+    ]
+  },
+  {
+    "scenario": "chapter6-contact",
+    "starting": [
+      600,
+      600
+    ],
+    "simulated": 15.000000000000325,
+    "frames": 300,
+    "p50": 2.267,
+    "p95": 6.907,
+    "max": 8.383,
+    "dead": [
+      357,
+      516
+    ]
+  }
+]

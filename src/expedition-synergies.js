@@ -5,6 +5,8 @@ export const EXPEDITION_SYNERGIES = Object.freeze([
  {id:'charge', nodes:['T08','X08'], name:'御气破阵', effect:'两名近战即可结阵冲锋。'},
  {id:'objective', nodes:['T04','X16'], name:'符阵固点', effect:'我方控点增益半径扩大至 280。点内到位的守线友军每 2 秒恢复 1.5% 最大生命。'},
  {id:'firearm', nodes:['T26','X26'], name:'灵息装药', effect:'护气或金丹保护生效期间，手铳兵与投弹兵攻击间隔缩短 12%。'},
+ {id:'thunderSiege', nodes:['T34','X33'], name:'雷火破垒', effect:'我方轻炮命中受震目标时额外磨损其护盾，同一落点周围工事承受额外 40% 伤害。'},
+ {id:'bannerVolley', nodes:['T32','X36'], name:'战旗齐射', effect:'我方线膛兵处于友方旗阵时，射击间隔缩短 10%。'},
 ]);
 
 export function activeExpeditionSynergies(profile) {

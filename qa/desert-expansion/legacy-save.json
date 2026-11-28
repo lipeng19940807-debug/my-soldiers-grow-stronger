@@ -1,0 +1,39 @@
+{
+  "base": "2294c9a",
+  "forms": [
+    {
+      "name": "valley-full",
+      "learned": 60,
+      "recruited": 20,
+      "buildings": 20,
+      "restoredWithoutMutation": true
+    },
+    {
+      "name": "north-pending",
+      "learned": 60,
+      "recruited": 20,
+      "buildings": 20,
+      "restoredWithoutMutation": true
+    },
+    {
+      "name": "north-conquered",
+      "learned": 60,
+      "recruited": 20,
+      "buildings": 20,
+      "restoredWithoutMutation": true
+    }
+  ],
+  "campSlots": {
+    "old": 20,
+    "current": 24
+  },
+  "desertEndDay": {
+    "firstDay": 1,
+    "committedDay": 2,
+    "regionalElapsed": 10,
+    "oldNorthPreserved": true,
+    "journalHeadFailurePreserved": true,
+    "restrictsRepeatAfterReload": true,
+    "anchorFollowsRegion": true
+  }
+}

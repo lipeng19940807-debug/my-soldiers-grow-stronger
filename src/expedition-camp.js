@@ -6,6 +6,7 @@ const CAMPS=[
  {art:'bronze',landmark:'青铜熔炉与旗幡',stage:'青铜寨'},
  {art:'iron',landmark:'马厩与护营符阵',stage:'铁卫营'},
  {art:'fire',landmark:'火药工坊与炼丹塔',stage:'火药金丹营'},
+ {art:'rifle',landmark:'线膛枪棚、轻炮工场与雷符练兵台',stage:'线膛旗阵营'},
 ];
 
 export function expeditionCampEra(profile){

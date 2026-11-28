@@ -1,3 +1,4 @@
+import {BANNER_CAPTURE_RATE,chapter6BannerNearby} from './chapter6-battle.js';
 import {shakeMorale} from './field-siege.js';
 import {visitFieldNeighbors} from './field-spatial.js';
 import {isAtHoldPost} from './expedition-synergies.js';
@@ -16,7 +17,7 @@ export function fieldObjectives(b){
  const {bridge,cx}=fieldGeometry(b);
  return lanes.map((lane,index)=>{
   let x=cx,y=lane.y;
-  if(b.site==='east-camp'||b.site==='north-citadel')({x,y}=lane.hold);
+  if(b.site==='east-camp'||b.site==='north-citadel'||b.site==='desert-citadel')({x,y}=lane.hold);
   else if(b.terrain==='bridge'){
    // Each route has a flag at one mouth. The wide map gives each side a nearer flag.
    const bank=index===0?-1:1;
@@ -40,7 +41,15 @@ export function advanceObjectives(b,dt){
   }
   if(point.challenger!==leader)point.heldSeconds=0;
   point.challenger=leader;
-  point.heldSeconds+=dt;
+  let bannerSupport=false;
+  if(b.chapter6BannerGrid){
+   visitFieldNeighbors(b,leader,point,CAPTURE_RADIUS,unit=>{
+    if(!chapter6BannerNearby(b,unit))return;
+    bannerSupport=true;
+    return false;
+   });
+  }
+  point.heldSeconds+=dt*(bannerSupport?BANNER_CAPTURE_RATE:1);
   if(point.heldSeconds+1e-9>=objectiveCaptureSeconds(b,leader)){
    if(point.owner!==null)shakeMorale(b,point.owner,point);
    point.owner=leader;
@@ -93,6 +102,6 @@ export function terrainDamageFactor(b,source,target,options){
  if(order&&(order.kind!=='hold'||(order.x-target.x)**2+(order.y-target.y)**2>175**2))return 1;
  const local=hasLocalControl(b,target)?.9:1;
  // Splash, explosions and burning can break a packed shield line from any direction.
- const areaHit=options.burn||options.blast||source.type===7||source.type===31||source.type===33;
+ const areaHit=options.burn||options.blast||source.type===7||source.type===31||source.type===33||source.type===35;
  return local*(!areaHit&&bracesAtCrossing(b,source,target)?.9:1);
 }

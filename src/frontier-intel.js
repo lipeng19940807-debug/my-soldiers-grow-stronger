@@ -1,4 +1,6 @@
 import {UNITS,unitDisplayName} from './game.js';
+import {DESERT,desertRegionEngine} from './region-desert.js';
+import {regionState} from './regions/registry.js';
 import {NORTH} from './region-north.js';
 import {armySummary,encounterArmy,FRONTIER,WORLD} from './expedition.js';
 import {MEDIC_HEALING_WINDOW,MEDIC_HEALING_FLOOR} from './field-healing.js';
@@ -26,7 +28,13 @@ export function enemyFieldAbility(type){
   goldGuard:'接敌时给自己和邻近友军一次金丹保护',
   flameTalisman:'先标记落点，0.65 秒后引燃，命中附带燃烧',
  };
- return chapterFive[role]||actual[role]||['近战突击','远程投石','护盾吸收部分远程伤害，耐久可耗尽','灵力穿透部分掩体减伤','高速远程连射','对远程兵伤害提高','优先治疗附近受伤友军','攻击溅射附近敌军','连续命中造成短暂硬直','重击敌方木掩体','静止架矛时减轻冲锋','携带有限投矛，用尽后近战','远程持续压制','快速远程射击'][type]||'按兵种基础属性作战';
+ const chapterSix={
+  rifle:'远距齐射，对护盾与静止目标伤害更高',
+  fieldGun:'架设后高弧轰击工事并击退轻兵',
+  stormCaller:'雷击向相邻敌人传导，最多再命中两名',
+  bannerGuard:'移动战旗光环减轻邻近友军硬直并加快夺旗',
+ };
+ return chapterSix[role]||chapterFive[role]||actual[role]||['近战突击','远程投石','护盾吸收部分远程伤害，耐久可耗尽','灵力穿透部分掩体减伤','高速远程连射','对远程兵伤害提高','优先治疗附近受伤友军','攻击溅射附近敌军','连续命中造成短暂硬直','重击敌方木掩体','静止架矛时减轻冲锋','携带有限投矛，用尽后近战','远程持续压制','快速远程射击'][type]||'按兵种基础属性作战';
 }
 
 export function armyIntel(rows=[],{profile={},enemy=false}={}){
@@ -60,6 +68,13 @@ export function frontierIntel(profile,encounter,{playerRows}={}){
   else add('intact-flanks','两翼增援尚在',`要塞有 ${remaining(27)} 名重甲骑兵与 ${remaining(28)} 名御剑兵。`,
    '收复风口关隘或东路军寨可切断一支增援。',5);
  }
+ if(encounter.targetId===DESERT.boss.id){
+  const state=regionState(profile.expedition,'desert');
+  const reduction=DESERT.boss.enemyCount-encounter.enemyCount;
+  const convoy=state?desertRegionEngine.targetFor(state,'fort',DESERT.boss.id)?.supplyReduction??0:0;
+  add('desert-supply','赤沙天关的后勤',`本场守军 ${encounter.enemyCount} 人，已削减 ${reduction} 人${convoy?`，含辎重 ${convoy} 人`:''}。`,
+   '先拦辎重队，再收复盐脊关、灰炬寨，可减少天关守军。',5);
+ }
  const enemyCount=type=>enemy.roster.find(row=>row.type===type)?.count??0;
  if(enemyCount(30))add('handgun-reload','利用手铳换弹空当',`敌军有 ${enemyCount(30)} 名手铳兵，射程较短，齐射后换弹慢。`,
   '让盾卫在前承受首轮，随后用侧翼接近；长射程小队可在铳口之外持续压制。',6);
@@ -69,6 +84,12 @@ export function frontierIntel(profile,encounter,{playerRows}={}){
   '预先拉开小队间距，出现标记时选中受威胁小队，点标记外的空地移队，再让另一队补位。',6);
  if(enemyCount(32))add('gold-protection','金丹可挡首轮重击',`敌军有 ${enemyCount(32)} 名金丹护卫，可给邻近友军短时保护。`,
   '先用持续火力消耗保护，再把冲锋与高伤害攻击用在护持已消耗的目标上。',6);
+ if(enemyCount(35))add('field-gun-setup','趁轻炮架设时逼近','炮组停稳架设后可越过低掩体轰击工事。',
+  '避开中路的直达落点，派机动小队从坚地逼近，迫使炮组移动。',6);
+ if(enemyCount(36))add('chain-lightning','拉开队形防连锁雷击','近距离扎堆会使雷击传给相邻单位。',
+  '让各小队分别站在不同旗点或通道，给负责接应的队伍留出距离。',6);
+ if(enemyCount(37))add('enemy-banner','提防旗阵守点','旗阵卫在附近时，守军能更快稳定占旗。',
+  '用远程压迫旗阵卫，或调去人数优势更大的另一侧争旗。',6);
  if(!player.total)add('empty-army','尚未编入出征队伍','当前出征 0 人。','先在军队页编入士兵。',7);
  if(player.total&&player.total<enemy.total)add('outnumbered','敌军人数更多',`我军 ${player.total} 人，敌军 ${enemy.total} 人，相差 ${enemy.total-player.total} 人。`,'可先补兵，或重战已胜的较低阶。',4);
  if(player.total&&player.roles.frontline===player.total&&enemy.roles.ranged)add('all-frontline','当前只有近战与长兵',`我军远程火力 0 人；敌军远程火力 ${enemy.roles.ranged} 人。`,'接敌前可能承受远程攻击，可从已解锁兵种中搭配远程火力与治疗。',4);

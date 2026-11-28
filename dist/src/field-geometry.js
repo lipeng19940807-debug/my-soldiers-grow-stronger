@@ -107,11 +107,30 @@ function obstaclesFor(b){
  siteObstacles.set(b,{width:b.width,height:b.height,site:b.site,obstacles});
  return obstacles;
 }
+export const FIELD_SAND_ZONES=Object.freeze([
+ Object.freeze({x:.47,y:.326,rx:.19,ry:.070}),
+ Object.freeze({x:.53,y:.700,rx:.16,ry:.086}),
+]);
+export const isDesertField=b=>b.site==='desert-approach'||b.site==='desert-citadel';
+export function inFieldSand(b,point){
+ if(!isDesertField(b))return false;
+ const x=point.x/b.width,y=point.y/b.height;
+ return FIELD_SAND_ZONES.some(zone=>((x-zone.x)/zone.rx)**2+((y-zone.y)/zone.ry)**2<=1);
+}
 export const inFieldForest=(b,point)=>b.terrain==='forest'&&point.y<b.height/3;
 
 export function battlefieldSiteLayout(b={}){
  const g=fieldGeometry(b),{width:W,height:H,cx,cy,bridge}=g;
  const view=deploymentView(b);
+ if(isDesertField(b)){
+  const citadel=b.site==='desert-citadel';
+  const lanes=[
+   {id:'hard-pack',name:citadel?'赤砂要塞前垒':'干河床',y:H*.428},
+   {id:'sand-road',name:citadel?'要塞南侧补给道':'南侧驿路',y:H*.598},
+  ].map((lane,index)=>({...lane,x:W*.51,labelX:view.x+view.width*.74,labelY:view.y+view.height*(index?.55:.22),
+   hold:{x:W*.488,y:lane.y},intercept:{x:W*.56,y:lane.y}}));
+  return {site:b.site,obstacles:emptyObstacles,lanes,holdPoints:lanes.map(lane=>({id:lane.id,name:lane.name,...lane.hold}))};
+ }
  if(b.site==='east-camp'){
   const obstacles=obstaclesFor(b);
   const lanes=[
@@ -265,6 +284,7 @@ function wideBridgeWaypoint(bridge,from,to){
 export function moveFieldUnit(b,u,goal,dt,speed,arrival=0){
  const g=fieldGeometry(b),r=g.bridge;
  if(inFieldForest(b,u))speed*=.75;
+ if(inFieldSand(b,u))speed*=u.tactic==='charge'?.55:.75;
  const river=hasBarrier(b);
  const obstacles=obstaclesFor(b);
  let target=enforceFieldBounds(b,{x:goal.x,y:goal.y});
@@ -293,6 +313,10 @@ export function moveFieldUnit(b,u,goal,dt,speed,arrival=0){
   if(obstacles.some(obs=>pointInsideObstacle(obs,next,2))){u.walking=false;return 0}
  }
  const actual=Math.hypot(next.x-u.x,next.y-u.y);Object.assign(u,next);u.walking=actual>0;
- if(u.walking)b.spatial?.move(u);
+ if(u.walking){
+  b.spatial?.move(u);
+  if(u.type===37)b.chapter6BannerGrid?.move(u);
+  if(u.type===35)u.gunSetup=0;
+ }
  return actual;
 }

@@ -79,7 +79,7 @@ test('report cloud allowlist still rejects nested unrelated fields before transm
 
 test('chapter-five buildings and stable unit IDs survive strict mock cloud snapshots',async()=>{
  const {PLAYABLE_TREE_NODES}=await import('../src/tree-data.js'),{transactTree}=await import('../src/tree-progression.js'),{recruitTraining}=await import('../src/expedition.js');
- let p={...profile(),gold:100000,materials:100000,spirit:100000},slot=0;for(const n of PLAYABLE_TREE_NODES){const r=transactTree(p,{id:n.id,kind:n.lane==='B'?'build':n.lane==='U'?'recruit':'research',slot:n.lane==='B'?slot++:undefined});assert.ok(r.ok);p=r.profile}
+ let p={...profile(),gold:100000,materials:100000,spirit:100000},slot=0;for(const n of PLAYABLE_TREE_NODES.filter(node=>node.chapter<5)){const r=transactTree(p,{id:n.id,kind:n.lane==='B'?'build':n.lane==='U'?'recruit':'research',slot:n.lane==='B'?slot++:undefined});assert.ok(r.ok);p=r.profile}
  for(let type=30;type<=33;type++){const r=recruitTraining(p,type,2);assert.ok(r.ok);p=r.profile}
  const s=setup(),before=JSON.stringify(p),r=await s.client.createSnapshot(p,{confirm:()=>true});assert.equal(r.status,'verified');const q=(await s.client.readSnapshot(r.archive)).profile;assert.deepEqual(q,p);assert.equal(Object.keys(q.tree.buildings).length,20);assert.equal(q.expedition.army[33].trained,2);assert.equal(JSON.stringify(p),before);
 });
@@ -97,4 +97,30 @@ test('mock cloud roundtrip keeps an open themed frontier encounter and its exact
  const loaded=await s.client.readSnapshot(saved.archive);
  assert.deepEqual(loaded.profile,start.profile);
  assert.deepEqual(encounterArmy(loaded.profile.expedition.pendingEncounter),encounterArmy(start.encounter));
+});
+
+test('mock cloud keeps unlocked desert, a settled convoy, and an open citadel roster',async()=>{
+ const {FORTS,travelRegion,beginEncounter,settleEncounter}=await import('../src/expedition.js');
+ const {NORTH,northComplete}=await import('../src/region-north.js');
+ const {DESERT,NORTH_DESERT_EXIT}=await import('../src/region-desert.js');
+ let p=profile();
+ p.expedition.forts=FORTS.map(fort=>fort.id);
+ p.expedition.north=northComplete(p.expedition.north,'fort',NORTH.boss.id);
+ p.expedition.currentRegion='north';
+ p.expedition.north.player={x:NORTH_DESERT_EXIT.x,y:NORTH_DESERT_EXIT.y};
+ const entered=travelRegion(p,'desert');assert.ok(entered.ok,entered.message);p=entered.profile;
+ const convoy=p.expedition.regions.desert.patrols.find(row=>row.id==='desert-convoy');
+ p.expedition.regions.desert.player={x:convoy.x,y:convoy.y};
+ const battle=beginEncounter(p,'patrol',convoy.id);assert.ok(battle.ok);
+ const won=settleEncounter(battle.profile,{id:battle.encounter.id,result:'win',survivors:battle.encounter.army});
+ assert.ok(won.ok);p=won.profile;
+ p.expedition.regions.desert.player={x:DESERT.boss.x,y:DESERT.boss.y};
+ const siege=beginEncounter(p,'fort',DESERT.boss.id);assert.ok(siege.ok);
+ const s=setup(),r=await s.client.createSnapshot(siege.profile,{confirm:()=>true});
+ assert.deepEqual((await s.client.readSnapshot(r.archive)).profile,siege.profile);
+ assert.deepEqual(siege.profile.expedition.regions.desert.disruptedConvoys,[convoy.id]);
+ assert.equal(siege.profile.expedition.lastSettlement.report.region,'desert');
+ const {resultMarkup}=await import('../src/expedition-panels.js');
+ assert.match(resultMarkup(siege.profile),/赤沙辎重队/);
+ assert.equal(siege.encounter.enemyCount,DESERT.boss.enemyCount-70);
 });

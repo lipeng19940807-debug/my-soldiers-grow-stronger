@@ -1,11 +1,15 @@
 import {visitFieldNeighbors} from './field-spatial.js';
 
-export const siegeSites=new Set(['north-pass','north-citadel']);
+export const siegeSites=new Set(['north-pass','north-citadel','desert-citadel']);
 const siteIds={'north-watch':'east-camp','north-pass':'north-pass','north-citadel':'north-citadel'};
-export const encounterSite=encounter=>Object.hasOwn(siteIds,encounter.targetId)?siteIds[encounter.targetId]:null;
+export function encounterSite(encounter){
+ if(encounter.region==='desert')return encounter.targetId==='desert-citadel'?'desert-citadel':'desert-approach';
+ return Object.hasOwn(siteIds,encounter.targetId)?siteIds[encounter.targetId]:null;
+}
 
 const defences={
  'north-pass':[[.558,.481,'stone',1],[.559,.809,'wood',1],[.418,.481,'wood',null]],
+ 'desert-citadel':[[.548,.428,'stone',1],[.575,.598,'stone',1],[.473,.598,'wood',null]],
  'north-citadel':[[.560,.329,'wood',1],[.566,.671,'stone',1],[.467,.671,'stone',null]],
 };
 export function siteCovers(battle){
@@ -16,7 +20,7 @@ export function siteCovers(battle){
 }
 export const canUseCover=(cover,side)=>cover.owner==null||cover.owner===side;
 export const isDemolisher=unit=>unit.type===9||unit.type===19;
-export const isCoverBomber=unit=>unit.type===7||unit.type===31;
+export const isCoverBomber=unit=>unit.type===7||unit.type===31||unit.type===35;
 
 export function damageFortification(battle,cover,amount,source,y){
  if(cover.hp<=0||amount<=0)return 0;
@@ -33,10 +37,10 @@ export function damageFortification(battle,cover,amount,source,y){
  return absorbed;
 }
 
-export function blastFortifications(battle,source,point,radius){
+export function blastFortifications(battle,source,point,radius,multiplier=1){
  for(const cover of battle.covers){
   if(!cover.preset||cover.owner===source.side||(cover.x-point.x)**2+(cover.y-point.y)**2>radius**2)continue;
-  damageFortification(battle,cover,source.atk*(cover.material==='stone'?.85:1.55),source);
+  damageFortification(battle,cover,source.atk*(cover.material==='stone'?.85:1.55)*multiplier,source);
  }
 }
 

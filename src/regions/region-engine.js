@@ -7,6 +7,10 @@ export function createRegionEngine(config){
  const uint = (x, max = 1e12) => Number.isSafeInteger(x) && x >= 0 && x <= max;
  const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
  const forts = [...config.forts, config.boss];
+ const convoys = config.patrolOrigins.filter(origin => origin.convoy);
+ const slowZones = config.slowZones ?? [];
+ const garrisons = new Map([...forts, ...config.outposts, ...config.patrolOrigins, ...config.events]
+  .filter(target => target.companies).map(target => [target.id, target.companies]));
  const columns = Math.ceil(config.width / config.cell), rows = Math.ceil(config.height / config.cell);
  const validIds = (list, allowed) => Array.isArray(list) && new Set(list).size === list.length && list.every(id => allowed.includes(id));
  const expanded = o => ({left: o.x - config.actorRadius, right: o.x + o.width + config.actorRadius, top: o.y - config.actorRadius, bottom: o.y + o.height + config.actorRadius});
@@ -112,10 +116,10 @@ export function createRegionEngine(config){
    }
    return [];
  }
- function reveal(state,sight=config.sight) {
+ function reveal(state,sight=config.sight,center=state.player) {
    const seen = new Set(state.explored);
    for (let y = 0; y < rows; y++) for (let x = 0; x < columns; x++) {
-     if (distance(state.player, {x: x * config.cell + config.cell / 2, y: y * config.cell + config.cell / 2}) <= sight) seen.add(y * columns + x);
+     if (distance(center, {x: x * config.cell + config.cell / 2, y: y * config.cell + config.cell / 2}) <= sight) seen.add(y * columns + x);
    }
    state.explored = [...seen].sort((a, b) => a - b);
  }
@@ -123,6 +127,7 @@ export function createRegionEngine(config){
    const state = {version: 1, player: {x: config.camp.x, y: config.camp.y}, explored: [], forts: [], events: [], outposts: [],
      patrols: config.patrolOrigins.map(p => ({id: p.id, x: p.x, y: p.y, alive: true, mode: 'patrol', lostSeconds: 0, routeIndex: 0})),
      retreatId: config.camp.id, elapsed: 0};
+   if (convoys.length) state.disruptedConvoys = [];
    reveal(state);
    return state;
  }
@@ -162,11 +167,20 @@ export function createRegionEngine(config){
        !validIds(state.outposts, config.outposts.map(p => p.id))) return false;
    if (!Array.isArray(state.patrols) || ![(config.legacyPatrolCount??config.patrolOrigins.length),config.patrolOrigins.length].includes(state.patrols.length) ||
        !validIds(state.patrols.map(p => p?.id), config.patrolOrigins.slice(0,state.patrols.length).map(p => p.id))) return false;
+   if (convoys.length ? !validIds(state.disruptedConvoys, convoys.map(p => p.id)) : state.disruptedConvoys !== undefined) return false;
    for (const patrol of state.patrols) {
      const origin = config.patrolOrigins.find(p => p.id === patrol.id);
      if (!walkable(patrol) || typeof patrol.alive !== 'boolean' || !['patrol', 'chase', 'return'].includes(patrol.mode) ||
          !finite(patrol.lostSeconds) || patrol.lostSeconds < 0 || patrol.lostSeconds > config.loseSightSeconds + .25 ||
          (patrol.respawnAt !== undefined && (!finite(patrol.respawnAt) || patrol.respawnAt < 0 || patrol.respawnAt > 1e12)) || !uint(patrol.routeIndex, origin.route.length - 1) || state.forts.includes(origin.sourceId) && patrol.alive) return false;
+     if (patrol.departAt !== undefined &&
+         (!origin.convoy || !patrol.alive || !finite(patrol.departAt) ||
+          patrol.departAt < 0 || patrol.departAt > Math.min(1e12, state.elapsed + origin.convoy.pauseSeconds))) return false;
+     if (origin.convoy) {
+       const stopped = state.forts.includes(origin.sourceId) || state.disruptedConvoys.includes(patrol.id);
+       if (patrol.alive === stopped || patrol.respawnAt !== undefined ||
+           (patrol.alive && (patrol.mode !== 'patrol' || patrol.lostSeconds !== 0))) return false;
+     }
    }
    return state.retreatId === config.camp.id || connectedOutposts(state).some(p => p.id === state.retreatId);
  }
@@ -186,6 +200,12 @@ export function createRegionEngine(config){
      result.flanksCleared = config.forts.filter(f => state.forts.includes(f.id)).length;
      result.enemyCount = config.boss.enemyCount - result.flanksCleared * config.boss.flankReduction;
      result.baseEnemyCount = config.boss.enemyCount;
+   }
+   if (convoys.length && (kind === 'fort' || kind === 'outpost')) {
+     result.supplyReduction = convoys
+       .filter(origin => origin.convoy.destinationId === id && state.disruptedConvoys.includes(origin.id))
+       .reduce((sum, origin) => sum + origin.convoy.reduction, 0);
+     if (result.supplyReduction) result.enemyCount = Math.max(1, result.enemyCount - result.supplyReduction);
    }
    return result;
  }
@@ -221,13 +241,34 @@ export function createRegionEngine(config){
      Object.assign(pos, next); amount -= step;
    }
  }
+ function movementFactor(point) {
+   let factor = 1;
+   for (const zone of slowZones) {
+     if (point.x >= zone.x && point.x <= zone.x + zone.width && point.y >= zone.y && point.y <= zone.y + zone.height) {
+       factor = Math.min(factor, zone.factor);
+     }
+   }
+   return factor;
+ }
+ function advanceConvoy(patrol, origin, state, delta) {
+   if (state.elapsed < (patrol.departAt ?? 0)) return;
+   delete patrol.departAt;
+   const target = origin.route[patrol.routeIndex];
+   moveToward(patrol, target, origin.convoy.speed * movementFactor(patrol) * delta);
+   if (distance(patrol, target) >= 1e-8) return;
+   if (origin.convoy.pauseAt.includes(patrol.routeIndex)) {
+     patrol.departAt = Math.min(1e12, state.elapsed + origin.convoy.pauseSeconds);
+   }
+   patrol.routeIndex = (patrol.routeIndex + 1) % origin.route.length;
+ }
  function step(state, dt, input = {}) {
    return advance(clone(state),dt,input);
  }
  function advance(next, dt, input = {}) {
    const result = {state: next, encounter: null, nearby: null};
    if (!input.active || !finite(dt) || dt <= 0) return result;
-   const delta = Math.min(.25, dt), speed = finite(input.speed) ? clamp(input.speed, 0, config.speed * 2) : config.speed;
+   const delta = Math.min(.25, dt);
+   const speed = (finite(input.speed) ? clamp(input.speed, 0, config.speed * 2) : config.speed) * movementFactor(next.player);
    next.elapsed = Math.min(1e12, next.elapsed + delta);
    if (point(input.vector)) {
      const length = Math.hypot(input.vector.x, input.vector.y);
@@ -237,6 +278,15 @@ export function createRegionEngine(config){
    const protectedPlayer = safePosition(next, next.player);
    for (const patrol of next.patrols) {
      const origin = config.patrolOrigins.find(p => p.id === patrol.id);
+     if (origin.convoy) {
+       if (!patrol.alive) continue;
+       advanceConvoy(patrol, origin, next, delta);
+       if (!protectedPlayer && input.deployed !== false && input.deployed !== 0 &&
+           distance(patrol, next.player) < config.captureRadius && lineOfSight(patrol, next.player)) {
+         result.encounter = targetFor(next, 'patrol', patrol.id); break;
+       }
+       continue;
+     }
      if (!patrol.alive && origin.scout && !next.forts.includes(origin.sourceId) && next.elapsed >= (patrol.respawnAt ?? Infinity) && distance(origin,next.player)>280 && !safePosition(next,origin)) {
        const angle=((input.seed??7319)+Math.floor(next.elapsed)*97+origin.id.length*37)*.73,spawn={x:origin.x+Math.cos(angle)*35,y:origin.y+Math.sin(angle)*35};const point=walkable(spawn)&&distance(spawn,next.player)>280&&!safePosition(next,spawn)?spawn:origin;
        Object.assign(patrol,{x:point.x,y:point.y,alive:true,mode:'patrol',lostSeconds:0,routeIndex:Math.abs((input.seed??7319)+Math.floor(next.elapsed))%origin.route.length});delete patrol.respawnAt;
@@ -249,13 +299,14 @@ export function createRegionEngine(config){
        patrol.lostSeconds = sees ? 0 : Math.min(config.loseSightSeconds + .25, patrol.lostSeconds + delta);
        if (protectedPlayer || distance(patrol, origin) > config.leashRadius || patrol.lostSeconds >= config.loseSightSeconds) { patrol.mode = 'return'; patrol.lostSeconds = 0; }
      }
-     if (patrol.mode === 'chase') moveToward(patrol, next.player, config.chaseSpeed * delta, p => !safePosition(next, p));
+     const travelFactor = movementFactor(patrol);
+     if (patrol.mode === 'chase') moveToward(patrol, next.player, config.chaseSpeed * delta * travelFactor, p => !safePosition(next, p));
      else if (patrol.mode === 'return') {
-       moveToward(patrol, origin, config.returnSpeed * delta);
+       moveToward(patrol, origin, config.returnSpeed * delta * travelFactor);
        if (distance(patrol, origin) < 1) { patrol.mode = 'patrol'; patrol.lostSeconds = 0; patrol.routeIndex = 0; }
      } else {
        const target = origin.route[patrol.routeIndex];
-       moveToward(patrol, target, config.patrolSpeed * delta, p => !safePosition(next, p));
+       moveToward(patrol, target, config.patrolSpeed * delta * travelFactor, p => !safePosition(next, p));
        if (distance(patrol, target) < 2) patrol.routeIndex = (patrol.routeIndex + 1) % origin.route.length;
      }
      if (!protectedPlayer && input.deployed !== false && input.deployed !== 0 && patrol.mode === 'chase' &&
@@ -273,10 +324,23 @@ export function createRegionEngine(config){
    if (!target) return next;
    if (kind === 'fort' || kind === 'outpost') {
      const list = config.outposts.some(p => p.id === id) ? next.outposts : next.forts;
-     if (!list.includes(id)) list.push(id);
-     for (const patrol of next.patrols) if (config.patrolOrigins.find(o => o.id === patrol.id).sourceId === id) { patrol.alive = false; patrol.mode = 'return'; patrol.lostSeconds = 0; }
+     if (!list.includes(id)) {
+       list.push(id);
+       if (target.beaconRadius) reveal(next, target.beaconRadius, target);
+     }
+     for (const patrol of next.patrols) if (config.patrolOrigins.find(o => o.id === patrol.id).sourceId === id) {
+       Object.assign(patrol, {alive:false, mode:'return', lostSeconds:0});
+       delete patrol.departAt;
+     }
    } else if (kind === 'event' && !next.events.includes(id)) next.events.push(id);
-   else if (kind === 'patrol') { const patrol = next.patrols.find(p => p.id === id); patrol.alive = false; patrol.mode = 'return'; patrol.lostSeconds = 0; if(target.scout)patrol.respawnAt=next.elapsed+90+Math.floor(next.elapsed*17)%41; }
+   else if (kind === 'patrol') {
+     const patrol = next.patrols.find(p => p.id === id);
+     if (!patrol.alive) return next;
+     Object.assign(patrol, {alive:false, mode:'return', lostSeconds:0});
+     delete patrol.departAt;
+     if (target.scout) patrol.respawnAt = next.elapsed + 90 + Math.floor(next.elapsed * 17) % 41;
+     if (target.convoy) next.disruptedConvoys.push(id);
+   }
    return next;
  }
  function repairOutpost(state, id) {
@@ -299,5 +363,6 @@ export function createRegionEngine(config){
  function levelCap(state) {
    return Math.max(10, ...forts.filter(f => state.forts.includes(f.id)).map(f => f.levelCap));
  }
- return Object.freeze({config,walkable,lineOfSight,path,createState,normalizePatrols,connectedOutposts,nearestCamp,atSupply,validate,targetFor,entities,step,advance,complete,repairOutpost,setRetreat,retreatPoint,levelCap});
+ const garrisonCompanies = id => garrisons.get(id);
+ return Object.freeze({config,walkable,lineOfSight,path,createState,normalizePatrols,connectedOutposts,nearestCamp,atSupply,validate,targetFor,entities,step,advance,complete,repairOutpost,setRetreat,retreatPoint,levelCap,movementFactor,garrisonCompanies});
 }

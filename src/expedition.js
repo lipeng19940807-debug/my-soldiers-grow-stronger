@@ -84,6 +84,7 @@ export const END_DAY_TRAVEL=300;
 export const unitBattleXpRequired=level=>32+4*level;
 export function validateExpedition(e){
  if(e===undefined)return true;
+ if(e?.version===1&&e.regions!==undefined)return false;
  if(!e||![1,2].includes(e.version)||(e.version===2&&!validateRegions(e))||!int(e.seed)||!int(e.food)||!int(e.day)||e.day<1||(!finite(e.dayProgress,WORLD.daySeconds)||e.dayProgress>=WORLD.daySeconds)||!inside(e.player)||!int(e.encounterSerial)||!int(e.supportUsed)||!e.production||!int(e.production.farm,15)||!int(e.production.shop,10)||!e.army||typeof e.army!=='object'||Array.isArray(e.army))return false;
  let total=0;for(const [t,a]of Object.entries(e.army)){if(!validType(t)||String(Number(t))!==t||!a||!int(a.trained,WORLD.armyCap)||!int(a.merc,WORLD.armyCap)||!int(a.deployed,WORLD.armyCap)||a.deployed>a.trained+a.merc||!int(a.level,80)||a.level<1||!int(a.skill,10)||(a.veteran!==undefined&&!validVeteranRecord(a.veteran))||(a.battleXp!==undefined&&!int(a.battleXp,a.level===80?0:unitBattleXpRequired(a.level))))return false;total+=a.trained+a.merc}if(total>WORLD.armyCap)return false;
  if(e.endDayAnchor!==undefined&&(!inside(e.endDayAnchor)||e.endDayAnchor.region!==(e.currentRegion||'valley')))return false;
@@ -118,7 +119,24 @@ export function getFog(p){
  const cols=Math.ceil(map.width/map.cell);
  return {cell:map.cell,columns:cols,cols,rows:Math.ceil(map.height/map.cell),cells:[...explored],explored:[...explored],sight:explorationSight(p)};
 }
-export function getWorldEntities(p){const engine=regionEngine(p.expedition);if(engine)return engine.entities(regionState(p.expedition));const e=p.expedition??defaultExpedition(),visible=o=>e.explored.includes(Math.min(10,Math.floor(o.y/100))*18+Math.min(17,Math.floor(o.x/100)));return [{...CAMP,visible:true},...FORTS.map(f=>f.id==='fort3'&&e.forts.length===FORTS.length?{...frontierStatus(p),visible:visible(f)}:{...f,kind:'fort',cleared:e.forts.includes(f.id),visible:visible(f)}),...EVENTS.map(v=>({...v,kind:'event',claimed:e.events.includes(v.id),eventType:eventType(e,v.id),visible:visible(v)})),...e.patrols.map(v=>({...v,kind:'patrol',name:v.id.startsWith('scout')?'游荡散兵':'游荡敌军',visible:visible(v)}))]}
+export function getWorldEntities(p){
+ const engine=regionEngine(p.expedition);
+ if(engine){
+  const state=regionState(p.expedition),entities=engine.entities(state);
+  for(const route of regionTravelOptions(p)){
+   const existing=entities.find(entity=>entity.id===route.exit.id);
+   if(existing){
+    existing.to=route.to;
+    existing.unlocked=route.unlocked;
+   }else{
+    const {x,y}=route.exit,{width,cell}=engine.config;
+    const explored=state.explored.includes(Math.floor(y/cell)*Math.ceil(width/cell)+Math.floor(x/cell));
+    entities.push({...route.exit,regionId:engine.config.id,to:route.to,unlocked:route.unlocked,visible:route.unlocked||explored});
+   }
+  }
+  return entities;
+ }
+ const e=p.expedition??defaultExpedition(),visible=o=>e.explored.includes(Math.min(10,Math.floor(o.y/100))*18+Math.min(17,Math.floor(o.x/100)));return [{...CAMP,visible:true},...FORTS.map(f=>f.id==='fort3'&&e.forts.length===FORTS.length?{...frontierStatus(p),visible:visible(f)}:{...f,kind:'fort',cleared:e.forts.includes(f.id),visible:visible(f)}),...EVENTS.map(v=>({...v,kind:'event',claimed:e.events.includes(v.id),eventType:eventType(e,v.id),visible:visible(v)})),...e.patrols.map(v=>({...v,kind:'patrol',name:v.id.startsWith('scout')?'游荡散兵':'游荡敌军',visible:visible(v)}))]}
 function walkable(p){if(p.x<20||p.x>1780||p.y<20||p.y>1080)return false;if(p.x>825&&p.x<945&&!(p.y>=505&&p.y<=605))return false;return !TERRAIN.rocks.some(r=>dist(p,r)<r.r+14)}
 // Small static visibility graph routes clicks around rocks without changing manual steering.
 function clearSegment(a,b){
@@ -157,7 +175,7 @@ function encounterCleared(e,kind,id,target){
  if(kind==='event')return map.events.includes(id)||(regionEngine(e)?target.eventType:eventType(e,id))!=='ambush';
  return kind==='patrol'&&!target.alive;
 }
-function start(p,kind,id){const e=p.expedition;if(!['fort','patrol','event','frontier'].includes(kind))return fail('遭遇类型无效');const target=encounterTarget(e,kind,id);if(!target||dist(activePosition(p),target)>105)return fail('请靠近目标');const engine=regionEngine(e);if(kind==='event'&&(engine?target.eventType:eventType(e,id))!=='ambush')return fail('此奇遇不是战斗遭遇');if(encounterCleared(e,kind,id,target))return fail('此目标已完成');const army=armySummary(p).rows.filter(a=>a.deployed>0).map(a=>({type:a.type,count:a.deployed,merc:Math.max(0,a.deployed-a.trained),level:a.level,skill:a.skill}));if(!army.length)return fail('请先编入士兵，或返回营地领取援助');e.encounterSerial++;e.pendingEncounter={...(engine?{region:engine.config.id,contentVersion:engine.config.configVersion,name:target.name}:kind==='fort'?{contentVersion:FORT_CONTENT_VERSION}:{}),...(target.frontierRoster?{frontierRoster:target.frontierRoster}:{}),id:`exp-${e.seed}-${e.encounterSerial}`,kind,targetId:id,terrain:encounterTerrain(kind,target),seed:(e.seed+e.encounterSerial*7919)%1e9,army,enemyCount:target.enemyCount??(kind==='patrol'?12:10),difficulty:target.difficulty??1};return {encounter:clone(e.pendingEncounter),message:'遭遇敌军'}}
+function start(p,kind,id){const e=p.expedition;if(!['fort','patrol','event','frontier'].includes(kind))return fail('遭遇类型无效');const target=encounterTarget(e,kind,id);if(!target||dist(activePosition(p),target)>105)return fail('请靠近目标');const engine=regionEngine(e);if(target.convoy&&!engine.lineOfSight(activePosition(p),target))return fail('请沿驿道靠近辎重队');if(kind==='event'&&(engine?target.eventType:eventType(e,id))!=='ambush')return fail('此奇遇不是战斗遭遇');if(encounterCleared(e,kind,id,target))return fail('此目标已完成');const army=armySummary(p).rows.filter(a=>a.deployed>0).map(a=>({type:a.type,count:a.deployed,merc:Math.max(0,a.deployed-a.trained),level:a.level,skill:a.skill}));if(!army.length)return fail('请先编入士兵，或返回营地领取援助');e.encounterSerial++;e.pendingEncounter={...(engine?{region:engine.config.id,contentVersion:engine.config.configVersion,name:target.name}:kind==='fort'?{contentVersion:FORT_CONTENT_VERSION}:{}),...(target.frontierRoster?{frontierRoster:target.frontierRoster}:{}),id:`exp-${e.seed}-${e.encounterSerial}`,kind,targetId:id,terrain:encounterTerrain(kind,target),seed:(e.seed+e.encounterSerial*7919)%1e9,army,enemyCount:target.enemyCount??(kind==='patrol'?12:10),difficulty:target.difficulty??1};return {encounter:clone(e.pendingEncounter),message:'遭遇敌军'}}
 export function beginEncounter(profile,kind,targetId){if(profile.expedition?.pendingEncounter){if(!validateExpedition(profile.expedition))return {ok:false,profile,message:'远征存档版本不支持或数据损坏，已保留原件'};return {ok:true,profile:clone(profile),encounter:clone(profile.expedition.pendingEncounter),message:'继续未完成的战斗'}};return transaction(profile,p=>start(p,kind,targetId))}
 function advanceValleyPatrols(e,delta,deployed){
  for(let i=0;i<e.patrols.length;i++){
@@ -267,6 +285,7 @@ const participatingTypes=outcome.participatingTypes===undefined?[]:outcome.parti
 if(!uniqueIds(participatingTypes,b.army.map(row=>row.type)))return fail('登场兵种数据无效');
 const survivors=new Map();for(const s of outcome.survivors){const original=b.army.find(a=>a.type===s.type);if(!original||survivors.has(s.type)||!int(s.count,original.count)||(s.merc!==undefined&&(!int(s.merc,original.merc)||s.merc>s.count)))return fail('幸存士兵数据无效');survivors.set(s.type,s)}for(const snap of b.army){const a=e.army[snap.type],s=survivors.get(snap.type)??{count:0};let remainingMerc=s.merc??Math.min(snap.merc,s.count),remainingTrained=s.count-remainingMerc;if(remainingTrained>snap.count-snap.merc)return fail('幸存士兵数据无效');a.trained-=snap.count-snap.merc-remainingTrained;a.merc-=snap.merc-remainingMerc;a.deployed=s.count}if(outcome.tactics!==undefined&&(!validBattleTactics(outcome.tactics)||outcome.tactics.zeroLossSquads.length>outcome.survivors.reduce((sum,row)=>sum+row.count,0)))return fail('战术战果数据无效');
 const honors=battleHonors(b,outcome),engine=regionEngine(e);
+const convoy=engine?.targetFor(regionState(e),b.kind,b.targetId)?.convoy;
 let loot={gold:0,food:0,xp:0,materials:0,spirit:0};if(outcome.result==='win'){const before={gold:p.gold,food:e.food,xp:p.xp??0,materials:p.materials??0,spirit:p.spirit??0};loot={gold:b.kind==='fort'?WORLD.fortLootGold*b.difficulty:WORLD.patrolLootGold,food:b.kind==='fort'?40:18,xp:b.kind==='fort'?45*b.difficulty:20,materials:b.kind==='fort'?30*b.difficulty:12,spirit:b.kind==='fort'?12*b.difficulty:4};if(b.kind==='patrol'&&b.targetId.startsWith('scout'))loot={gold:20,food:8,xp:8,materials:4,spirit:1};if(engine)loot={...encounterTarget(e,b.kind,b.targetId).loot};if(b.kind==='frontier')loot={...encounterTarget(e,b.kind,b.targetId).loot};loot.materials+=(treeHas(p,'T01')?1:0)+(treeHas(p,'T13')?2:0)+(treeHas(p,'T19')?2:0);loot.spirit+=(treeHas(p,'X02')?1:0)+(treeHas(p,'X13')?2:0);addHonorLoot(honors,loot,before);for(const key of ['xp','materials','spirit']){if(!int(p[key]??0))return fail('成长资源数据无效');p[key]=Math.min(1e9,(p[key]??0)+loot[key])}p.gold=Math.min(1e9,p.gold+loot.gold);e.food=Math.min(1e9,e.food+loot.food);for(const key of Object.keys(loot))loot[key]=(key==='food'?e.food:p[key])-before[key];if(b.kind==='frontier'&&b.targetId==='frontier')e.frontierWins=Math.max(e.frontierWins??0,Math.min(FRONTIER.length,(e.frontierWins??0)+1));if(engine)setRegionState(e,engine.complete(regionState(e),b.kind,b.targetId));if(!engine&&b.kind==='fort')e.forts.push(b.targetId);if(!engine&&b.kind==='event')e.events.push(b.targetId);if(!engine&&b.kind==='patrol'){const patrol=e.patrols.find(x=>x.id===b.targetId);patrol.alive=false;if(origins.find(o=>o.id===patrol.id).scout)patrol.respawnAt=worldSeconds(e)+scoutDelay(e,patrol.id);else patrol.respawnDay=e.day+WORLD.patrolRespawnDays}}else{const home=engine?engine.retreatPoint(regionState(e)):CAMP;regionState(e).player={x:home.x,y:home.y};e.food=Math.max(e.food,8)}if(outcome.result!=='retreat'&&participatingTypes.length)delete e.endDayAnchor;
 else if(outcome.result!=='win'&&e.endDayAnchor)anchorEndDay(p);
 const draft=recordFormationDraft(b,outcome.formation);
@@ -283,7 +302,10 @@ if(outcome.result==='win')for(const type of participatingTypes){
  row.veteran=recordVeteranVictory(previous,survivors.get(type)?.count===original.count);
  veterans.set(type,row.veteran);
 }
-e.lastSettlement={id:b.id,result:outcome.result,report:makeBattleReport(b,outcome,loot,e.day,growth,honors,veterans)};e.pendingEncounter=null;return {loot,message:outcome.result==='win'?'战利品已入库，阵亡士兵不会自动补充':'已撤回营地；仅保留幸存者，可领取基础救济'}} ,{battle:true})}
+e.lastSettlement={id:b.id,result:outcome.result,report:makeBattleReport(b,outcome,loot,e.day,growth,honors,veterans)};e.pendingEncounter=null;const message=outcome.result==='win'
+ ?convoy?`已截获辎重，终点守军减少 ${convoy.reduction} 人`:'战利品已入库，阵亡士兵不会自动补充'
+ :'已撤回营地；仅保留幸存者，可领取基础救济';
+return {loot,message}} ,{battle:true})}
 
 export const getArmyRows=p=>armySummary(p).rows;
 export const levelCap=p=>resourceSummary(p).levelCap;
@@ -293,7 +315,8 @@ export const unitUpgradeCost=(p,type)=>35*(p.expedition?.army[type]?.level??1);
 export const skillUpgradeCost=(p,type)=>45*((p.expedition?.army[type]?.skill??0)+1);
 export const productionCost=(p,kind)=>70+(p.expedition?.production[kind]??0)*50;
 
-// Forts have fixed companies. Patrols and frontier rematches keep their own roster.
+// Valley and North use their historical fort templates. Later regional
+// companies can come directly from the region's target configuration.
 const fortCompanies = new Map([
  ['fort1', [[0, 75], [1, 25]]],
  ['fort2', [[2, 40], [18, 35], [1, 25]]],
@@ -323,6 +346,8 @@ function citadelArmy(count, level) {
 }
 
 export function encounterArmy(b) {
+ const garrison=regionDefinition(b.region??b.regionId)?.engine?.garrisonCompanies(b.targetId??b.id);
+ if(garrison)return companyRows(garrison,b.enemyCount,b.difficulty);
  const legacyFort = b.region === 'north' ? b.contentVersion === 1 : b.id && b.contentVersion === undefined;
  if (b.kind === 'fort' && !legacyFort) {
   if (b.targetId === NORTH.boss.id) return citadelArmy(b.enemyCount, b.difficulty);
@@ -353,6 +378,14 @@ function anchorEndDay(p){
 export const activeCamp=p=>regionEngine(p.expedition)?.nearestCamp(regionState(p.expedition))??CAMP;
 export const atSupply=p=>regionEngine(p.expedition)?.atSupply(regionState(p.expedition))??(dist(p.expedition.player,CAMP)<=100);
 export function northRetreatHome(p){return regionDefinition('north').engine.retreatPoint(p.expedition.north)}
+export function regionTravelOptions(p){
+ const e=p.expedition??defaultExpedition(),from=activeRegionId(e),position=regionState(e)?.player??CAMP;
+ return regionRoutes.filter(route=>route.from===from).map(route=>({
+  ...route,exit:{...route.exit},entry:{...route.entry},
+  unlocked:regionDefinition(route.to).canEnter?.(e)??true,
+  nearby:dist(position,route.exit)<=105,
+ }));
+}
 export function travelRegion(profile,to){
  return transaction(profile,p=>{
   const e=p.expedition,from=activeRegion(p),route=regionRoutes.find(edge=>edge.from===from&&edge.to===to);
@@ -368,20 +401,28 @@ export function travelRegion(profile,to){
  });
 }
 function regionInteract(p,engine,kind,id,choice){const e=p.expedition,n=regionState(e);
- if(kind==='exit')return fail('请使用地区入口返回河谷');
+ if(kind==='exit')return fail(engine.config.id==='north'?'请使用地区入口返回河谷':'请使用地区入口切换地图');
  if(kind==='camp'){if(!atSupply(p))return fail('请靠近营地或连通驿站');const gained=Math.max(0,12-e.food);e.food+=gained;return {message:gained?`前线休整，补足 ${gained} 粮`:'已在前线补给点，可付费训练或雇佣'}}
  const target=engine.targetFor(n,kind,id)||engine.entities(n).find(x=>x.id===id);if(!target||dist(n.player,target)>105)return fail('请靠近目标');
  if(choice==='leave')return {message:'暂缓行动，地图进度保留'};
  if(kind==='patrol'||kind==='fort')return start(p,kind,id);
  if(kind==='outpost'){
-  if(choice==='repair'){const r=engine.repairOutpost(n,id);if(!r.ok)return fail(r.message);for(const [k,v]of Object.entries(r.cost||{})){if((k==='food'?e.food:p[k]??0)<v)return fail('修复资源不足，可改为迎战守军或返回已有营地')};for(const [k,v]of Object.entries(r.cost||{})){if(k==='food')e.food-=v;else p[k]-=v}setRegionState(e,r.state);return {message:`驿站已修复 · 消耗 ${r.cost.gold||0} 金币、${r.cost.materials||0} 营材；未增加士兵`}}
+  if(choice==='repair'){
+   const r=engine.repairOutpost(n,id);
+   if(!r.ok)return fail(r.message);
+   for(const [k,v]of Object.entries(r.cost||{}))if((k==='food'?e.food:p[k]??0)<v)return fail('修复资源不足，可改为迎战守军或返回已有营地');
+   for(const [k,v]of Object.entries(r.cost||{})){if(k==='food')e.food-=v;else p[k]-=v}
+   setRegionState(e,r.state);
+   const repaired=target.beaconRadius?'烽火台已点亮 · 周边迷雾已揭开':'驿站已修复';
+   return {message:`${repaired} · 消耗 ${r.cost.gold||0} 金币、${r.cost.materials||0} 营材；未增加士兵`};
+  }
   if(choice==='fight')return start(p,'fort',id);
   if(choice==='retreat'){const r=engine.setRetreat(n,id);if(!r.ok)return fail(r.message);setRegionState(e,r.state);return {message:r.message||'回撤点已设置'}}
-  return {event:{...target,kind:'outpost',eventType:'north-outpost',choices:n.outposts.includes(id)?['retreat','leave']:['repair','fight','leave']},message:'驿站不免费发兵；连通后使用现有金币与粮食训练'};
+  return {event:{...target,kind:'outpost',eventType:engine.config.id+'-outpost',choices:n.outposts.includes(id)?['retreat','leave']:['repair','fight','leave']},message:target.beaconRadius?'点亮烽火台后永久揭开周边迷雾；连通后可使用现有金币和粮食训练':'驿站不免费发兵；连通后使用现有金币与粮食训练'};
  }
  if(kind==='event'){
   if(n.events.includes(id))return fail('该奇遇已处理');
-  if(choice==='inspect')return {event:{...target,eventType:'north-event',choices:target.eventType==='ambush'?['fight','leave']:['claim','leave']},message:target.name};
+  if(choice==='inspect')return {event:{...target,eventType:engine.config.id+'-event',choices:target.eventType==='ambush'?['fight','leave']:['claim','leave']},message:target.name};
   if(choice==='fight'&&target.eventType==='ambush')return start(p,'event',id);
   if(choice!=='claim'||target.eventType==='ambush')return fail('无效选择');
   const before={gold:p.gold,food:e.food,materials:p.materials??0,spirit:p.spirit??0,xp:p.xp??0};for(const [k,v]of Object.entries(target.cost||{})){if(!(k in before)||!int(v)||before[k]<v)return fail('交易资源不足')};for(const [k,v]of Object.entries(target.cost||{})){if(k==='food')e.food-=v;else p[k]-=v}const loot={};for(const [k,v]of Object.entries(target.loot||{})){if(!(k in before)||!int(v))return fail('奖励配置无效');if(k==='food')e.food=Math.min(1e9,e.food+v);else p[k]=Math.min(1e9,(p[k]??0)+v);loot[k]=(k==='food'?e.food:p[k])-before[k]};for(const k of Object.keys(target.cost||{}))loot[k]=(k==='food'?e.food:p[k])-before[k];setRegionState(e,engine.complete(n,'event',id));return {loot,receipt:{id,name:target.name,kind:'supply',loot,totals:{gold:p.gold,food:e.food,materials:p.materials,spirit:p.spirit,xp:p.xp}},message:'探索所得已按实际数量入库'};

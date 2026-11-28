@@ -1,6 +1,6 @@
 import {TREE_NODES,PLAYABLE_TREE_NODES,TREE_BY_ID,TREE_UNIT_OFFSET,IMPLEMENTED_TREE_CHAPTERS,treeChapterLimit,playableTreeNodes} from './tree-data.js';
 import {normalizeProgression,unlockedUnits} from './progression.js';
-export const CAMP_SLOTS=20;
+export const CAMP_SLOTS=24;
 const uniq=a=>[...new Set(a)];
 const safe=v=>Number.isSafeInteger(v)&&v>=0&&v<=1e9;
 export function emptyTree(){return {version:1,learned:[],blueprints:[],buildings:{},recruited:[],veteranUnits:[]}}
@@ -68,9 +68,11 @@ export function validateTree(t){
  if(!t.buildings||typeof t.buildings!=='object'||Array.isArray(t.buildings)||Object.keys(t.buildings).length>CAMP_SLOTS)return false;
  if(Object.entries(t.buildings).some(([k,v])=>!/^B\d{2}$/.test(k)||!Number.isInteger(v)||v<0||v>=CAMP_SLOTS))return false;
  if(new Set(Object.values(t.buildings)).size!==Object.values(t.buildings).length)return false;
+ if(t.blueprints.some(id=>TREE_BY_ID.get(id)?.chapter>=IMPLEMENTED_TREE_CHAPTERS))return false;
  const p={tree:t};
  for(const id of [...t.learned,...Object.keys(t.buildings),...t.recruited]){
-  const n=TREE_BY_ID.get(id);if(n&&n.chapter<IMPLEMENTED_TREE_CHAPTERS&&![...n.requires,...n.built].every(req=>treeHas(p,req)))return false;
+  const n=TREE_BY_ID.get(id);
+  if(n&&(n.chapter>=IMPLEMENTED_TREE_CHAPTERS||![...n.requires,...n.built].every(req=>treeHas(p,req))))return false;
  }
  return true;
 }

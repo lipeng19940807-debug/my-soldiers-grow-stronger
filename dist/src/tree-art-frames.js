@@ -3,5 +3,29 @@ export const TREE_ART_FRAMES={"T":{"file":"technology","frames":[{"x":50,"y":89,
 
 // Fifth-chapter assets are mapped by node ID; no modulo alias to first-chapter art.
 export const TREE_ART_OVERRIDES={"U17":{"file":"chapter5-atlas","frame":{"x":51,"y":45,"w":224,"h":281}},"U18":{"file":"chapter5-atlas","frame":{"x":295,"y":55,"w":266,"h":271}},"U19":{"file":"chapter5-atlas","frame":{"x":562,"y":49,"w":280,"h":269}},"U20":{"file":"chapter5-atlas","frame":{"x":842,"y":56,"w":266,"h":270}},"B17":{"file":"chapter5-atlas","frame":{"x":41,"y":326,"w":234,"h":266}},"B18":{"file":"chapter5-atlas","frame":{"x":281,"y":327,"w":276,"h":299}},"B19":{"file":"chapter5-atlas","frame":{"x":578,"y":367,"w":258,"h":243}},"B20":{"file":"chapter5-atlas","frame":{"x":844,"y":327,"w":258,"h":267}},"T25":{"file":"chapter5-atlas","frame":{"x":57,"y":635,"w":223,"h":224}},"T26":{"file":"chapter5-atlas","frame":{"x":280,"y":626,"w":275,"h":232}},"T27":{"file":"chapter5-atlas","frame":{"x":578,"y":635,"w":264,"h":224}},"T28":{"file":"chapter5-atlas","frame":{"x":842,"y":655,"w":260,"h":204}},"T29":{"file":"chapter5-atlas","frame":{"x":49,"y":859,"w":231,"h":205}},"T30":{"file":"chapter5-atlas","frame":{"x":280,"y":859,"w":281,"h":219}},"X25":{"file":"chapter5-atlas","frame":{"x":572,"y":859,"w":270,"h":241}},"X26":{"file":"chapter5-atlas","frame":{"x":842,"y":859,"w":262,"h":241}},"X27":{"file":"chapter5-atlas","frame":{"x":25,"y":1115,"w":255,"h":251}},"X28":{"file":"chapter5-atlas","frame":{"x":280,"y":1103,"w":281,"h":277}},"X29":{"file":"chapter5-atlas","frame":{"x":561,"y":1100,"w":281,"h":261}},"X30":{"file":"chapter5-atlas","frame":{"x":842,"y":1100,"w":266,"h":272}}};
-export function treeArtFrame(node){if(!node)return null;const id=typeof node==='string'?node:node.id,lane=typeof node==='string'?id[0]:node.lane;if(TREE_ART_OVERRIDES[id])return TREE_ART_OVERRIDES[id];const art=TREE_ART_FRAMES[lane];if(!art)return null;const index=Number(id.slice(1))-1;if(!Number.isInteger(index)||index<0)return null;return {file:art.file,frame:art.frames[index%art.frames.length]};}
-export function treeUnitArt(type){if(!Number.isInteger(type)||type<14||type>33)return null;const id='U'+String(type-13).padStart(2,'0');return treeArtFrame(id);}
+
+export const CHAPTER6_ART=Object.freeze({
+ U21:{file:'chapter6-atlas',frame:{x:52,y:81,w:241,h:214}},
+ U22:{file:'chapter6-atlas',frame:{x:313,y:97,w:229,h:200}},
+ U23:{file:'chapter6-atlas',frame:{x:591,y:71,w:207,h:227}},
+ U24:{file:'chapter6-atlas',frame:{x:829,y:54,w:242,h:244}},
+ B21:{file:'chapter6-atlas',frame:{x:43,y:347,w:241,h:212}},
+ B22:{file:'chapter6-atlas',frame:{x:303,y:340,w:248,h:213}},
+ B23:{file:'chapter6-atlas',frame:{x:572,y:339,w:228,h:222}},
+ B24:{file:'chapter6-atlas',frame:{x:829,y:342,w:252,h:219}},
+ T31:{file:'chapter6-atlas',frame:{x:44,y:623,w:225,h:185}},
+ T32:{file:'chapter6-atlas',frame:{x:309,y:622,w:222,h:154}},
+ T33:{file:'chapter6-atlas',frame:{x:568,y:621,w:228,h:194}},
+ T34:{file:'chapter6-atlas',frame:{x:829,y:613,w:253,h:195}},
+ T35:{file:'chapter6-atlas',frame:{x:41,y:863,w:235,h:203}},
+ T36:{file:'chapter6-atlas',frame:{x:308,y:848,w:236,h:221}},
+ X31:{file:'chapter6-atlas',frame:{x:583,y:848,w:203,h:208}},
+ X32:{file:'chapter6-atlas',frame:{x:831,y:863,w:245,h:201}},
+ X33:{file:'chapter6-atlas',frame:{x:44,y:1136,w:223,h:194}},
+ X34:{file:'chapter6-atlas',frame:{x:312,y:1115,w:222,h:224}},
+ X35:{file:'chapter6-atlas',frame:{x:577,y:1119,w:214,h:206}},
+ X36:{file:'chapter6-atlas',frame:{x:825,y:1103,w:251,h:236}},
+});
+
+export function treeArtFrame(node){if(!node)return null;const id=typeof node==='string'?node:node.id,lane=typeof node==='string'?id[0]:node.lane;if(CHAPTER6_ART[id])return CHAPTER6_ART[id];if(TREE_ART_OVERRIDES[id])return TREE_ART_OVERRIDES[id];const art=TREE_ART_FRAMES[lane];if(!art)return null;const index=Number(id.slice(1))-1;if(!Number.isInteger(index)||index<0)return null;return {file:art.file,frame:art.frames[index%art.frames.length]};}
+export function treeUnitArt(type){if(!Number.isInteger(type)||type<14||type>37)return null;const id='U'+String(type-13).padStart(2,'0');return treeArtFrame(id);}

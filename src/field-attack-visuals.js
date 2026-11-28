@@ -1,5 +1,5 @@
 // Presentation only. Never consumes combat random numbers or changes hit timing.
-export const ATTACK_STYLES=['club','stone','shield','qi','bullet','slash','qi','bomb','axe','hammer','spear','javelin','stone','arrow','axe','stone','shield','herb','spear','hammer','arrow','slash','slash','shield','bolt','talisman','spear','lance','sword','qi','bullet','bomb','shield','flame'];
+export const ATTACK_STYLES=['club','stone','shield','qi','bullet','slash','qi','bomb','axe','hammer','spear','javelin','stone','arrow','axe','stone','shield','herb','spear','hammer','arrow','slash','slash','shield','bolt','talisman','spear','lance','sword','qi','bullet','bomb','shield','flame','bullet','bomb','qi','shield'];
 export function attackVisual(u,t){
  const style=u.type===11&&!u.ranged?'spear':ATTACK_STYLES[u.type]||'club';
  const flight=u.type===33?.65:u.ranged?(style==='bullet'?.1:style==='stone'||style==='bomb'?.36:.24):0;
@@ -33,7 +33,7 @@ function drawFlameGround(c,e,p,tx,ty,travel,age){
 export function drawAttack(c,e,p){
  const age=Math.max(0,e.duration-e.life),travel=e.flight?Math.min(1,age/e.flight):1;
  const sx=p.ox+e.x*p.scaleX,sy=p.oy+e.y*p.scaleY,tx=p.ox+e.tx*p.scaleX,ty=p.oy+e.ty*p.scaleY;
- const angle=Math.atan2(ty-sy,tx-sx),maxArc=['stone','bomb','javelin'].includes(e.style)?Math.min(28,Math.hypot(tx-sx,ty-sy)*.22):0;
+ const angle=Math.atan2(ty-sy,tx-sx),maxArc=e.type===35?Math.min(70,Math.hypot(tx-sx,ty-sy)*.36):['stone','bomb','javelin'].includes(e.style)?Math.min(28,Math.hypot(tx-sx,ty-sy)*.22):0;
  const arc=maxArc?Math.sin(travel*Math.PI)*maxArc:0;
  const x=sx+(tx-sx)*travel,y=sy+(ty-sy)*travel-arc;
  const visualScale=Math.min(1.8,Math.sqrt(p.zoom||1));

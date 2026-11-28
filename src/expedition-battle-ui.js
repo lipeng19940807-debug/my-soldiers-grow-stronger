@@ -1,4 +1,4 @@
-import {fieldHomeZoom} from './field-geometry.js';
+import {fieldHomeZoom,isDesertField} from './field-geometry.js';
 import {activeExpeditionSynergies} from './expedition-synergies.js';
 import {objectiveCaptureSeconds,objectiveControlRadius} from './field-objectives.js';
 import {commandBar,updateCommandBar} from './expedition-command-ui.js';
@@ -8,7 +8,7 @@ import {frontierIntel,visibleIntelFacts} from './frontier-intel.js';
 import {FORTS,FRONTIER} from './expedition.js';
 const escape=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const button=(label,action,extra='')=>`<button data-exp="${action}" ${extra}>${label}</button>`;
-const siteNames={'east-camp':'东路军寨地形','north-pass':'峡谷双桥','north-citadel':'瓮城双门'};
+const siteNames={'east-camp':'东路军寨地形','north-pass':'峡谷双桥','north-citadel':'瓮城双门','desert-approach':'赤沙流沙','desert-citadel':'流沙与工事'};
 const terrainName={plain:'河谷平原',forest:'林地掩护',bridge:'石桥争夺'};
 const fmtPower=n=>Math.max(0,Math.round(n||0)).toLocaleString('zh-CN');
 function powerPanelMarkup(battle,deploy,formation){
@@ -31,7 +31,7 @@ function battleTitle(encounter){
 function battleIntelMarkup(battle,encounter,compact=false){
  if(!encounter?.enemyCount)return '';
  const intel=frontierIntel(battle.profile,encounter,{playerRows:battle.original[0]});
- return `<details class="exp-battle-intel"><summary>${compact?`敌军情报<span class="exp-intel-total"> · ${intel.enemy.total} 人</span>`:`敌军情报 · ${intel.enemy.total} 人 · ${intel.enemy.roster.length} 种兵<span>查看编成与提示</span>`}</summary><div class="exp-battle-intel-body"><h2>敌军编成</h2><ul class="exp-intel-roster">${intel.enemy.roster.map(r=>`<li><div><b>${escape(r.name)}</b><strong>${r.count} 人</strong><small>${r.level}级</small></div><p>${escape(r.ability)}</p></li>`).join('')}</ul><p class="exp-intel-own">我军：前排 ${intel.player.roles.frontline} · 远程 ${intel.player.roles.ranged} · 治疗 ${intel.player.roles.healing}</p>${visibleIntelFacts(intel.facts).map(f=>`<article class="exp-intel-fact"><b>${escape(f.title)}</b><p>${escape(f.fact)}</p><small>${escape(f.advice)}</small></article>`).join('')}<p class="exp-intel-note">旗圈内连续保持人数优势可夺点，我军需 ${objectiveCaptureSeconds(battle,0)} 秒。控制区半径 ${objectiveControlRadius(battle,0)}，我军远程射程 +${battle.fieldGrowth?.controlRange?18:12}%，驻守承伤 −10%。</p>${battle.covers.some(c=>c.preset)?'<p class="exp-intel-note">红旗工事保护守军，浅金旗掩体双方可用。石槌可近身拆障，爆破与投弹可破坏预设工事。</p>':''}<p class="exp-intel-note">${escape(intel.notes[0])}</p></div></details>`;
+ return `<details class="exp-battle-intel"><summary>${compact?`敌军情报<span class="exp-intel-total"> · ${intel.enemy.total} 人</span>`:`敌军情报 · ${intel.enemy.total} 人 · ${intel.enemy.roster.length} 种兵<span>查看编成与提示</span>`}</summary><div class="exp-battle-intel-body"><h2>敌军编成</h2><ul class="exp-intel-roster">${intel.enemy.roster.map(r=>`<li><div><b>${escape(r.name)}</b><strong>${r.count} 人</strong><small>${r.level}级</small></div><p>${escape(r.ability)}</p></li>`).join('')}</ul><p class="exp-intel-own">我军：前排 ${intel.player.roles.frontline} · 远程 ${intel.player.roles.ranged} · 治疗 ${intel.player.roles.healing}</p>${visibleIntelFacts(intel.facts).map(f=>`<article class="exp-intel-fact"><b>${escape(f.title)}</b><p>${escape(f.fact)}</p><small>${escape(f.advice)}</small></article>`).join('')}<p class="exp-intel-note">旗圈内连续保持人数优势可夺点，我军需 ${objectiveCaptureSeconds(battle,0)} 秒。控制区半径 ${objectiveControlRadius(battle,0)}，我军远程射程 +${battle.fieldGrowth?.controlRange?18:12}%，驻守承伤 −10%。</p>${isDesertField(battle)?'<p class="exp-intel-note">赤色流沙带会拖慢双方行军，冲锋受影响更大。可沿坚地调兵。</p>':''}${battle.covers.some(c=>c.preset)?'<p class="exp-intel-note">红旗工事保护守军，浅金旗掩体双方可用。石槌可近身拆障，爆破与投弹可破坏预设工事。</p>':''}<p class="exp-intel-note">${escape(intel.notes[0])}</p></div></details>`;
 }
 export function battleMarkup({battle,mode=battle.phase,paused=false,initialRatio=1,battleSpeed=1,encounter={},formation=null}){
  const scenic=battle.scenicField,wide=battle.wideField;

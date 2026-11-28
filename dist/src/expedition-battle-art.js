@@ -1,10 +1,11 @@
+import {BANNER_RADIUS} from './chapter6-battle.js';
 import {drawFieldObjectives} from './field-objective-art.js';
 import {formationCells} from './field-formation.js';
 import {livingSquads} from './field-squads.js';
 import {drawPreviewSquad,drawCombatSquads,drawSquadStrength} from './expedition-squad-art.js';
 import {UNITS} from './game.js';
 import {TERRAIN_FRAMES} from './field-terrain-frames.js';
-import {battlefieldSiteLayout,coverDeploymentArea,fieldGeometry,reinforcementArea,riverEdge,WIDE_FIELD_ZOOM} from './field-geometry.js';
+import {battlefieldSiteLayout,coverDeploymentArea,fieldGeometry,reinforcementArea,riverEdge,isDesertField,FIELD_SAND_ZONES,WIDE_FIELD_ZOOM} from './field-geometry.js';
 import {enemyLaneIntel} from './field-power.js';
 import {cameraProjection,createFieldCamera} from './field-camera.js';
 import {drawDamageNumbers} from './field-damage.js';
@@ -168,6 +169,37 @@ function drawFallbackWideField(c,battle,ground){
   }
  }
 }
+function drawSoftSand(c,battle,width,height){
+ if(!isDesertField(battle))return;
+ c.save();
+ c.lineWidth=3;
+ c.setLineDash([11,9]);
+ for(const zone of FIELD_SAND_ZONES){
+  const x=zone.x*width,y=zone.y*height,rx=zone.rx*width,ry=zone.ry*height;
+  c.beginPath();c.ellipse(x,y,rx,ry,0,0,Math.PI*2);
+  c.fillStyle='#a94c2f2e';c.fill();
+  c.strokeStyle='#fbdfa78a';c.stroke();
+  c.font='bold 26px serif';c.textAlign='center';c.textBaseline='middle';
+  c.fillStyle='#533321';c.fillText('流沙',x,y);
+ }
+ c.restore();
+}
+function drawBannerAuras(c,battle){
+ if(!battle.chapter6BannerGrid||battle.phase!=='battle')return;
+ const shown=[];
+ c.save();
+ c.setLineDash([10,8]);
+ c.lineWidth=3;
+ for(const flag of battle.units){
+  if(shown.length===6)break;
+  if(flag.type!==37||flag.hp<=0||shown.some(other=>other.side===flag.side&&
+    (other.x-flag.x)**2+(other.y-flag.y)**2<BANNER_RADIUS**2))continue;
+  shown.push(flag);
+  c.strokeStyle=flag.side?'#dc9368a6':'#a9dfd1a6';
+  c.beginPath();c.arc(flag.x,flag.y,BANNER_RADIUS,0,Math.PI*2);c.stroke();
+ }
+ c.restore();
+}
 function drawTacticalTrails(c,battle,p){
  let shown=0;
  c.save();
@@ -220,6 +252,13 @@ function drawHighlights(c,battle,p,base,zoom){
     const a=i*Math.PI/3+(h.seq%3)*.25;
     c.beginPath();c.moveTo(x+Math.cos(a)*r*.35,y+Math.sin(a)*r*.35);c.lineTo(x+Math.cos(a)*r*1.15,y+Math.sin(a)*r*1.15);c.stroke();
    }
+  }else if(h.kind==='lightning'){
+   const sx=p.ox+h.fromX*p.scaleX,sy=p.oy+h.fromY*p.scaleY;
+   const dx=x-sx,dy=y-sy,length=Math.max(1,Math.hypot(dx,dy));
+   const bend=Math.min(6*vs,length*.15),nx=-dy/length*bend,ny=dx/length*bend;
+   c.globalAlpha=fade;
+   line(c,[[sx,sy],[sx+dx*.31+nx,sy+dy*.31+ny],[sx+dx*.64-nx,sy+dy*.64-ny],[x,y]],'#b1a4fa',4);
+   line(c,[[sx,sy],[sx+dx*.31+nx,sy+dy*.31+ny],[sx+dx*.64-nx,sy+dy*.64-ny],[x,y]],'#fff1ce',1.4);
   }else if(h.kind==='blast'){
    const rx=(h.radius||45)*p.scaleX*(.4+.75*progress),ry=(h.radius||45)*p.scaleY*(.4+.75*progress);
    c.globalAlpha=fade*.38;c.fillStyle=h.flame?'#f5933b':'#f2c56b';
@@ -297,6 +336,7 @@ export function drawField(canvas,battle,camera=createFieldCamera(battle,battle.w
   for(const gate of bridge.crossings){c.fillRect(bridge.left,top,bridge.right-bridge.left,gate.top-top);top=gate.bottom}
   c.fillRect(bridge.left,top,bridge.right-bridge.left,H-top);
  }
+ drawSoftSand(c,battle,W,H);
  if(battle.phase==='deploy'&&(!formation||formation.cover))deploymentZone(c,battle);
  const reveal=treeHas(battle.profile,'B02');
  if(reveal){
@@ -309,13 +349,15 @@ export function drawField(canvas,battle,camera=createFieldCamera(battle,battle.w
  c.save();c.setTransform(dpr,0,0,dpr,0,0);
  drawFieldObjectives(c,battle.objectives,p,battle);
  c.restore();
+ drawBannerAuras(c,battle);
  for(const cv of battle.covers)cover(c,cv);
  if(formation){
   c.setTransform(dpr,0,0,dpr,0,0);
   drawFormationPreview(c,battle,formation,{scaleX,scaleY,ox,oy});
   if(reveal&&battle.wideField){
-   c.font='700 11px system-ui';c.fillStyle='#642f26e8';c.fillRect(w-114,h*.20,102,20);
-   c.fillStyle='#fff0cc';c.fillText('敌方增援入口 →',w-107,h*.20+14);
+   const markerY=h*(isDesertField(battle)?.75:.20);
+   c.font='700 11px system-ui';c.fillStyle='#642f26e8';c.fillRect(w-114,markerY,102,20);
+   c.fillStyle='#fff0cc';c.fillText('敌方增援入口 →',w-107,markerY+14);
   }
   c.restore();
   return{scale,scaleX,scaleY,ox,oy};

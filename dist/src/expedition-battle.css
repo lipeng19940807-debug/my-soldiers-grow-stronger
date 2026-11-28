@@ -279,7 +279,8 @@
  .is-scenic .exp-war-power { left:44%; grid-template-columns:repeat(2,minmax(98px,138px)); gap:4px; }
  .exp-power-card { padding:3px 6px; }
  .exp-power-card span { font-size:10px; }
- .exp-power-card strong { font-size:14px; }
+ .exp-power-card>div:first-child { gap:3px; }
+ .exp-power-card strong { font-size:12px; }
  .exp-power-sub small { display:none; }
 }
 @media (max-width:650px) {

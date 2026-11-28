@@ -271,3 +271,12 @@
  .exp-report-loot .exp-resource-art{width:30px;height:30px}
  .exp-report-veterans{padding-block:4px}
 }
+
+.exp-region-travel,.exp-regional-event{width:min(560px,100%);padding:14px 18px}
+.exp-region-travel h2{margin:0 0 9px;font-size:21px}
+.exp-region-travel .exp-region-travel-routes{display:grid;grid-template-columns:minmax(0,1fr);justify-content:stretch;gap:6px}
+.exp-region-travel article{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 9px;border:1px solid #a98f65;border-radius:5px;background:#f5e6c4}
+.exp-region-travel article p{margin:2px 0 0;font-size:12px}
+.exp-region-travel button,.exp-regional-event button{min-height:44px;white-space:nowrap}
+.exp-region-travel .exp-region-travel-close{display:block;margin:8px auto 0}
+.exp-desert-brief-art{min-height:110px;border:2px solid #a68255;border-radius:7px;background:#bc845d url('../assets/expedition/desert-world.jpg') center/cover}

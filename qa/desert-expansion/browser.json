@@ -1,0 +1,86 @@
+{
+  "browserEvidence": [
+    {
+      "viewport": {
+        "width": 667,
+        "height": 375
+      },
+      "travelTarget": {
+        "height": 44,
+        "width": 78
+      },
+      "convoyTarget": {
+        "height": 44,
+        "width": 216
+      },
+      "beaconLit": true,
+      "returned": true,
+      "contextMenuPrevented": true,
+      "multiTouchCancelled": true
+    },
+    {
+      "view": "tree",
+      "viewport": {
+        "width": 667,
+        "height": 375
+      },
+      "savedBuilding": "B24",
+      "plot": 24
+    },
+    {
+      "viewport": {
+        "width": 844,
+        "height": 390
+      },
+      "travelTarget": {
+        "height": 44,
+        "width": 78
+      },
+      "convoyTarget": {
+        "height": 44,
+        "width": 216
+      },
+      "beaconLit": true,
+      "returned": true,
+      "contextMenuPrevented": true,
+      "multiTouchCancelled": true
+    },
+    {
+      "view": "tree",
+      "viewport": {
+        "width": 844,
+        "height": 390
+      },
+      "savedBuilding": "B24",
+      "plot": 24
+    },
+    {
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "travelTarget": {
+        "height": 44,
+        "width": 78
+      },
+      "convoyTarget": {
+        "height": 44,
+        "width": 216
+      },
+      "beaconLit": true,
+      "returned": true,
+      "contextMenuPrevented": true,
+      "multiTouchCancelled": true
+    },
+    {
+      "view": "tree",
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "savedBuilding": "B24",
+      "plot": 24
+    }
+  ],
+  "errors": []
+}

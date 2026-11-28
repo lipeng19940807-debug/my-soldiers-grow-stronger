@@ -15,8 +15,8 @@ function fixture(type=33,{learned=[],count=5,friend=0}={}){
 }
 function tick(b,time){b.time=time;chapter5Tick(b)}
 test('stable types 30–33, costs, motions and field descriptions',()=>{
- assert.equal(UNITS.length,34);assert.deepEqual(UNITS.slice(30).map(u=>u.treeId),['U17','U18','U19','U20']);
- assert.deepEqual(UNITS.slice(30).map(u=>u.cost),[78,86,84,88]);
+ assert.equal(UNITS.length,38);assert.deepEqual(UNITS.slice(30,34).map(u=>u.treeId),['U17','U18','U19','U20']);
+ assert.deepEqual(UNITS.slice(30,34).map(u=>u.cost),[78,86,84,88]);
  for(let type=30;type<=33;type++){assert.ok(ATTACK_MOTIONS[type].kind);assert.ok(fieldAbility(type).length>15);const e=attackVisual({type,ranged:type!==32,x:0,y:0},{x:80,y:50});const c=new Proxy({},{get:()=>()=>{},set:()=>true});for(const life of [e.duration,.1])drawAttack(c,{...e,life},{ox:0,oy:0,scaleX:1,scaleY:1})}
 });
 test('T28 adds ten actual world units and X26 reduces only named player troop stun',()=>{

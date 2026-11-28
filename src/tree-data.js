@@ -1555,7 +1555,7 @@ export const TREE_NODES = [
     "lane": "T",
     "chapter": 5,
     "name": "工坊夹具",
-    "effect": "减小零件装配误差",
+    "effect": "改良枪炮工坊夹具，开启线膛科技路线",
     "requires": [
       "T30"
     ],
@@ -1569,7 +1569,7 @@ export const TREE_NODES = [
     "lane": "T",
     "chapter": 5,
     "name": "机括击发",
-    "effect": "降低射击准备时间",
+    "effect": "解锁机括击发，与金丹后境共鸣可缩短旗阵内线膛兵齐射间隔",
     "requires": [
       "T31"
     ],
@@ -1583,7 +1583,7 @@ export const TREE_NODES = [
     "lane": "T",
     "chapter": 5,
     "name": "线膛配弹",
-    "effect": "增加中远距离精度",
+    "effect": "校准线膛枪的射程与对静止目标的命中表现，开启线膛枪棚",
     "requires": [
       "T32"
     ],
@@ -1598,7 +1598,7 @@ export const TREE_NODES = [
     "lane": "T",
     "chapter": 5,
     "name": "野炮架设",
-    "effect": "加快火炮由行军转入射击",
+    "effect": "改良轻炮架设，与风息导引共鸣可破坏受震目标的掩护",
     "requires": [
       "T31"
     ],
@@ -1613,7 +1613,7 @@ export const TREE_NODES = [
     "lane": "T",
     "chapter": 5,
     "name": "旗号口令",
-    "effect": "让火器队分批装填",
+    "effect": "统一分批装填信号，开启轻炮组训练许可",
     "requires": [
       "T32"
     ],
@@ -1628,7 +1628,7 @@ export const TREE_NODES = [
     "lane": "T",
     "chapter": 5,
     "name": "线膛工序",
-    "effect": "形成步炮共用供应链",
+    "effect": "完成步炮通用工序，记录线膛科技路线进度",
     "requires": [
       "T33",
       "T35"
@@ -1644,7 +1644,7 @@ export const TREE_NODES = [
     "lane": "X",
     "chapter": 5,
     "name": "金丹中境",
-    "effect": "提高维持远程术式的时间",
+    "effect": "开启金丹中境，解锁雷法与旗阵研究",
     "requires": [
       "X30"
     ],
@@ -1658,7 +1658,7 @@ export const TREE_NODES = [
     "lane": "X",
     "chapter": 5,
     "name": "引雷诀",
-    "effect": "聚集一次对装甲有效的雷击",
+    "effect": "开启引雷兵，攻击可连锁传导至密集敌兵",
     "requires": [
       "X31"
     ],
@@ -1672,7 +1672,7 @@ export const TREE_NODES = [
     "lane": "X",
     "chapter": 5,
     "name": "风息导引",
-    "effect": "引导飞行术式绕开障碍",
+    "effect": "导引传导与轻炮落点，可开启雷火破垒",
     "requires": [
       "X32"
     ],
@@ -1687,7 +1687,7 @@ export const TREE_NODES = [
     "lane": "X",
     "chapter": 5,
     "name": "阵旗共振",
-    "effect": "阵位之间共享护盾消耗",
+    "effect": "开启旗阵营与旗阵卫，以移动战旗协助夺点",
     "requires": [
       "X31"
     ],
@@ -1702,7 +1702,7 @@ export const TREE_NODES = [
     "lane": "X",
     "chapter": 5,
     "name": "雷符封存",
-    "effect": "战前储存一次雷符",
+    "effect": "完善雷符封存，与阵旗共振共同开启金丹后境",
     "requires": [
       "X32"
     ],
@@ -1717,7 +1717,7 @@ export const TREE_NODES = [
     "lane": "X",
     "chapter": 5,
     "name": "金丹后境",
-    "effect": "开启高阶阵旗研究",
+    "effect": "与机括击发共鸣，旗阵内线膛兵齐射间隔缩短",
     "requires": [
       "X34",
       "X35"
@@ -1733,7 +1733,7 @@ export const TREE_NODES = [
     "lane": "B",
     "chapter": 5,
     "name": "线膛枪棚",
-    "effect": "训练中远程火枪兵",
+    "effect": "提供线膛兵训练许可",
     "requires": [
       "T33"
     ],
@@ -1748,7 +1748,7 @@ export const TREE_NODES = [
     "lane": "B",
     "chapter": 5,
     "name": "野炮工场",
-    "effect": "架设轻炮并训练炮组",
+    "effect": "提供轻炮组训练许可",
     "requires": [
       "T34"
     ],
@@ -1763,7 +1763,7 @@ export const TREE_NODES = [
     "lane": "B",
     "chapter": 5,
     "name": "雷符台",
-    "effect": "训练引雷兵并保存雷符",
+    "effect": "提供引雷兵训练许可",
     "requires": [
       "X32"
     ],
@@ -1778,7 +1778,7 @@ export const TREE_NODES = [
     "lane": "B",
     "chapter": 5,
     "name": "旗阵营",
-    "effect": "生成供战前布置的阵旗",
+    "effect": "提供旗阵卫训练许可",
     "requires": [
       "X34"
     ],
@@ -1793,7 +1793,7 @@ export const TREE_NODES = [
     "lane": "U",
     "chapter": 5,
     "name": "线膛兵",
-    "effect": "瞄准重甲目标打出穿透",
+    "effect": "远程齐射对护盾和静止目标有伤害优势",
     "requires": [
       "T33"
     ],
@@ -1810,7 +1810,7 @@ export const TREE_NODES = [
     "lane": "U",
     "chapter": 5,
     "name": "轻炮组",
-    "effect": "架设后射击敌方工事",
+    "effect": "架设后以高弧轻炮破坏工事并击退轻兵",
     "requires": [
       "T34",
       "T35"
@@ -1828,7 +1828,7 @@ export const TREE_NODES = [
     "lane": "U",
     "chapter": 5,
     "name": "引雷兵",
-    "effect": "对密集金属护甲单位释放雷击",
+    "effect": "雷击向 85 范围内最多两名相邻敌人传导",
     "requires": [
       "X32"
     ],
@@ -1845,7 +1845,7 @@ export const TREE_NODES = [
     "lane": "U",
     "chapter": 5,
     "name": "旗阵卫",
-    "effect": "驻守阵旗并补充护阵灵力",
+    "effect": "110 范围内友军减轻硬直并加快夺旗",
     "requires": [
       "X34"
     ],
@@ -3701,7 +3701,7 @@ export const TREE_NODES = [
   }
 ];
 export const TREE_UNIT_OFFSET = 14;
-export const IMPLEMENTED_TREE_CHAPTERS = 5;
+export const IMPLEMENTED_TREE_CHAPTERS = 6;
 export const LEGACY_TREE_CHAPTERS = 4;
 export const treeChapterLimit = profile => profile?.expedition ? IMPLEMENTED_TREE_CHAPTERS : LEGACY_TREE_CHAPTERS;
 export const PLAYABLE_TREE_NODES = TREE_NODES.filter(n => n.chapter < IMPLEMENTED_TREE_CHAPTERS);

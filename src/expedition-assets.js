@@ -5,7 +5,7 @@ const battlefieldArt={
  plain:{normal:'squad-plain.jpg',wide:'wide-plain.jpg'},
  forest:{normal:'squad-forest.jpg',wide:'wide-forest.jpg'},
 };
-const siteArt={'east-camp':'region-east-camp.jpg','north-pass':'north-pass.jpg','north-citadel':'north-citadel.jpg'};
+const siteArt={'east-camp':'region-east-camp.jpg','north-pass':'north-pass.jpg','north-citadel':'north-citadel.jpg','desert-approach':'desert-approach.jpg','desert-citadel':'desert-citadel.jpg'};
 export function battlefieldLandscape(battle){
  if(battle.scenicField&&Object.hasOwn(siteArt,battle.site))return asset('expedition/'+siteArt[battle.site]);
  const terrain=battlefieldArt[battle.terrain];

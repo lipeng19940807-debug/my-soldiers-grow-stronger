@@ -2,6 +2,7 @@ import {blastFortifications,canUseCover,damageFortification,isCoverBomber,isDemo
 import {effectiveSquadOrder,receivesRally,reinforcementSlot,squadCounts,validEscort} from './field-command.js';
 import {FieldSpatial,visitFieldNeighbors} from './field-spatial.js';
 import {fieldObjectives,fieldAttackRange,advanceObjectives,terrainDamageFactor} from './field-objectives.js';
+import {armFieldGun,chapter6Attack,chapter6BannerNearby,chapter6Clear,chapter6RifleDamage,chapter6Tick} from './chapter6-battle.js';
 import {chapter5Attack,chapter5Tick,chapter5GuardDamage,chapter5Clear} from './chapter5-battle.js';
 import {coverDeploymentArea,fieldSegmentAllowed,reinforcementArea,inFieldForest,fieldGeometry,moveFieldUnit,enforceFieldBounds,DEFAULT_FIELD,EXPEDITION_FIELD_CAP} from './field-geometry.js';
 import {assignEnemyLanes,liveBattlePower,normalizeSquadOrder} from './field-power.js';
@@ -23,6 +24,13 @@ const dist=(a,b)=>{const dx=a.x-b.x,dy=a.y-b.y;return Math.sqrt(dx*dx+dy*dy)};
 // Describe only effects supported by this finite-army battlefield.
 export function fieldAbility(type){
  const role=UNITS[type]?.treeRole;
+ const chapterSix={
+  rifle:'远距齐射，静止目标承伤 +15%，额外磨损护盾',
+  fieldGun:'架设 0.65 秒后曲射，移动需重新架设。爆炸半径 100，最多命中 6 名敌军，可破工事并震退轻步兵',
+  stormCaller:'命中后向 85 内至多 2 名其他敌军传导雷击，留下 2 秒受震标记',
+  bannerGuard:'110 内友军硬直时间缩短 25%，占点进度加快 20%。效果不叠加',
+ };
+ if(chapterSix[role])return chapterSix[role];
  const roles={handgun:'短射程高单发，0.1秒弹道后命中，慢速换弹',grenadier:'0.36秒爆弹越低掩体，落点半径42内最多3敌；副目标35%伤害',goldGuard:'接敌时每战一次保护自己和70内最多3友军；8秒内首次达到最大生命12%的重击减伤20%，同战只受护一次',flameTalisman:'0.65秒后落点半径45内最多3敌；副目标30%伤害，可走位躲避；燃烧每秒8%攻击、持续2秒，全来源只保留一层',axe:'每两次命中造成短暂硬直',sling:'远程持续压制',qiGuard:'鼓舞时触发短时护气',herbalist:'在掩体附近治疗受伤友军',spear:'架矛减轻冲锋伤害',hammer:'重击敌方木掩体',bow:'快速远程射击',qiSword:'短冲支援附近受伤友军',bronzeSword:'格挡近战并加速反击',bronzeShield:'与低护盾友军换位',crossbow:'削减护盾并对护盾目标增伤',talisman:'为掩体附近的队友施加护气',ironSpear:'架枪抵挡冲锋并造成硬直',cavalry:'鼓舞期间冲锋增伤',flyingSword:'飞剑无视低掩体',spiritMedic:'治疗附近单个友军并施加护气；同一目标2秒内连续受疗递减，最低25%' };
  return roles[role]||['近战突击','远程投石','护盾吸收部分远程伤害，耐久可耗尽','灵力穿透一半掩体减伤','高速远程连射','对远程兵伤害提高 35%','优先治疗附近受伤友军','攻击溅射附近敌军','每两次命中造成短暂硬直','重击敌方木掩体','架矛减轻冲锋伤害','携带 4 支投矛，用尽后近战','远程持续压制','快速远程射击'][type]||'按兵种基础属性作战';
 }
@@ -33,6 +41,9 @@ export class FieldBattle {
  constructor({player=[],enemy=[],initialCap=500,playerCap,enemyCap,terrain='plain',site=null,seed=1,profile=null,width,height,scenicField=false,wideField=false}={}){
   const geometry=fieldGeometry({width,height,wideField});this.width=geometry.width;this.height=geometry.height;this.seed=seed>>>0;this.terrain=terrain;this.site=site||null;this.initialCap=limit(Math.floor(initialCap)||200,1,500);this.phase='deploy';this.result=null;this.time=0;this.units=[];this.effects=[];this.highlights=[];this.audioQueue=[];this.shake={time:0,duration:0,power:0};this.squadLoss=new Map();this.squadPeaks=new Map();this.squadOrders=new Map();this.squadCenters=new Map();this.initialPower=null;this.damageNumbers=[];this.covers=siteCovers(this);this.nextCoverId=this.covers.length;this.reserves=[[],[]];this.dead=[0,0];this.participatingTypes=new Set();this.original=[[],[]];this.initial=[0,0];this.rally=null;this.cooldowns={rally:0,heal:0};this.nextId=1;this.highlightSeq=1;this.aiClock=0;this.reinforceClock=0;this.lastDamage=0;this.profile=profile||{};this.research=civilizationLearned(this.profile);this.unitDefinitions=UNITS;this.chapter5Enabled=[...player,...enemy].some(r=>r.type>=30&&r.type<=33);
   this.fieldGrowth=expeditionFieldGrowth(this.profile);
+  if([player,enemy].some(rows=>rows.some(row=>row.type===37&&row.count>0))){
+   this.chapter6BannerGrid=new FieldSpatial(this.width,'bannerCell');
+  }
   this.friendlySquadLosses=new Set();
   this.woundedSide=[false,false];
   this.deployedTypes=[];
@@ -95,6 +106,7 @@ export class FieldBattle {
   this.deployedTypes=slots.map(entry=>entry?.type??null);
   this.startingOrders=new Map(this.squadOrders);
   this.formationCap=total;
+  this.chapter6BannerGrid?.rebuild(this.units.filter(u=>u.type===37));
   return true;
  }
  arrangeEnemySquads(){
@@ -140,6 +152,7 @@ export class FieldBattle {
    else if(this.scenicField&&this.phase==='battle')unit.squad=9+row.type;
    this.units.push(unit);
    this.spatial?.add(unit);
+   if(unit.type===37)this.chapter6BannerGrid?.add(unit);
    if(unit.type===32)this.guardCasters?.push(unit);
    this.byId?.set(unit.id,unit);
   }
@@ -181,6 +194,7 @@ export class FieldBattle {
   if(chargedHit&&!chargeBurst)u.chargeBurst=false;
   let damage=u.atk*multiplier*(u.boost>0?1.3:1)*(chargeBurst?(u.side===0&&this.fieldGrowth.chargeBurst?1.65:CHARGE_BURST_MULTIPLIER):1);
   if(u.type===5&&t.ranged)damage*=1.35;
+  if(u.type===34)damage=chapter6RifleDamage(u,t,damage);
   if(u.ranged&&t.guard>0){const absorb=Math.min(t.guard,damage*.25);t.guard-=absorb;damage-=absorb;if(absorb>0)this.pushAudio('block',.6)}
   if(u.ranged&&inFieldForest(this,t))damage*=.65;
   const cover=!options.skipCover&&!options.burn&&u.ranged&&UNITS[u.type].treeRole!=='flyingSword'&&
@@ -274,7 +288,7 @@ export class FieldBattle {
   if(this.effects.length<75)this.effects.push({kind,x:240,y:this.height/2,life:1});
   return true;
  }
- retreat(){if(this.result)return false;this.result='retreat';this.phase='result';chapter5Clear(this);return true}
+ retreat(){if(this.result)return false;this.result='retreat';this.phase='result';chapter5Clear(this);chapter6Clear(this);return true}
  checkResult(alive=null){
   if(!alive){
    alive=[0,0];
@@ -290,11 +304,12 @@ export class FieldBattle {
    }
    if(this.time-(this.lastRallyMovement??-Infinity)>15)this.result='retreat';
   }
-  if(this.result){this.phase='result';chapter5Clear(this)}
+  if(this.result){this.phase='result';chapter5Clear(this);chapter6Clear(this)}
  }
  updateTargets(){
   this.spatial??=new FieldSpatial(this.width);
   this.spatial.rebuild(this.units);
+  this.chapter6BannerGrid?.rebuild(this.units.filter(u=>u.type===37));
   const centers=[{x:0,y:0,n:0},{x:0,y:0,n:0}];
   const bounds=centers.map(()=>({minX:Infinity,maxX:-Infinity,minY:Infinity,maxY:-Infinity}));
   const groups=[new Map(),new Map()];
@@ -370,7 +385,8 @@ export class FieldBattle {
    if(u.hp<=0)return;
    const protectedFirearm=u.side===0&&(u.type===30||u.type===31)&&this.fieldGrowth.synergies.has('firearm')&&
     (u.qiUntil>this.time||(u.chapter5GuardUntil>this.time&&!u.chapter5GuardSpent));
-   u.clock-=(protectedFirearm?dt/.88:dt)*(u.shakenUntil>this.time?.9:1);
+   const bannerVolley=u.side===0&&u.type===34&&this.fieldGrowth.synergies.has('bannerVolley')&&chapter6BannerNearby(this,u);
+   u.clock-=(protectedFirearm?dt/.88:bannerVolley?dt/.9:dt)*(u.shakenUntil>this.time?.9:1);
    if(u.flash>0)u.flash=Math.max(0,u.flash-dt);
    if(u.boost>0)u.boost=Math.max(0,u.boost-dt);
    if(u.stagger>0)u.stagger=Math.max(0,u.stagger-dt);
@@ -396,17 +412,40 @@ export class FieldBattle {
    let t=this.byId?.get(u.targetId);
    if(t?.hp<=0)t=null;
    const d=t?dist(u,t):Infinity,range=fieldAttackRange(this,u);
+   const artillery=u.type===35;
+   const readyToShoot=!artillery||armFieldGun(this,u,dt);
    const demolition=(isDemolisher(u)||isCoverBomber(u))&&this.covers.find(c=>
     c.hp>0&&c.owner!==u.side&&(isDemolisher(u)||c.preset)&&dist(u,c)<(isDemolisher(u)?65:range)&&
-    fieldSegmentAllowed(this,u,c));
+    (artillery||fieldSegmentAllowed(this,u,c)));
    if(demolition&&u.clock<=0){
+    u.walking=false;
+    if(!readyToShoot)return;
     if(u.type===31)chapter5Attack(this,u,demolition);
+    else if(artillery)chapter6Attack(this,u,demolition);
     else damageFortification(this,demolition,u.atk*(demolition.material==='stone'?1.3:1.7),u);
     u.clock=u.rate;u.walking=false;this.event('hit',u);
     return;
    }
-   const canFire=d>range||!siegeSites.has(this.site)||[28,31,33].includes(u.type)||fieldSegmentAllowed(this,u,t);
-   if(t&&d<=range&&canFire){u.walking=false;if(u.clock<=0){const delayed=chapter5Attack(this,u,t);if(!delayed)this.hit(u,t,1,{blast:u.type===7});if(u.type===7){blastFortifications(this,u,t,82);visitFieldNeighbors(this,1-u.side,t,65,(v,d2)=>{if(v!==t&&d2<65*65)this.hit(u,v,.45)});this.pushHighlight({kind:'blast',x:t.x,y:t.y,radius:65,side:u.side,flame:false,life:.42,duration:.42});this.triggerShake(2,.1);this.pushAudio('blast',.9)}if(u.ammo>0)u.ammo--;u.clock=u.rate;u.lastAttack=this.time;u.attackTarget={x:t.x,y:t.y};if(!delayed&&this.effects.length<75)this.effects.push(attackVisual(u,t));}return}
+   const canFire=d>range||!siegeSites.has(this.site)||artillery||[28,31,33].includes(u.type)||fieldSegmentAllowed(this,u,t);
+   if(t&&d<=range&&canFire){
+    u.walking=false;
+    if(u.clock>0||!readyToShoot)return;
+    const special=chapter5Attack(this,u,t)||((artillery||u.type===36)&&chapter6Attack(this,u,t));
+    if(!special)this.hit(u,t,1,{blast:u.type===7});
+    if(u.type===7){
+     blastFortifications(this,u,t,82);
+     visitFieldNeighbors(this,1-u.side,t,65,(v,d2)=>{if(v!==t&&d2<65*65)this.hit(u,v,.45)});
+     this.pushHighlight({kind:'blast',x:t.x,y:t.y,radius:65,side:u.side,flame:false,life:.42,duration:.42});
+     this.triggerShake(2,.1);
+     this.pushAudio('blast',.9);
+    }
+    if(u.ammo>0)u.ammo--;
+    u.clock=u.rate;
+    u.lastAttack=this.time;
+    u.attackTarget={x:t.x,y:t.y};
+    if(!special&&this.effects.length<75)this.effects.push(attackVisual(u,t));
+    return;
+   }
    if(u.siegeOrder){
     const post=u.siegeOrder;
     const distanceToPost=dist(u,post);
@@ -467,7 +506,7 @@ export class FieldBattle {
    const speed=u.speed*(u.escortUntil>this.time?1.6:1)*(u.boost>0?1.2:u.tactic==='charge'?1.15:1);moveFieldUnit(this,u,goal,dt,speed,canFire&&t&&goal===t?range*.85:0);
  }
  step(dt){
-  if(this.phase!=='battle'||!Number.isFinite(dt)||dt<=0)return;dt=Math.min(.1,dt);this.time+=dt;this.aiClock-=dt;this.reinforceClock-=dt;chapter5Tick(this,dt);
+  if(this.phase!=='battle'||!Number.isFinite(dt)||dt<=0)return;dt=Math.min(.1,dt);this.time+=dt;this.aiClock-=dt;this.reinforceClock-=dt;chapter5Tick(this,dt);chapter6Tick(this);
   for(const k in this.cooldowns)this.cooldowns[k]=Math.max(0,this.cooldowns[k]-dt);
   if(this.aiClock<=0){this.updateTargets();treeTick(this,.2);decideTactics(this);this.aiClock=.2}
   for(const u of this.units)this.actUnit(u,dt);

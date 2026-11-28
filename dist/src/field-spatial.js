@@ -9,7 +9,8 @@ const TARGET_CELLS=Array.from({length:81},(_,i)=>{
 }).sort((a,b)=>a.minDistance-b.minDistance||a.dx*a.dx+a.dy*a.dy-b.dx*b.dx-b.dy*b.dy);
 
 export class FieldSpatial {
- constructor(width){
+ constructor(width,cellProperty='fieldCell'){
+  this.cellProperty=cellProperty;
   this.columns=Math.ceil(width/CELL)+1;
   this.bins=[new Map(),new Map()];
  }
@@ -23,16 +24,16 @@ export class FieldSpatial {
   let bucket=bins.get(key);
   if(!bucket)bins.set(key,bucket=[]);
   bucket.push(u);
-  u.fieldCell=key;
+  u[this.cellProperty]=key;
  }
  move(u){
   const key=Math.floor(u.y/CELL)*this.columns+Math.floor(u.x/CELL);
-  if(key===u.fieldCell)return;
-  const bins=this.bins[u.side],previous=bins.get(u.fieldCell);
+  if(key===u[this.cellProperty])return;
+  const bins=this.bins[u.side],previous=bins.get(u[this.cellProperty]);
   if(previous){
    const index=previous.indexOf(u);
    if(index>=0)previous.splice(index,1);
-   if(!previous.length)bins.delete(u.fieldCell);
+   if(!previous.length)bins.delete(u[this.cellProperty]);
   }
   this.add(u);
  }

@@ -2,19 +2,20 @@
 // command to restore an army or grant resources.
 import {battleHonorXp,validateBattleHonors} from './expedition-honors.js';
 import {validVeteranRecord} from './expedition-veterans.js';
+import {regionDefinition} from './regions/registry.js';
 import {UNITS} from './game.js';
 const uint=(value,max=1e9)=>Number.isSafeInteger(value)&&value>=0&&value<=max;
 const resources=['gold','food','xp','materials','spirit'];
 export function makeBattleReport(encounter,outcome,loot,day,growth=new Map(),honors,veterans=new Map()){
  const returned=new Map(outcome.survivors.map(row=>[row.type,row.count]));
  const rows=encounter.army.map(row=>({type:row.type,level:row.level,skill:row.skill,initial:row.count,survivors:returned.get(row.type)||0,...growth.get(row.type),...(veterans.has(row.type)?{veteran:{...veterans.get(row.type)}}:{})}));
- return {version:1,region:encounter.region==='north'?'north':'valley',kind:encounter.kind,targetId:encounter.targetId,
+ return {version:1,region:encounter.region??'valley',kind:encounter.kind,targetId:encounter.targetId,
   day,enemyCount:encounter.enemyCount,difficulty:encounter.difficulty,terrain:encounter.terrain,
   initial:rows.reduce((sum,row)=>sum+row.initial,0),survivors:rows.reduce((sum,row)=>sum+row.survivors,0),
   loot:Object.fromEntries(resources.map(key=>[key,loot[key]||0])),rows,...(honors?{honors}:{})};
 }
 export function validateBattleReport(report){
- if(!report||report.version!==1||!['north','valley'].includes(report.region)||!['fort','patrol','event','frontier'].includes(report.kind)||
+ if(!report||report.version!==1||!regionDefinition(report.region)||!['fort','patrol','event','frontier'].includes(report.kind)||
   typeof report.targetId!=='string'||report.targetId.length>80||!/^[a-z0-9-]+$/.test(report.targetId)||
   !uint(report.day)||report.day<1||!uint(report.enemyCount,1000)||!uint(report.difficulty,80)||
   !['plain','forest','bridge'].includes(report.terrain)||!uint(report.initial,1000)||!uint(report.survivors,report.initial)||
