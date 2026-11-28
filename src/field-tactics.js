@@ -1,3 +1,4 @@
+import {canUseCover} from './field-siege.js';
 import {applyFieldWard} from './expedition-synergies.js';
 import {receivesRally} from './field-command.js';
 import {fieldGeometry,fieldSegmentAllowed,clampFieldPoint,moveFieldUnit} from './field-geometry.js';
@@ -69,7 +70,11 @@ export function decideTactics(b){
  // Each casualty is claimed once; no helper can also be another casualty.
  for(const u of b.units){if(u.hp<=0||u.hp/u.maxHp>=.28||u.rescuerId!=null||u.rescueId!=null||(u.rescueReady||0)>b.time||u.stagger>0)continue;const t=b.byId.get(u.targetId);if(!t||t.hp<=0||distance(u,t)>220)continue;
   const helper=nearby(u).find(v=>v.hp/v.maxHp>.6&&!v.ranged&&!support(v)&&v.stagger<=0&&v.rescueId==null&&v.rescuerId==null&&(v.rescueReady||0)<=b.time&&distance(v,u)<=80);
-  const danger=threats(u),goal=safeGoal(b,u,danger,95);
+  const danger=threats(u);
+  const shelter=b.covers.find(c=>c.preset&&canUseCover(c,u.side)&&distance(c,u)<155);
+  const behind=shelter&&constrain(b,{x:shelter.x+rear(u)*32,y:shelter.y});
+  const goal=behind&&protectedBy(shelter,t,behind)&&fieldSegmentAllowed(b,u,behind)&&
+   danger.every(enemy=>distance(behind,enemy)>=distance(u,enemy))?behind:safeGoal(b,u,danger,95);
   if(!helper){if(u.tactic!=='retreat'&&(u.retreatReady||0)<=b.time&&goal){u.tactic='retreat';u.tacticalGoal=goal;u.tacticalUntil=b.time+2;u.retreatReady=b.time+8;grantRescueWard(b,u)}continue}if(!goal)continue;
   for(const v of [u,helper]){v.tacticalUntil=b.time+4;v.rescueReady=b.time+12;v.tacticalGoal=goal}
   u.rescuerId=helper.id;u.tactic='wounded';grantRescueWard(b,u);helper.rescueId=u.id;helper.tactic='rescue';helper.rescueAttached=false;
@@ -80,7 +85,7 @@ export function decideTactics(b){
    if(!t.ranged&&d<65&&(u.kiteReady||0)<=b.time){const goal=safeGoal(b,u,threats(u),45);if(goal){u.tactic='kite';u.tacticalUntil=b.time+1.1;u.kiteReady=b.time+(u.side===0&&b.fieldGrowth?.kite?3:FIELD_TACTICS.kiteCooldown);u.tacticalGoal=goal;continue}}
    if(['kite','ambush'].includes(u.tactic))continue;
    if(receivesRally(b,u)&&!u.rallyArrived)continue;
-   const cover=b.covers.find(c=>c.hp>0&&distance(c,u)<80&&protectedBy(c,t,{x:c.x+rear(u)*35,y:clamp(u.y,c.y-30,c.y+30)}));
+   const cover=b.covers.find(c=>c.hp>0&&(!c.preset||canUseCover(c,u.side))&&distance(c,u)<80&&protectedBy(c,t,{x:c.x+rear(u)*35,y:clamp(u.y,c.y-30,c.y+30)}));
    if(cover&&(u.coverReady||0)<=b.time){u.tactic='ambush';u.tacticalUntil=b.time+3;u.coverReady=b.time+6;u.tacticalCover=cover.id;u.tacticalGoal=constrain(b,{x:cover.x+rear(u)*35,y:clamp(u.y,cover.y-30,cover.y+30)})}
    continue;
   }

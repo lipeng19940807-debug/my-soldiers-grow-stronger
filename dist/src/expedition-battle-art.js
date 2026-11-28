@@ -51,7 +51,12 @@ function troop(side,kind,pose,type){const sheet=type<3&&asset(SQUAD_ATLAS);
  }
  const info=treeUnitArt(type),art=type<3?asset('expedition/atlas.png'):info?asset('tree/'+info.file+'.png'):null;
  const key=`${side}-${kind}-${pose}-${type}-${art?'art':'ink'}`;if(sprites.has(key))return sprites.get(key);const a=document.createElement('canvas');a.width=40;a.height=48;const c=a.getContext('2d'),color=side?RED:BLUE;if(art){const f=type<3?{x:type*art.naturalWidth/3,y:0,w:art.naturalWidth/3,h:art.naturalHeight/2}:info.frame,scale=Math.min(39/f.w,44/f.h);c.drawImage(art,f.x,f.y,f.w,f.h,(40-f.w*scale)/2,(46-f.h*scale)/2+pose,f.w*scale,f.h*scale);if(side){c.globalCompositeOperation='source-atop';c.fillStyle='#b6432850';c.fillRect(0,0,40,48);c.globalCompositeOperation='source-over'}c.fillStyle=color;c.fillRect(16,44,8,2);sprites.set(key,a);return a}c.translate(20,24);ellipse(c,1,10,10,4,'#59442e35');line(c,[[-3,3],[-4-pose,11]],'#3c342c',3);line(c,[[3,3],[5+pose,10]],'#3c342c',3);ellipse(c,0,0,7,9,color,INK);ellipse(c,-1,-6,5,5,'#d9bd8a',INK);ellipse(c,0,-9,6,3,side?'#913e2e':'#456980',INK);line(c,[[-4,-9],[4,-9]],'#d1c190',1);line(c,[[-5,0],[6,0]],'#cbb885',1.4);if(kind==='shield'){ellipse(c,5,3,6,8,color,INK);line(c,[[5,-3],[5,9]],'#d6bc80',1.5);ellipse(c,5,3,1.4,1.4,'#ead9aa');line(c,[[-8,-17],[-8,10]],INK,2);line(c,[[-11,-12],[-8,-19],[-5,-12]],'#d2d3bb',2)}else if(kind==='ranged'){c.strokeStyle='#5e432c';c.lineWidth=2;c.beginPath();c.arc(4,0,11,-1.1,1.1);c.stroke();line(c,[[9,-10],[9,10]],'#dfca95',1);line(c,[[1,0],[13,0]],'#433521',1.5)}else{line(c,[[8,-17],[8,10]],'#5d4932',2);line(c,[[5,-14],[8,-20],[11,-14]],'#d5d1ad',2);line(c,[[2,-2],[8,2]],color,3)}sprites.set(key,a);return a}
-function cover(c,cv){c.save();c.translate(cv.x,cv.y);c.globalAlpha=cv.hp>0?1:.3;if(cv.material==='stone'){for(let y=-40;y<=40;y+=16){c.fillStyle='#77766a';c.fillRect(-15,y,30,13);c.strokeStyle='#49493f';c.lineWidth=2;c.strokeRect(-15,y,30,13);c.fillStyle='#a5a18b';c.fillRect(-12,y+2,24,3)}}else{line(c,[[-6,-45],[-6,45]],'#8f653c',12);line(c,[[5,-45],[5,45]],'#cfaa65',6);for(let y=-40;y<=40;y+=16){line(c,[[-14,y+7],[13,y-7]],INK,5);line(c,[[-14,y+6],[13,y-8]],'#c6a269',3)}}if(cv.hp<cv.maxHp&&cv.hp>0){c.fillStyle='#6b5036';c.fillRect(-17,54,34,4);c.fillStyle='#b4ac62';c.fillRect(-17,54,34*cv.hp/cv.maxHp,4)}c.restore()}
+function cover(c,cv){c.save();c.translate(cv.x,cv.y);
+ if(cv.preset&&cv.hp>0){
+  ellipse(c,0,0,28,53,cv.owner===1?'#a4422945':'#f8e5a84f',cv.owner===1?'#a54e32':'#fff0bb');
+  line(c,[[0,-38],[0,-76]],'#4f4030',4);
+  c.fillStyle=cv.owner===1?'#9d402c':'#ead49e';c.fillRect(1,-76,28,17);
+ }c.globalAlpha=cv.hp>0?1:.3;if(cv.material==='stone'){for(let y=-40;y<=40;y+=16){c.fillStyle='#77766a';c.fillRect(-15,y,30,13);c.strokeStyle='#49493f';c.lineWidth=2;c.strokeRect(-15,y,30,13);c.fillStyle='#a5a18b';c.fillRect(-12,y+2,24,3)}}else{line(c,[[-6,-45],[-6,45]],'#8f653c',12);line(c,[[5,-45],[5,45]],'#cfaa65',6);for(let y=-40;y<=40;y+=16){line(c,[[-14,y+7],[13,y-7]],INK,5);line(c,[[-14,y+6],[13,y-8]],'#c6a269',3)}}if(cv.hp<cv.maxHp&&cv.hp>0){c.fillStyle='#6b5036';c.fillRect(-17,54,34,4);c.fillStyle='#b4ac62';c.fillRect(-17,54,34*cv.hp/cv.maxHp,4)}c.restore()}
 export function fieldProjection(w,h,field={},deploy=false){
  const {width:W,height:H}=fieldGeometry(field);
  if(field.scenicField)return {fieldWidth:W,fieldHeight:H,scale:w/W,scaleX:w/W,scaleY:h/H,ox:0,oy:0};
@@ -125,7 +130,7 @@ function drawOrderPreview(c,battle,state,cells,p){
  c.restore();
 }
 function drawFormationPreview(c,battle,state,p){
- const cells=formationCells(battle.width,battle.height,battle.wideField);
+ const cells=formationCells(battle.width,battle.height,battle.wideField,battle.site);
  if(!state.cover)state.slots.forEach((group,i)=>{
   if(group)drawPreviewSquad(c,{...group,kind:unitKind(group.type)},cells[i],p,troop,0);
  });
@@ -230,7 +235,7 @@ function drawHighlights(c,battle,p,base,zoom){
    c.strokeStyle='#ffe9a8';c.lineWidth=1.6;
    for(let i=0;i<3;i++){const a=(i-1)*.7+(dir>0?0:Math.PI);c.beginPath();c.moveTo(x+dir*5*vs,hy);c.lineTo(x+dir*5*vs+Math.cos(a)*9*vs,hy+Math.sin(a)*9*vs);c.stroke()}
    // Consolidated shield/cover absorb badge matching v0.2 design.
-   const label=`掩体吸收 ${Math.max(0,Math.ceil(h.hp))}/${h.maxHp}`;
+   const label=`${h.demolition?'工事受损':'掩体吸收'} ${Math.max(0,Math.ceil(h.hp))}/${h.maxHp}`;
    c.font='700 11px system-ui';c.textAlign='center';c.textBaseline='middle';
    const bw=c.measureText(label).width+16,bh=24,bx=x-bw/2,by=y-54*vs-bh;
    c.fillStyle='#1f2c2de8';c.strokeStyle='#d6ba78';c.lineWidth=1.1;
@@ -250,9 +255,9 @@ function drawHighlights(c,battle,p,base,zoom){
    c.font='800 12px system-ui';c.textAlign='center';c.textBaseline='middle';
    c.lineWidth=3;c.strokeStyle='#2a1d14';c.fillStyle='#ffd078';
    c.strokeText('掩体崩毁',x,y-22*vs-progress*18);c.fillText('掩体崩毁',x,y-22*vs-progress*18);
-  }else if(h.kind==='squadWipe'){
+  }else if(h.kind==='squadWipe'||h.kind==='morale'){
    const lift=progress*22,pop=progress<.16?1+Math.sin(progress/.16*Math.PI)*.25:1;
-   const text=h.side?'破阵！':'小队覆没';
+   const text=h.kind==='morale'?'阵线动摇':h.side?'破阵！':'小队覆没';
    c.globalAlpha=Math.min(1,h.life/.32);
    c.font=`900 ${Math.round(14*pop)}px system-ui`;c.textAlign='center';c.textBaseline='middle';
    const bw=c.measureText(text).width+20,bh=24,bx=x-bw/2,by=y-28*vs-lift-bh/2;
@@ -286,6 +291,12 @@ export function drawField(canvas,battle,camera=createFieldCamera(battle,battle.w
  c.translate(ox,oy);c.scale(scaleX,scaleY);
  if(battle.wideField&&!landscape)drawFallbackWideField(c,battle,ground);
  else c.drawImage(landscape||background(battle,ground),0,0,W,H);
+ if(!landscape&&battle.site==='north-citadel'){
+  const {bridge}=fieldGeometry(battle);
+  let top=0;c.fillStyle='#7e7363';
+  for(const gate of bridge.crossings){c.fillRect(bridge.left,top,bridge.right-bridge.left,gate.top-top);top=gate.bottom}
+  c.fillRect(bridge.left,top,bridge.right-bridge.left,H-top);
+ }
  if(battle.phase==='deploy'&&(!formation||formation.cover))deploymentZone(c,battle);
  const reveal=treeHas(battle.profile,'B02');
  if(reveal){

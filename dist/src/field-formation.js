@@ -1,7 +1,7 @@
 import {deploymentView} from './field-geometry.js';
 
-export function formationCells(width,height,wideField=false){
- const view=deploymentView({width,height,wideField});
+export function formationCells(width,height,wideField=false,site=null){
+ const view=deploymentView({width,height,wideField,site});
  const left=view.x+view.width*.105;
  const top=view.y+view.height*.228;
  const columnWidth=view.width*(.431-.105)/3;

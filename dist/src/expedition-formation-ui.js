@@ -83,7 +83,7 @@ function formationCellContents(battle,group){
 }
 
 export function formationBoardMarkup(battle,state){
- const cells=formationCells(battle.width,battle.height,battle.wideField);
+ const cells=formationCells(battle.width,battle.height,battle.wideField,battle.site);
  const view=deploymentView(battle);
  const css=({x,y,width,height})=>`--cell-x:${(x-view.x)/view.width*100}%;--cell-y:${(y-view.y)/view.height*100}%;--cell-w:${width/view.width*100}%;--cell-h:${height/view.height*100}%`;
  return `<div class="exp-form-field ${state.cover?'is-cover':''} ${state.move?'is-moving':''}" role="group" aria-label="九格布阵">
@@ -114,12 +114,12 @@ export function formationCommandMarkup(battle,state,button){
  ${button('＋','formation-plus',`aria-label="增加一人" ${group.count>=max?'disabled':''}`)}${button('一半','formation-half',`title="小队人数减半" ${group.count<=1?'disabled':''}`)}${button('全派','formation-max',max===group.count?'disabled':'')}
  ${button(state.move?'取消换位':'换位','formation-move',`aria-pressed="${state.move}"`)}${button('移除','formation-remove')}${button('×','formation-close','aria-label="收起小队调整"')}</div></div>`:''}
  <div class="exp-form-bar">
- ${button('一键布阵','formation-auto')}${button('清空','formation-clear',formationTotal(state.slots)?'':'disabled')}
+ ${state.previous?button('沿用上次布阵','formation-reuse'):button('一键布阵','formation-auto')}${button('清空','formation-clear',formationTotal(state.slots)?'':'disabled')}
  <div class="exp-form-roster" role="group" aria-label="选兵种">${battle.original[0].filter(r=>r.count>0).map(r=>{
   const {unassigned,remaining,title}=formationTypeAvailability(battle,state,r);
   return `<button type="button" data-exp="formation-type" data-type="${r.type}" class="exp-form-type" data-empty="${remaining<=0}" aria-pressed="${state.type===r.type&&!state.cover}" aria-label="${esc(title)}" title="${esc(title)}"><canvas data-formation-portrait="${r.type}" aria-hidden="true"></canvas><span>${name(battle,r.type)}</span><b data-formation-unassigned>${unassigned}</b></button>`;
  }).join('')}</div>
- ${state.cover?button('撤销','undo-cover',battle.covers.length?'':'disabled'):''}
+ ${state.cover?button('撤销','undo-cover',battle.deployedCoverCount?'':'disabled'):''}
  ${button(state.cover?'返回布阵':'放置掩体','formation-cover',`aria-pressed="${state.cover}"`)}
  ${button('撤退','retreat','class="exp-form-retreat"')}${button('开始战斗','start-battle',`class="exp-form-start" ${formationTotal(state.slots)?'':'disabled'}`)}
  </div></div>`;

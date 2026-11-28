@@ -19,14 +19,26 @@ function wideGeometry(width,height){
  return Object.freeze({width,height,cx,cy,minX:width*.04,maxX:width*.96,minY:height*.10,
   maxY:height*.91,forestY:height/3,bridge});
 }
+const siegeGeometry=new Map();
+const hasBarrier=b=>b.terrain==='bridge'||b.site==='north-citadel';
+function citadelGeometry(base){
+ const key=base.width+'x'+base.height;
+ if(!siegeGeometry.has(key)){
+  const {width,height}=base;
+  const crossings=[{top:height*.306,bottom:height*.352},{top:height*.649,bottom:height*.693}];
+  siegeGeometry.set(key,{...base,bridge:{left:width*.518,right:width*.535,...crossings[0],crossings}});
+ }
+ return siegeGeometry.get(key);
+}
 const standardWideGeometry=wideGeometry(WIDE_FIELD.width,WIDE_FIELD.height);
 
 export function fieldGeometry(b={}){
  const defaults=b.wideField?WIDE_FIELD:DEFAULT_FIELD;
  const width=Number.isFinite(b.width)&&b.width>=800?b.width:defaults.width;
  const height=Number.isFinite(b.height)&&b.height>=600?b.height:defaults.height;
- if(b.wideField){
-  return width===WIDE_FIELD.width&&height===WIDE_FIELD.height?standardWideGeometry:wideGeometry(width,height);
+ if(b.wideField||b.site==='north-citadel'||b.site==='north-pass'){
+  const base=width===WIDE_FIELD.width&&height===WIDE_FIELD.height?standardWideGeometry:wideGeometry(width,height);
+  return b.site==='north-citadel'?citadelGeometry(base):base;
  }
  const cx=width/2,cy=height/2;
  if(b.scenicField){
@@ -38,11 +50,14 @@ export function fieldGeometry(b={}){
  return {width,height,cx,cy,minX:40,maxX:width-40,minY:50,maxY:height-50,forestY:height/3,
   bridge:{left:cx-30,right:cx+30,top:cy-95,bottom:cy+95}};
 }
+export const fieldHomeZoom=field=>field.wideField?(field.site==='north-pass'?1.3:WIDE_FIELD_ZOOM):1;
+export const fieldHomeY=field=>field.height*(field.wideField&&field.site==='north-pass'?.606:.5);
+
 export function deploymentView(field={}){
  const {width,height}=fieldGeometry(field);
- const zoom=field.wideField?WIDE_FIELD_ZOOM:1;
+ const zoom=fieldHomeZoom(field);
  const viewWidth=width/zoom,viewHeight=height/zoom;
- return {x:(width-viewWidth)/2,y:(height-viewHeight)/2,width:viewWidth,height:viewHeight};
+ return {x:(width-viewWidth)/2,y:fieldHomeY({...field,height})-viewHeight/2,width:viewWidth,height:viewHeight};
 }
 export function clampFieldPoint(b,p,inset=0){const g=fieldGeometry(b);return {x:clamp(p.x,g.minX+inset,g.maxX-inset),y:clamp(p.y,g.minY+inset,g.maxY-inset)}}
 const riverShift=(bridge,y)=>bridge.slope?(y-bridge.centerY)*bridge.slope:0;
@@ -80,15 +95,16 @@ export function reinforcementArea(field,side){
 const emptyObstacles=Object.freeze([]);
 const siteObstacles=new WeakMap();
 function obstaclesFor(b){
- if(b.site!=='east-camp')return emptyObstacles;
+ if(b.site!=='east-camp'&&b.site!=='north-pass')return emptyObstacles;
  const cached=siteObstacles.get(b);
- if(cached&&cached.width===b.width&&cached.height===b.height)return cached.obstacles;
+ if(cached&&cached.width===b.width&&cached.height===b.height&&cached.site===b.site)return cached.obstacles;
  const {width:W,height:H}=fieldGeometry(b);
- const obstacles=[
+ const obstacles=b.site==='north-pass'?
+  [{id:'pass-ridge',name:'峡谷岩壁',x:W*.354,y:H*.648,rx:W*.102,ry:H*.055}]:[
   {id:'north-ridge',name:'北岩脊',x:W*.39,y:H*.31,rx:W*.11,ry:H*.075},
   {id:'south-ridge',name:'南岩脊',x:W*.38,y:H*.77,rx:W*.095,ry:H*.062},
  ];
- siteObstacles.set(b,{width:b.width,height:b.height,obstacles});
+ siteObstacles.set(b,{width:b.width,height:b.height,site:b.site,obstacles});
  return obstacles;
 }
 export const inFieldForest=(b,point)=>b.terrain==='forest'&&point.y<b.height/3;
@@ -107,24 +123,25 @@ export function battlefieldSiteLayout(b={}){
    {id:'south-edge',name:'南侧山脚',x:lanes[1].hold.x,y:lanes[1].hold.y},
   ]};
  }
- if(b.terrain==='bridge'){
+ if(hasBarrier(b)){
+  const citadel=b.site==='north-citadel';
   const crossings=bridge.crossings??[bridge];
   const mainY=(crossings[0].top+crossings[0].bottom)/2;
   const lanes=[
-   {id:'main-bridge',name:'主桥口',x:cx,y:mainY,labelX:view.x+view.width*.72,labelY:view.y+view.height*.32,hold:{x:riverEdge(bridge,-1,mainY)-65,y:mainY},intercept:{x:cx+35,y:mainY}},
+   {id:citadel?'breach':'main-bridge',name:citadel?'北缺口':'主桥口',x:citadel?(bridge.left+bridge.right)/2:cx,y:mainY,labelX:view.x+view.width*.72,labelY:view.y+view.height*.32,hold:{x:riverEdge(bridge,-1,mainY)-65,y:mainY},intercept:{x:citadel?bridge.right+70:cx+35,y:mainY}},
   ];
   if(crossings[1]){
    const fordY=(crossings[1].top+crossings[1].bottom)/2;
-   lanes.push({id:'south-ford',name:'南侧浅滩',x:cx,y:fordY,labelX:view.x+view.width*.72,labelY:Math.min(view.y+view.height*.78,fordY),hold:{x:riverEdge(bridge,1,fordY)+65,y:fordY},intercept:{x:cx+35,y:fordY}});
+   lanes.push({id:citadel?'south-gate':'south-ford',name:citadel?'南正门':'南侧浅滩',x:citadel?(bridge.left+bridge.right)/2:cx,y:fordY,labelX:view.x+view.width*.72,labelY:Math.min(view.y+view.height*.78,fordY),hold:{x:citadel?bridge.left-60:riverEdge(bridge,1,fordY)+65,y:fordY},intercept:{x:citadel?bridge.right+70:cx+35,y:fordY}});
   }
-  return {site:b.site||null,obstacles:[],lanes,holdPoints:lanes.map(l=>({id:l.id,name:l.name,x:l.hold.x,y:l.hold.y}))};
+  return {site:b.site||null,obstacles:obstaclesFor(b),lanes,holdPoints:lanes.map(l=>({id:l.id,name:l.name,x:l.hold.x,y:l.hold.y}))};
  }
  const northY=b.terrain==='forest'?Math.min(view.y+view.height*.34,g.forestY-55):view.y+view.height*.34,southY=view.y+view.height*.66;
  const lanes=[
   {id:'north-flank',name:b.terrain==='forest'?'北林通道':'北翼阵线',x:cx+W*.03,y:northY,labelX:view.x+view.width*.73,labelY:view.y+view.height*.29,hold:{x:cx-65,y:northY},intercept:{x:cx+W*.05,y:northY}},
   {id:'south-flank',name:'南翼阵线',x:cx+W*.03,y:southY,labelX:view.x+view.width*.73,labelY:view.y+view.height*.63,hold:{x:cx-65,y:southY},intercept:{x:cx+W*.05,y:southY}},
  ];
- return {site:b.site||null,obstacles:[],lanes,holdPoints:lanes.map(l=>({id:l.id,name:l.name,x:l.hold.x,y:l.hold.y}))};
+ return {site:b.site||null,obstacles:obstaclesFor(b),lanes,holdPoints:lanes.map(l=>({id:l.id,name:l.name,x:l.hold.x,y:l.hold.y}))};
 }
 function pointInsideObstacle(obs,p,pad=0){
  const rx=obs.rx+pad,ry=obs.ry+pad;
@@ -174,11 +191,11 @@ function obstacleWaypoint(obstacles,from,to){
 }
 export function enforceFieldBounds(b,u){
  Object.assign(u,clampFieldPoint(b,u));
- if(b.site==='east-camp'){
+ if(obstaclesFor(b).length){
   pushOutOfObstacles(b,u);
   Object.assign(u,clampFieldPoint(b,u));
  }
- if(b.terrain==='bridge'){
+ if(hasBarrier(b)){
   const {bridge}=fieldGeometry(b),x=riverX(bridge,u);
   if(x>bridge.left&&x<bridge.right){
    const crossing=nearestCrossing(bridge,u.y);
@@ -190,7 +207,7 @@ export function enforceFieldBounds(b,u){
 }
 // A legal endpoint alone is insufficient: a long step must not cut across river water or rock ridges.
 export function fieldSegmentAllowed(b,from,to){
- if(b.terrain==='bridge'&&!riverSegmentAllowed(fieldGeometry(b).bridge,from,to))return false;
+ if(hasBarrier(b)&&!riverSegmentAllowed(fieldGeometry(b).bridge,from,to))return false;
  const obstacles=obstaclesFor(b);
  return obstacles.every(obs=>segmentClearsObstacle(obs,from,to,2));
 }
@@ -248,7 +265,7 @@ function wideBridgeWaypoint(bridge,from,to){
 export function moveFieldUnit(b,u,goal,dt,speed,arrival=0){
  const g=fieldGeometry(b),r=g.bridge;
  if(inFieldForest(b,u))speed*=.75;
- const river=b.terrain==='bridge';
+ const river=hasBarrier(b);
  const obstacles=obstaclesFor(b);
  let target=enforceFieldBounds(b,{x:goal.x,y:goal.y});
  if(river&&!riverSegmentAllowed(r,u,target)){
@@ -263,7 +280,8 @@ export function moveFieldUnit(b,u,goal,dt,speed,arrival=0){
    else if(ux>r.right+1e-8||ux>=r.right-1e-8&&!atEntrance)bank=1;
    target=bankPoint(r,bank,y);
   }
- }else if(obstacles.length){
+ }
+ if(obstacles.length){
   const detour=obstacleWaypoint(obstacles,u,target);
   if(detour)target=enforceFieldBounds(b,detour);
  }

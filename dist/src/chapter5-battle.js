@@ -1,3 +1,4 @@
+import {blastFortifications} from './field-siege.js';
 import {FieldSpatial,visitFieldNeighbors} from './field-spatial.js';
 import {treeHas} from './tree-progression.js';
 import {attackVisual} from './field-attack-visuals.js';
@@ -27,7 +28,7 @@ export function chapter5Attack(b,u,t){
  // Cooldown limits make this unreachable in normal play; never fall back to instant damage.
  if(b.chapter5Pending.length>=CHAPTER5_QUEUE_CAP)return true;
  const effect=attackVisual(u,t);
- b.chapter5Pending.push({source:u,target:t,x:t.x,y:t.y,due:b.time+effect.flight,attack:{...u},type:u.type,visual:effect});
+ b.chapter5Pending.push({source:u,target:t.preset?null:t,x:t.x,y:t.y,due:b.time+effect.flight,attack:{...u},type:u.type,visual:effect});
  if(b.effects.length<75)b.effects.push(effect);
  return true;
 }
@@ -55,7 +56,8 @@ export function chapter5Tick(b,dt=0){
   const {source,attack,target,type}=cast;
   if(type===30){if(target.hp>0&&target.side!==source.side)b.hit(attack,target);continue}
   const radius=type===31?42:45,targets=[];
-  if(target.hp>0&&target.side!==source.side&&(target.x-cast.x)**2+(target.y-cast.y)**2<=radius*radius)targets.push(target);
+  if(target?.hp>0&&target.side!==source.side&&(target.x-cast.x)**2+(target.y-cast.y)**2<=radius*radius)targets.push(target);
+  if(type===31)blastFortifications(b,attack,cast,82);
   targets.push(...chapter5Nearby(b,1-source.side,cast,radius,3-targets.length,target));
   for(const victim of targets){b.hit(attack,victim,victim===target?1:type===31?.35:.3,{skipCover:type===31,blast:victim===target});if(type===33)ignite(b,source,victim,attack)}
   b.pushHighlight?.({kind:'blast',x:cast.x,y:cast.y,radius,side:source.side,flame:type===33,life:.46,duration:.46});

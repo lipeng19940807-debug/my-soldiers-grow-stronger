@@ -5,8 +5,9 @@ const battlefieldArt={
  plain:{normal:'squad-plain.jpg',wide:'wide-plain.jpg'},
  forest:{normal:'squad-forest.jpg',wide:'wide-forest.jpg'},
 };
+const siteArt={'east-camp':'region-east-camp.jpg','north-pass':'north-pass.jpg','north-citadel':'north-citadel.jpg'};
 export function battlefieldLandscape(battle){
- if(battle.scenicField&&battle.site==='east-camp')return asset('expedition/region-east-camp.jpg');
+ if(battle.scenicField&&Object.hasOwn(siteArt,battle.site))return asset('expedition/'+siteArt[battle.site]);
  const terrain=battlefieldArt[battle.terrain];
  if(!battle.scenicField||!terrain)return null;
  return asset('expedition/'+(battle.wideField?terrain.wide:terrain.normal));

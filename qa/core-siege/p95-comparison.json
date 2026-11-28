@@ -1,0 +1,696 @@
+{
+  "old": [
+    {
+      "runtime": "v24.11.1",
+      "platform": "darwin",
+      "scope": "Node CPU simulation per 3x frame; two wings per side, no rendering or device measurement",
+      "results": [
+        {
+          "countPerSide": 600,
+          "terrain": "plain",
+          "phase": "approach",
+          "seed": 123,
+          "rosterTypes": [
+            0,
+            1,
+            2,
+            6,
+            7,
+            21,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33
+          ],
+          "rate": 3,
+          "frames": 300,
+          "simulatedSeconds": 15,
+          "meanMs": 1.092,
+          "p50ms": 0.598,
+          "p95ms": 2.927,
+          "maxms": 8.668,
+          "activeAtEnd": [
+            600,
+            600
+          ]
+        },
+        {
+          "countPerSide": 600,
+          "terrain": "plain",
+          "phase": "contact",
+          "seed": 123,
+          "rosterTypes": [
+            0,
+            1,
+            2,
+            6,
+            7,
+            21,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33
+          ],
+          "rate": 3,
+          "frames": 300,
+          "simulatedSeconds": 15,
+          "meanMs": 4.602,
+          "p50ms": 3.952,
+          "p95ms": 10.332,
+          "maxms": 13.372,
+          "activeAtEnd": [
+            288,
+            191
+          ]
+        },
+        {
+          "countPerSide": 600,
+          "terrain": "bridge",
+          "phase": "contact",
+          "seed": 123,
+          "rosterTypes": [
+            0,
+            1,
+            2,
+            6,
+            7,
+            21,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33
+          ],
+          "rate": 3,
+          "frames": 300,
+          "simulatedSeconds": 15,
+          "meanMs": 4.831,
+          "p50ms": 4.321,
+          "p95ms": 10.968,
+          "maxms": 12.529,
+          "activeAtEnd": [
+            192,
+            196
+          ]
+        }
+      ]
+    },
+    {
+      "runtime": "v24.11.1",
+      "platform": "darwin",
+      "scope": "Node CPU simulation per 3x frame; two wings per side, no rendering or device measurement",
+      "results": [
+        {
+          "countPerSide": 600,
+          "terrain": "plain",
+          "phase": "approach",
+          "seed": 123,
+          "rosterTypes": [
+            0,
+            1,
+            2,
+            6,
+            7,
+            21,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33
+          ],
+          "rate": 3,
+          "frames": 300,
+          "simulatedSeconds": 15,
+          "meanMs": 1.155,
+          "p50ms": 0.64,
+          "p95ms": 3.189,
+          "maxms": 8.629,
+          "activeAtEnd": [
+            600,
+            600
+          ]
+        },
+        {
+          "countPerSide": 600,
+          "terrain": "plain",
+          "phase": "contact",
+          "seed": 123,
+          "rosterTypes": [
+            0,
+            1,
+            2,
+            6,
+            7,
+            21,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33
+          ],
+          "rate": 3,
+          "frames": 300,
+          "simulatedSeconds": 15,
+          "meanMs": 4.76,
+          "p50ms": 4.036,
+          "p95ms": 10.761,
+          "maxms": 13.338,
+          "activeAtEnd": [
+            288,
+            191
+          ]
+        },
+        {
+          "countPerSide": 600,
+          "terrain": "bridge",
+          "phase": "contact",
+          "seed": 123,
+          "rosterTypes": [
+            0,
+            1,
+            2,
+            6,
+            7,
+            21,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33
+          ],
+          "rate": 3,
+          "frames": 300,
+          "simulatedSeconds": 15,
+          "meanMs": 4.939,
+          "p50ms": 4.42,
+          "p95ms": 11.369,
+          "maxms": 13.76,
+          "activeAtEnd": [
+            192,
+            196
+          ]
+        }
+      ]
+    },
+    {
+      "runtime": "v24.11.1",
+      "platform": "darwin",
+      "scope": "Node CPU simulation per 3x frame; two wings per side, no rendering or device measurement",
+      "results": [
+        {
+          "countPerSide": 600,
+          "terrain": "plain",
+          "phase": "approach",
+          "seed": 123,
+          "rosterTypes": [
+            0,
+            1,
+            2,
+            6,
+            7,
+            21,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33
+          ],
+          "rate": 3,
+          "frames": 300,
+          "simulatedSeconds": 15,
+          "meanMs": 1.101,
+          "p50ms": 0.611,
+          "p95ms": 3.175,
+          "maxms": 8.941,
+          "activeAtEnd": [
+            600,
+            600
+          ]
+        },
+        {
+          "countPerSide": 600,
+          "terrain": "plain",
+          "phase": "contact",
+          "seed": 123,
+          "rosterTypes": [
+            0,
+            1,
+            2,
+            6,
+            7,
+            21,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33
+          ],
+          "rate": 3,
+          "frames": 300,
+          "simulatedSeconds": 15,
+          "meanMs": 4.78,
+          "p50ms": 4.077,
+          "p95ms": 10.881,
+          "maxms": 16.072,
+          "activeAtEnd": [
+            288,
+            191
+          ]
+        },
+        {
+          "countPerSide": 600,
+          "terrain": "bridge",
+          "phase": "contact",
+          "seed": 123,
+          "rosterTypes": [
+            0,
+            1,
+            2,
+            6,
+            7,
+            21,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33
+          ],
+          "rate": 3,
+          "frames": 300,
+          "simulatedSeconds": 15,
+          "meanMs": 5.236,
+          "p50ms": 4.756,
+          "p95ms": 11.374,
+          "maxms": 13.086,
+          "activeAtEnd": [
+            192,
+            196
+          ]
+        }
+      ]
+    }
+  ],
+  "new": [
+    {
+      "runtime": "v24.11.1",
+      "platform": "darwin",
+      "scope": "Node CPU simulation per 3x frame; two wings per side, no rendering or device measurement",
+      "results": [
+        {
+          "countPerSide": 600,
+          "terrain": "plain",
+          "phase": "approach",
+          "seed": 123,
+          "rosterTypes": [
+            0,
+            1,
+            2,
+            6,
+            7,
+            21,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33
+          ],
+          "rate": 3,
+          "frames": 300,
+          "simulatedSeconds": 15,
+          "meanMs": 1.131,
+          "p50ms": 0.633,
+          "p95ms": 3.24,
+          "maxms": 8.911,
+          "activeAtEnd": [
+            600,
+            600
+          ]
+        },
+        {
+          "countPerSide": 600,
+          "terrain": "plain",
+          "phase": "contact",
+          "seed": 123,
+          "rosterTypes": [
+            0,
+            1,
+            2,
+            6,
+            7,
+            21,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33
+          ],
+          "rate": 3,
+          "frames": 300,
+          "simulatedSeconds": 15,
+          "meanMs": 4.825,
+          "p50ms": 4.246,
+          "p95ms": 10.325,
+          "maxms": 14.274,
+          "activeAtEnd": [
+            288,
+            191
+          ]
+        },
+        {
+          "countPerSide": 600,
+          "terrain": "bridge",
+          "phase": "contact",
+          "seed": 123,
+          "rosterTypes": [
+            0,
+            1,
+            2,
+            6,
+            7,
+            21,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33
+          ],
+          "rate": 3,
+          "frames": 300,
+          "simulatedSeconds": 15,
+          "meanMs": 5.171,
+          "p50ms": 4.74,
+          "p95ms": 11.434,
+          "maxms": 13.187,
+          "activeAtEnd": [
+            204,
+            193
+          ]
+        }
+      ]
+    },
+    {
+      "runtime": "v24.11.1",
+      "platform": "darwin",
+      "scope": "Node CPU simulation per 3x frame; two wings per side, no rendering or device measurement",
+      "results": [
+        {
+          "countPerSide": 600,
+          "terrain": "plain",
+          "phase": "approach",
+          "seed": 123,
+          "rosterTypes": [
+            0,
+            1,
+            2,
+            6,
+            7,
+            21,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33
+          ],
+          "rate": 3,
+          "frames": 300,
+          "simulatedSeconds": 15,
+          "meanMs": 1.119,
+          "p50ms": 0.627,
+          "p95ms": 3.259,
+          "maxms": 9.067,
+          "activeAtEnd": [
+            600,
+            600
+          ]
+        },
+        {
+          "countPerSide": 600,
+          "terrain": "plain",
+          "phase": "contact",
+          "seed": 123,
+          "rosterTypes": [
+            0,
+            1,
+            2,
+            6,
+            7,
+            21,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33
+          ],
+          "rate": 3,
+          "frames": 300,
+          "simulatedSeconds": 15,
+          "meanMs": 4.856,
+          "p50ms": 4.225,
+          "p95ms": 10.667,
+          "maxms": 13.812,
+          "activeAtEnd": [
+            288,
+            191
+          ]
+        },
+        {
+          "countPerSide": 600,
+          "terrain": "bridge",
+          "phase": "contact",
+          "seed": 123,
+          "rosterTypes": [
+            0,
+            1,
+            2,
+            6,
+            7,
+            21,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33
+          ],
+          "rate": 3,
+          "frames": 300,
+          "simulatedSeconds": 15,
+          "meanMs": 5.224,
+          "p50ms": 4.765,
+          "p95ms": 11.449,
+          "maxms": 14.514,
+          "activeAtEnd": [
+            204,
+            193
+          ]
+        }
+      ]
+    },
+    {
+      "runtime": "v24.11.1",
+      "platform": "darwin",
+      "scope": "Node CPU simulation per 3x frame; two wings per side, no rendering or device measurement",
+      "results": [
+        {
+          "countPerSide": 600,
+          "terrain": "plain",
+          "phase": "approach",
+          "seed": 123,
+          "rosterTypes": [
+            0,
+            1,
+            2,
+            6,
+            7,
+            21,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33
+          ],
+          "rate": 3,
+          "frames": 300,
+          "simulatedSeconds": 15,
+          "meanMs": 1.136,
+          "p50ms": 0.629,
+          "p95ms": 3.354,
+          "maxms": 9.354,
+          "activeAtEnd": [
+            600,
+            600
+          ]
+        },
+        {
+          "countPerSide": 600,
+          "terrain": "plain",
+          "phase": "contact",
+          "seed": 123,
+          "rosterTypes": [
+            0,
+            1,
+            2,
+            6,
+            7,
+            21,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33
+          ],
+          "rate": 3,
+          "frames": 300,
+          "simulatedSeconds": 15,
+          "meanMs": 4.975,
+          "p50ms": 4.365,
+          "p95ms": 10.993,
+          "maxms": 14.7,
+          "activeAtEnd": [
+            288,
+            191
+          ]
+        },
+        {
+          "countPerSide": 600,
+          "terrain": "bridge",
+          "phase": "contact",
+          "seed": 123,
+          "rosterTypes": [
+            0,
+            1,
+            2,
+            6,
+            7,
+            21,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33
+          ],
+          "rate": 3,
+          "frames": 300,
+          "simulatedSeconds": 15,
+          "meanMs": 5.716,
+          "p50ms": 5.109,
+          "p95ms": 12.623,
+          "maxms": 14.729,
+          "activeAtEnd": [
+            204,
+            193
+          ]
+        }
+      ]
+    }
+  ]
+}

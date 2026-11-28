@@ -1,8 +1,9 @@
+import {blastFortifications,canUseCover,damageFortification,isCoverBomber,isDemolisher,shakeMorale,siegeSites,siteCovers,updateSiegeOrders} from './field-siege.js';
 import {effectiveSquadOrder,receivesRally,reinforcementSlot,squadCounts,validEscort} from './field-command.js';
 import {FieldSpatial,visitFieldNeighbors} from './field-spatial.js';
 import {fieldObjectives,fieldAttackRange,advanceObjectives,terrainDamageFactor} from './field-objectives.js';
 import {chapter5Attack,chapter5Tick,chapter5GuardDamage,chapter5Clear} from './chapter5-battle.js';
-import {coverDeploymentArea,reinforcementArea,inFieldForest,fieldGeometry,moveFieldUnit,enforceFieldBounds,DEFAULT_FIELD,EXPEDITION_FIELD_CAP} from './field-geometry.js';
+import {coverDeploymentArea,fieldSegmentAllowed,reinforcementArea,inFieldForest,fieldGeometry,moveFieldUnit,enforceFieldBounds,DEFAULT_FIELD,EXPEDITION_FIELD_CAP} from './field-geometry.js';
 import {assignEnemyLanes,liveBattlePower,normalizeSquadOrder} from './field-power.js';
 import {enemySquadLayout,formationCells,formationPosition} from './field-formation.js';
 import {recordDamage} from './field-damage.js';
@@ -30,7 +31,7 @@ export const AUDIO_QUEUE_CAP=16;
 export const CHARGE_BURST_MULTIPLIER=1.5;
 export class FieldBattle {
  constructor({player=[],enemy=[],initialCap=500,playerCap,enemyCap,terrain='plain',site=null,seed=1,profile=null,width,height,scenicField=false,wideField=false}={}){
-  const geometry=fieldGeometry({width,height,wideField});this.width=geometry.width;this.height=geometry.height;this.seed=seed>>>0;this.terrain=terrain;this.site=site||null;this.initialCap=limit(Math.floor(initialCap)||200,1,500);this.phase='deploy';this.result=null;this.time=0;this.units=[];this.effects=[];this.highlights=[];this.audioQueue=[];this.shake={time:0,duration:0,power:0};this.squadLoss=new Map();this.squadPeaks=new Map();this.squadOrders=new Map();this.squadCenters=new Map();this.initialPower=null;this.damageNumbers=[];this.covers=[];this.reserves=[[],[]];this.dead=[0,0];this.participatingTypes=new Set();this.original=[[],[]];this.initial=[0,0];this.rally=null;this.cooldowns={rally:0,heal:0};this.nextId=1;this.highlightSeq=1;this.aiClock=0;this.reinforceClock=0;this.lastDamage=0;this.profile=profile||{};this.research=civilizationLearned(this.profile);this.unitDefinitions=UNITS;this.chapter5Enabled=[...player,...enemy].some(r=>r.type>=30&&r.type<=33);
+  const geometry=fieldGeometry({width,height,wideField});this.width=geometry.width;this.height=geometry.height;this.seed=seed>>>0;this.terrain=terrain;this.site=site||null;this.initialCap=limit(Math.floor(initialCap)||200,1,500);this.phase='deploy';this.result=null;this.time=0;this.units=[];this.effects=[];this.highlights=[];this.audioQueue=[];this.shake={time:0,duration:0,power:0};this.squadLoss=new Map();this.squadPeaks=new Map();this.squadOrders=new Map();this.squadCenters=new Map();this.initialPower=null;this.damageNumbers=[];this.covers=siteCovers(this);this.nextCoverId=this.covers.length;this.reserves=[[],[]];this.dead=[0,0];this.participatingTypes=new Set();this.original=[[],[]];this.initial=[0,0];this.rally=null;this.cooldowns={rally:0,heal:0};this.nextId=1;this.highlightSeq=1;this.aiClock=0;this.reinforceClock=0;this.lastDamage=0;this.profile=profile||{};this.research=civilizationLearned(this.profile);this.unitDefinitions=UNITS;this.chapter5Enabled=[...player,...enemy].some(r=>r.type>=30&&r.type<=33);
   this.fieldGrowth=expeditionFieldGrowth(this.profile);
   this.friendlySquadLosses=new Set();
   this.woundedSide=[false,false];
@@ -77,7 +78,7 @@ export class FieldBattle {
   if(!total)return false;
 
   // Initial friendly IDs were allocated first, and this roster fits that original range.
-  const cells=formationCells(this.width,this.height,this.wideField),deployed=[];
+  const cells=formationCells(this.width,this.height,this.wideField,this.site),deployed=[];
   this.squadOrders=new Map();
   let id=1,seed=this.seed;
   for(const {slot,group} of groups){
@@ -98,7 +99,7 @@ export class FieldBattle {
  }
  arrangeEnemySquads(){
   if(this.phase!=='deploy')return;
-  const cells=formationCells(this.width,this.height,this.wideField);
+  const cells=formationCells(this.width,this.height,this.wideField,this.site);
   for(const {slot,group} of enemySquadLayout(this.units.filter(unit=>unit.side===1))){
    if(slot===undefined)continue;
    const cell=cells[slot];
@@ -182,21 +183,11 @@ export class FieldBattle {
   if(u.type===5&&t.ranged)damage*=1.35;
   if(u.ranged&&t.guard>0){const absorb=Math.min(t.guard,damage*.25);t.guard-=absorb;damage-=absorb;if(absorb>0)this.pushAudio('block',.6)}
   if(u.ranged&&inFieldForest(this,t))damage*=.65;
-  const cover=!options.skipCover&&!options.burn&&u.ranged&&UNITS[u.type].treeRole!=='flyingSword'&&this.covers.find(c=>protectedBy(c,u,t));
+  const cover=!options.skipCover&&!options.burn&&u.ranged&&UNITS[u.type].treeRole!=='flyingSword'&&
+   this.covers.find(c=>(!c.preset||canUseCover(c,t.side))&&protectedBy(c,u,t));
   if(cover){
-   const beforeCover=cover.hp;
    const coverShare=cover.owner===0&&t.side===0&&this.fieldGrowth.cover?.55:.45;
-   const absorb=Math.min(cover.hp,damage*coverShare*(u.type===3?.5:1));
-   cover.hp-=absorb;damage-=absorb;
-   if(absorb>0){
-    this.pushHighlight({kind:'coverHit',coverId:cover.id,x:cover.x,y:cover.y,hitY:limit(t.y,cover.y-34,cover.y+34),fromSide:u.side,hp:cover.hp,maxHp:cover.maxHp,material:cover.material,life:1.1,duration:1.1});
-    this.pushAudio('block',.85);
-   }
-   if(beforeCover>0&&cover.hp<=0){
-    this.pushHighlight({kind:'coverBreak',x:cover.x,y:cover.y,material:cover.material,life:.95,duration:.95});
-    this.triggerShake(3,.14);
-    this.pushAudio('shatter',1);
-   }
+   damage-=damageFortification(this,cover,damage*coverShare*(u.type===3?.5:1),u,t.y);
   }
   if([8,14].includes(u.type)&&!UNITS[u.type].treeRole){t.poise=(t.poise||0)+5;if(t.poise>=10){t.stagger=treeStagger(this,t,.35);t.poise=0}}
   if(t.type===10&&!t.walking&&u.tactic==='charge')damage*=.8;
@@ -255,15 +246,16 @@ export class FieldBattle {
   return this.fieldGrowth.rallyCooldown?19:22;
  }
  coverMaterial(){return this.research.has('S17')||treeHas(this.profile,'B06')?'stone':'wood'}
+ get deployedCoverCount(){return this.covers.filter(c=>!c.preset).length}
  deployCover(x,y){
   const {left,right,top,bottom}=coverDeploymentArea(this);
-  if(this.phase!=='deploy'||this.covers.length>=3||!Number.isFinite(x)||!Number.isFinite(y)||
-   x<left||x>right||y<top||y>bottom||this.covers.some(c=>Math.hypot(x-c.x,y-c.y)<130))return false;
+  if(this.phase!=='deploy'||this.deployedCoverCount>=3||!Number.isFinite(x)||!Number.isFinite(y)||
+   x<left||x>right||y<top||y>bottom||!fieldSegmentAllowed(this,{x,y},{x,y})||this.covers.some(c=>Math.hypot(x-c.x,y-c.y)<130))return false;
   const stone=this.coverMaterial()==='stone',hp=stone?336:260;
-  this.covers.push({x,y,hp,maxHp:hp,material:stone?'stone':'wood',id:this.covers.length,owner:0});
+  this.covers.push({x,y,hp,maxHp:hp,material:stone?'stone':'wood',id:this.nextCoverId++,owner:0});
   return true;
  }
- removeCover(){if(this.phase!=='deploy')return false;return !!this.covers.pop()}
+ removeCover(){if(this.phase!=='deploy'||!this.deployedCoverCount)return false;this.covers.pop();return true}
  setRally(x,y){if(this.phase!=='battle'||!Number.isFinite(x)||!Number.isFinite(y))return false;this.fullAssault=false;this.rally={x:limit(x,100,this.width-100),y:limit(y,60,this.height-60),issued:this.time};enforceFieldBounds(this,this.rally);for(const u of this.units)if(receivesRally(this,u))u.rallyArrived=false;this.aiClock=0;return true}
  useSkill(kind){
   if(this.phase!=='battle'||!Object.hasOwn(this.cooldowns,kind)||this.cooldowns[kind]>0)return false;
@@ -275,6 +267,7 @@ export class FieldBattle {
     if(this.fieldGrowth.healWard){u.stagger=0;applyFieldWard(this,u,1.5)}
    }else{
     u.boost=7;
+    u.shakenUntil=0;
     if(this.fieldGrowth.rallyWard)applyFieldWard(this,u,2.5);
    }
   }
@@ -333,6 +326,7 @@ export class FieldBattle {
    if(order.kind==='advance'&&center&&dist(center,order)<85)this.squadOrders.delete(slot);
   }
   this.centers=centers;
+  updateSiegeOrders(this);
   for(const u of this.units){
    if(u.hp<=0)continue;
    const order=effectiveSquadOrder(this,u);
@@ -376,7 +370,7 @@ export class FieldBattle {
    if(u.hp<=0)return;
    const protectedFirearm=u.side===0&&(u.type===30||u.type===31)&&this.fieldGrowth.synergies.has('firearm')&&
     (u.qiUntil>this.time||(u.chapter5GuardUntil>this.time&&!u.chapter5GuardSpent));
-   u.clock-=protectedFirearm?dt/.88:dt;
+   u.clock-=(protectedFirearm?dt/.88:dt)*(u.shakenUntil>this.time?.9:1);
    if(u.flash>0)u.flash=Math.max(0,u.flash-dt);
    if(u.boost>0)u.boost=Math.max(0,u.boost-dt);
    if(u.stagger>0)u.stagger=Math.max(0,u.stagger-dt);
@@ -402,15 +396,26 @@ export class FieldBattle {
    let t=this.byId?.get(u.targetId);
    if(t?.hp<=0)t=null;
    const d=t?dist(u,t):Infinity,range=fieldAttackRange(this,u);
-   const demolition=(u.type===9||UNITS[u.type].treeRole==='hammer')&&this.covers.find(c=>c.hp>0&&c.owner!==u.side&&c.material!=='stone'&&dist(u,c)<55);
+   const demolition=(isDemolisher(u)||isCoverBomber(u))&&this.covers.find(c=>
+    c.hp>0&&c.owner!==u.side&&(isDemolisher(u)||c.preset)&&dist(u,c)<(isDemolisher(u)?65:range)&&
+    fieldSegmentAllowed(this,u,c));
    if(demolition&&u.clock<=0){
-    const beforeCover=demolition.hp;
-    demolition.hp=Math.max(0,demolition.hp-u.atk*1.7);u.clock=u.rate;u.walking=false;this.event('hit',u);
-    this.pushHighlight({kind:'coverHit',coverId:demolition.id,x:demolition.x,y:demolition.y,hitY:demolition.y,fromSide:u.side,hp:demolition.hp,maxHp:demolition.maxHp,material:demolition.material,life:1.1,duration:1.1});
-    if(beforeCover>0&&demolition.hp<=0){this.pushHighlight({kind:'coverBreak',x:demolition.x,y:demolition.y,material:demolition.material,life:.95,duration:.95});this.triggerShake(3,.14);this.pushAudio('shatter',1)}else this.pushAudio('block',.9);
+    if(u.type===31)chapter5Attack(this,u,demolition);
+    else damageFortification(this,demolition,u.atk*(demolition.material==='stone'?1.3:1.7),u);
+    u.clock=u.rate;u.walking=false;this.event('hit',u);
     return;
    }
-   if(t&&d<=range){u.walking=false;if(u.clock<=0){const delayed=chapter5Attack(this,u,t);if(!delayed)this.hit(u,t,1,{blast:u.type===7});if(u.type===7){visitFieldNeighbors(this,1-u.side,t,65,(v,d2)=>{if(v!==t&&d2<65*65)this.hit(u,v,.45)});this.pushHighlight({kind:'blast',x:t.x,y:t.y,radius:65,side:u.side,flame:false,life:.42,duration:.42});this.triggerShake(2,.1);this.pushAudio('blast',.9)}if(u.ammo>0)u.ammo--;u.clock=u.rate;u.lastAttack=this.time;u.attackTarget={x:t.x,y:t.y};if(!delayed&&this.effects.length<75)this.effects.push(attackVisual(u,t));}return}
+   const canFire=d>range||!siegeSites.has(this.site)||[28,31,33].includes(u.type)||fieldSegmentAllowed(this,u,t);
+   if(t&&d<=range&&canFire){u.walking=false;if(u.clock<=0){const delayed=chapter5Attack(this,u,t);if(!delayed)this.hit(u,t,1,{blast:u.type===7});if(u.type===7){blastFortifications(this,u,t,82);visitFieldNeighbors(this,1-u.side,t,65,(v,d2)=>{if(v!==t&&d2<65*65)this.hit(u,v,.45)});this.pushHighlight({kind:'blast',x:t.x,y:t.y,radius:65,side:u.side,flame:false,life:.42,duration:.42});this.triggerShake(2,.1);this.pushAudio('blast',.9)}if(u.ammo>0)u.ammo--;u.clock=u.rate;u.lastAttack=this.time;u.attackTarget={x:t.x,y:t.y};if(!delayed&&this.effects.length<75)this.effects.push(attackVisual(u,t));}return}
+   if(u.siegeOrder){
+    const post=u.siegeOrder;
+    const distanceToPost=dist(u,post);
+    if(distanceToPost>45){
+     moveFieldUnit(this,u,post,dt,u.speed);
+     return;
+    }
+    if(post.kind==='hold'&&this.time<60){u.walking=false;return}
+   }
    if(u.tactic==='ambush'){u.walking=false;return}
    u.orderState='';
    let goal=t||u.advanceGoal||this.centers?.[1-u.side]||{x:u.side?150:this.width-150,y:this.height/2};
@@ -459,7 +464,7 @@ export class FieldBattle {
     else goal=rec.waypoint;
    }
    if(!t&&this.rally&&receivesRally(this,u))goal=this.rally;if(u.escortUntil>this.time){const ally=this.byId?.get(u.escortId);if(ally?.hp>0)goal=ally}if(u.waypoint){if(dist(u,u.waypoint)<22)u.waypoint=null;else goal=u.waypoint}
-   const speed=u.speed*(u.escortUntil>this.time?1.6:1)*(u.boost>0?1.2:u.tactic==='charge'?1.15:1);moveFieldUnit(this,u,goal,dt,speed,t&&goal===t?range*.85:0);
+   const speed=u.speed*(u.escortUntil>this.time?1.6:1)*(u.boost>0?1.2:u.tactic==='charge'?1.15:1);moveFieldUnit(this,u,goal,dt,speed,canFire&&t&&goal===t?range*.85:0);
  }
  step(dt){
   if(this.phase!=='battle'||!Number.isFinite(dt)||dt<=0)return;dt=Math.min(.1,dt);this.time+=dt;this.aiClock-=dt;this.reinforceClock-=dt;chapter5Tick(this,dt);
@@ -503,6 +508,7 @@ export class FieldBattle {
    this.squadLoss.set(key,{delta:(prev&&prev.until>this.time?prev.delta:0)+info.count,until:this.time+.65});
    if(!squadAlive[info.side].has(info.slot)&&(this.squadPeaks.get(key)||0)>=3){
     this.squadPeaks.set(key,0);
+    shakeMorale(this,info.side,{x:info.x/info.count,y:info.y/info.count});
     this.pushHighlight({kind:'squadWipe',x:info.x/info.count,y:info.y/info.count,side:info.side,life:1.15,duration:1.15});
     this.triggerShake(3.4,.15);
     this.pushAudio('shatter',1);

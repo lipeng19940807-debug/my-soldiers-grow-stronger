@@ -1,3 +1,4 @@
+import {formationEncounterKey,recordFormationDraft,validFormationDraft} from './formation-draft.js';
 import {addHonorLoot,battleHonors,battleHonorXp,validBattleTactics} from './expedition-honors.js';
 import {makeBattleReport,validateBattleReport} from './expedition-report.js';
 import {NORTH,defaultNorth} from './region-north.js';
@@ -70,6 +71,7 @@ export function validateExpedition(e){
  if(e.frontierWins!==undefined&&(!int(e.frontierWins)||e.frontierWins>0&&(!Array.isArray(e.forts)||e.forts.length!==FORTS.length)))return false;
  if(!uniqueIds(e.explored,Array.from({length:198},(_,i)=>i))||!uniqueIds(e.forts,FORTS.map(x=>x.id))||!uniqueIds(e.events,EVENTS.map(x=>x.id)))return false;
  if(!Array.isArray(e.patrols)||![3,origins.length].includes(e.patrols.length)||!uniqueIds(e.patrols.map(x=>x?.id),e.patrols.length===3?legacyPatrolIds:patrolIds)||!e.patrols.every(p=>inside(p)&&typeof p.alive==='boolean'&&(p.respawnDay===undefined||int(p.respawnDay))&&(p.respawnAt===undefined||finite(p.respawnAt,1e12))))return false;
+ if(e.formationDraft!==undefined&&!validFormationDraft(e.formationDraft,UNITS.length))return false;
  if(e.lastSettlement!==null&&(!e.lastSettlement||typeof e.lastSettlement.id!=='string'||!['win','loss','retreat'].includes(e.lastSettlement.result)))return false;
  if(e.lastSettlement?.report!==undefined&&(!validateBattleReport(e.lastSettlement.report)||(e.lastSettlement.result!=='win'&&(e.lastSettlement.report.honors!==undefined||Object.values(e.lastSettlement.report.loot).some(n=>n!==0)))||
   (e.lastSettlement.result==='retreat'&&e.lastSettlement.report.rows.some(row=>row.levelAfter!==undefined))))return false;
@@ -248,6 +250,12 @@ const survivors=new Map();for(const s of outcome.survivors){const original=b.arm
 const honors=battleHonors(b,outcome),engine=regionEngine(e);
 let loot={gold:0,food:0,xp:0,materials:0,spirit:0};if(outcome.result==='win'){const before={gold:p.gold,food:e.food,xp:p.xp??0,materials:p.materials??0,spirit:p.spirit??0};loot={gold:b.kind==='fort'?WORLD.fortLootGold*b.difficulty:WORLD.patrolLootGold,food:b.kind==='fort'?40:18,xp:b.kind==='fort'?45*b.difficulty:20,materials:b.kind==='fort'?30*b.difficulty:12,spirit:b.kind==='fort'?12*b.difficulty:4};if(b.kind==='patrol'&&b.targetId.startsWith('scout'))loot={gold:20,food:8,xp:8,materials:4,spirit:1};if(engine)loot={...encounterTarget(e,b.kind,b.targetId).loot};if(b.kind==='frontier')loot={...encounterTarget(e,b.kind,b.targetId).loot};loot.materials+=(treeHas(p,'T01')?1:0)+(treeHas(p,'T13')?2:0)+(treeHas(p,'T19')?2:0);loot.spirit+=(treeHas(p,'X02')?1:0)+(treeHas(p,'X13')?2:0);addHonorLoot(honors,loot,before);for(const key of ['xp','materials','spirit']){if(!int(p[key]??0))return fail('成长资源数据无效');p[key]=Math.min(1e9,(p[key]??0)+loot[key])}p.gold=Math.min(1e9,p.gold+loot.gold);e.food=Math.min(1e9,e.food+loot.food);for(const key of Object.keys(loot))loot[key]=(key==='food'?e.food:p[key])-before[key];if(b.kind==='frontier'&&b.targetId==='frontier')e.frontierWins=Math.max(e.frontierWins??0,Math.min(FRONTIER.length,(e.frontierWins??0)+1));if(engine)setRegionState(e,engine.complete(regionState(e),b.kind,b.targetId));if(!engine&&b.kind==='fort')e.forts.push(b.targetId);if(!engine&&b.kind==='event')e.events.push(b.targetId);if(!engine&&b.kind==='patrol'){const patrol=e.patrols.find(x=>x.id===b.targetId);patrol.alive=false;if(origins.find(o=>o.id===patrol.id).scout)patrol.respawnAt=worldSeconds(e)+scoutDelay(e,patrol.id);else patrol.respawnDay=e.day+WORLD.patrolRespawnDays}}else{const home=engine?engine.retreatPoint(regionState(e)):CAMP;regionState(e).player={x:home.x,y:home.y};e.food=Math.max(e.food,8)}if(outcome.result!=='retreat'&&participatingTypes.length)delete e.endDayAnchor;
 else if(outcome.result!=='win'&&e.endDayAnchor)anchorEndDay(p);
+const draft=recordFormationDraft(b,outcome.formation);
+if(outcome.result==='win'){
+ if(e.formationDraft?.key===formationEncounterKey(b))delete e.formationDraft;
+}else if(validFormationDraft(draft,UNITS.length)){
+ e.formationDraft=draft;
+}
 const growth=applyBattleExperience(p,b,outcome.result,participatingTypes,honors);
 e.lastSettlement={id:b.id,result:outcome.result,report:makeBattleReport(b,outcome,loot,e.day,growth,honors)};e.pendingEncounter=null;return {loot,message:outcome.result==='win'?'战利品已入库，阵亡士兵不会自动补充':'已撤回营地；仅保留幸存者，可领取基础救济'}} ,{battle:true})}
 

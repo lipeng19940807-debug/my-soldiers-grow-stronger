@@ -1,3 +1,4 @@
+import {shakeMorale} from './field-siege.js';
 import {visitFieldNeighbors} from './field-spatial.js';
 import {isAtHoldPost} from './expedition-synergies.js';
 import {effectiveSquadOrder,receivesRally} from './field-command.js';
@@ -15,7 +16,7 @@ export function fieldObjectives(b){
  const {bridge,cx}=fieldGeometry(b);
  return lanes.map((lane,index)=>{
   let x=cx,y=lane.y;
-  if(b.site==='east-camp')({x,y}=lane.hold);
+  if(b.site==='east-camp'||b.site==='north-citadel')({x,y}=lane.hold);
   else if(b.terrain==='bridge'){
    // Each route has a flag at one mouth. The wide map gives each side a nearer flag.
    const bank=index===0?-1:1;
@@ -41,6 +42,7 @@ export function advanceObjectives(b,dt){
   point.challenger=leader;
   point.heldSeconds+=dt;
   if(point.heldSeconds+1e-9>=objectiveCaptureSeconds(b,leader)){
+   if(point.owner!==null)shakeMorale(b,point.owner,point);
    point.owner=leader;
    point.challenger=null;
    point.heldSeconds=0;
