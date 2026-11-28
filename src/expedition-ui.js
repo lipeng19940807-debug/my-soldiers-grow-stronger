@@ -1,6 +1,6 @@
 import {commandSquad,toggleFullAssault,restoreOrders} from './field-command.js';
 import {bindCommandScroll,hitFriendlySquad} from './expedition-command-ui.js';
-import {autoFormation,formationCount,formationRemaining,formationTotal,updateFormationNumbers} from './expedition-formation-ui.js';
+import {autoFormation,formationCount,formationRemaining,formationTotal,updateFormationNumbers,patchFormation} from './expedition-formation-ui.js';
 import {bindFormationInput} from './expedition-formation-input.js';
 import {savedBattleReport} from './expedition-report.js';
 import {WIDE_FIELD,WIDE_FIELD_ZOOM,battlefieldSiteLayout} from './field-geometry.js';
@@ -130,7 +130,22 @@ export function mountExpedition(app,{getProfile,commit,onGrowth,onSettings,onFra
  // lostpointercapture to document after removal, so its own listener cannot
  // be responsible for unlocking the next joystick or map tap.
  function releaseInput(){resetCommandDrag?.();fieldInput?.reset();formationInput?.reset();const id=stickId,owner=stickOwner;keys.clear();stick={x:0,y:0};stickId=null;stickOwner=null;if(owner){const knob=owner.querySelector('span');if(knob)knob.style.transform='';try{if(id!==null&&owner.hasPointerCapture(id))owner.releasePointerCapture(id)}catch{/* The WebView may already have cancelled this pointer. */}}}
- function render(){if(!alive)return;releaseInput();fieldTransform=null;near=null;
+ let renderedDeployment=null;
+ function render(){
+  if(!alive)return;
+  if(mode==='deploy'&&renderedDeployment===battle){
+   const action=app.ownerDocument.activeElement?.dataset.exp;
+   releaseInput();
+   patchFormation(app,battle,formation,button);
+   bindFormationCount();
+   if(action&&action!=='formation-cell'&&action!=='formation-type'){
+    app.querySelector(`[data-exp="${action}"]`)?.focus?.({preventScroll:true});
+   }
+   updateHud();
+   return;
+  }
+  renderedDeployment=null;
+  releaseInput();fieldTransform=null;near=null;
   if(mode==='briefing'){shell(briefingMarkup(p));paintCamp();return}
   if(mode==='world'){shell(`<canvas class="exp-world" aria-label="垂直俯视探索地图，点击地面行军"></canvas><div class="exp-map-info"><header class="exp-wallet"><b>${activeRegion(p)==='north'?'北境驿路':'河谷远征'} <small>自测候选</small></b><span id="exp-food"></span><span id="exp-gold"></span><span id="exp-army"></span></header><button class="exp-day-clock" data-exp="clock-help" aria-label="查看一天时间与日结说明"><div><b id="exp-day"></b><strong id="exp-time"></strong><small>说明 ›</small></div><progress id="exp-day-progress" max="120" value="0" aria-label="当天已过时间"></progress><div><small id="exp-clock-status"></small><small id="exp-day-preview"></small></div></button><div class="exp-objective"><b id="exp-goal"></b><small id="exp-goal-detail"></small><small id="exp-progress"></small></div><div class="exp-status" id="exp-save">${savedLabel} · 离线不扣粮</div><div class="exp-day-result" id="exp-day-result" role="status"></div></div><div class="exp-joystick" role="group" aria-label="拖动摇杆移动队伍"><span></span></div><div class="exp-near" id="exp-near"></div><nav class="exp-nav">${button(overview?'跟随':'总览','overview')}${button('军队','army')}${button('营地','camp')}${button('成长','growth')}${button(activeRegion(p)==='north'?'返回河谷':'地区','regions')}${button('指引','briefing')}${button('结束今日','end-day')}${button(paused?'继续':'暂停','pause')}</nav>${clockHelp?clockHelpMarkup():modal?eventMarkup():receipt?receiptMarkup():''}`);updateHud();app.querySelectorAll('[data-intel-portrait]').forEach(c=>{const t=+c.dataset.intelPortrait;if(t<3||t>=14)unitPortrait(c,t);else armyPortrait(c,t)});return}
   if(mode==='army'){shell(armyMarkup(p,selectedArmy,closeDistance(),recruitCount)+(dismissRequest?dismissMarkup():''));app.querySelectorAll('[data-army-portrait]').forEach(c=>{const t=+c.dataset.armyPortrait;if(t<3||t>=14)unitPortrait(c,t);else armyPortrait(c,t)});return}
@@ -145,6 +160,7 @@ export function mountExpedition(app,{getProfile,commit,onGrowth,onSettings,onFra
     const t=Number(c.dataset.formationPortrait);
     if(t<3||t>=14)formationPortrait(c,t);else armyPortrait(c,t);
    });
+   if(mode==='deploy')renderedDeployment=battle;
    updateHud();return}
   if(mode==='result'){
    shell(resultMarkup(p,lastReport));
@@ -256,11 +272,7 @@ export function mountExpedition(app,{getProfile,commit,onGrowth,onSettings,onFra
   resetFormationCamera();battle.start();sound?.play('battleStart');mode='battle';paused=false;render();break;
  }
  case'skill-rally':if(battle.useSkill('rally'))sound?.play('rally');updateHud();break;case'skill-heal':if(battle.useSkill('heal'))sound?.play('heal');updateHud();break;case'retreat':battle.retreat();finishBattle();break;case'retry-save':if(persist(failedCandidate||p)){if(battle?.result){if(p.expedition.pendingEncounter)finishBattle();else{mode='result';toastText='战斗结算已恢复保存';render()}}else if(p.expedition.pendingEncounter)openBattle();else render()}break;case'export':{const blob=new Blob([JSON.stringify(failedCandidate||p)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='小兵远征备份.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);break}}}
- function bind(){
- const commandRoster=app.querySelector('.exp-command-roster');
- resetCommandDrag=commandRoster?bindCommandScroll(commandRoster):null;
- const formationBoard=app.querySelector('.has-formation');
- if(formationBoard&&!formation.cover)formationInput=bindFormationInput(formationBoard,{enabled:canArrange,onDrop:dropFormation});
+ function bindFormationCount(){
  const countInput=app.querySelector('[data-formation-count]');
  if(countInput){
   const slot=formation.edit;
@@ -277,6 +289,13 @@ export function mountExpedition(app,{getProfile,commit,onGrowth,onSettings,onFra
    countInput.blur();
   });
  }
+ }
+ function bind(){
+ const commandRoster=app.querySelector('.exp-command-roster');
+ resetCommandDrag=commandRoster?bindCommandScroll(commandRoster):null;
+ const formationBoard=app.querySelector('.has-formation');
+ if(formationBoard)formationInput=bindFormationInput(formationBoard,{enabled:canArrange,onDrop:dropFormation});
+ bindFormationCount();
  app.querySelector('[data-frontier-tier]')?.addEventListener('change',e=>{frontierRepeatTier=Number(e.target.value);render()});app.querySelector('[data-recruit-count]')?.addEventListener('change',e=>{const n=Number(e.target.value);if([1,10,50,100].includes(n)){recruitCount=n;render()}});app.querySelector('.exp-game').addEventListener('click',act);const canvas=app.querySelector('.exp-world');canvas?.addEventListener('pointerup',e=>{if(!alive||mode!=='world'||!canvas.isConnected||modal||clockHelp||receipt||blocked||stickId!==null)return;const r=canvas.getBoundingClientRect(),t=worldTransform(canvas,p,{overview});if(!Number.isFinite(t.scale)||t.scale<=0||!t.w||!t.h)return;target={x:Math.max(20,Math.min(1780,(e.clientX-r.left)/t.scale+t.x)),y:Math.max(20,Math.min(1080,(e.clientY-r.top)/t.scale+t.y))}});const joy=app.querySelector('.exp-joystick');if(joy){const update=e=>{const r=joy.getBoundingClientRect(),dx=(e.clientX-r.left-r.width/2)/(r.width*.36),dy=(e.clientY-r.top-r.height/2)/(r.height*.36),d=Math.max(1,Math.hypot(dx,dy));stick={x:dx/d,y:dy/d};joy.querySelector('span').style.transform=`translate(${stick.x*25}px,${stick.y*25}px)`;target=null};joy.addEventListener('pointerdown',e=>{if(!alive||mode!=='world'||!joy.isConnected||stickId!==null||modal||clockHelp||receipt||blocked||paused)return;e.preventDefault();stickId=e.pointerId;stickOwner=joy;try{joy.setPointerCapture(e.pointerId)}catch{releaseInput();return}update(e)});joy.addEventListener('pointermove',e=>{if(alive&&joy.isConnected&&stickOwner===joy&&stickId===e.pointerId){e.preventDefault();update(e)}});for(const name of ['pointerup','pointercancel','lostpointercapture'])joy.addEventListener(name,e=>{if(stickOwner===joy&&stickId===e.pointerId)releaseInput()})}
  const field=app.querySelector('.exp-field');if(field)fieldInput=bindFieldCamera(field,app,fieldCamera,{movable:mode==='battle',homeZoom:battle.wideField?WIDE_FIELD_ZOOM:1,base:()=>fieldProjection(field.clientWidth,field.clientHeight,battle,mode==='deploy'),enabled:()=>alive&&field.isConnected&&!blocked&&!document.hidden&&(mode==='battle'||mode==='deploy'&&(formation.cover||formation.edit!=null&&['hold','intercept'].includes(formation.slots[formation.edit]?.order?.kind))),onTap:({x,y},screen)=>{if(paused)return;if(mode==='deploy'){if(formation.cover){if(!battle.deployCover(x,y))toast('请在蓝色虚线区域放置，最多 3 处，彼此留出间隔')}else{const group=formation.slots[formation.edit];if(group?.order?.kind==='hold'){group.order=normalizeSquadOrder(battle,formation.slots,formation.edit,{kind:'hold',x,y,label:'定点'});render();return}if(group?.order?.kind==='intercept'){const lanes=battlefieldSiteLayout(battle).lanes;if(lanes.length){const nearest=lanes.slice().sort((a,b)=>Math.hypot(a.intercept.x-x,a.intercept.y-y)-Math.hypot(b.intercept.x-x,b.intercept.y-y))[0];group.order=normalizeSquadOrder(battle,formation.slots,formation.edit,{kind:'intercept',laneId:nearest.id,label:nearest.name});render();return}}}}else if(!battle.fullAssault){
    if(selectedSquad===null){battle.setRally(x,y);toast('自由小队集结')}

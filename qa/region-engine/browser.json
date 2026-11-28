@@ -1,0 +1,194 @@
+[
+  {
+    "width": 667,
+    "height": 375,
+    "actions": 22,
+    "holdMs": 660,
+    "twoTouchCancel": true,
+    "selection": "",
+    "same": true,
+    "rects": {
+      ".exp-war-title": {
+        "x": 14,
+        "y": 8,
+        "width": 141.15625,
+        "height": 41,
+        "top": 8,
+        "right": 155.15625,
+        "bottom": 49,
+        "left": 14
+      },
+      ".exp-war-score": {
+        "x": 14,
+        "y": 51,
+        "width": 137.296875,
+        "height": 16,
+        "top": 51,
+        "right": 151.296875,
+        "bottom": 67,
+        "left": 14
+      },
+      ".exp-war-power": {
+        "x": 160.171875,
+        "y": 8,
+        "width": 220.109375,
+        "height": 41,
+        "top": 8,
+        "right": 380.28125,
+        "bottom": 49,
+        "left": 160.171875
+      },
+      ".exp-battle-intel": {
+        "x": 385.109375,
+        "y": 9,
+        "width": 121.890625,
+        "height": 44,
+        "top": 9,
+        "right": 507,
+        "bottom": 53,
+        "left": 385.109375
+      },
+      ".exp-form-command": {
+        "x": 0,
+        "y": 313,
+        "width": 667,
+        "height": 62,
+        "top": 313,
+        "right": 667,
+        "bottom": 375,
+        "left": 0
+      }
+    },
+    "overlaps": [],
+    "oldPendingReloaded": true,
+    "errors": []
+  },
+  {
+    "width": 844,
+    "height": 390,
+    "actions": 22,
+    "holdMs": 660,
+    "twoTouchCancel": true,
+    "selection": "",
+    "same": true,
+    "rects": {
+      ".exp-war-title": {
+        "x": 14,
+        "y": 8,
+        "width": 214.140625,
+        "height": 41.71875,
+        "top": 8,
+        "right": 228.140625,
+        "bottom": 49.71875,
+        "left": 14
+      },
+      ".exp-war-score": {
+        "x": 14,
+        "y": 51,
+        "width": 137.296875,
+        "height": 16,
+        "top": 51,
+        "right": 151.296875,
+        "bottom": 67,
+        "left": 14
+      },
+      ".exp-war-power": {
+        "x": 264,
+        "y": 8,
+        "width": 266,
+        "height": 41,
+        "top": 8,
+        "right": 530,
+        "bottom": 49,
+        "left": 264
+      },
+      ".exp-battle-intel": {
+        "x": 562.109375,
+        "y": 9,
+        "width": 121.890625,
+        "height": 44,
+        "top": 9,
+        "right": 684,
+        "bottom": 53,
+        "left": 562.109375
+      },
+      ".exp-form-command": {
+        "x": 0,
+        "y": 328,
+        "width": 844,
+        "height": 62,
+        "top": 328,
+        "right": 844,
+        "bottom": 390,
+        "left": 0
+      }
+    },
+    "overlaps": [],
+    "oldPendingReloaded": true,
+    "errors": []
+  },
+  {
+    "width": 1280,
+    "height": 720,
+    "actions": 22,
+    "holdMs": 660,
+    "twoTouchCancel": true,
+    "selection": "",
+    "same": true,
+    "rects": {
+      ".exp-war-title": {
+        "x": 14,
+        "y": 8,
+        "width": 250.765625,
+        "height": 58,
+        "top": 8,
+        "right": 264.765625,
+        "bottom": 66,
+        "left": 14
+      },
+      ".exp-war-score": {
+        "x": 14,
+        "y": 72,
+        "width": 147.546875,
+        "height": 24,
+        "top": 72,
+        "right": 161.546875,
+        "bottom": 96,
+        "left": 14
+      },
+      ".exp-war-power": {
+        "x": 440,
+        "y": 8,
+        "width": 400,
+        "height": 52.09375,
+        "top": 8,
+        "right": 840,
+        "bottom": 60.09375,
+        "left": 440
+      },
+      ".exp-battle-intel": {
+        "x": 1144.109375,
+        "y": 9,
+        "width": 121.890625,
+        "height": 44,
+        "top": 9,
+        "right": 1266,
+        "bottom": 53,
+        "left": 1144.109375
+      },
+      ".exp-form-command": {
+        "x": 0,
+        "y": 658,
+        "width": 1280,
+        "height": 62,
+        "top": 658,
+        "right": 1280,
+        "bottom": 720,
+        "left": 0
+      }
+    },
+    "overlaps": [],
+    "oldPendingReloaded": true,
+    "errors": []
+  }
+]

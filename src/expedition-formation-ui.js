@@ -76,6 +76,12 @@ function formationTypeAvailability(battle,state,row){
 }
 
 const orderTag={hold:'守线',intercept:'拦截',escort:'护卫'};
+
+function formationCellContents(battle,group){
+ const tag=group?.order?.kind&&orderTag[group.order.kind];
+ return `${group?`<b class="exp-form-count">${countText(group.count)}</b>${tag?`<i class="exp-form-order is-${group.order.kind}">${tag}</i>`:''}<span class="exp-form-unit">${name(battle,group.type)}</span>`:''}`;
+}
+
 export function formationBoardMarkup(battle,state){
  const cells=formationCells(battle.width,battle.height,battle.wideField);
  const view=deploymentView(battle);
@@ -83,8 +89,8 @@ export function formationBoardMarkup(battle,state){
  return `<div class="exp-form-field ${state.cover?'is-cover':''} ${state.move?'is-moving':''}" role="group" aria-label="九格布阵">
  ${columns.map((title,i)=>`<span class="exp-form-col" style="${css(cells[i])}">${title}</span>`).join('')}
  ${cells.map((cell,i)=>{
-  const group=state.slots[i],tag=group?.order?.kind&&orderTag[group.order.kind];
-  return `<button type="button" class="exp-form-cell" style="${css(cell)}" data-exp="formation-cell" data-slot="${i}" data-type="${group?.type??''}" data-occupied="${Boolean(group)}" aria-pressed="${i===state.edit}" aria-label="${esc(formationCellLabel(battle,i,group))}" ${state.cover?'disabled':''}>${group?`<b class="exp-form-count">${countText(group.count)}</b>${tag?`<i class="exp-form-order is-${group.order.kind}">${tag}</i>`:''}<span class="exp-form-unit">${name(battle,group.type)}</span>`:''}</button>`;
+  const group=state.slots[i];
+  return `<button type="button" class="exp-form-cell" style="${css(cell)}" data-exp="formation-cell" data-slot="${i}" data-type="${group?.type??''}" data-occupied="${Boolean(group)}" aria-pressed="${i===state.edit}" aria-label="${esc(formationCellLabel(battle,i,group))}" ${state.cover?'disabled':''}>${formationCellContents(battle,group)}</button>`;
  }).join('')}
  </div>`;
 }
@@ -133,14 +139,7 @@ export function updateFormationNumbers(root,battle,state,{keepInput=false}={}){
   if(val)val.textContent=power[side].power.toLocaleString('zh-CN');
   if(cnt)cnt.textContent=`${power[side].count} 人`;
  }
- for(const card of root.querySelectorAll('[data-exp="formation-type"]')){
-  const row=battle.original[0].find(r=>r.type===Number(card.dataset.type));
-  const {unassigned,remaining,title}=formationTypeAvailability(battle,state,row);
-  card.querySelector('[data-formation-unassigned]').textContent=unassigned;
-  card.dataset.empty=remaining<=0;
-  card.setAttribute('aria-label',title);
-  card.title=title;
- }
+ updateFormationRoster(root,battle,state);
  const row=battle.original[0].find(r=>r.type===group.type);
  const max=group.count+formationRemaining(row,battle,state.slots);
  const input=root.querySelector('[data-formation-count]');
@@ -149,4 +148,42 @@ export function updateFormationNumbers(root,battle,state,{keepInput=false}={}){
  for(const [action,disabled] of [['minus',group.count<=1],['half',group.count<=1],['plus',group.count>=max],['max',group.count>=max]]){
   root.querySelector(`[data-exp="formation-${action}"]`).disabled=disabled;
  }
+}
+
+
+function updateFormationRoster(root,battle,state){
+ for(const card of root.querySelectorAll('[data-exp="formation-type"]')){
+  const row=battle.original[0].find(r=>r.type===Number(card.dataset.type));
+  const {unassigned,remaining,title}=formationTypeAvailability(battle,state,row);
+  card.querySelector('[data-formation-unassigned]').textContent=unassigned;
+  card.setAttribute('data-empty',remaining<=0);
+  card.setAttribute('aria-pressed',state.type===row.type&&!state.cover);
+  card.setAttribute('aria-label',title);
+  card.title=title;
+ }
+}
+
+export function patchFormation(root,battle,state,button){
+ const board=root.querySelector('.exp-form-field');
+ board.className=`exp-form-field ${state.cover?'is-cover':''} ${state.move?'is-moving':''}`;
+ for(const [i,group] of state.slots.entries()){
+  const cell=board.querySelector(`[data-slot="${i}"]`);
+  cell.setAttribute('data-type',group?.type??'');
+  cell.setAttribute('data-occupied',Boolean(group));
+  cell.setAttribute('aria-pressed',i===state.edit);
+  cell.setAttribute('aria-label',formationCellLabel(battle,i,group));
+  cell.disabled=state.cover;
+  const markup=formationCellContents(battle,group);
+  if(cell.innerHTML!==markup)cell.innerHTML=markup;
+ }
+ const oldCommand=root.querySelector('.exp-form-command');
+ const staged=root.ownerDocument.createElement('div');
+ staged.innerHTML=formationCommandMarkup(battle,state,button);
+ const command=staged.querySelector('.exp-form-command');
+ command.querySelector('.exp-form-roster').replaceWith(oldCommand.querySelector('.exp-form-roster'));
+ oldCommand.replaceWith(command);
+ updateFormationRoster(command,battle,state);
+ root.querySelector('#exp-battle-count').textContent=formationPlacementLabel(battle,state);
+ root.querySelector('.exp-field').setAttribute('aria-label',state.cover?
+  '点击蓝色虚线区域放置'+(battle.coverMaterial()==='stone'?'低石墙':'木掩体'):'战前布阵地形');
 }

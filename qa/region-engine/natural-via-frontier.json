@@ -1,0 +1,380 @@
+{
+  "seed": 7319,
+  "route": "via-frontier-one",
+  "formation": "auto",
+  "field": {
+    "width": 4320,
+    "height": 2160,
+    "wideField": true
+  },
+  "battles": [
+    {
+      "id": "patrol1",
+      "initial": [
+        43,
+        12
+      ],
+      "dead": [
+        1,
+        12
+      ],
+      "seconds": 20,
+      "result": "win",
+      "honors": [
+        "elite"
+      ]
+    },
+    {
+      "id": "fort1",
+      "initial": [
+        42,
+        16
+      ],
+      "dead": [
+        1,
+        16
+      ],
+      "seconds": 18,
+      "result": "win",
+      "honors": [
+        "elite",
+        "objective"
+      ]
+    },
+    {
+      "id": "event2",
+      "initial": [
+        41,
+        10
+      ],
+      "dead": [
+        1,
+        10
+      ],
+      "seconds": 18,
+      "result": "win",
+      "honors": [
+        "objective"
+      ]
+    },
+    {
+      "id": "fort2",
+      "initial": [
+        62,
+        30
+      ],
+      "dead": [
+        4,
+        30
+      ],
+      "seconds": 19,
+      "result": "win",
+      "honors": [
+        "elite",
+        "objective"
+      ]
+    },
+    {
+      "id": "patrol2",
+      "initial": [
+        58,
+        12
+      ],
+      "dead": [
+        0,
+        12
+      ],
+      "seconds": 20,
+      "result": "win",
+      "honors": [
+        "elite"
+      ]
+    },
+    {
+      "id": "scout3",
+      "initial": [
+        58,
+        12
+      ],
+      "dead": [
+        0,
+        12
+      ],
+      "seconds": 20,
+      "result": "win",
+      "honors": [
+        "elite"
+      ]
+    },
+    {
+      "id": "patrol3",
+      "initial": [
+        58,
+        12
+      ],
+      "dead": [
+        0,
+        12
+      ],
+      "seconds": 20,
+      "result": "win",
+      "honors": [
+        "elite"
+      ]
+    },
+    {
+      "id": "scout1",
+      "initial": [
+        58,
+        6
+      ],
+      "dead": [
+        0,
+        6
+      ],
+      "seconds": 19,
+      "result": "win",
+      "honors": []
+    },
+    {
+      "id": "fort3",
+      "initial": [
+        95,
+        52
+      ],
+      "dead": [
+        17,
+        52
+      ],
+      "seconds": 24,
+      "result": "win",
+      "honors": [
+        "steady",
+        "objective"
+      ]
+    },
+    {
+      "id": "frontier",
+      "initial": [
+        110,
+        80
+      ],
+      "dead": [
+        22,
+        80
+      ],
+      "seconds": 28,
+      "result": "win",
+      "honors": [
+        "steady",
+        "objective"
+      ]
+    },
+    {
+      "id": "north-relay-west",
+      "initial": [
+        173,
+        60
+      ],
+      "dead": [
+        12,
+        60
+      ],
+      "seconds": 21,
+      "result": "win",
+      "honors": [
+        "elite",
+        "objective"
+      ]
+    },
+    {
+      "id": "north-scout-west",
+      "initial": [
+        205,
+        24
+      ],
+      "dead": [
+        2,
+        24
+      ],
+      "seconds": 19,
+      "result": "win",
+      "honors": [
+        "elite",
+        "objective"
+      ]
+    },
+    {
+      "id": "north-scout-south",
+      "initial": [
+        203,
+        30
+      ],
+      "dead": [
+        1,
+        30
+      ],
+      "seconds": 17,
+      "result": "win",
+      "honors": [
+        "elite",
+        "objective"
+      ]
+    },
+    {
+      "id": "north-pass",
+      "initial": [
+        218,
+        85
+      ],
+      "dead": [
+        30,
+        85
+      ],
+      "seconds": 24,
+      "result": "win",
+      "honors": [
+        "elite",
+        "objective"
+      ]
+    },
+    {
+      "id": "north-relay-east",
+      "initial": [
+        309,
+        95
+      ],
+      "dead": [
+        16,
+        95
+      ],
+      "seconds": 21,
+      "result": "win",
+      "honors": [
+        "elite",
+        "objective"
+      ]
+    },
+    {
+      "id": "north-event-ambush",
+      "initial": [
+        356,
+        90
+      ],
+      "dead": [
+        24,
+        90
+      ],
+      "seconds": 21,
+      "result": "win",
+      "honors": [
+        "elite",
+        "objective"
+      ]
+    },
+    {
+      "id": "north-patrol-watch",
+      "initial": [
+        400,
+        100
+      ],
+      "dead": [
+        15,
+        100
+      ],
+      "seconds": 22,
+      "result": "win",
+      "honors": [
+        "elite",
+        "objective"
+      ]
+    },
+    {
+      "id": "north-watch",
+      "initial": [
+        398,
+        150
+      ],
+      "dead": [
+        54,
+        150
+      ],
+      "seconds": 26,
+      "result": "win",
+      "honors": [
+        "elite",
+        "objective"
+      ]
+    },
+    {
+      "id": "north-relay-ridge",
+      "initial": [
+        576,
+        135
+      ],
+      "dead": [
+        26,
+        135
+      ],
+      "seconds": 19,
+      "result": "win",
+      "honors": [
+        "elite",
+        "objective"
+      ]
+    },
+    {
+      "id": "north-patrol-citadel",
+      "initial": [
+        596,
+        145
+      ],
+      "dead": [
+        33,
+        145
+      ],
+      "seconds": 22,
+      "result": "win",
+      "honors": [
+        "elite",
+        "objective"
+      ]
+    },
+    {
+      "id": "north-citadel",
+      "initial": [
+        639,
+        160
+      ],
+      "dead": [
+        103,
+        160
+      ],
+      "seconds": 23,
+      "result": "win",
+      "honors": [
+        "steady",
+        "objective"
+      ]
+    }
+  ],
+  "ledger": {
+    "trainingGold": 6450,
+    "trainingFood": 1290,
+    "mercenaryGold": 1832,
+    "levelGold": 1050
+  },
+  "forts": [
+    "fort1",
+    "fort2",
+    "fort3"
+  ],
+  "northForts": [
+    "north-pass",
+    "north-watch",
+    "north-citadel"
+  ],
+  "gold": 4203,
+  "food": 1051,
+  "army": 536
+}

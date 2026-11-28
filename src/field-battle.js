@@ -8,13 +8,14 @@ import {enemySquadLayout,formationCells,formationPosition} from './field-formati
 import {recordDamage} from './field-damage.js';
 import {decideTactics,tacticalMove,protectedBy} from './field-tactics.js';
 import {attackVisual} from './field-attack-visuals.js';
-import {UNITS,rank} from './game.js';
+import {UNITS} from './game.js';
 import {applyFieldWard, expeditionFieldGrowth, isFieldShield} from './expedition-synergies.js';
 import {spiritHealingAmount} from './field-healing.js';
-import {treeStats,treeGuard,treeDamage,treeTick,treeStagger,treeHealingTarget,treeHealAmount,treeAfterHeal} from './tree-battle.js';
-import {civilizationStats,civilizationLearned} from './civilization-battle.js';
+import {treeDamage,treeTick,treeStagger,treeHealingTarget,treeHealAmount,treeAfterHeal} from './tree-battle.js';
+import {civilizationLearned} from './civilization-battle.js';
 import {treeHas} from './tree-progression.js';
-export const expeditionCommanderBonus=p=>Math.min(79,Math.max(0,rank(p)-1))*.025;
+import {computeUnitStats} from './field-unit-stats.js';
+export {computeUnitStats,expeditionCommanderBonus} from './field-unit-stats.js';
 export const FIELD=DEFAULT_FIELD;
 const limit=(n,a,b)=>Math.max(a,Math.min(b,n));
 const dist=(a,b)=>{const dx=a.x-b.x,dy=a.y-b.y;return Math.sqrt(dx*dx+dy*dy)};
@@ -112,13 +113,8 @@ export class FieldBattle {
   assignEnemyLanes(this);
  }
  createUnit(side,row,x,y,id=this.nextId++,clock=this.random()*.7){
-   const base=UNITS[row.type],nodes=side?new Set():this.research;
-   const c=side?base:treeStats(this.profile,base,civilizationStats(base,row.type,nodes));
-   const upgradeIndex=base.upgrade??(row.type<3?row.type:row.type===3||row.type===6?1:row.type===4||row.type===7?2:0);
-   const legacy=side?1:1+(this.profile.upgrades?.[upgradeIndex]||0)*.14+expeditionCommanderBonus(this.profile);
-   const scale=(1+(row.level-1)*.09)*legacy;
-   const guard=row.type===2?100*(nodes.has('P06')?1.12:1)+(nodes.has('S15')?18:0):treeGuard(base,side?{}:this.profile);
-   return {id,...row,side,x,y,hp:c.hp*scale,maxHp:c.hp*scale,atk:c.atk*scale*(1+(row.skill||0)*.05),range:c.range>65?Math.min(240,c.range*.7)+(!side&&row.type===30&&treeHas(this.profile,'T28')?10:0):Math.max(19,c.range*.58),speed:Math.max(35,c.speed*.58),rate:c.rate,clock,targetId:null,flash:0,boost:0,kind:c.range>65?'ranged':guard>0?'shield':'melee',guard,guardMax:guard,ammo:row.type===11?4:null,stagger:0,walking:false,tactic:'advance',ranged:c.range>65};
+  return {id,...row,side,x,y,...computeUnitStats(this.profile,row,side,this.research),
+   clock,targetId:null,flash:0,boost:0,stagger:0,walking:false,tactic:'advance',};
  }
  fill(side){
   const cap=side?this.enemyCap:this.formationCap??this.playerCap;

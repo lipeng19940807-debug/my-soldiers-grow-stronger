@@ -23,6 +23,7 @@ class Element extends Events {
  append(...nodes){for(const node of nodes){node.parentNode=this;this.children.push(node)}}
  appendChild(node){this.append(node);return node}
  replaceChildren(...nodes){for(const c of this.children)c.parentNode=null;this.children=[];this._text='';this.append(...nodes)}
+ replaceWith(node){const parent=this.parentNode;if(!parent)return;node.remove();parent.children[parent.children.indexOf(this)]=node;node.parentNode=parent;this.parentNode=null}
  remove(){if(this.parentNode){this.parentNode.children=this.parentNode.children.filter(n=>n!==this);this.parentNode=null}}
  matches(selector){const attr=selector.match(/\[([^=\]]+)(?:=["']?([^\]"']+)["']?)?\]/);if(attr&&(!Object.hasOwn(this.attrs,attr[1])||(attr[2]!==undefined&&this.attrs[attr[1]]!==attr[2])))return false;const rest=selector.replace(/\[[^\]]+\]/g,'');const id=rest.match(/#([\w-]+)/)?.[1];if(id&&this.attrs.id!==id)return false;const classes=[...rest.matchAll(/\.([\w-]+)/g)].map(m=>m[1]);if(classes.some(c=>!this.className.split(/\s+/).includes(c)))return false;const tag=rest.match(/^[\w-]+/)?.[0];return !tag||this.tagName===tag}
  all(){return this.children.flatMap(n=>[n,...n.all()])}
