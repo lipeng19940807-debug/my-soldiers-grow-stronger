@@ -26,6 +26,7 @@ import {armyMarkup} from './expedition-army-ui.js';
 import {unitPortrait,formationPortrait} from './expedition-assets.js';
 import {UNITS,unitAvailable,unitDisplayName} from './game.js';
 import {activeRegion,activePosition,activeCamp,atSupply,travelRegion,regionTravelOptions,WORLD,CAMP,FRONTIER,frontierStatus,dismissReserve,encounterArmy,normalizeExpeditionProfile,armySummary,resourceSummary,getWorldEntities,getFog,trainingCost,unitUpgradeCost,skillUpgradeCost,productionCost,recruitTraining,recruitMerc,changeFormation,upgradeUnit,upgradeSkill,buildProduction,recoverSquad,createWorldStepper,expeditionCheckpoint,interact,settleEncounter} from './expedition.js';
+import {productionPositions} from './map-camp-art.js';
 import {drawWorld,worldTransform,armyPortrait} from './expedition-art.js';
 import {FieldBattle,fieldAbility} from './field-battle.js';
 const escape=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -37,6 +38,7 @@ export function mountExpedition(app,{getProfile,commit,onGrowth,onSettings,onFra
  const rawProfile=getProfile();let p=normalizeExpeditionProfile(rawProfile),mode=initialMode==='world'&&!rawProfile.expedition?'briefing':initialMode,paused=false,overview=false,target=null,near=null,modal=null,receipt=null,clockHelp=false,lastDayResult='',dismissRequest=null,lastReport=savedBattleReport(p),battle=null,fieldTransform=null,lastTime=0,accum=0,saveClock=0,hudClock=0,raf=0,alive=true,blocked=false,failedCandidate=null,toastText='',toastUntil=0,selectedArmy=0,recruitCount=1,frontierRepeatTier=1,formation=null,savedLabel='本地进度',keys=new Set(),stick={x:0,y:0},stickId=null,stickOwner=null;
  const fieldCamera=createFieldCamera(WIDE_FIELD,WIDE_FIELD_ZOOM);let fieldInput=null,formationInput=null,battleSpeedIndex=0,selectedSquad=null,squadsCollapsed=false,resetCommandDrag=null;
  const stepWorld=createWorldStepper();
+ let incomePulse=null,buildingFocus=null,hoverFocus=null;
  const closeDistance=()=>atSupply(p);
  function toast(text){toastText=text;toastUntil=performance.now()+(mode==='battle'?1500:3800);const el=app.querySelector('.exp-toast');if(el)el.textContent=text}
  function persist(candidate=p){
@@ -137,7 +139,7 @@ export function mountExpedition(app,{getProfile,commit,onGrowth,onSettings,onFra
  // A captured joystick is removed by every render. Browsers can send its
  // lostpointercapture to document after removal, so its own listener cannot
  // be responsible for unlocking the next joystick or map tap.
- function releaseInput(){resetCommandDrag?.();fieldInput?.reset();formationInput?.reset();const id=stickId,owner=stickOwner;keys.clear();stick={x:0,y:0};stickId=null;stickOwner=null;if(owner){const knob=owner.querySelector('span');if(knob)knob.style.transform='';try{if(id!==null&&owner.hasPointerCapture(id))owner.releasePointerCapture(id)}catch{/* The WebView may already have cancelled this pointer. */}}}
+ function releaseInput(){hoverFocus=null;resetCommandDrag?.();fieldInput?.reset();formationInput?.reset();const id=stickId,owner=stickOwner;keys.clear();stick={x:0,y:0};stickId=null;stickOwner=null;if(owner){const knob=owner.querySelector('span');if(knob)knob.style.transform='';try{if(id!==null&&owner.hasPointerCapture(id))owner.releasePointerCapture(id)}catch{/* The WebView may already have cancelled this pointer. */}}}
  let renderedDeployment=null;
  function paintBattleRoster(){
   app.querySelectorAll('[data-formation-portrait]').forEach(c=>{
@@ -185,7 +187,19 @@ export function mountExpedition(app,{getProfile,commit,onGrowth,onSettings,onFra
   }
  }
 
- function reportDay(d,profile){lastDayResult=`第 ${d.day} 日已到 · 粮 ${signed(d.foodDelta)} / 金 ${signed(d.goldDelta)}`+(d.message.startsWith('军饷不足')?' · 军饷不足，士兵保留':profile.expedition.food===0?' · 粮尽减速':'')}
+ function visitCamp(){
+  modal=null;
+  if(closeDistance()){
+   target=null;
+   if(transact(interact(p,'camp','camp'))){mode='camp';render()}
+  }else{
+   mode='world';const camp=activeCamp(p);target={x:camp.x,y:camp.y};
+   toast(activeRegion(p)==='valley'?'沿道路返回河谷营地，过河请走石桥':'返回最近的连通补给点');render();
+  }
+ }
+ function reportDay(d,profile){
+  incomePulse={food:d.foodIncome,gold:d.goldIncome,started:performance.now()};
+  lastDayResult=`第 ${d.day} 日已到 · 粮 ${signed(d.foodDelta)} / 金 ${signed(d.goldDelta)}`+(d.message.startsWith('军饷不足')?' · 军饷不足，士兵保留':profile.expedition.food===0?' · 粮尽减速':'')}
  function clockHelpMarkup(){const c=dayClock(p),n=dailyPrediction(p),restriction=endDayRestriction(p);return `<div class="exp-modal-back ui-modal-backdrop"><section class="exp-modal ui-modal exp-clock-help" role="dialog" aria-modal="true"><button class="ui-close" data-exp="clock-close" aria-label="返回地图">×</button><h2>日结预告</h2><p>第 ${c.day} 日 · 日结剩余 ${c.remaining}。</p><p>地图探索累计 120 秒结算一天，暂停或离开地图会停止计时。</p><p>预计变化按当前兵力和建筑计算。</p><p>${restriction||`原地等待至下一次日结，预计粮 ${signed(n.food)} / 金 ${signed(n.gold)}。若遇敌会进入布阵。`}</p><div>${button('确认结束今日','confirm-end-day',`class="exp-primary" ${restriction?'disabled':''}`)}</div></section></div>`}
  function regionalEventMarkup(){
   const m=modal,id=activeRegion(p),engine=regionDefinition(id).engine,state=regionState(p.expedition);
@@ -271,7 +285,7 @@ export function mountExpedition(app,{getProfile,commit,onGrowth,onSettings,onFra
  case 'research-target':
   if(mode==='result')leaveTo(()=>onGrowth({node:el.dataset.node,fromReport:true}));
   break;
- case'end-day':case'clock-help':clockHelp=true;render();break;case'clock-close':clockHelp=false;render();break;case'confirm-end-day':{if(!clockHelp||mode!=='world'||modal||receipt||document.hidden)return;clockHelp=false;releaseInput();target=null;lastTime=0;accum=0;const r=endCurrentDay(p);if(!r.ok){toast(r.message);render();break}if(r.daySettlement)reportDay(r.daySettlement,r.profile);if(!persist(r.profile))return;if(r.encounter)openBattle();else render();break}case'dismiss-preview':{const row=p.expedition.army[t];if(!row||!closeDistance())return;dismissRequest={type:t,count:row.trained+row.merc-row.deployed};render();break}case'dismiss-cancel':dismissRequest=null;render();break;case'dismiss-confirm':{const request=dismissRequest;dismissRequest=null;if(request)transact(dismissReserve(p,request.type,request.count));break}case'formation-all-sub':{const row=p.expedition.army[t];if(row)transact(changeFormation(p,t,-row.deployed));break}case'formation-all-add':{const row=p.expedition.army[t];if(row)transact(changeFormation(p,t,row.trained+row.merc-row.deployed));break}case'last-report':{const report=savedBattleReport(p);if(!report){toast('尚无可查看的已保存战报');return}lastReport=report;mode='result';render();break}case'briefing':mode='briefing';render();break;case'select-unit':selectedArmy=t;render();break;case'formation-one-add':transact(changeFormation(p,t,1));break;case'formation-one-sub':transact(changeFormation(p,t,-1));break;case'close-receipt':receipt=null;target=null;render();break;case'map':modal=null;mode='world';paused=false;render();break;case'frontier-prepare':if(!persist())return;modal=null;selectedArmy=armySummary(p).rows.filter(r=>r.deployed>0).sort((a,b)=>b.deployed-a.deployed)[0]?.type??selectedArmy;mode='army';render();break;case'army':if(!persist())return;mode='army';render();break;case'camp':modal=null;if(closeDistance()){if(transact(interact(p,'camp','camp'))){mode='camp';render()}}else{mode='world';target={x:activeCamp(p).x,y:activeCamp(p).y};toast(activeRegion(p)==='valley'?'沿道路返回河谷营地，过河请走石桥':'返回最近的连通补给点');render()}break;case'growth-plots':leaveTo(()=>onGrowth({plots:true,fromCamp:true}));break;case'growth':leaveTo(onGrowth);break;case'settings':leaveTo(onSettings);break;case'pause':paused=!paused;if(paused)sound?.stop();keys.clear();stick={x:0,y:0};render();break;case'overview':overview=!overview;render();break;case'interact':if(!near)return;if(near.kind==='exit'){chooseRegion(near.to??'valley')}else if(near.kind==='camp'){mode='camp';transact(interact(p,'camp','camp'))}else transact(interact(p,near.kind,near.id));break;case'event-choice':{if(!modal)return;const id=modal.id,kind=modal.kind==='frontier'?'frontier':/^(north|desert)-(outpost|event)$/.test(modal.eventType)?modal.kind:'event';modal=null;transact(interact(p,kind,id,el.dataset.choice==='repeat'?'repeat-'+frontierRepeatTier:el.dataset.choice));break}case'train-batch':case'train':case'train-ten':case'merc':case'build-farm':case'build-shop':case'relief':if(!closeDistance()){toast('请先带队返回营地');return}if(a==='train'||a==='train-ten'||a==='train-batch')transact(recruitTraining(p,t,a==='train-batch'?recruitCount:a==='train-ten'?10:1));if(a==='merc')transact(recruitMerc(p,5));if(a==='build-farm')transact(buildProduction(p,'farm'));if(a==='build-shop')transact(buildProduction(p,'shop'));if(a==='relief')transact(recoverSquad(p));break;case'formation-add':{const r=p.expedition.army[t];if(r)transact(changeFormation(p,t,Math.min(5,r.trained+r.merc-r.deployed)));break}case'formation-sub':{const r=p.expedition.army[t];if(r)transact(changeFormation(p,t,-Math.min(5,r.deployed)));break}case'unit-upgrade':transact(upgradeUnit(p,t));break;case'skill-upgrade':transact(upgradeSkill(p,t));break;case 'formation-type': {
+ case'end-day':case'clock-help':clockHelp=true;render();break;case'clock-close':clockHelp=false;render();break;case'confirm-end-day':{if(!clockHelp||mode!=='world'||modal||receipt||document.hidden)return;clockHelp=false;releaseInput();target=null;lastTime=0;accum=0;const r=endCurrentDay(p);if(!r.ok){toast(r.message);render();break}if(r.daySettlement)reportDay(r.daySettlement,r.profile);if(!persist(r.profile))return;if(r.encounter)openBattle();else render();break}case'dismiss-preview':{const row=p.expedition.army[t];if(!row||!closeDistance())return;dismissRequest={type:t,count:row.trained+row.merc-row.deployed};render();break}case'dismiss-cancel':dismissRequest=null;render();break;case'dismiss-confirm':{const request=dismissRequest;dismissRequest=null;if(request)transact(dismissReserve(p,request.type,request.count));break}case'formation-all-sub':{const row=p.expedition.army[t];if(row)transact(changeFormation(p,t,-row.deployed));break}case'formation-all-add':{const row=p.expedition.army[t];if(row)transact(changeFormation(p,t,row.trained+row.merc-row.deployed));break}case'last-report':{const report=savedBattleReport(p);if(!report){toast('尚无可查看的已保存战报');return}lastReport=report;mode='result';render();break}case'briefing':mode='briefing';render();break;case'select-unit':selectedArmy=t;render();break;case'formation-one-add':transact(changeFormation(p,t,1));break;case'formation-one-sub':transact(changeFormation(p,t,-1));break;case'close-receipt':receipt=null;target=null;render();break;case'map':modal=null;mode='world';paused=false;render();break;case'frontier-prepare':if(!persist())return;modal=null;selectedArmy=armySummary(p).rows.filter(r=>r.deployed>0).sort((a,b)=>b.deployed-a.deployed)[0]?.type??selectedArmy;mode='army';render();break;case'army':if(!persist())return;mode='army';render();break;case'camp':visitCamp();break;case'growth-plots':leaveTo(()=>onGrowth({plots:true,fromCamp:true}));break;case'growth':leaveTo(onGrowth);break;case'settings':leaveTo(onSettings);break;case'pause':paused=!paused;if(paused)sound?.stop();keys.clear();stick={x:0,y:0};render();break;case'overview':overview=!overview;render();break;case'interact':if(!near)return;if(near.kind==='exit'){chooseRegion(near.to??'valley')}else if(near.kind==='camp'){mode='camp';transact(interact(p,'camp','camp'))}else transact(interact(p,near.kind,near.id));break;case'event-choice':{if(!modal)return;const id=modal.id,kind=modal.kind==='frontier'?'frontier':/^(north|desert)-(outpost|event)$/.test(modal.eventType)?modal.kind:'event';modal=null;transact(interact(p,kind,id,el.dataset.choice==='repeat'?'repeat-'+frontierRepeatTier:el.dataset.choice));break}case'train-batch':case'train':case'train-ten':case'merc':case'build-farm':case'build-shop':case'relief':if(!closeDistance()){toast('请先带队返回营地');return}if(a==='train'||a==='train-ten'||a==='train-batch')transact(recruitTraining(p,t,a==='train-batch'?recruitCount:a==='train-ten'?10:1));if(a==='merc')transact(recruitMerc(p,5));if(a==='build-farm')transact(buildProduction(p,'farm'));if(a==='build-shop')transact(buildProduction(p,'shop'));if(a==='relief')transact(recoverSquad(p));break;case'formation-add':{const r=p.expedition.army[t];if(r)transact(changeFormation(p,t,Math.min(5,r.trained+r.merc-r.deployed)));break}case'formation-sub':{const r=p.expedition.army[t];if(r)transact(changeFormation(p,t,-Math.min(5,r.deployed)));break}case'unit-upgrade':transact(upgradeUnit(p,t));break;case'skill-upgrade':transact(upgradeSkill(p,t));break;case 'formation-type': {
   commitFormationCount();
   resetFormationCamera();
   formation.type=t;formation.edit=null;formation.move=false;formation.cover=false;
@@ -364,7 +378,41 @@ export function mountExpedition(app,{getProfile,commit,onGrowth,onSettings,onFra
  const formationBoard=app.querySelector('.has-formation');
  if(formationBoard)formationInput=bindFormationInput(formationBoard,{enabled:canArrange,onDrop:dropFormation});
  bindFormationCount();
- app.querySelector('[data-frontier-tier]')?.addEventListener('change',e=>{frontierRepeatTier=Number(e.target.value);render()});app.querySelector('[data-recruit-count]')?.addEventListener('change',e=>{const n=Number(e.target.value);if([1,10,50,100].includes(n)){recruitCount=n;render()}});app.querySelector('.exp-game').addEventListener('click',act);const canvas=app.querySelector('.exp-world');canvas?.addEventListener('pointerup',e=>{if(!alive||mode!=='world'||!canvas.isConnected||modal||clockHelp||receipt||blocked||stickId!==null)return;const r=canvas.getBoundingClientRect(),t=worldTransform(canvas,p,{overview});if(!Number.isFinite(t.scale)||t.scale<=0||!t.w||!t.h)return;target={x:Math.max(20,Math.min(1780,(e.clientX-r.left)/t.scale+t.x)),y:Math.max(20,Math.min(1080,(e.clientY-r.top)/t.scale+t.y))}});const joy=app.querySelector('.exp-joystick');if(joy){const update=e=>{const r=joy.getBoundingClientRect(),dx=(e.clientX-r.left-r.width/2)/(r.width*.36),dy=(e.clientY-r.top-r.height/2)/(r.height*.36),d=Math.max(1,Math.hypot(dx,dy));stick={x:dx/d,y:dy/d};joy.querySelector('span').style.transform=`translate(${stick.x*25}px,${stick.y*25}px)`;target=null};joy.addEventListener('pointerdown',e=>{if(!alive||mode!=='world'||!joy.isConnected||stickId!==null||modal||clockHelp||receipt||blocked||paused)return;e.preventDefault();stickId=e.pointerId;stickOwner=joy;try{joy.setPointerCapture(e.pointerId)}catch{releaseInput();return}update(e)});joy.addEventListener('pointermove',e=>{if(alive&&joy.isConnected&&stickOwner===joy&&stickId===e.pointerId){e.preventDefault();update(e)}});for(const name of ['pointerup','pointercancel','lostpointercapture'])joy.addEventListener(name,e=>{if(stickOwner===joy&&stickId===e.pointerId)releaseInput()})}
+ app.querySelector('[data-frontier-tier]')?.addEventListener('change',e=>{frontierRepeatTier=Number(e.target.value);render()});app.querySelector('[data-recruit-count]')?.addEventListener('change',e=>{const n=Number(e.target.value);if([1,10,50,100].includes(n)){recruitCount=n;render()}});app.querySelector('.exp-game').addEventListener('click',act);const canvas=app.querySelector('.exp-world');
+ function mapPointer(event){
+  if(!alive||mode!=='world'||!canvas.isConnected||modal||clockHelp||receipt||blocked||stickId!==null)return null;
+  const rect=canvas.getBoundingClientRect(),t=worldTransform(canvas,p,{overview});
+  if(!Number.isFinite(t.scale)||t.scale<=0||!t.w||!t.h)return null;
+  const point={x:Math.max(20,Math.min(1780,(event.clientX-rect.left)/t.scale+t.x)),y:Math.max(20,Math.min(1080,(event.clientY-rect.top)/t.scale+t.y))};
+  if(activeRegion(p)==='valley'){
+   for(const [kind,center] of Object.entries(productionPositions(CAMP))){
+    if(p.expedition.production[kind]&&Math.abs(point.x-center.x)<40&&Math.abs(point.y-center.y)<32)return {point,id:kind,production:true};
+   }
+  }
+  let nearest=null,bestDistance=1;
+  for(const entity of getWorldEntities(p)){
+   if(!entity.visible||entity.claimed||entity.kind==='patrol')continue;
+   const distance=Math.hypot((entity.x-point.x)/40,(entity.y-13-point.y)/45);
+   if(distance<=bestDistance){nearest=entity.id;bestDistance=distance}
+  }
+  return {point,id:nearest};
+ }
+ canvas?.addEventListener('pointermove',event=>{
+  if(event.pointerType!=='mouse')return;
+  const hit=mapPointer(event);
+  hoverFocus=hit?.id?{id:hit.id,hover:true}:null;
+  canvas.style.cursor=hoverFocus?'pointer':'';
+ });
+ canvas?.addEventListener('pointerleave',()=>{hoverFocus=null;canvas.style.cursor=''});
+ canvas?.addEventListener('pointerup',event=>{
+  const hit=mapPointer(event);
+  if(!hit)return;
+  hoverFocus=null;
+  buildingFocus=hit.id?{id:hit.id,started:performance.now()}:null;
+  if(hit.production){visitCamp();return}
+  target=hit.point;
+ });
+ const joy=app.querySelector('.exp-joystick');if(joy){const update=e=>{const r=joy.getBoundingClientRect(),dx=(e.clientX-r.left-r.width/2)/(r.width*.36),dy=(e.clientY-r.top-r.height/2)/(r.height*.36),d=Math.max(1,Math.hypot(dx,dy));stick={x:dx/d,y:dy/d};joy.querySelector('span').style.transform=`translate(${stick.x*25}px,${stick.y*25}px)`;target=null};joy.addEventListener('pointerdown',e=>{if(!alive||mode!=='world'||!joy.isConnected||stickId!==null||modal||clockHelp||receipt||blocked||paused)return;e.preventDefault();stickId=e.pointerId;stickOwner=joy;try{joy.setPointerCapture(e.pointerId)}catch{releaseInput();return}update(e)});joy.addEventListener('pointermove',e=>{if(alive&&joy.isConnected&&stickOwner===joy&&stickId===e.pointerId){e.preventDefault();update(e)}});for(const name of ['pointerup','pointercancel','lostpointercapture'])joy.addEventListener(name,e=>{if(stickOwner===joy&&stickId===e.pointerId)releaseInput()})}
  const field=app.querySelector('.exp-field');if(field)fieldInput=bindFieldCamera(field,app,fieldCamera,{movable:mode==='battle',homeZoom:fieldHomeZoom(battle),base:()=>fieldProjection(field.clientWidth,field.clientHeight,battle,mode==='deploy'),enabled:()=>alive&&field.isConnected&&!blocked&&!document.hidden&&(mode==='battle'||mode==='deploy'&&(formation.cover||formation.edit!=null&&['hold','intercept'].includes(formation.slots[formation.edit]?.order?.kind))),onTap:({x,y},screen)=>{if(paused)return;if(mode==='deploy'){if(formation.cover){if(!battle.deployCover(x,y))toast('请在蓝色虚线区域放置，最多 3 处，彼此留出间隔')}else{const group=formation.slots[formation.edit];if(group?.order?.kind==='hold'){group.order=normalizeSquadOrder(battle,formation.slots,formation.edit,{kind:'hold',x,y,label:'定点'});render();return}if(group?.order?.kind==='intercept'){const lanes=battlefieldSiteLayout(battle).lanes;if(lanes.length){const nearest=lanes.slice().sort((a,b)=>Math.hypot(a.intercept.x-x,a.intercept.y-y)-Math.hypot(b.intercept.x-x,b.intercept.y-y))[0];group.order=normalizeSquadOrder(battle,formation.slots,formation.edit,{kind:'intercept',laneId:nearest.id,label:nearest.name});render();return}}}}else if(!battle.fullAssault){
    if(selectedSquad===null){battle.setRally(x,y);toast('自由小队集结')}
    else{
@@ -384,7 +432,7 @@ export function mountExpedition(app,{getProfile,commit,onGrowth,onSettings,onFra
    if(target&&Math.hypot(target.x-activePosition(p).x,target.y-activePosition(p).y)<6)target=null;
    if(r.daySettlement||saveClock>=5)persist();
   }
- }else{toast(r.message);blocked=true;showSaveBlock()}}}const canvas=app.querySelector('.exp-world');if(canvas){const started=onFrameStats?performance.now():0;worldPainters[activeRegion(p)](canvas,p,{time:active?time/1000:0,target,overview});if(onFrameStats)paintMs=performance.now()-started}}
+ }else{toast(r.message);blocked=true;showSaveBlock()}}}const canvas=app.querySelector('.exp-world');if(canvas){const started=onFrameStats?performance.now():0;worldPainters[activeRegion(p)](canvas,p,{time:active?time/1000:0,target,overview,incomePulse,focus:hoverFocus||buildingFocus});if(onFrameStats)paintMs=performance.now()-started}}
  else if(battle&&(mode==='battle'||mode==='deploy')){
   if(mode==='battle'&&active){
    const started=onFrameStats?performance.now():0;

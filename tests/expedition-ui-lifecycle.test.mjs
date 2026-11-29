@@ -1,6 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {normalizeExpeditionProfile,activePosition} from '../src/expedition.js';
+import {productionPositions} from '../src/map-camp-art.js';
+import {CAMP} from '../src/expedition.js';
 import {worldTransform} from '../src/expedition-art.js';
 import {mountExpedition} from '../src/expedition-ui.js';
 import {expeditionDOM} from './helpers/expedition-dom.mjs';
@@ -53,3 +55,37 @@ test('first tap after map return/resize uses the new canvas projection before it
 test('automatic patrol encounter while holding joystick releases the removed capture through retreat and return',t=>{const s=setup(t);s.advance(2);const joy=s.find('.exp-joystick');joy.fire('pointerdown',{pointerId:77,clientX:joy.clientWidth*(.5+.36*.8),clientY:joy.clientHeight*(.5-.36*.457)});for(let i=0;i<600&&!s.find('.exp-field');i++)s.frame();assert.ok(s.find('.exp-field'),'natural held-stick march must reach a patrol');assert.equal(s.doc.captures.size,0);s.click('start-battle');s.advance(2);s.click('retreat');s.click('map');const before=activePosition(s.saved).x;const next=pressStick(s,78);s.advance(8);next.fire('pointerup',{pointerId:78});assert.ok(activePosition(s.save()).x>before);assert.deepEqual(s.errors,[])});
 test('auto-return camp target survives render and menu visit without generating resources',t=>{const s=setup(t);s.advance(2);const start=structuredClone(s.saved);tapAhead(s,160);s.advance(70);s.save();const away=activePosition(s.saved).x;assert.ok(away>300);s.click('camp');assert.ok(s.find('.exp-world'),'remote camp action must route on world');s.click('army');s.click('map');s.advance(70);const arrived=s.save();assert.ok(activePosition(arrived).x<away-100);assert.ok(Math.abs(activePosition(arrived).x-activePosition(start).x)<8);assert.equal(arrived.gold,start.gold);assert.equal(arrived.expedition.food,start.expedition.food);assert.deepEqual(arrived.expedition.army,start.expedition.army);assert.deepEqual(s.readJournal(),arrived);assert.deepEqual(s.errors,[])});
 test('held keyboard is cleared by army navigation while fresh keys still move the returned map',t=>{const s=setup(t);s.advance(2);s.win.dispatchEvent({type:'keydown',key:'d'});s.click('army');s.click('map');s.advance(12);assert.equal(activePosition(s.save()).x,180);s.win.dispatchEvent({type:'keydown',key:'d'});s.advance(12);s.win.dispatchEvent({type:'keyup',key:'d'});const arrived=s.save();assert.ok(activePosition(arrived).x>180);assert.deepEqual(s.readJournal(),arrived);assert.deepEqual(s.errors,[])});
+
+test('tapping an existing farm opens camp nearby and routes a distant army home',t=>{
+ const s=setup(t),farm=productionPositions(CAMP).farm;
+ function tapFarm(){
+  const here=activePosition(s.saved);
+  tapAhead(s,farm.x-here.x,farm.y-here.y);
+ }
+ tapFarm();
+ assert.ok(s.find('[data-exp="build-farm"]'));
+ s.click('map');
+ tapAhead(s,160);s.advance(70);s.save();
+ assert.ok(activePosition(s.saved).x>CAMP.x+100);
+ tapFarm();
+ assert.ok(s.find('.exp-world'));
+ s.advance(70);
+ assert.ok(Math.abs(activePosition(s.save()).x-CAMP.x)<8);
+ assert.deepEqual(s.errors,[]);
+});
+
+test('only a mouse hover highlights the farm at its own position and leaving clears it',t=>{
+ const s=setup(t),canvas=s.find('.exp-world'),tr=worldTransform(canvas,s.saved);
+ const farm=productionPositions(CAMP).farm,c=canvas.getContext('2d'),ellipses=[];
+ c.ellipse=(x,y)=>ellipses.push([x,y]);
+ const location={clientX:(farm.x-tr.x)*tr.scale,clientY:(farm.y-tr.y)*tr.scale};
+ const hasFocus=()=>ellipses.some(([x,y])=>x===farm.x&&y===farm.y+12);
+ canvas.fire('pointermove',{...location,pointerType:'touch'});s.frame();
+ assert.equal(hasFocus(),false);
+ canvas.fire('pointermove',{...location,pointerType:'mouse'});s.advance(75);
+ assert.equal(hasFocus(),true);
+ assert.equal(canvas.style.cursor,'pointer');
+ ellipses.length=0;canvas.fire('pointerleave',{pointerType:'mouse'});s.frame();
+ assert.equal(hasFocus(),false);assert.equal(canvas.style.cursor,'');
+ assert.ok(s.find('.exp-world'));assert.deepEqual(s.errors,[]);
+});
